@@ -1,0 +1,62 @@
+import 'package:highlight/resources/basic_export.dart';
+
+class CustomAppBar {
+  static AppBar auth(BuildContext context,
+          {
+            String? title, 
+            String? actionStr, 
+            Color? titleColor, 
+            VoidCallback? onLeadingTap}) =>
+      AppBar(
+        automaticallyImplyLeading: false,
+        leadingWidth: 0.169.sw,
+        titleSpacing: 0.w,
+        centerTitle: true,
+        leading: Container(
+          margin: EdgeInsets.only(left: 0.055.sw, top: 7, bottom: 7, right: 3),
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(5.r),
+              boxShadow: [
+                BoxShadow(
+                    blurRadius: 8,
+                    offset: const Offset(0, 0),
+                    spreadRadius: 0,
+                    color: Colors.black.withOpacity(0.1))
+              ]),
+          child: IconButton(
+            onPressed: onLeadingTap ??
+                () {
+                  if (Navigator.canPop(context)) {
+                    Navigator.pop(context);
+                  }
+                },
+            style: IconButton.styleFrom(
+                fixedSize: Size(38.w, 38.h),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(5.r),
+                ),
+                padding: const EdgeInsets.all(7),
+                backgroundColor: Theme.of(context).colorScheme.onPrimary),
+            icon: Icon(
+              Icons.arrow_back,
+              color: Theme.of(context).colorScheme.primary,
+            ),
+          ),
+        ),
+        title: Text(
+          title ?? "",
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w600, 
+              color: titleColor),
+        ),
+        actions: [Text(
+          actionStr ?? "",
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w500,
+              color: Theme.of(context).colorScheme.primaryContainer),
+        ),
+        0.055.sw.horizontalSpace,
+        ], 
+        elevation: 0.0,
+      );
+}

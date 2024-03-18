@@ -1,0 +1,73 @@
+import 'package:highlight/utils/app_config.dart';
+
+class AppAssets {
+  static AppSvgs svg = AppSvgs();
+  static AppImages images = AppImages();
+}
+
+class AppSvgs {
+  final String mailWhite = "${AppConfig.assetSvgPath}Icon material-email.svg";
+  final String fbWhite =
+      "${AppConfig.assetSvgPath}Icon ionic-logo-facebook.svg";
+  final String googleWhite =
+      "${AppConfig.assetSvgPath}Icon ionic-logo-google.svg";
+  final String appleWhite = "${AppConfig.assetSvgPath}Icon metro-apple (1).svg";
+  final String camera = "${AppConfig.assetSvgPath}Group 12327.svg";
+  final String email = "${AppConfig.assetSvgPath}email.svg";
+  final String lockGrey = "${AppConfig.assetSvgPath}lock_grey.svg";
+  final String profileGrey = "${AppConfig.assetSvgPath}profile_grey.svg";
+  final String calendarGrey = "${AppConfig.assetSvgPath}calendar.svg";
+  final String genderGrey = "${AppConfig.assetSvgPath}Group 12400.svg";
+  final String phoneGrey = "${AppConfig.assetSvgPath}phone.svg";
+  final String locationGrey = "${AppConfig.assetSvgPath}location.svg";
+  final String arrowDropDown = "${AppConfig.assetSvgPath}dropdown.svg";
+  final String uploadFile = "${AppConfig.assetSvgPath}Path 279.svg";
+  final String medal = "${AppConfig.assetSvgPath}medal-svgrepo-com.svg";
+  final String file = "${AppConfig.assetSvgPath}pdf.svg";
+  final String homeActive = "${AppConfig.assetSvgPath}home_active.svg";
+  final String home = "${AppConfig.assetSvgPath}home.svg";
+  final String chatActive = "${AppConfig.assetSvgPath}chat_active.svg";
+  final String chat = "${AppConfig.assetSvgPath}Group 12580.svg";
+  final String scheduleActive = "${AppConfig.assetSvgPath}schedule_active.svg";
+  final String schedule = "${AppConfig.assetSvgPath}schedule.svg";
+  final String savedActive = "${AppConfig.assetSvgPath}saved_active.svg";
+  final String profileActive = "${AppConfig.assetSvgPath}profile_active.svg";
+  final String drawer = "${AppConfig.assetSvgPath}drawer.svg";
+  final String appTitle = "${AppConfig.assetSvgPath}app_title.svg";
+  final String notification =
+      "${AppConfig.assetSvgPath}notification_with_badge.svg";
+  final String search = "${AppConfig.assetSvgPath}Group 12406.svg";
+  final String savedBlue = "${AppConfig.assetSvgPath}saved_active - blue.svg";
+  final String footBall =
+      "${AppConfig.assetSvgPath}Icon awesome-football-ball.svg";
+  final String success = "${AppConfig.assetSvgPath}Group 650.svg";
+  final String eyeOff = "${AppConfig.assetSvgPath}Icon ionic-ios-eye-off.svg";
+  final String report = "${AppConfig.assetSvgPath}Icon material-report.svg";
+  final String copy = "${AppConfig.assetSvgPath}Icon ionic-ios-copy.svg";
+  final String searchGrey = "${AppConfig.assetSvgPath}Group 12406 (1).svg";
+  final String filter = "${AppConfig.assetSvgPath}Vector (1).svg";
+  final String premium = "${AppConfig.assetSvgPath}Group 34345.svg";
+  final String favorite = "${AppConfig.assetSvgPath}favorite.svg";
+  final String favoriteActive = "${AppConfig.assetSvgPath}favorite_active.svg";
+  final String calendarBlue = "${AppConfig.assetSvgPath}calendar_blue.svg";
+  final String sendMessage = "${AppConfig.assetSvgPath}Icon ionic-ios-send.svg";
+  final String attachment = "${AppConfig.assetSvgPath}Path 315.svg";
+}
+
+class AppImages {
+  // splash
+  final String splash = "${AppConfig.assetImagePath}933060.jpg";
+
+  // Logo
+  final String logo = "${AppConfig.assetImagePath}Layer_1.png";
+
+  // dummyUsers
+  final String user1 = "${AppConfig.assetImagePath}images (1).jpg";
+
+  // icons
+  final String saved = "${AppConfig.assetImagePath}saved.png";
+  final String genderGrey = "${AppConfig.assetImagePath}Vector (2).png";
+
+  // images
+  final String athlete1 = "${AppConfig.assetImagePath}Rectangle 16930.jpg";
+}

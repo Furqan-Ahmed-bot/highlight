@@ -1,0 +1,62 @@
+// flutter core
+export 'package:flutter/material.dart';
+
+// Packages
+export 'package:google_fonts/google_fonts.dart';
+export 'package:flutter_screenutil/flutter_screenutil.dart';
+export 'package:flutter_riverpod/flutter_riverpod.dart';
+export 'package:flutter_svg/flutter_svg.dart';
+export 'package:intl_phone_field/intl_phone_field.dart';
+export 'package:dotted_border/dotted_border.dart';
+export 'package:syncfusion_flutter_sliders/sliders.dart';
+
+
+//  Theme
+export 'package:highlight/resources/theme/theme.dart';
+export 'package:highlight/resources/theme/color_scheme.dart';
+export 'package:highlight/resources/theme/text_theme.dart';
+
+// Routes
+export 'package:highlight/utils/routes/route_argument.dart';
+export 'package:highlight/utils/routes/route_name.dart';
+export 'package:highlight/utils/routes/routes.dart';
+
+
+// Resources 
+export 'package:highlight/resources/app_assets.dart';
+export 'package:highlight/resources/app_string.dart';
+export 'package:highlight/resources/global.dart';
+
+// Helper Functions
+export 'package:highlight/services/helper_functions.dart';
+
+// View 
+export 'package:highlight/features/splash/splash_view.dart';
+
+// > Auth
+export 'package:highlight/features/auth/view/select_user_view.dart';
+
+
+// > Widget
+export 'package:highlight/resources/widgets/images.dart';
+export 'package:highlight/resources/widgets/buttons.dart';
+export 'package:highlight/resources/widgets/texts.dart';
+export 'package:highlight/resources/widgets/text_fields.dart';
+export 'package:highlight/resources/widgets/app_bar.dart';
+export 'package:highlight/resources/widgets/profile_picture.dart';
+export 'package:highlight/resources/widgets/tiles.dart';
+export 'package:highlight/resources/widgets/cards.dart';
+export 'package:highlight/resources/widgets/dialogs.dart';
+export 'package:highlight/resources/widgets/tab_bar.dart';
+
+// Utils
+export 'package:highlight/utils/app_config.dart';
+export 'package:highlight/utils/app_enum.dart';
+
+// extension 
+export 'package:highlight/resources/extensions/string_extensions.dart';
+export 'package:highlight/features/athlete_home_fragment/provider/athlete_home_provider.dart';
+
+
+// models 
+export 'package:highlight/model/job_model.dart';

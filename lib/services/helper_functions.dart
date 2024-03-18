@@ -1,0 +1,166 @@
+import 'dart:io';
+import 'package:file_picker/file_picker.dart';
+import 'package:intl/intl.dart';
+import 'package:highlight/resources/basic_export.dart';
+
+class HelperFuctions {
+  static String getFileName(File file) {
+    return file.path.split('/').last;
+  }
+
+  // static FilePicker picker = FilePicker();
+
+  static bool isValidCardNumber(String value) {
+    // Remove any non-digit characters from the input
+    String cleanNumber = value.replaceAll(RegExp(r'\D'), '');
+
+    // Check if the cleaned number matches the format of a typical card number
+    return RegExp(r'^[0-9]{16}$').hasMatch(cleanNumber);
+  }
+
+  static bool isValidCvc(String value) {
+    // Remove any non-digit characters from the input
+    String cleanNumber = value.replaceAll(RegExp(r'\D'), '');
+
+    // Check if the cleaned number matches the format of a typical card number
+    return RegExp(r'^[0-9]{3}$').hasMatch(cleanNumber);
+  }
+
+  static String getFormattedDate(DateTime date) {
+    G.Log(date);
+    String formattedDate = DateFormat('MM/dd/yyyy').format(date);
+    return formattedDate;
+  }
+
+  static String getFormattedExpiryDate(DateTime date) {
+    G.Log(date);
+    String formattedDate = DateFormat('MM/yyyy').format(date);
+    return formattedDate;
+  }
+
+  static String getFormattedDate2(DateTime date) {
+    String formattedDate = DateFormat.yMMMMd().format(date);
+    return formattedDate;
+  }
+
+  static String getformattedTime(TimeOfDay time) {
+    final now = DateTime.now();
+    final dateTime =
+        DateTime(now.year, now.month, now.day, time.hour, time.minute);
+    final formatter = DateFormat.jm(); // Formats the time in 12-hour format
+    return formatter.format(dateTime);
+  }
+
+  static String getDayName(DateTime date) {
+    final days = [
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
+      'Sunday'
+    ];
+    return days[date.weekday - 1];
+  }
+
+  static Future<DateTime?> selectDate(
+    BuildContext context, {
+    int? startYear,
+    int? initialYear,
+  }) async {
+    DateTime? selectedDate;
+    final DateTime? picked = await showDatePicker(
+      context: context,
+
+      initialDate: DateTime(initialYear ?? DateTime.now().year),
+      // initialDate: DateTime(DateTime.now().year + 10),
+      firstDate: DateTime(startYear ?? 1900),
+      lastDate: DateTime(DateTime.now().year + 200),
+    );
+    if (picked != null) {
+      selectedDate = picked;
+    }
+    return selectedDate;
+  }
+
+  static Future<TimeOfDay?> selectTime(
+      BuildContext context, TimeOfDay selectedTime) async {
+    final TimeOfDay? picked =
+        await showTimePicker(context: context, initialTime: selectedTime);
+    if (picked != null && picked != selectedTime) {
+      selectedTime = picked;
+    }
+    return selectedTime;
+  }
+
+  static Future<File?> pickImage({File? file}) async {
+// Pick an image.
+    FilePickerResult? image = await FilePicker.platform.pickFiles(
+      // source: ImageSource.gallery
+      type: FileType.image,
+      allowMultiple: false,
+    );
+    if (image != null) {
+      file = File(image.files.single.path!);
+    }
+    return file;
+  }
+
+  static Future<List<File?>> pickImages() async {
+// Pick an image.
+    FilePickerResult? image = await FilePicker.platform.pickFiles(
+      // source: ImageSource.gallery
+      type: FileType.image,
+      allowMultiple: true,
+      
+    );
+    List<File?> file = [];
+    if (image != null && image.files.isNotEmpty) {
+      for (var img in image.files) {
+        file.add(File(img.path!));
+      }
+      // file = File(image.files.single.path!);
+    }
+    return file;
+  }
+
+  static Future<File?> pickFile() async {
+// Pick an image.
+
+    FilePickerResult? result = await FilePicker.platform.pickFiles(
+        type: FileType.custom,
+        allowMultiple: false,
+        allowedExtensions: ['pdf']);
+
+    File? file;
+    if (result != null) {
+      file = File(result.files.single.path!);
+    }
+    return file;
+  }
+
+  static String formatCardNumber(String cardNumber) {
+    // Remove any non-digit characters from the card number
+    String cleanNumber = cardNumber.replaceAll(RegExp(r'\D'), '');
+
+    // Split the clean number into groups of 4 digits
+    List<String> groups = [];
+    for (int i = 0; i < cleanNumber.length; i += 4) {
+      groups.add(cleanNumber.substring(i, i + 4));
+    }
+
+    // Join the groups with spaces and mask the first 12 digits with asterisks
+    String maskedNumber = '**** **** **** ${groups.last}';
+
+    return maskedNumber;
+  }
+
+  static String formatPrice(price) {
+    NumberFormat formatter =
+        NumberFormat.currency(locale: 'en_US', symbol: '\$');
+    // Format the price
+    String formattedPrice = formatter.format(price);
+    return formattedPrice;
+  }
+}

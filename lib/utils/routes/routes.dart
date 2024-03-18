@@ -1,0 +1,100 @@
+import 'package:highlight/features/athlete_home_fragment/view/athlete_home_search_view.dart';
+import 'package:highlight/features/auth/view/change_password_view.dart';
+import 'package:highlight/features/auth/view/create_profile_academic_info_view.dart';
+import 'package:highlight/features/auth/view/create_profile_attachment_view.dart';
+import 'package:highlight/features/auth/view/create_profile_personal_info_view.dart';
+import 'package:highlight/features/auth/view/forgot_password_view.dart';
+import 'package:highlight/features/auth/view/prelogin_view.dart';
+import 'package:highlight/features/auth/view/sign_in_view.dart';
+import 'package:highlight/features/auth/view/verification_view.dart';
+import 'package:highlight/features/business_profile/view/business_profile_view.dart';
+import 'package:highlight/features/business_profile/view/edit_business_profile_view.dart';
+import 'package:highlight/features/business_profile/view/my_business_profile_view.dart';
+import 'package:highlight/features/chat/view/group_chat_view.dart';
+import 'package:highlight/features/chat/view/single_chat_view.dart';
+import 'package:highlight/features/home/view/main_home_view.dart';
+import 'package:highlight/features/job/view/job_apply_view.dart';
+import 'package:highlight/features/job/view/job_detail_view.dart';
+import 'package:highlight/features/job/view/report_job_view.dart';
+import 'package:highlight/resources/basic_export.dart';
+
+class Routes {
+  static Route<MaterialPageRoute>? onGenerateRoute(RouteSettings settings) {
+    switch (settings.name) {
+      // Splash
+      case RouteName.splash:
+        return pushTo(const SplashView());
+      // Auth
+      case RouteName.selectUser:
+        return pushTo(const SelectUserView());
+      case RouteName.preLogin:
+        return pushTo(const PreloginView());
+      case RouteName.signIn:
+        return pushTo(const SignInView());
+      case RouteName.verification:
+        return pushTo(VerificationView());
+      case RouteName.createProfilePersonalInfo:
+        return pushTo(CreateProfilePersonalInfoView());
+      case RouteName.createProfileAcademicInfo:
+        return pushTo(CreateProfileAcademicInfoView());
+      case RouteName.createProfileAttachment:
+        return pushTo(CreateProfileAttachementView());
+      case RouteName.forgotPassword:
+        return pushTo(const ForgotPasswordView());
+      case RouteName.changePassword:
+        return pushTo(const ChangePasswordView());
+
+      // Main Home
+      case RouteName.mainHome:
+        return pushTo(MainHomeView());
+
+      // Athlete Home
+      case RouteName.athleteHomeSearch:
+        return pushTo(AthleteHomeSearchView());
+
+      // Job
+      case RouteName.jobDetail:
+        final MyArguments? args = settings.arguments as MyArguments?;
+        return pushTo(
+          JobDetailView(
+            job: args?.data,
+          ),
+        );
+      case RouteName.jobApply:
+        final MyArguments? args = settings.arguments as MyArguments?;
+        return pushTo(
+          JobApplyView(
+            job: args?.data,
+          ),
+        );
+      case RouteName.reportJob:
+        return pushTo(const ReportJobView());
+
+      // Business Profile
+      case RouteName.showBusinessProfile:
+        return pushTo(BusinessProfileView());
+      case RouteName.myBusinessProfile:
+        return pushTo(const MyBusinessProfileView());
+      case RouteName.editBusinessProfile:
+        return pushTo(const EditBusinessProfileView());
+
+      // Chat
+      case RouteName.singleChat:
+        return pushTo(const SingleChatView());
+      case RouteName.groupChat:
+        return pushTo(const GroupChatView());
+
+      default:
+        return pushTo(
+          const Scaffold(
+            body: Center(child: Text("No Route Defined")),
+          ),
+        );
+    }
+  }
+
+  static Route<MaterialPageRoute<dynamic>>? pushTo(Widget screen) =>
+      MaterialPageRoute(
+        builder: (context) => screen,
+      );
+}
