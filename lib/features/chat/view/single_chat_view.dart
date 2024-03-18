@@ -51,8 +51,9 @@ class SingleChatView extends StatelessWidget {
                 ],
               ),
               padding: const EdgeInsets.all(23),
-              child: ChatTextField(),
-            )
+              child: ChatTextField( ),
+
+            ),
           ],
         ),
       ),
