@@ -52,6 +52,18 @@ class AppSvgs {
   final String calendarBlue = "${AppConfig.assetSvgPath}calendar_blue.svg";
   final String sendMessage = "${AppConfig.assetSvgPath}Icon ionic-ios-send.svg";
   final String attachment = "${AppConfig.assetSvgPath}Path 315.svg";
+  final String groupChat = "${AppConfig.assetSvgPath}group_chat_icon.svg";
+  final String savedBlack = "${AppConfig.assetSvgPath}saved_black.svg";
+  final String facbookIcon = "${AppConfig.assetSvgPath}Social Icons.svg";
+  final String instagramIcon = "${AppConfig.assetSvgPath}Social Icons (1).svg";
+  final String editProfile = "${AppConfig.assetSvgPath}edit_profile.svg";
+  final String homeBlue = "${AppConfig.assetSvgPath}Group 12518.svg";
+  final String profileBlue = "${AppConfig.assetSvgPath}profile_blue.svg";
+  final String reportBlue = "${AppConfig.assetSvgPath}Group 12523 (1).svg";
+  final String jobBlue = "${AppConfig.assetSvgPath}job_blue_icon.svg";
+  final String walletBlue = "${AppConfig.assetSvgPath}wallet_blue.svg";
+  final String settingBlue = "${AppConfig.assetSvgPath}Group 12524.svg";
+  final String logOut = "${AppConfig.assetSvgPath}Icon metro-exit.svg";
 }
 
 class AppImages {

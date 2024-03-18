@@ -154,44 +154,56 @@ class CustomDrawerButton extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
 
     return Padding(
-      padding: EdgeInsets.only(right: 98.w),
-      child: ElevatedButton(
-        onPressed: onTap ?? () {},
-        style: ElevatedButton.styleFrom(
-          backgroundColor: bgColor ?? Colors.transparent,
-          elevation: 0.0,
-          padding: padding ??
-              EdgeInsets.only(
-                left: 40.w,
-              ),
-          foregroundColor: colors.secondary,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.only(
-              bottomRight: Radius.circular(10.r),
-              topRight: Radius.circular(10.r),
-            ),
-          ),
-        ),
-        child: Row(
-          children: [
-            SizedBox(
-              height: 24.h,
-              width: 24.w,
-              child: iconSvg != null
-                  ? SvgPicture.asset(iconSvg!)
-                  : icon != null
-                      ? Image.asset(icon!)
-                      : null,
-            ),
-            24.w.horizontalSpace,
-            Text(
-              title,
-              style: textStyles.titleLarge?.copyWith(
-                color: colors.onPrimary,
-                fontWeight: FontWeight.w400,
-              ),
+      padding: EdgeInsets.only(right: 115.w),
+      child: Container(
+        decoration: BoxDecoration(
+          boxShadow: [
+            BoxShadow(
+              color: colors.primary.withOpacity(0.35),
+              blurRadius: 20,
+              offset: const Offset(0, 18),
+              spreadRadius: -12,
             ),
           ],
+        ),
+        child: ElevatedButton(
+          onPressed: onTap ?? () {},
+          style: ElevatedButton.styleFrom(
+            backgroundColor: bgColor ?? Colors.transparent,
+            elevation: 0.0,
+            padding: padding ??
+                EdgeInsets.only(
+                  left: 40.w,
+                ),
+            foregroundColor: colors.secondary,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.only(
+                bottomRight: Radius.circular(10.r),
+                topRight: Radius.circular(10.r),
+              ),
+            ),
+          ),
+          child: Row(
+            children: [
+              SizedBox(
+                height: 24.h,
+                width: 24.w,
+                child: iconSvg != null
+                    ? SvgPicture.asset(iconSvg!)
+                    : icon != null
+                        ? Image.asset(icon!)
+                        : null,
+              ),
+              24.w.horizontalSpace,
+              Text(
+                title,
+                style: textStyles.titleLarge?.copyWith(
+                  color: colors.onPrimary,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

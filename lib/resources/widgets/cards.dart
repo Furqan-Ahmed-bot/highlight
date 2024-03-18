@@ -274,6 +274,95 @@ class CustomCard {
     );
   }
 
+  static Widget savedJob(BuildContext context, {JobModel? job, String? id}) {
+    final colors = Theme.of(context).colorScheme;
+    final textStyles = Theme.of(context).textTheme;
+    job ??= JobModel.fromMap({'id': id ?? '1', ...G.demoJob});
+    return Container(
+      padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 12.w),
+      decoration: G.cardDecoration1(colors),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox.square(
+            dimension: 100.w,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(7.r),
+              child: Image.asset(
+                AppAssets.images.athlete1,
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+          12.w.horizontalSpace,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested.',
+                  style: textStyles.bodySmall?.copyWith(
+                    color: colors.surfaceVariant,
+                  ),
+                  maxLines: 3,
+                ),
+                Container(
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(7.r),
+                      boxShadow: [
+                        BoxShadow(
+                          color: colors.primary.withOpacity(
+                            0.3,
+                          ),
+                          blurRadius: 25,
+                          spreadRadius: -12,
+                          offset: const Offset(0, 18),
+                        ),
+                      ]),
+                  child: ElevatedButton(
+                    onPressed: () {
+                      Navigator.pushNamed(
+                        context,
+                        RouteName.jobApply,
+                        arguments: MyArguments(
+                          data: job,
+                        ),
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      maximumSize: Size(
+                        130.w,
+                        32.h,
+                      ),
+                      minimumSize: Size(
+                        130.w,
+                        32.h,
+                      ),
+                      backgroundColor: colors.primary,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(7.r),
+                      ),
+                    ),
+                    child: Text(
+                      AppStrings.applyNow,
+                      style: textStyles.labelSmall?.copyWith(
+                        color: colors.onPrimary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          22.w.horizontalSpace,
+          SvgPicture.asset(AppAssets.svg.savedBlack)
+        ],
+      ),
+    );
+  }
+
   static Widget scheduleDetailRow(context,
       {required String label, required String value}) {
     final colors = Theme.of(context).colorScheme;
@@ -411,7 +500,7 @@ class CustomCard {
     );
   }
 
-  static Widget singleChatCard(BuildContext context,{String? title}) {
+  static Widget chatCard(BuildContext context, {String? title}) {
     final colors = Theme.of(context).colorScheme;
     final textStyles = Theme.of(context).textTheme;
 
@@ -437,8 +526,7 @@ class CustomCard {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ConstrainedBox(
-                     constraints: BoxConstraints(minWidth: 39.w, maxWidth: 280.w),
-           
+                constraints: BoxConstraints(minWidth: 39.w, maxWidth: 280.w),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -472,6 +560,143 @@ class CustomCard {
               ),
             ],
           )
+        ],
+      ),
+    );
+  }
+
+  static Widget message(
+    BuildContext context, {
+    bool isMe = false,
+  }) {
+    final colors = Theme.of(context).colorScheme;
+    final textStyles = Theme.of(context).textTheme;
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (isMe) 56.w.horizontalSpace,
+        if (!isMe) ...[
+          CustomImages.userAvatar(
+            context,
+            height: 40.h,
+            width: 40.w,
+            borderWhiteWidth: 0,
+            borderLinearWidth: 2,
+          ),
+          16.w.horizontalSpace,
+        ],
+        Expanded(
+          child: Column(
+            crossAxisAlignment:
+                isMe ? CrossAxisAlignment.start : CrossAxisAlignment.end,
+            children: [
+              20.h.verticalSpace,
+              Container(
+                padding: EdgeInsets.only(
+                    top: 10.h, left: 10.w, right: 40.w, bottom: 20.h),
+                decoration: BoxDecoration(
+                  color: isMe ? colors.onPrimary : colors.primary,
+                  border: Border.all(
+                    color: isMe
+                        ? colors.onInverseSurface.withOpacity(0.1)
+                        : colors.onPrimary.withOpacity(0.1),
+                  ),
+                  borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(7.r),
+                    bottomRight: Radius.circular(7.r),
+                    topRight: Radius.circular(!isMe ? 7.r : 0.r),
+                    topLeft: Radius.circular(isMe ? 7.r : 0.r),
+                  ),
+                  boxShadow: [
+                    isMe
+                        ? BoxShadow(
+                            color: colors.surface.withOpacity(
+                              0.06,
+                            ),
+                            blurRadius: 20,
+                            offset: const Offset(0, 6),
+                          )
+                        : BoxShadow(
+                            color: colors.primary.withOpacity(
+                              0.35,
+                            ),
+                            blurRadius: 25,
+                            offset: const Offset(0, 18),
+                            spreadRadius: -12),
+                  ],
+                ),
+                child: Text(
+                  'Lorem ipsum dolor sit amet consectetur adipiscing elit',
+                  style: textStyles.titleMedium?.copyWith(
+                    color: isMe ? colors.surfaceVariant : colors.onPrimary,
+                    fontWeight: FontWeight.w300,
+                  ),
+                ),
+              ),
+              10.h.verticalSpace,
+              Text(
+                '12:31',
+                style: textStyles.labelSmall?.copyWith(
+                  color: colors.surfaceVariant,
+                  fontWeight: FontWeight.w300,
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (!isMe) 56.w.horizontalSpace,
+        if (isMe) ...[
+          16.w.horizontalSpace,
+          CustomImages.userAvatar(
+            context,
+            height: 40.h,
+            width: 40.w,
+            borderWhiteWidth: 0,
+            borderLinearWidth: 2,
+          )
+        ],
+      ],
+    );
+  }
+
+  static Widget notification(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final textStyles = Theme.of(context).textTheme;
+   return Container(
+      padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 12.w),
+      decoration: G.cardDecoration1(colors),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Text(
+                  'William Roy schedule Zoom Meeting',
+                  style: textStyles.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              Text(
+                'Today',
+                style: textStyles.labelSmall,
+              ),
+            ],
+          ),
+          10.h.verticalSpace,
+          Text(
+            'The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested.',
+            style: textStyles.bodySmall?.copyWith(
+              color: colors.outline,
+            ),
+            maxLines: 2,
+          ),
+        
         ],
       ),
     );

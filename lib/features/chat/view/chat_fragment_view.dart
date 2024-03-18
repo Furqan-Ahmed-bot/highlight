@@ -52,7 +52,7 @@ class ChatFragmentView extends StatelessWidget {
                 context,
                 RouteName.singleChat,
               ),
-          child: CustomCard.singleChatCard(context)),
+          child: CustomCard.chatCard(context)),
     );
   }
 
@@ -68,7 +68,7 @@ class ChatFragmentView extends StatelessWidget {
           context,
           RouteName.groupChat,
         ),
-        child: CustomCard.singleChatCard(
+        child: CustomCard.chatCard(
           context,
           title: 'Business ABC Job Group',
         ),

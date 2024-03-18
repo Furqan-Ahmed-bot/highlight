@@ -46,10 +46,9 @@ class MainHomeView extends ConsumerWidget {
           ),
         ),
         body: homeFragments[currentIndex].body,
-        // extendBody: currentIndex == 0,
-        // drawer: MainHomeDrawer(
-        //   mainHomeKey: mainHomeKey,
-        // ),
+        drawer: MainHomeDrawer(
+          mainHomeKey: mainHomeKey,
+        ),
         bottomNavigationBar: const SafeArea(child: CustomNavBar()),
       ),
     );

@@ -1,8 +1,7 @@
-
-
 class AppStrings {
   // Titles
   // > Agreeement
+  static const String photosVideos = 'Photos/Videos';
   static const String addPhotosVideos = 'Add Photos/Videos';
   static const String jobDetails = 'Job Details';
   static const String businessProfile = 'Business Profile';
@@ -54,6 +53,7 @@ class AppStrings {
   static const String bookingDetails = 'Booking Details';
   static const String productDetails = 'Product Details';
   static const String cart = 'Cart';
+  static const String groupMembers = 'Group Members';
   static const String residentialPowerOutage = 'Residential Power Outage';
   static const String commercialorFleetServices =
       'Commercial or Fleet Services';
@@ -61,6 +61,7 @@ class AppStrings {
       'Mention your reason for rejection.';
 
   // labels
+  static const String yourChanges = 'Your Changes';
   static const String emaiID = 'Email ID';
   static const String tags = 'Tags';
   static const String job = 'Job';
@@ -78,6 +79,7 @@ class AppStrings {
   static const String rememberMe = 'Remember me';
   static const String forgotPassword = 'Forgot Password?';
   static const String year = 'Year';
+  static const String years = 'Years';
   static const String addNewCard = 'Add New Card';
   static const String applePay = 'Apple Pay';
   static const String googlePay = 'Google Pay';
@@ -156,6 +158,7 @@ class AppStrings {
   static const String chat = "Chat";
   static const String chats = "Chats";
   static const String saved = "Saved";
+  static const String savedJobs = "Saved Jobs";
   static const String profile = "Profile";
   static const String activeForJob = "Active For Job";
   static const String athleticAchievements = "Athletic Achievements";
@@ -258,7 +261,7 @@ class AppStrings {
   static const String rateAservice = 'Rate a service provider';
   static const String logoutSub = 'Are your sure you want to logout?';
   static const String backWithoutSavingSubTitle =
-      'Are you sure you want to go back without Saving?';
+      'Are you sure you want to \nexit without saving?';
   static const String deleteAccountSubTitle =
       'Are your sure you want to delete your account?';
   static const String feedbackSubmitted = 'Your feedback has been submitted';
@@ -306,6 +309,7 @@ class AppStrings {
   static const String apply = 'Apply';
   static const String applyNow = 'Apply Now';
   static const String save = 'Save';
+  static const String dontSave = "Don't Save";
   static const String upgradePackage = 'Upgrade Package';
   static const String addtoCart = 'Add to Cart';
   static const String buyNow = 'Buy Now';

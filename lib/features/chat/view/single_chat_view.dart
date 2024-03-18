@@ -16,25 +16,30 @@ class SingleChatView extends StatelessWidget {
       body: Container(
         margin: EdgeInsets.only(top: 30.h),
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(30.r),
-              topRight: Radius.circular(30.r),
-            ),
-            color: colors.onPrimary,
-            boxShadow: [
-              BoxShadow(
-                  offset: const Offset(0, -6),
-                  blurRadius: 25,
-                  color: colors.surface.withOpacity(.12))
-            ]),
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(30.r),
+            topRight: Radius.circular(30.r),
+          ),
+          color: colors.onPrimary,
+          boxShadow: [
+            BoxShadow(
+              offset: const Offset(0, -6),
+              blurRadius: 25,
+              color: colors.surface.withOpacity(.12),
+            )
+          ],
+        ),
         child: Column(
           children: [
             Expanded(
-              child: ListView(
+              child: ListView.separated(
                 padding: EdgeInsets.symmetric(
                   horizontal: 0.055.sw,
                   vertical: 0.032.sh,
                 ),
+                itemCount: 4,
+                separatorBuilder: (_, i) => 16.h.verticalSpace,
+                itemBuilder: (_, i) => CustomCard.message(context, isMe: i > 1),
               ),
             ),
             Container(
@@ -51,8 +56,7 @@ class SingleChatView extends StatelessWidget {
                 ],
               ),
               padding: const EdgeInsets.all(23),
-              child: ChatTextField( ),
-
+              child: ChatTextField(),
             ),
           ],
         ),

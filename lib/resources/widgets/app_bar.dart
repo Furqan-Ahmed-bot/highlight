@@ -6,7 +6,10 @@ class CustomAppBar {
             String? title, 
             String? actionStr, 
             Color? titleColor, 
-            VoidCallback? onLeadingTap}) =>
+            VoidCallback? onLeadingTap,
+            VoidCallback? onActionTap,
+            
+            }) =>
       AppBar(
         automaticallyImplyLeading: false,
         leadingWidth: 0.169.sw,
@@ -49,11 +52,14 @@ class CustomAppBar {
               fontWeight: FontWeight.w600, 
               color: titleColor),
         ),
-        actions: [Text(
-          actionStr ?? "",
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w500,
-              color: Theme.of(context).colorScheme.primaryContainer),
+        actions: [InkWell(
+          onTap: onActionTap,
+          child: Text(
+            actionStr ?? "",
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w500,
+                color: Theme.of(context).colorScheme.primaryContainer),
+          ),
         ),
         0.055.sw.horizontalSpace,
         ], 

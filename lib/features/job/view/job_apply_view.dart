@@ -241,4 +241,6 @@ class JobApplyView extends StatelessWidget {
       ],
     );
   }
+
+
 }
