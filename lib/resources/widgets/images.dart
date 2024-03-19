@@ -57,4 +57,106 @@ class CustomImages {
       ),
     );
   }
+
+
+
+    static Widget addImageBox(context, onTap) {
+    final colors = Theme.of(context).colorScheme;
+    final textStyle = Theme.of(context).textTheme;
+
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        height: 117.h,
+        width: 117.w,
+        decoration: BoxDecoration(
+            color: colors.onPrimary, borderRadius: BorderRadius.circular(7.r)),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(7.r),
+          child: DottedBorder(
+            radius: Radius.circular(7.r),
+            color: colors.outline,
+            dashPattern: const [7, 7],
+            child: SizedBox(
+              height: 117.h,
+              width: 117.w,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.add_circle,
+                    color: colors.outline,
+                    size: 30,
+                  ),
+                  10.h.verticalSpace,
+                  Text(
+                    AppStrings.addMore,
+                    style: textStyle.bodySmall?.copyWith(
+                      color: colors.outline,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  static Widget imageBox(context, {File? image, VoidCallback? onDelete}) {
+    final colors = Theme.of(context).colorScheme;
+    final textStyle = Theme.of(context).textTheme;
+
+    return SizedBox(
+      height: 127.h,
+      width: 127.w,
+      child: Stack(
+        children: [
+          Positioned(
+            left: 0,
+            bottom: 0,
+            child: Container(
+              height: 117.h,
+              width: 117.w,
+              decoration: BoxDecoration(
+                color: colors.primary,
+                borderRadius: BorderRadius.circular(7.r),
+                image: image != null
+                    ? DecorationImage(
+                        image: FileImage(image),
+                        fit: BoxFit.cover,
+                      )
+                    : null,
+              ),
+            ),
+          ),
+          Positioned(
+            right: 0,
+            top: 0,
+            child: SizedBox.square(
+              dimension: 24.h,
+              child: IconButton(
+                onPressed: onDelete ?? () {},
+                style: IconButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  iconSize: 15,
+                  shape: OvalBorder(
+                      side: BorderSide(color: colors.onSecondary, width: 2)),
+                  backgroundColor: colors.error,
+                  fixedSize: const Size.square(25),
+                ),
+                icon: Icon(
+                  Icons.close,
+                  color: colors.onSecondary,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
 }

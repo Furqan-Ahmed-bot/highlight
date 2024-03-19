@@ -30,7 +30,7 @@ class CustomAppBar {
             onPressed: onLeadingTap ??
                 () {
                   if (Navigator.canPop(context)) {
-                    Navigator.pop(context);
+                    Navigator.pop(context) as MaterialPageRoute<dynamic>?;
                   }
                 },
             style: IconButton.styleFrom(

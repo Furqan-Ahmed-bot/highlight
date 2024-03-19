@@ -134,9 +134,7 @@ class AuthTextField extends StatelessWidget {
                               _isObsecure
                                   ? Icons.visibility_off
                                   : Icons.visibility,
-                              color: _isObsecure
-                                  ? colors.secondaryContainer
-                                  : colors.primary,
+                              color: colors.secondaryContainer,
                             ),
                           ))
                         : (suffixIcon != null

@@ -91,55 +91,59 @@ class MainHomeDrawer extends StatelessWidget {
             ),
             60.h.verticalSpace,
             Expanded(
-              child: Column(
-                children: [
-                     CustomDrawerButton(
-                            title: AppStrings.home,
-                            iconSvg: AppAssets.svg.homeBlue,
-                          ),
-                     CustomDrawerButton(
-                            title: AppStrings.myProfile,
-                            iconSvg: AppAssets.svg.profileBlue,
-                          ),
-                     CustomDrawerButton(
-                      iconPadding: 2,
-
-                            title: AppStrings.jobs,
-                            iconSvg: AppAssets.svg.jobBlue,
-                          ),
-                     CustomDrawerButton(
-                      iconPadding: 2,
-
-                            title: AppStrings.business,
-                            iconSvg: AppAssets.svg.jobBlue,
-                          ),
-                     CustomDrawerButton(
-                      iconPadding: 2,
-                            title: AppStrings.myWallet,
-                            iconSvg: AppAssets.svg.walletBlue,
-                          ),
-                     CustomDrawerButton(
-                            title: AppStrings.helpNFeedback,
-                            iconSvg: AppAssets.svg.reportBlue,
-                          ),
-                     CustomDrawerButton(
-                            title: AppStrings.settings,
-                            iconSvg: AppAssets.svg.settingBlue,
-                          ),
-                ],
-              ) 
+                child: Column(
+              children: [
+                CustomDrawerButton(
+                  title: AppStrings.home,
+                  iconSvg: AppAssets.svg.homeBlue,
+                ),
+                CustomDrawerButton(
+                  title: AppStrings.myProfile,
+                  iconSvg: AppAssets.svg.profileBlue,
+                ),
+                CustomDrawerButton(
+                  iconPadding: 2,
+                  title: AppStrings.jobs,
+                  iconSvg: AppAssets.svg.jobBlue,
+                ),
+                CustomDrawerButton(
+                  iconPadding: 2,
+                  title: AppStrings.business,
+                  iconSvg: AppAssets.svg.jobBlue,
+                ),
+                CustomDrawerButton(
+                  iconPadding: 2,
+                  title: AppStrings.myWallet,
+                  iconSvg: AppAssets.svg.walletBlue,
+                ),
+                CustomDrawerButton(
+                  title: AppStrings.helpNFeedback,
+                  iconSvg: AppAssets.svg.reportBlue,
+                  onTap: () {
+                         mainHomeKey.currentState?.closeDrawer();
+                    Navigator.pushNamed(context, RouteName.helpAndFeedback);
               
-              ),
-               30.h.verticalSpace,
-               CustomDrawerButton(
+                  },
+                ),
+                CustomDrawerButton(
+                  onTap: () {
+                    mainHomeKey.currentState?.closeDrawer();
+                    Navigator.pushNamed(context, RouteName.settings);
+                  },
+                  title: AppStrings.settings,
+                  iconSvg: AppAssets.svg.settingBlue,
+                ),
+              ],
+            )),
+            30.h.verticalSpace,
+            CustomDrawerButton(
               onTap: () => CustomDialog.logoutDialog(context),
               title: AppStrings.logout,
               iconSvg: AppAssets.svg.logOut,
               bgColor: colors.primary,
               padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 48.w),
             ),
-              34.h.verticalSpace,
-           
+            34.h.verticalSpace,
           ],
         ),
       ),

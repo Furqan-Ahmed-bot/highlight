@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class NotificationsView extends StatelessWidget {

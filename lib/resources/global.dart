@@ -60,6 +60,20 @@ class G {
               blurRadius: 16)
         ],
       );
+  static BoxDecoration tileDecoration1(colors) =>BoxDecoration(
+        color: colors.onPrimary,
+        borderRadius: BorderRadius.circular(7.r),
+        border: Border.all(
+          color: colors.onInverseSurface.withOpacity(0.1),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: colors.surface.withOpacity(0.1),
+            offset: const Offset(0, 4),
+            blurRadius: 20,
+          ),
+        ],
+      );
 
       static Map<String, dynamic> demoJob = {
   'name': 'Business ABC',

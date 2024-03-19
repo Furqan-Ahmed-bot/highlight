@@ -36,6 +36,8 @@ class AppSvgs {
   final String appTitle = "${AppConfig.assetSvgPath}app_title.svg";
   final String notification =
       "${AppConfig.assetSvgPath}notification_with_badge.svg";
+  final String notificationNoBadge =
+      "${AppConfig.assetSvgPath}Group 12516.svg";
   final String search = "${AppConfig.assetSvgPath}Group 12406.svg";
   final String savedBlue = "${AppConfig.assetSvgPath}saved_active - blue.svg";
   final String footBall =
@@ -64,6 +66,17 @@ class AppSvgs {
   final String walletBlue = "${AppConfig.assetSvgPath}wallet_blue.svg";
   final String settingBlue = "${AppConfig.assetSvgPath}Group 12524.svg";
   final String logOut = "${AppConfig.assetSvgPath}Icon metro-exit.svg";
+  final String lockBlue = "${AppConfig.assetSvgPath}lock_blue.svg";
+  final String bankBlue = "${AppConfig.assetSvgPath}bank_blue.svg";
+  final String taxDocBlue = "${AppConfig.assetSvgPath}Mask group (1).svg";
+  final String privacyDocBlue = "${AppConfig.assetSvgPath}Mask group (2).svg";
+  final String termsDocBlue = "${AppConfig.assetSvgPath}Mask group (3).svg";
+  final String binRed = "${AppConfig.assetSvgPath}Group 12523 (2).svg";
+  final String bank1 = "${AppConfig.assetSvgPath}bank_1.svg";
+  final String bank2 = "${AppConfig.assetSvgPath}bank_2.svg";
+  final String bank3 = "${AppConfig.assetSvgPath}usa.svg";
+  final String addIconBlue = "${AppConfig.assetSvgPath}Icon material-add-box.svg";
+
 }
 
 class AppImages {
@@ -79,6 +92,10 @@ class AppImages {
   // icons
   final String saved = "${AppConfig.assetImagePath}saved.png";
   final String genderGrey = "${AppConfig.assetImagePath}Vector (2).png";
+  final String bank1 = "${AppConfig.assetImagePath}bank_1.png";
+  final String bank2 = "${AppConfig.assetImagePath}bank_2.png";
+  final String bank3 = "${AppConfig.assetImagePath}usa.png";
+
 
   // images
   final String athlete1 = "${AppConfig.assetImagePath}Rectangle 16930.jpg";

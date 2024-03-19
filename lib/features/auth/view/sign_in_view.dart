@@ -1,6 +1,5 @@
 import 'package:highlight/resources/basic_export.dart';
 import 'package:highlight/features/auth/provider/auth_provider.dart';
-import 'package:highlight/resources/widgets/tab_bar.dart';
 
 class SignInView extends ConsumerWidget {
   const SignInView({super.key});
@@ -59,7 +58,7 @@ class SignInView extends ConsumerWidget {
               children: [
                 Row(
                   children: [
-                    customSwitch(
+                    CustomSwitch.green(
                       context,
                       value: authProvider.isRemeber,
                       onTap: () => authController.toggleIsRemeber(),
@@ -120,35 +119,5 @@ class SignInView extends ConsumerWidget {
     );
   }
 
-  Widget customSwitch(context, {required bool value, VoidCallback? onTap}) {
-    final colors = Theme.of(context).colorScheme;
-
-    return Consumer(
-      builder: (_, ref, c) {
-        return InkWell(
-          onTap: onTap,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 500),
-            height: 17.h,
-            width: 32.w,
-            padding: const EdgeInsets.all(2.1),
-            decoration: BoxDecoration(
-                color: value ? colors.onSurfaceVariant : colors.outline,
-                borderRadius: BorderRadius.circular(20.r)),
-            child: Row(
-              mainAxisAlignment:
-                  value ? MainAxisAlignment.end : MainAxisAlignment.start,
-              children: [
-                CircleAvatar(
-                  radius: 6,
-                  backgroundColor:
-                      value ? colors.onSecondary : colors.background,
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
+ 
 }

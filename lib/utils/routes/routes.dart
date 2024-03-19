@@ -1,5 +1,7 @@
 import 'package:highlight/features/athlete_home_fragment/view/athlete_home_search_view.dart';
 import 'package:highlight/features/athlete_profile/view/athlete_edit_profile_view.dart';
+import 'package:highlight/features/athlete_wallet/view/athlete_add_bank_view.dart';
+import 'package:highlight/features/athlete_wallet/view/athlete_bank_details_view.dart';
 import 'package:highlight/features/auth/view/change_password_view.dart';
 import 'package:highlight/features/auth/view/create_profile_academic_info_view.dart';
 import 'package:highlight/features/auth/view/create_profile_attachment_view.dart';
@@ -14,11 +16,17 @@ import 'package:highlight/features/business_profile/view/my_business_profile_vie
 import 'package:highlight/features/chat/view/group_chat_view.dart';
 import 'package:highlight/features/chat/view/group_members_view.dart';
 import 'package:highlight/features/chat/view/single_chat_view.dart';
+import 'package:highlight/features/help_and_feedback/view/help_and_feedback_view.dart';
 import 'package:highlight/features/home/view/main_home_view.dart';
 import 'package:highlight/features/job/view/job_apply_view.dart';
 import 'package:highlight/features/job/view/job_detail_view.dart';
 import 'package:highlight/features/job/view/report_job_view.dart';
+import 'package:highlight/features/others/view/about_app_view.dart';
 import 'package:highlight/features/others/view/notification_view.dart';
+import 'package:highlight/features/others/view/privacy_policy_view.dart';
+import 'package:highlight/features/others/view/settings_view.dart';
+import 'package:highlight/features/others/view/terms_and_conditions_view.dart';
+import 'package:highlight/features/others/view/update_password_view.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class Routes {
@@ -76,6 +84,28 @@ class Routes {
       // Other
       case RouteName.notifications:
         return pushTo(const NotificationsView());
+      
+      case RouteName.settings:
+        return pushTo(const SettingsView());
+      case RouteName.termsAndConditions:
+        return pushTo(const TermAndConditionsView());
+      case RouteName.privacyPolicy:
+        return pushTo(const PrivacyPolicyView());
+      case RouteName.aboutApp:
+        return pushTo(const AboutAppView());
+      case RouteName.updatePassword:
+        return pushTo(const UpdatePasswordView());
+      case RouteName.helpAndFeedback:
+        return pushTo(HelpAndFeedbackView());
+
+
+
+      //Athlete Wallet
+      case RouteName.athleteBankDetail:
+        return pushTo(const AthleteBankDetailsView());
+      case RouteName.athleteAddBank:
+        return pushTo( AthleteAddBankView());
+      
       //Athlete Profile
       case RouteName.athleteEditProfile:
         return pushTo(AthleteEditProfileView());

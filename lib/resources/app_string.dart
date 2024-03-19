@@ -3,6 +3,7 @@ class AppStrings {
   // > Agreeement
   static const String photosVideos = 'Photos/Videos';
   static const String addPhotosVideos = 'Add Photos/Videos';
+  static const String addPhotos = 'Add Photos';
   static const String jobDetails = 'Job Details';
   static const String businessProfile = 'Business Profile';
   static const String reportReason = 'Report Reason';
@@ -36,6 +37,7 @@ class AppStrings {
   static const String selectPayment = 'Select Payment';
   static const String thankYou = 'Thank You!';
   static const String logout1 = 'Logout!';
+  static const String delete1 = 'Delete!';
   static const String rateAproduct = 'Rate a Product';
   // > home > request
   static const String request = 'Request';
@@ -62,6 +64,8 @@ class AppStrings {
 
   // labels
   static const String yourChanges = 'Your Changes';
+  static const String accountNumber = 'Account Number';
+  static const String routingNumber = 'Routing Number';
   static const String emaiID = 'Email ID';
   static const String tags = 'Tags';
   static const String job = 'Job';
@@ -74,6 +78,12 @@ class AppStrings {
   static const String hideJob = 'Hide Job';
   static const String reportJob = 'Report Job';
   static const String password = 'Password';
+  static const String changePassword = 'Change Password';
+  static const String bankDetails = 'Bank Details';
+  static const String addBank = 'Add Bank';
+  static const String taxDocuments = 'Tax Documents';
+  static const String taxVerification = 'Tax Verification';
+  static const String existingPassword = 'Existing Password';
   static const String newPassword = 'New Password';
   static const String confirmNewPassword = 'Confirm New Password';
   static const String confirmPassword = 'Confirm Password';
@@ -193,7 +203,7 @@ class AppStrings {
   static const String verified = 'Verified';
   static const String male = 'Male';
   static const String female = 'Female';
-  static const String selectCar = 'Select Car';
+  static const String selectBank = 'Select Bank';
   static const String select = 'Select';
   static const String selectModel = 'Select Model';
   static const String aboutCar = 'About Car';
@@ -265,7 +275,9 @@ class AppStrings {
   static const String backWithoutSavingSubTitle =
       'Are you sure you want to \nexit without saving?';
   static const String deleteAccountSubTitle =
-      'Are your sure you want to delete your account?';
+      'Are your sure you want to delete your this account?';
+  static const String deleteSubTitle =
+      'Are your sure you want to delete?';
   static const String feedbackSubmitted = 'Your feedback has been submitted';
   static const String jobApplicationSubmitted =
       'Your request has been submitted';
@@ -324,8 +336,11 @@ class AppStrings {
   static const String reject = 'Reject';
   static const String accept = 'Accept';
   static const String add = 'Add';
+  static const String addNow = 'Add Now';
   static const String reset = 'Reset';
   static const String report = 'Report';
+  static const String change = 'Change';
+  static const String no = 'No';
 
   // > Products
   static const String adapters = "Adapters";

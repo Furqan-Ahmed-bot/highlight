@@ -48,6 +48,8 @@ export 'package:highlight/resources/widgets/tiles.dart';
 export 'package:highlight/resources/widgets/cards.dart';
 export 'package:highlight/resources/widgets/dialogs.dart';
 export 'package:highlight/resources/widgets/tab_bar.dart';
+export 'package:highlight/resources/widgets/switch.dart';
+
 
 // Utils
 export 'package:highlight/utils/app_config.dart';
