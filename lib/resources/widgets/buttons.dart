@@ -137,6 +137,7 @@ class CustomDrawerButton extends StatelessWidget {
   final VoidCallback? onTap;
   final EdgeInsets? padding;
   final Color? bgColor;
+  final double? iconPadding;
 
   const CustomDrawerButton({
     super.key,
@@ -146,6 +147,7 @@ class CustomDrawerButton extends StatelessWidget {
     this.onTap,
     this.padding,
     this.bgColor,
+    this.iconPadding,
   });
 
   @override
@@ -154,28 +156,36 @@ class CustomDrawerButton extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
 
     return Padding(
-      padding: EdgeInsets.only(right: 115.w),
+      padding: EdgeInsets.only(
+        right: 115.w,
+        bottom: title == AppStrings.logout ? 0.h : 10.h,
+      ),
       child: Container(
-        decoration: BoxDecoration(
-          boxShadow: [
-            BoxShadow(
-              color: colors.primary.withOpacity(0.35),
-              blurRadius: 20,
-              offset: const Offset(0, 18),
-              spreadRadius: -12,
-            ),
-          ],
-        ),
+        decoration: title == AppStrings.logout
+            ? BoxDecoration(
+                boxShadow: [
+                  BoxShadow(
+                    color: colors.primary.withOpacity(0.35),
+                    blurRadius: 20,
+                    offset: const Offset(0, 18),
+                    spreadRadius: -12,
+                  ),
+                ],
+              )
+            : null,
         child: ElevatedButton(
           onPressed: onTap ?? () {},
           style: ElevatedButton.styleFrom(
+            shadowColor: colors.primary.withOpacity(0.01),
             backgroundColor: bgColor ?? Colors.transparent,
             elevation: 0.0,
             padding: padding ??
                 EdgeInsets.only(
-                  left: 40.w,
+                  left: title == AppStrings.logout ? 48.w : 40.w,
                 ),
-            foregroundColor: colors.secondary,
+            foregroundColor: title == AppStrings.logout
+                ? colors.onPrimary
+                : colors.primary.withOpacity(0.2),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.only(
                 bottomRight: Radius.circular(10.r),
@@ -185,7 +195,8 @@ class CustomDrawerButton extends StatelessWidget {
           ),
           child: Row(
             children: [
-              SizedBox(
+              Container(
+                padding: EdgeInsets.all(iconPadding ??  0),
                 height: 24.h,
                 width: 24.w,
                 child: iconSvg != null
@@ -194,12 +205,16 @@ class CustomDrawerButton extends StatelessWidget {
                         ? Image.asset(icon!)
                         : null,
               ),
-              24.w.horizontalSpace,
+              16.w.horizontalSpace,
               Text(
                 title,
                 style: textStyles.titleLarge?.copyWith(
-                  color: colors.onPrimary,
-                  fontWeight: FontWeight.w400,
+                  color: title == AppStrings.logout
+                      ? colors.onPrimary
+                      : colors.primary,
+                  fontWeight: title == AppStrings.logout
+                      ? FontWeight.bold
+                      : FontWeight.w400,
                 ),
               ),
             ],

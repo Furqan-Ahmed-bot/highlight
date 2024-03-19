@@ -31,7 +31,7 @@ class MainHomeDrawer extends StatelessWidget {
             Align(
               alignment: Alignment.topRight,
               child: InkWell(
-                onTap: () => Navigator.pop(context),
+                onTap: () => mainHomeKey.currentState?.closeDrawer(),
                 child: Container(
                   height: 50.h,
                   width: 50.w,
@@ -91,8 +91,42 @@ class MainHomeDrawer extends StatelessWidget {
             ),
             60.h.verticalSpace,
             Expanded(
-              child: Container(
-                color: Colors.amber,
+              child: Column(
+                children: [
+                     CustomDrawerButton(
+                            title: AppStrings.home,
+                            iconSvg: AppAssets.svg.homeBlue,
+                          ),
+                     CustomDrawerButton(
+                            title: AppStrings.myProfile,
+                            iconSvg: AppAssets.svg.profileBlue,
+                          ),
+                     CustomDrawerButton(
+                      iconPadding: 2,
+
+                            title: AppStrings.jobs,
+                            iconSvg: AppAssets.svg.jobBlue,
+                          ),
+                     CustomDrawerButton(
+                      iconPadding: 2,
+
+                            title: AppStrings.business,
+                            iconSvg: AppAssets.svg.jobBlue,
+                          ),
+                     CustomDrawerButton(
+                      iconPadding: 2,
+                            title: AppStrings.myWallet,
+                            iconSvg: AppAssets.svg.walletBlue,
+                          ),
+                     CustomDrawerButton(
+                            title: AppStrings.helpNFeedback,
+                            iconSvg: AppAssets.svg.reportBlue,
+                          ),
+                     CustomDrawerButton(
+                            title: AppStrings.settings,
+                            iconSvg: AppAssets.svg.settingBlue,
+                          ),
+                ],
               ) 
               
               ),

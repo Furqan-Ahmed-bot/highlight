@@ -60,7 +60,7 @@ class AppSvgs {
   final String homeBlue = "${AppConfig.assetSvgPath}Group 12518.svg";
   final String profileBlue = "${AppConfig.assetSvgPath}profile_blue.svg";
   final String reportBlue = "${AppConfig.assetSvgPath}Group 12523 (1).svg";
-  final String jobBlue = "${AppConfig.assetSvgPath}job_blue_icon.svg";
+  final String jobBlue = "${AppConfig.assetSvgPath}job_blue.svg";
   final String walletBlue = "${AppConfig.assetSvgPath}wallet_blue.svg";
   final String settingBlue = "${AppConfig.assetSvgPath}Group 12524.svg";
   final String logOut = "${AppConfig.assetSvgPath}Icon metro-exit.svg";

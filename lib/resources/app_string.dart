@@ -65,6 +65,7 @@ class AppStrings {
   static const String emaiID = 'Email ID';
   static const String tags = 'Tags';
   static const String job = 'Job';
+  static const String jobs = 'Jobs';
   static const String biography = 'Biography';
   static const String description = 'Description';
   static const String requirements = 'Requirements';
@@ -155,6 +156,7 @@ class AppStrings {
   static const String home = "Home";
   static const String schedules = "Schedules";
   static const String mySchedules = "My Schedules";
+  static const String myWallet = "My Wallet";
   static const String chat = "Chat";
   static const String chats = "Chats";
   static const String saved = "Saved";
