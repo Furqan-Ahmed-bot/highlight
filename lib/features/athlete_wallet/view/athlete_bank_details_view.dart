@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:highlight/features/athlete_wallet/provider/athlete_wallet_provider.dart';
 import 'package:highlight/model/athlete_bank_model.dart';
@@ -54,7 +52,7 @@ class AthleteBankDetailsView extends ConsumerWidget {
                   );
                 },
                 child: Text(
-                  'Add New',
+                  AppStrings.addNow,
                   style: textStyles.bodySmall?.copyWith(
                     fontWeight: FontWeight.w500,
                     decoration: TextDecoration.underline,

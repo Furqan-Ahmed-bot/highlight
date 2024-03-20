@@ -39,13 +39,16 @@ class RouteName {
   static const String aboutApp = 'about_app_view';
   static const String updatePassword = 'update_password_view';
   static const String helpAndFeedback = 'Help_and_feedback_view';
-  
+
   //Athlete Profile
   static const String athleteEditProfile = 'athlete_edit_profile_view';
-  
+
   //Athlete Wallet
   static const String athleteBankDetail = 'athlete_bank_detail_view';
   static const String athleteAddBank = 'athlete_add_bank_view';
+  static const String athleteMyWallet = 'athlete_my_wallet_view';
+  static const String athleteSelectBank = 'athlete_select_bank_view';
+  static const String athleteWithdraw = 'athlete_withdraw_view';
 
   //Business Profile
   static const String showBusinessProfile = 'business_profile_view';

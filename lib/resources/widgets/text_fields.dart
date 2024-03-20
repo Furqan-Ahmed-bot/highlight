@@ -13,15 +13,15 @@ class AuthTextField extends StatelessWidget {
   final FocusNode? focus;
   final FocusNode? nextFocus;
   final bool readOnly;
-  // final bool isVerified;
   final TextEditingController? controller;
   final String? Function(String?)? validation;
   final VoidCallback? onTap;
   final double? radius;
   final int? minLine;
   final int? maxLine;
-  // final Widget? suffix;
   final Color? hintColor;
+  final TextStyle? textStyle;
+  final EdgeInsetsGeometry? padding;
 
   AuthTextField({
     super.key,
@@ -40,11 +40,11 @@ class AuthTextField extends StatelessWidget {
     this.onTap,
     this.initialValue,
     this.suffixIcon,
-    // this.suffix,
     this.radius,
     this.minLine,
     this.maxLine,
-    // this.isVerified = false,
+    this.textStyle,
+    this.padding,
   });
 
   // final FocusNode _focus = FocusNode();
@@ -82,10 +82,11 @@ class AuthTextField extends StatelessWidget {
               valueListenable: isObsecure,
               builder: (_, _isObsecure, c) {
                 return TextFormField(
-                  style: textStyles.titleMedium,
-
+                  style: textStyle ?? textStyles.titleMedium,
+                  keyboardType: type,
                   controller: controller,
                   readOnly: readOnly,
+                  
                   onTap: onTap,
                   autofocus: false,
                   // initialValue: initialValue,
@@ -102,9 +103,11 @@ class AuthTextField extends StatelessWidget {
                     fillColor: colors.background,
                     filled: true,
                     hintText: hint,
-                    hintStyle: textStyles.bodySmall!.copyWith(
-                      color: hintColor ?? colors.onBackground,
-                    ),
+                    hintStyle:
+                        textStyle?.copyWith(color: colors.onBackground) ??
+                            textStyles.bodySmall!.copyWith(
+                              color: hintColor ?? colors.onBackground,
+                            ),
                     prefixIcon: icon == null
                         ? null
                         : Padding(
@@ -148,8 +151,9 @@ class AuthTextField extends StatelessWidget {
                                 ),
                               )
                             : null),
-                    contentPadding: EdgeInsets.symmetric(
-                        horizontal: 0.051.sw, vertical: 0.018.sh),
+                    contentPadding: padding ??
+                        EdgeInsets.symmetric(
+                            horizontal: 0.051.sw, vertical: 0.018.sh),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(radius ?? 7.r),
                       borderSide: BorderSide(

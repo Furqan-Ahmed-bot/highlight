@@ -2,6 +2,9 @@ import 'package:highlight/features/athlete_home_fragment/view/athlete_home_searc
 import 'package:highlight/features/athlete_profile/view/athlete_edit_profile_view.dart';
 import 'package:highlight/features/athlete_wallet/view/athlete_add_bank_view.dart';
 import 'package:highlight/features/athlete_wallet/view/athlete_bank_details_view.dart';
+import 'package:highlight/features/athlete_wallet/view/athlete_my_wallet_view.dart';
+import 'package:highlight/features/athlete_wallet/view/athlete_select_bank_view.dart';
+import 'package:highlight/features/athlete_wallet/view/athlete_withdraw_view.dart';
 import 'package:highlight/features/auth/view/change_password_view.dart';
 import 'package:highlight/features/auth/view/create_profile_academic_info_view.dart';
 import 'package:highlight/features/auth/view/create_profile_attachment_view.dart';
@@ -84,7 +87,7 @@ class Routes {
       // Other
       case RouteName.notifications:
         return pushTo(const NotificationsView());
-      
+
       case RouteName.settings:
         return pushTo(const SettingsView());
       case RouteName.termsAndConditions:
@@ -98,14 +101,18 @@ class Routes {
       case RouteName.helpAndFeedback:
         return pushTo(HelpAndFeedbackView());
 
-
-
       //Athlete Wallet
       case RouteName.athleteBankDetail:
         return pushTo(const AthleteBankDetailsView());
       case RouteName.athleteAddBank:
-        return pushTo( AthleteAddBankView());
-      
+        return pushTo(AthleteAddBankView());
+      case RouteName.athleteMyWallet:
+        return pushTo(const AthleteMyWalletView());
+      case RouteName.athleteSelectBank:
+        return pushTo(const AthleteSelectBankView());
+      case RouteName.athleteWithdraw:
+        return pushTo(const AthleteWithdrawView());
+
       //Athlete Profile
       case RouteName.athleteEditProfile:
         return pushTo(AthleteEditProfileView());

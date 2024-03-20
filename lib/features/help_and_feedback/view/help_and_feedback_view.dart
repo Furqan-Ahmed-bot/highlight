@@ -85,8 +85,14 @@ class HelpAndFeedbackView extends StatelessWidget {
           top: 0.016.sh,
         ),
         child: CustomTextButton(
-          onTap: () =>
-              Navigator.popUntil(context, (route) => route.isFirst),
+          onTap: () => CustomDialog.successDialog(
+            context,
+
+            buttonText: AppStrings.goBack,
+            subTitle: AppStrings.feedbackSubmitted,
+            onTap: () =>  Navigator.popUntil(context, (route) => route.isFirst),
+            )
+             ,
           text: AppStrings.submit,
           bgColor: colors.primary,
         ),

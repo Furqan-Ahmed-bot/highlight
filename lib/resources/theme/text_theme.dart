@@ -3,14 +3,14 @@ import 'package:highlight/resources/basic_export.dart';
 class AppText {
   static TextTheme theme = TextTheme(
     headlineLarge: GoogleFonts.lato(
-      fontSize: 36.sp,
-      color: AppColor.lightScheme.primary,
-      fontWeight: FontWeight.bold,
-    ),
-    headlineMedium: GoogleFonts.lato(
       fontSize: 30.sp,
       color: AppColor.lightScheme.primary,
       fontWeight: FontWeight.w400,
+    ),
+    headlineMedium: GoogleFonts.lato(
+      fontSize: 28.sp,
+      color: AppColor.lightScheme.primary,
+      fontWeight: FontWeight.bold,
     ),
     headlineSmall: GoogleFonts.lato(
       fontSize: 24.sp,
@@ -52,7 +52,6 @@ class AppText {
       color: AppColor.lightScheme.primary,
       fontWeight: FontWeight.w400,
     ),
-    
     bodyMedium: GoogleFonts.lato(
       fontSize: 14.sp,
       color: AppColor.lightScheme.primary,

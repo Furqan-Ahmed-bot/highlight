@@ -1,4 +1,5 @@
 import 'package:highlight/resources/basic_export.dart';
+import 'package:highlight/resources/widgets/bottom_sheet.dart';
 
 class SettingsView extends StatelessWidget {
   const SettingsView({super.key});
@@ -49,6 +50,7 @@ class SettingsView extends StatelessWidget {
             context,
             icon: AppAssets.svg.taxDocBlue,
             title: AppStrings.taxVerification,
+            onTap: () => CustomBottomSheet.taxVerification(context),
           ),
           20.h.verticalSpace,
           settingTile(

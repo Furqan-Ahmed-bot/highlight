@@ -10,6 +10,7 @@ class AppStrings {
   static const String agreement = 'Agreement';
   static const String termsAndC = 'Terms & Conditions';
   static const String privacyP = 'Privacy Policy';
+  static const String withdraw = 'Withdraw';
   // > Auth
   static const String selectUserTitle = 'Select User';
   static const String selectUserSubTitle = 'Select user to continue';
@@ -80,6 +81,7 @@ class AppStrings {
   static const String password = 'Password';
   static const String changePassword = 'Change Password';
   static const String bankDetails = 'Bank Details';
+  static const String yourBalance = 'Your Balance';
   static const String addBank = 'Add Bank';
   static const String taxDocuments = 'Tax Documents';
   static const String taxVerification = 'Tax Verification';
@@ -106,6 +108,7 @@ class AppStrings {
   static const String selectIndustryType = 'Select Industry Type';
   static const String founded = 'Founded';
   static const String overview = 'Overview';
+  static const String enterTheAmountofTransfer = 'Enter the Amount of transfer';
 
   //> profile
   static const String age = 'Age';
@@ -244,6 +247,12 @@ class AppStrings {
   static const String enterDOB = 'Enter your date of birth';
   static const String enterAddress = 'Enter your address';
   static const String enterFullName = 'Enter your full name';
+  static const String legalfirstName = 'Legal first name';
+  static const String enterLegalFirstName = 'Enter your Legal first name';
+  static const String legalLastName = 'Legal last name';
+  static const String enterLegalLastName = 'Enter your legal last name';
+  static const String ssnAndItin = 'SSN / ITIN';
+  static const String enterSsnAndItin = 'Enter  SSN / ITIN';
   static const String enterZoomID = 'Enter your zoom id';
   static const String typeSchoolName = 'Type school name';
   static const String selectSport = 'Select sport';
@@ -276,13 +285,14 @@ class AppStrings {
       'Are you sure you want to \nexit without saving?';
   static const String deleteAccountSubTitle =
       'Are your sure you want to delete your this account?';
-  static const String deleteSubTitle =
-      'Are your sure you want to delete?';
+  static const String deleteSubTitle = 'Are your sure you want to delete?';
   static const String feedbackSubmitted = 'Your feedback has been submitted';
   static const String jobApplicationSubmitted =
       'Your request has been submitted';
   static const String jobReportSenttoAdmin =
       'Your reason has been sent to admin';
+  static const String taxInfoSubmittedSubtitle =
+      'Your tax info has been submitted';
 
   // Buttons
   static String loginWith(String as) => 'Login with $as';
@@ -317,6 +327,9 @@ class AppStrings {
   static const String goToTrack = 'Go to track';
   static const String rateNReview = 'Rate & Review';
   static const String submit = 'Submit';
+  static const String confirm = 'Confirm';
+  static const String confirmYourTaxInfo = 'Confirm your tax info';
+  static const String learnMore = 'Learn more';
   static const String goToBack = 'Go to back';
   static const String goBack = 'Go back';
   static const String yesDelete = 'Yes, Delete';
@@ -341,6 +354,7 @@ class AppStrings {
   static const String report = 'Report';
   static const String change = 'Change';
   static const String no = 'No';
+  static const String transfer = 'Transfer';
 
   // > Products
   static const String adapters = "Adapters";

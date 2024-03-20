@@ -58,9 +58,7 @@ class CustomImages {
     );
   }
 
-
-
-    static Widget addImageBox(context, onTap) {
+  static Widget addImageBox(context, onTap) {
     final colors = Theme.of(context).colorScheme;
     final textStyle = Theme.of(context).textTheme;
 
@@ -69,8 +67,13 @@ class CustomImages {
       child: Container(
         height: 117.h,
         width: 117.w,
-        decoration: BoxDecoration(
-            color: colors.onPrimary, borderRadius: BorderRadius.circular(7.r)),
+        decoration: BoxDecoration(boxShadow: [
+          BoxShadow(
+            color: colors.surface.withOpacity(0.1),
+            offset: const Offset(0, 4),
+            blurRadius: 20,
+          )
+        ], color: colors.onPrimary, borderRadius: BorderRadius.circular(7.r)),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(7.r),
           child: DottedBorder(
@@ -121,6 +124,13 @@ class CustomImages {
               height: 117.h,
               width: 117.w,
               decoration: BoxDecoration(
+                boxShadow: [
+                  BoxShadow(
+                    color: colors.surface.withOpacity(0.1),
+                    offset: const Offset(0, 4),
+                    blurRadius: 20,
+                  ),
+                ],
                 color: colors.primary,
                 borderRadius: BorderRadius.circular(7.r),
                 image: image != null
@@ -158,5 +168,4 @@ class CustomImages {
       ),
     );
   }
-
 }

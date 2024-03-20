@@ -55,6 +55,14 @@ class AthleteWalletProvider extends StateNotifier<AthleteWalletState> {
     );
   }
 
+  void setWithdrawBank(AthleteBankModel bank) {
+    if (bank == state.withdrawBank) {
+      state = AthleteWalletState(athleteBanks: state.athleteBanks);
+    } else {
+      state = state.copyWith(withdrawBank: bank);
+    }
+  }
+
   String getBankImage(String bankName) {
     switch (bankName) {
       case 'Wells Frago':

@@ -120,6 +120,214 @@ class CustomBottomSheet {
     );
   }
 
+  static dynamic taxVerification(context) {
+    final colors = Theme.of(context).colorScheme;
+    final textStyles = Theme.of(context).textTheme;
+    final ValueNotifier<bool> showTaxForm = ValueNotifier(false);
+    return showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      constraints: BoxConstraints(
+        minHeight: 460.h,
+        maxHeight: 888.h,
+      ),
+      builder: (context) {
+        return ValueListenableBuilder(
+          valueListenable: showTaxForm,
+          builder: (_, showForm, c) {
+            return AnimatedContainer(
+              duration: const Duration(milliseconds: 300),
+              width: 1.sw,
+              height: showForm ? 888.h : 460.h,
+              decoration: BoxDecoration(
+                color: colors.onPrimary,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(30.r),
+                  topRight: Radius.circular(15.r),
+                ),
+              ),
+              child: Column(
+                children: [
+                  Align(
+                    alignment: Alignment.topRight,
+                    child: InkWell(
+                      onTap: () => Navigator.pop(context),
+                      child: Container(
+                        height: 53.h,
+                        width: 63.w,
+                        decoration: BoxDecoration(
+                            color: colors.onPrimary,
+                            borderRadius: BorderRadius.only(
+                              topRight: Radius.circular(15.r),
+                              bottomLeft: Radius.circular(30.r),
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: colors.tertiary.withOpacity(0.1),
+                                offset: const Offset(-2, 2),
+                                blurRadius: 15,
+                              )
+                            ]),
+                        child: Icon(
+                          Icons.close,
+                          size: 30.sp,
+                          color: const Color(0XFF002461),
+                        ),
+                      ),
+                    ),
+                  ),
+                  showForm
+                      ? buildTaxFormUI(context)
+                      : buildTaxConfirmUI(
+                          context,
+                          onTap: () => showTaxForm.value = true,
+                        ),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  static Widget buildTaxConfirmUI(
+    context, {
+    VoidCallback? onTap,
+  }) {
+    final colors = Theme.of(context).colorScheme;
+    final textStyles = Theme.of(context).textTheme;
+
+    return Expanded(
+      child: ListView(
+        // crossAxisAlignment: CrossAxisAlignment.center,
+        padding: EdgeInsets.symmetric(
+          horizontal: 20.w,
+        ),
+        children: [
+          Text(
+            'Let’s quickly confirm your tax\ninfo',
+            style: textStyles.displayMedium?.copyWith(
+              fontWeight: FontWeight.w500,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          20.h.verticalSpace,
+          Text(
+            'Starting 2022.the IRS is requiring (and other payment services companies) to report earnings for anyone \nwho\nsells at least \$600 worth of goods or services in a calendar year.\n\nto meet this new IRS requirement, take a minute to confirm your info',
+            style: textStyles.titleMedium,
+          ),
+          21.h.verticalSpace,
+          CustomTextButton(
+            onTap: onTap,
+            text: AppStrings.confirmYourTaxInfo,
+            bgColor: colors.primary,
+          ),
+          20.h.verticalSpace,
+          Text(
+            AppStrings.learnMore,
+            style: textStyles.titleMedium?.copyWith(
+              fontWeight: FontWeight.w500,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          // 35.h.verticalSpace,
+        ],
+      ),
+    );
+  }
+
+  static Widget buildTaxFormUI(context) {
+    final colors = Theme.of(context).colorScheme;
+    final textStyles = Theme.of(context).textTheme;
+    final TextEditingController dobController = TextEditingController();
+
+    return Expanded(
+      child: ListView(
+        // crossAxisAlignment: CrossAxisAlignment.center,
+        padding: EdgeInsets.symmetric(
+          horizontal: 20.w,
+        ),
+        children: [
+          Text(
+            'Enter the info you use when\nfiling your taxes',
+            style: textStyles.displayMedium?.copyWith(
+              fontWeight: FontWeight.w500,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          40.h.verticalSpace,
+          AuthTextField(
+            label: AppStrings.legalfirstName,
+            hint: AppStrings.enterLegalFirstName,
+          ),
+          20.h.verticalSpace,
+          AuthTextField(
+            label: AppStrings.legalLastName,
+            hint: AppStrings.enterLegalLastName,
+          ),
+          20.h.verticalSpace,
+          AuthTextField(
+            hint: AppStrings.enterDOB,
+            label: AppStrings.dobLabel,
+            controller: dobController,
+            icon: AppAssets.svg.calendarGrey,
+            readOnly: true,
+            initialValue: HelperFuctions.getFormattedDate(DateTime.now()),
+            onTap: () async {
+              await HelperFuctions.selectDate(context).then((value) {
+                if (value != null) {
+                  G.Log(value);
+                  dobController.text = HelperFuctions.getFormattedDate(value);
+                  G.Log('select Dob  $value');
+                }
+              });
+            },
+          ),
+          20.h.verticalSpace,
+          AuthTextField(
+            label: AppStrings.address,
+            hint: AppStrings.enterAddress,
+            icon: AppAssets.svg.locationGrey,
+          ),
+          20.h.verticalSpace,
+          AuthTextField(
+            label: AppStrings.ssnAndItin,
+            hint: AppStrings.enterSsnAndItin,
+          ),
+          20.h.verticalSpace,
+          Text(
+            'For any year you sell \$600 or more, we’ll share your\n earnings with the IRS and issue you a form 1099.k.',
+            style: textStyles.titleMedium,
+          ),
+          20.h.verticalSpace,
+          Text(
+            'What’s form 1099-K?',
+            style: textStyles.titleMedium?.copyWith(
+              color: colors.secondary,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          75.h.verticalSpace,
+          CustomTextButton(
+            onTap: () => CustomDialog.successDialog(
+              context,
+              buttonText: AppStrings.goBack,
+              subTitle: AppStrings.taxInfoSubmittedSubtitle,
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.pop(context);
+              },
+            ),
+            text: AppStrings.submit,
+            bgColor: colors.primary,
+          ),
+          200.h.verticalSpace,
+        ],
+      ),
+    );
+  }
+
   static dynamic filterSheet(context) {
     final colors = Theme.of(context).colorScheme;
     final textStyles = Theme.of(context).textTheme;
@@ -248,7 +456,7 @@ class CustomBottomSheet {
                 )
               ],
             ),
-          ); 
+          );
         });
       },
     );

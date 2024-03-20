@@ -1,8 +1,9 @@
 import 'package:highlight/features/athlete_wallet/provider/athlete_wallet_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
+// ignore: must_be_immutable
 class AthleteAddBankView extends ConsumerWidget {
-  AthleteAddBankView({super.key});
+   AthleteAddBankView({super.key});
 
   final List<String> bankNames = [
     'Wells Frago',

@@ -42,7 +42,7 @@ class CustomDialog {
                   24.h.verticalSpace,
                   Text(
                     AppStrings.thankYou,
-                    style: textStyles.headlineMedium?.copyWith(
+                    style: textStyles.headlineLarge?.copyWith(
                       fontWeight: FontWeight.w900,
                     ),
                   ),
@@ -98,7 +98,7 @@ class CustomDialog {
                   Text(
                     AppStrings.logout1,
                     textAlign: TextAlign.center,
-                    style: textStyles.headlineMedium?.copyWith(
+                    style: textStyles.headlineLarge?.copyWith(
                       fontWeight: FontWeight.w900,
                     ),
                   ),
@@ -170,7 +170,7 @@ class CustomDialog {
     );
   }
 
-  static dynamic delete (
+  static dynamic delete(
     context, {
     String? subTitle,
     String buttonText = '',
@@ -200,7 +200,7 @@ class CustomDialog {
                   Text(
                     AppStrings.delete1,
                     textAlign: TextAlign.center,
-                    style: textStyles.headlineMedium?.copyWith(
+                    style: textStyles.headlineLarge?.copyWith(
                       fontWeight: FontWeight.w900,
                     ),
                   ),
@@ -213,8 +213,8 @@ class CustomDialog {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       ElevatedButton(
-                         onPressed: onDelete ,
-                       style: ElevatedButton.styleFrom(
+                        onPressed: onDelete,
+                        style: ElevatedButton.styleFrom(
                           fixedSize: Size(125.w, 44.h),
                           backgroundColor: colors.onPrimary,
                           padding: EdgeInsets.zero,
@@ -271,7 +271,6 @@ class CustomDialog {
     );
   }
 
-
   static dynamic backWithoutSaveDialog(context) {
     final colors = Theme.of(context).colorScheme;
     final textStyles = Theme.of(context).textTheme;
@@ -296,7 +295,7 @@ class CustomDialog {
                   Text(
                     AppStrings.yourChanges,
                     textAlign: TextAlign.center,
-                    style: textStyles.headlineMedium?.copyWith(
+                    style: textStyles.headlineLarge?.copyWith(
                       fontWeight: FontWeight.w900,
                     ),
                   ),

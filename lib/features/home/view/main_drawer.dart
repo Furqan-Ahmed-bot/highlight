@@ -115,14 +115,17 @@ class MainHomeDrawer extends StatelessWidget {
                   iconPadding: 2,
                   title: AppStrings.myWallet,
                   iconSvg: AppAssets.svg.walletBlue,
+                  onTap: () {
+                    mainHomeKey.currentState?.closeDrawer();
+                    Navigator.pushNamed(context, RouteName.athleteMyWallet);
+                  },
                 ),
                 CustomDrawerButton(
                   title: AppStrings.helpNFeedback,
                   iconSvg: AppAssets.svg.reportBlue,
                   onTap: () {
-                         mainHomeKey.currentState?.closeDrawer();
+                    mainHomeKey.currentState?.closeDrawer();
                     Navigator.pushNamed(context, RouteName.helpAndFeedback);
-              
                   },
                 ),
                 CustomDrawerButton(
