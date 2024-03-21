@@ -46,12 +46,14 @@ class CustomDialog {
                       fontWeight: FontWeight.w900,
                     ),
                   ),
-                  12.h.verticalSpace,
-                  Text(
-                    subTitle,
-                    style: textStyles.titleMedium,
-                    textAlign: TextAlign.center,
-                  ),
+                  if (subTitle.isNotEmpty) ...[
+                    12.h.verticalSpace,
+                    Text(
+                      subTitle,
+                      style: textStyles.titleMedium,
+                      textAlign: TextAlign.center,
+                    )
+                  ],
                   24.h.verticalSpace,
                   CustomTextButton(
                     onTap: onTap,
@@ -308,7 +310,10 @@ class CustomDialog {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       ElevatedButton(
-                        onPressed: () => Navigator.pop(context),
+                        onPressed: () {
+                          Navigator.pop(context);
+                          Navigator.pop(context);
+                        },
                         style: ElevatedButton.styleFrom(
                           fixedSize: Size(125.w, 44.h),
                           backgroundColor: colors.onPrimary,

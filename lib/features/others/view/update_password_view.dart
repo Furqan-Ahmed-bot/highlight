@@ -40,7 +40,8 @@ class UpdatePasswordView extends ConsumerWidget {
           40.h.verticalSpace,
           CustomTextButton(
             onTap: () {
-              Navigator.popUntil(context, (route) => route.isFirst);
+              Navigator.pop(context);
+              // Navigator.popUntil(context, (route) => route.isFirst);
             },
             text: AppStrings.change,
             shadowColor: const Color(0x59060606),

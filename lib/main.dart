@@ -18,8 +18,8 @@ class MyApp extends StatelessWidget {
           title: 'Highlight',
           onGenerateRoute: (settings) => Routes.onGenerateRoute(settings),
           debugShowCheckedModeBanner: false,
-          // initialRoute: RouteName.splash,
-          initialRoute: RouteName.mainHome,
+          initialRoute: RouteName.splash,
+          // initialRoute: RouteName.mainHome,
         );
       },
     );

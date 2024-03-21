@@ -49,6 +49,8 @@ class CustomNavBar extends ConsumerWidget {
           selectedFontSize: 12.sp,
           unselectedFontSize: 12.sp,
           iconSize: 28.sp,
+
+
           type: BottomNavigationBarType.fixed,
 
           items: List.generate(

@@ -105,11 +105,25 @@ class MainHomeDrawer extends StatelessWidget {
                   iconPadding: 2,
                   title: AppStrings.jobs,
                   iconSvg: AppAssets.svg.jobBlue,
+                  onTap: () {
+                    mainHomeKey.currentState?.closeDrawer();
+                    Navigator.pushNamed(
+                      context,
+                      RouteName.athleteJobs,
+                    );
+                  },
                 ),
                 CustomDrawerButton(
                   iconPadding: 2,
                   title: AppStrings.business,
                   iconSvg: AppAssets.svg.jobBlue,
+                  onTap: () {
+                    mainHomeKey.currentState?.closeDrawer();
+                    Navigator.pushNamed(
+                      context,
+                      RouteName.athleteSearchBusiness,
+                    );
+                  },
                 ),
                 CustomDrawerButton(
                   iconPadding: 2,

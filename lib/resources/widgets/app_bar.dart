@@ -1,18 +1,20 @@
 import 'package:highlight/resources/basic_export.dart';
 
 class CustomAppBar {
-  static AppBar auth(BuildContext context,
-          {
-            String? title, 
-            String? actionStr, 
-            Color? titleColor, 
-            VoidCallback? onLeadingTap,
-            VoidCallback? onActionTap,
-            
-            }) =>
+  static AppBar auth(
+    BuildContext context, {
+    String? title,
+    String? actionStr,
+    Color? titleColor,
+    VoidCallback? onLeadingTap,
+    VoidCallback? onActionTap,
+    Widget? bottom,
+  }) =>
       AppBar(
         automaticallyImplyLeading: false,
         leadingWidth: 0.169.sw,
+
+        // toolbarHeight: bottom != null ? 100.h : null,
         titleSpacing: 0.w,
         centerTitle: true,
         leading: Container(
@@ -48,21 +50,30 @@ class CustomAppBar {
         ),
         title: Text(
           title ?? "",
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w600, 
-              color: titleColor),
+          style: Theme.of(context)
+              .textTheme
+              .titleMedium
+              ?.copyWith(fontWeight: FontWeight.w600, color: titleColor),
         ),
-        actions: [InkWell(
-          onTap: onActionTap,
-          child: Text(
-            actionStr ?? "",
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w500,
-                color: Theme.of(context).colorScheme.primaryContainer),
+        actions: [
+          InkWell(
+            onTap: onActionTap,
+            child: Text(
+              actionStr ?? "",
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w500,
+                  color: Theme.of(context).colorScheme.primaryContainer),
+            ),
           ),
-        ),
-        0.055.sw.horizontalSpace,
-        ], 
+          0.055.sw.horizontalSpace,
+        ],
         elevation: 0.0,
+
+        bottom: bottom != null
+            ? PreferredSize(
+                preferredSize: Size(1.sw, 92.h),
+                child: bottom,
+              )
+            : null,
       );
 }

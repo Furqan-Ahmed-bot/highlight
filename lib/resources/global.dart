@@ -60,7 +60,7 @@ class G {
               blurRadius: 16)
         ],
       );
-  static BoxDecoration tileDecoration1(colors) =>BoxDecoration(
+  static BoxDecoration tileDecoration1(colors) => BoxDecoration(
         color: colors.onPrimary,
         borderRadius: BorderRadius.circular(7.r),
         border: Border.all(
@@ -75,28 +75,31 @@ class G {
         ],
       );
 
-      static Map<String, dynamic> demoJob = {
-  'name': 'Business ABC',
-  'timeStamp': 'yesterday',
-  'image': '',
-  'imageCaption':
-      'The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections 1.10.32 and 1.10.33 from "de Finibus Bonorum et Malorum" by Cicero are also reproduced in their exact original form,',
-  'description':
-      'The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections 1.10.32 and 1.10.33 from "de Finibus Bonorum et Malorum" by Cicero are also reproduced in their exact original form,The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections 1.10.32 and 1.10.33 from "de Finibus Bonorum et Malorum" by Cicero are also reproduced in their exact original form.',
-  'status': 'not-applied',
-  'tags': [
-    'tag 1',
-    'tag 2',
-    'tag 3',
-  ],
-  'requirements': [
-    'The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections',
-    'The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections',
-    'The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections',
-  ],
-  'date': '20 years old',
-  'time': '12:00 PM',
-  'zoom_meeting_link': 'The standard chunk of Lorem Ipsum used since the 1500s is below for those interested. Section',
-
-};
+  static Map<String, dynamic> demoJob(
+          {String? id = '0', String? status = 'not-applied'}) =>
+      {
+        'id': id,
+        'name': 'Business ABC',
+        'timeStamp': 'yesterday',
+        'image': '',
+        'imageCaption':
+            'The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections 1.10.32 and 1.10.33 from "de Finibus Bonorum et Malorum" by Cicero are also reproduced in their exact original form,',
+        'description':
+            'The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections 1.10.32 and 1.10.33 from "de Finibus Bonorum et Malorum" by Cicero are also reproduced in their exact original form,The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections 1.10.32 and 1.10.33 from "de Finibus Bonorum et Malorum" by Cicero are also reproduced in their exact original form.',
+        'status': status,
+        'tags': [
+          'tag 1',
+          'tag 2',
+          'tag 3',
+        ],
+        'requirements': [
+          'The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections',
+          'The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections',
+          'The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections',
+        ],
+        'date': '20 years old',
+        'time': '12:00 PM',
+        'zoom_meeting_link':
+            'The standard chunk of Lorem Ipsum used since the 1500s is below for those interested. Section',
+      };
 }

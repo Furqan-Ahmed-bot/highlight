@@ -53,7 +53,7 @@ class CreateProfileAcademicInfoView extends ConsumerWidget {
             style: textStyles.labelMedium,
           ),
           0.006.sh.verticalSpace,
-          CustomCard.uploadFile(
+          CustomCard.uploadFileWithDottedBorder(
             context,
             title: AppStrings.uploadCoverLetter,
             file: authProvider.coverLetter,
@@ -68,7 +68,7 @@ class CreateProfileAcademicInfoView extends ConsumerWidget {
           ),
           0.017.sh.verticalSpace,
 
-          CustomCard.uploadFile(
+          CustomCard.uploadFileWithDottedBorder(
             context,
             title: AppStrings.uploadResume,
             file: authProvider.resume,
@@ -201,4 +201,6 @@ class CreateProfileAcademicInfoView extends ConsumerWidget {
       },
     );
   }
+
+
 }

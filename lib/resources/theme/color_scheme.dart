@@ -32,7 +32,7 @@ class AppColor {
   static const Color ratingBarBg = Color(0xffDDE2E8);
   static const Color rating1 = Color(0xffFE5858);
   static const Color rating2 = Color(0xff48576E);
-  static const Color rating3 = Color(0xff92C83E);
+  static const Color lightGreen = Color(0xff00AD07);
   static const Color rating4 = Color(0xff29B6F6);
   static const Color rating5 = Color(0xff007AB1);
 

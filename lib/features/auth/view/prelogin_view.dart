@@ -40,6 +40,10 @@ class PreloginView extends StatelessWidget {
           0.032.sh.verticalSpace,
           CustomTextButton(
             onTap: () {
+              if (AppConfig.userType == UserType.athlete) {
+                Navigator.pushNamedAndRemoveUntil(
+                    context, RouteName.mainHome, (route) => false);
+              }
               // Navigator.pushNamed(context, RouteName.createProfile);
             },
             text: AppStrings.loginWith(AppStrings.facebook),
@@ -52,6 +56,11 @@ class PreloginView extends StatelessWidget {
           0.032.sh.verticalSpace,
           CustomTextButton(
             onTap: () {
+              if (AppConfig.userType == UserType.athlete) {
+                Navigator.pushNamedAndRemoveUntil(
+                    context, RouteName.mainHome, (route) => false);
+              }
+
               // Navigator.pushNamed(context, RouteName.createProfile);
             },
             text: AppStrings.loginWith(AppStrings.google),
@@ -64,6 +73,11 @@ class PreloginView extends StatelessWidget {
           0.032.sh.verticalSpace,
           CustomTextButton(
             onTap: () {
+              if (AppConfig.userType == UserType.athlete) {
+                Navigator.pushNamedAndRemoveUntil(
+                    context, RouteName.mainHome, (route) => false);
+              }
+
               // Navigator.pushNamed(context, RouteName.createProfile);
             },
             text: AppStrings.loginWith(AppStrings.apple),
@@ -78,9 +92,7 @@ class PreloginView extends StatelessWidget {
             return CustomText.authFooter(
                 context, AppStrings.dontHaveAnAccount, AppStrings.signUpHere,
                 () {
-              ref
-                  .read(authProviderNotifier.notifier)
-                  .setCurrentTab(1);
+              ref.read(authProviderNotifier.notifier).setCurrentTab(1);
               Navigator.pushNamed(context, RouteName.signIn);
             });
           }),

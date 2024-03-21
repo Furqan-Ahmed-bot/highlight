@@ -6,11 +6,16 @@ class AppStrings {
   static const String addPhotos = 'Add Photos';
   static const String jobDetails = 'Job Details';
   static const String businessProfile = 'Business Profile';
+  static const String premiumBusinesses = 'Premium Businesses';
+  static const String myfavorites = 'My Favorites';
+  static const String viewAll = 'View All';
+  static const String all = 'All';
   static const String reportReason = 'Report Reason';
   static const String agreement = 'Agreement';
   static const String termsAndC = 'Terms & Conditions';
   static const String privacyP = 'Privacy Policy';
   static const String withdraw = 'Withdraw';
+  static const String faqs = 'FAQs';
   // > Auth
   static const String selectUserTitle = 'Select User';
   static const String selectUserSubTitle = 'Select user to continue';
@@ -83,6 +88,7 @@ class AppStrings {
   static const String bankDetails = 'Bank Details';
   static const String yourBalance = 'Your Balance';
   static const String addBank = 'Add Bank';
+  static const String taxDocument = 'Tax Document';
   static const String taxDocuments = 'Tax Documents';
   static const String taxVerification = 'Tax Verification';
   static const String existingPassword = 'Existing Password';
@@ -92,6 +98,7 @@ class AppStrings {
   static const String rememberMe = 'Remember me';
   static const String forgotPassword = 'Forgot Password?';
   static const String year = 'Year';
+  static const String taxYear = 'Tax Year';
   static const String years = 'Years';
   static const String addNewCard = 'Add New Card';
   static const String applePay = 'Apple Pay';
@@ -284,7 +291,7 @@ class AppStrings {
   static const String backWithoutSavingSubTitle =
       'Are you sure you want to \nexit without saving?';
   static const String deleteAccountSubTitle =
-      'Are your sure you want to delete your this account?';
+      'Are your sure you want to delete this account?';
   static const String deleteSubTitle = 'Are your sure you want to delete?';
   static const String feedbackSubmitted = 'Your feedback has been submitted';
   static const String jobApplicationSubmitted =
@@ -335,6 +342,7 @@ class AppStrings {
   static const String yesDelete = 'Yes, Delete';
   static const String apply = 'Apply';
   static const String applyNow = 'Apply Now';
+  static const String markAsCompleted = 'Mark as completed';
   static const String save = 'Save';
   static const String dontSave = "Don't Save";
   static const String upgradePackage = 'Upgrade Package';

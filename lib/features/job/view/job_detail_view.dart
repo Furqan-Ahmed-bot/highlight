@@ -1,4 +1,5 @@
 import 'package:highlight/resources/basic_export.dart';
+import 'package:highlight/resources/widgets/bottom_sheet.dart';
 
 class JobDetailView extends StatelessWidget {
   final JobModel job;
@@ -54,10 +55,15 @@ class JobDetailView extends StatelessWidget {
                   ),
                 ],
               ),
-              Icon(
-                Icons.more_vert,
-                color: colors.tertiary,
-                size: 25.sp,
+              InkWell(
+                onTap: () {
+                  CustomBottomSheet.jobOptionsSheet(context);
+                },
+                child: Icon(
+                  Icons.more_vert,
+                  color: colors.tertiary,
+                  size: 25.sp,
+                ),
               )
             ],
           ),
@@ -237,24 +243,46 @@ class JobDetailView extends StatelessWidget {
           )
         ],
       ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.only(
-          left: 0.055.sw,
-          right: 0.055.sw,
-          bottom: 0.035.sh,
-          top: 0.016.sh,
-        ),
-        child: CustomTextButton(
-          onTap: () => Navigator.pushNamed(
-            context,
-            RouteName.jobApply,
-            arguments: MyArguments(data: job),
-          ),
-          text: AppStrings.applyNow,
-        ),
-      ),
+      bottomNavigationBar: job.status == 'not-applied'
+          ? Padding(
+              padding: EdgeInsets.only(
+                left: 0.055.sw,
+                right: 0.055.sw,
+                bottom: 0.035.sh,
+                top: 0.016.sh,
+              ),
+              child: CustomTextButton(
+                onTap: () => Navigator.pushNamed(
+                  context,
+                  RouteName.jobApply,
+                  arguments: MyArguments(data: job),
+                ),
+                bgColor: colors.primary,
+                text: AppStrings.applyNow,
+              ),
+            )
+          : job.status == 'open'
+              ? Padding(
+                  padding: EdgeInsets.only(
+                    left: 0.055.sw,
+                    right: 0.055.sw,
+                    bottom: 0.035.sh,
+                    top: 0.016.sh,
+                  ),
+                  child: CustomTextButton(
+                    onTap: () => CustomDialog.successDialog(
+                      context,
+                      buttonText: AppStrings.goBack,
+                      onTap: () {
+                        Navigator.pop(context);
+                        Navigator.pop(context);
+                      },
+                    ),
+                    bgColor: colors.primary,
+                    text: AppStrings.markAsCompleted,
+                  ),
+                )
+              : null,
     );
   }
-
-
 }

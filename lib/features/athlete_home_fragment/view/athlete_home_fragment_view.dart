@@ -72,7 +72,7 @@ class _AthleteHomeFragmentViewState
                 color: colors.shadow.withOpacity(
                   0.16,
                 ),
-                blurRadius: 114,
+                blurRadius: 18,
                 offset: const Offset(0, 12))
           ],
         ),

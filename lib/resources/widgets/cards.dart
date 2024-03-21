@@ -5,7 +5,7 @@ import 'package:highlight/resources/basic_export.dart';
 import 'package:highlight/resources/widgets/bottom_sheet.dart';
 
 class CustomCard {
-  static Widget uploadFile(
+  static Widget uploadFileWithDottedBorder(
     context, {
     String? title,
     File? file,
@@ -95,10 +95,86 @@ class CustomCard {
     );
   }
 
+  static Widget uploadFile(
+    context, {
+    String? title,
+    File? file,
+    VoidCallback? onTap,
+    VoidCallback? onDelete,
+  }) {
+    final colors = Theme.of(context).colorScheme;
+    final textStyles = Theme.of(context).textTheme;
+
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        height: 186.h,
+        decoration: G.cardDecoration1(colors),
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              file != null
+                  ? SizedBox(
+                      height: 50.h,
+                      width: 50.w,
+                      child: SvgPicture.asset(
+                        AppAssets.svg.file,
+                        fit: BoxFit.cover,
+                      ),
+                    )
+                  : SizedBox(
+                      height: 18.h,
+                      width: 18.w,
+                      child: SvgPicture.asset(AppAssets.svg.uploadFile)),
+              10.h.verticalSpace,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    file != null
+                        ? HelperFuctions.getFileName(file)
+                        : (title ?? AppStrings.uploadResumeAndCoverLetter),
+                    style: textStyles.titleMedium?.copyWith(
+                      color: file != null ? colors.primary : colors.outline,
+                    ),
+                  ),
+                  if (file != null) ...[
+                    5.w.horizontalSpace,
+                    SizedBox.square(
+                      dimension: 16.h,
+                      child: IconButton(
+                        onPressed: onDelete,
+                        style: IconButton.styleFrom(
+                          padding: EdgeInsets.zero,
+                          backgroundColor: Colors.red,
+                          fixedSize: Size(
+                            16.w,
+                            16.h,
+                          ),
+                        ),
+                        iconSize: 12,
+                        icon: Icon(
+                          Icons.close,
+                          color: colors.onPrimary,
+                        ),
+                      ),
+                    )
+                  ],
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   static Widget postJob(BuildContext context, {JobModel? job, String? id}) {
     final colors = Theme.of(context).colorScheme;
     final textStyles = Theme.of(context).textTheme;
-    job ??= JobModel.fromMap({'id': id ?? '1', ...G.demoJob});
+    job ??= JobModel.fromMap(G.demoJob(id: id));
     return Container(
       padding: EdgeInsets.all(10.h),
       decoration: G.cardDecoration1(colors),
@@ -237,9 +313,98 @@ class CustomCard {
     );
   }
 
+  static Widget athleteMyJob(
+    BuildContext context, {
+    JobModel? job,
+    String? id,
+    String? status,
+  }) {
+    final colors = Theme.of(context).colorScheme;
+    final textStyles = Theme.of(context).textTheme;
+    job ??= JobModel.fromMap(G.demoJob(id: id, status: status));
+    return InkWell(
+      onTap: () => Navigator.pushNamed(
+        context,
+        RouteName.jobDetail,
+        arguments: MyArguments(
+          data: job,
+        ),
+      ),
+      child: Container(
+        padding: EdgeInsets.all(20.h),
+        decoration: G.cardDecoration1(colors),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CustomImages.userAvatar(
+                  context,
+                  height: 72.h,
+                  width: 72.w,
+                  borderLinearWidth: 3.5,
+                  borderWhiteWidth: 3,
+                ),
+                15.w.horizontalSpace,
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      job.name,
+                      style: textStyles.titleLarge?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    3.h.verticalSpace,
+                    Text(
+                      'Business Type',
+                      style: textStyles.bodySmall?.copyWith(
+                        color: colors.outline,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    3.h.verticalSpace,
+                    Text(
+                      'Jul 2022 - Present',
+                      style: textStyles.bodySmall?.copyWith(
+                        color: colors.outline,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    3.h.verticalSpace,
+                    Text(
+                      'New York, US',
+                      style: textStyles.bodySmall?.copyWith(
+                        color: colors.outline,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            Text(
+              job.status == 'closed'
+                  ? 'Completed'
+                  : job.status == 'open'
+                      ? ''
+                      : job.status.capatiliaze(),
+              style: textStyles.titleMedium?.copyWith(
+                color: AppColor.lightGreen,
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
   static Widget scheduleJob(BuildContext context, {JobModel? job, String? id}) {
     final colors = Theme.of(context).colorScheme;
-    job ??= JobModel.fromMap({'id': id ?? '1', ...G.demoJob});
+    job ??= JobModel.fromMap(G.demoJob(id: id));
     return Container(
       padding: EdgeInsets.symmetric(vertical: 13.h, horizontal: 20.w),
       decoration: G.cardDecoration1(colors),
@@ -277,7 +442,9 @@ class CustomCard {
   static Widget savedJob(BuildContext context, {JobModel? job, String? id}) {
     final colors = Theme.of(context).colorScheme;
     final textStyles = Theme.of(context).textTheme;
-    job ??= JobModel.fromMap({'id': id ?? '1', ...G.demoJob});
+    job ??= JobModel.fromMap(G.demoJob(id: id));
+    ValueNotifier<bool> isFavorite = ValueNotifier(true);
+
     return Container(
       padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 12.w),
       decoration: G.cardDecoration1(colors),
@@ -357,7 +524,16 @@ class CustomCard {
             ),
           ),
           22.w.horizontalSpace,
-          SvgPicture.asset(AppAssets.svg.savedBlack)
+          ValueListenableBuilder(
+              valueListenable: isFavorite,
+              builder: (_, _isFavourite, c) {
+                return InkWell(
+                  onTap: () => isFavorite.value = !isFavorite.value,
+                  child: SvgPicture.asset(_isFavourite
+                      ? AppAssets.svg.savedBlack
+                      : AppAssets.svg.savedActive),
+                );
+              })
         ],
       ),
     );
@@ -416,13 +592,17 @@ class CustomCard {
     ];
   }
 
-  static Widget businessProfileSuggestion(BuildContext context) {
+  static Widget businessProfileSuggestion(
+    BuildContext context, {
+    bool premium = true,
+  }) {
     final colors = Theme.of(context).colorScheme;
     final textStyles = Theme.of(context).textTheme;
     ValueNotifier<bool> isFavorite = ValueNotifier(false);
     return InkWell(
       onTap: () => Navigator.pushNamed(context, RouteName.showBusinessProfile),
       child: Container(
+        width: 382.w,
         decoration: G.cardDecoration1(colors),
         padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 12.w),
         child: Row(
@@ -453,7 +633,7 @@ class CustomCard {
                           ),
                         ),
                         11.w.horizontalSpace,
-                        SvgPicture.asset(AppAssets.svg.premium)
+                        if (premium) SvgPicture.asset(AppAssets.svg.premium)
                       ],
                     ),
                     3.h.verticalSpace,
@@ -664,7 +844,7 @@ class CustomCard {
   static Widget notification(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textStyles = Theme.of(context).textTheme;
-   return Container(
+    return Container(
       padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 12.w),
       decoration: G.cardDecoration1(colors),
       child: Column(
@@ -696,7 +876,6 @@ class CustomCard {
             ),
             maxLines: 2,
           ),
-        
         ],
       ),
     );

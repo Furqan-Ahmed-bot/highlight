@@ -1,5 +1,8 @@
 import 'package:highlight/features/athlete_home_fragment/view/athlete_home_search_view.dart';
+import 'package:highlight/features/athlete_jobs/view/athlete_jobs_view.dart';
 import 'package:highlight/features/athlete_profile/view/athlete_edit_profile_view.dart';
+import 'package:highlight/features/athlete_search_business_profile_view.dart/view/athlete_business_by_category_view.dart';
+import 'package:highlight/features/athlete_search_business_profile_view.dart/view/athlete_search_business_view.dart';
 import 'package:highlight/features/athlete_wallet/view/athlete_add_bank_view.dart';
 import 'package:highlight/features/athlete_wallet/view/athlete_bank_details_view.dart';
 import 'package:highlight/features/athlete_wallet/view/athlete_my_wallet_view.dart';
@@ -28,6 +31,7 @@ import 'package:highlight/features/others/view/about_app_view.dart';
 import 'package:highlight/features/others/view/notification_view.dart';
 import 'package:highlight/features/others/view/privacy_policy_view.dart';
 import 'package:highlight/features/others/view/settings_view.dart';
+import 'package:highlight/features/others/view/tax_documents_view.dart';
 import 'package:highlight/features/others/view/terms_and_conditions_view.dart';
 import 'package:highlight/features/others/view/update_password_view.dart';
 import 'package:highlight/resources/basic_export.dart';
@@ -87,7 +91,6 @@ class Routes {
       // Other
       case RouteName.notifications:
         return pushTo(const NotificationsView());
-
       case RouteName.settings:
         return pushTo(const SettingsView());
       case RouteName.termsAndConditions:
@@ -100,6 +103,21 @@ class Routes {
         return pushTo(const UpdatePasswordView());
       case RouteName.helpAndFeedback:
         return pushTo(HelpAndFeedbackView());
+      case RouteName.taxDocument:
+        return pushTo(TaxDocumentView());
+
+      //Athlete jobs
+      case RouteName.athleteJobs:
+        return pushTo(AthleteJobsView());
+
+      //Athlete Search business
+      case RouteName.athleteSearchBusiness:
+        return pushTo(AthleteSearchBusinessView());
+      case RouteName.athleteBusinessByCategory:
+        final MyArguments? args = settings.arguments as MyArguments?;
+        return pushTo(AthleteBusinessByCategoryView(
+          category: args?.data ?? '',
+        ));
 
       //Athlete Wallet
       case RouteName.athleteBankDetail:

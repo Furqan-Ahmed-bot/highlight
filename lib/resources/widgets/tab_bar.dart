@@ -1,6 +1,50 @@
 import 'package:highlight/resources/basic_export.dart';
 
 class CustomTabBar {
+  static Widget detault(context, List<String> tabs) {
+    final colors = Theme.of(context).colorScheme;
+
+    return Container(
+      height: 52.h,
+      margin: EdgeInsets.only(
+        // top: 30.h,
+        left: 24.w,
+        right: 24.w,
+        bottom: 10.h,
+      ),
+      padding: EdgeInsets.all(5.h),
+      decoration: BoxDecoration(
+        color: colors.onSecondary,
+        borderRadius: BorderRadius.circular(
+          7.r,
+        ),
+        border: Border.all(
+          color: const Color(0X333A3A3C),
+        ),
+        boxShadow: [
+          BoxShadow(
+            blurRadius: 20,
+            offset: const Offset(0, 4),
+            color: colors.surface.withOpacity(
+              0.10,
+            ),
+          )
+        ],
+      ),
+      child: TabBar(
+
+        tabs: List.generate(
+
+          tabs.length,
+          (i) => Tab(
+            
+            text: tabs[i].capatiliaze(),
+          ),
+        ),
+      ),
+    );
+  }
+
   static Widget tabBar(
     context, {
     required List<String> options,
@@ -8,7 +52,6 @@ class CustomTabBar {
     required Function(int) onChanged,
   }) {
     final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
 
     return Container(
       height: 52.h,
@@ -43,8 +86,12 @@ class CustomTabBar {
     );
   }
 
-  static Widget tab(context,
-      {required String label, VoidCallback? onTap, required bool isSelected}) {
+  static Widget tab(
+    context, {
+    required String label,
+    VoidCallback? onTap,
+    required bool isSelected,
+  }) {
     final colors = Theme.of(context).colorScheme;
     final textStyles = Theme.of(context).textTheme;
 

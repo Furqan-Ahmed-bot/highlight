@@ -44,6 +44,10 @@ class SettingsView extends StatelessWidget {
             context,
             icon: AppAssets.svg.taxDocBlue,
             title: AppStrings.taxDocuments,
+            onTap: () => Navigator.pushNamed(
+              context,
+              RouteName.taxDocument,
+            ),
           ),
           20.h.verticalSpace,
           settingTile(

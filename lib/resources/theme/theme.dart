@@ -39,19 +39,26 @@ class AppTheme {
       color: AppColor.lightScheme.primary,
     ),
     tabBarTheme: TabBarTheme(
-      tabAlignment: TabAlignment.center,
+      
+      tabAlignment: TabAlignment.fill,
+      dividerColor: Colors.transparent,
+      unselectedLabelStyle: AppText.theme.titleMedium?.copyWith(
+        fontWeight: FontWeight.w900,
+        color: AppColor.lightScheme.onBackground,
+      ),
+      labelStyle: AppText.theme.titleMedium?.copyWith(
+        fontWeight: FontWeight.w900,
+        color: AppColor.lightScheme.onPrimary,
+      ),
+      labelPadding: EdgeInsets.zero,
       indicatorSize: TabBarIndicatorSize.tab,
-      labelStyle: AppText.theme.titleMedium,
-      unselectedLabelStyle:
-          AppText.theme.titleMedium!.copyWith(color: const Color(0xff97A2B5)),
       indicator: BoxDecoration(
         color: AppColor.lightScheme.secondary,
-        borderRadius: BorderRadius.circular(5.r),
+        borderRadius: BorderRadius.circular(4.r),
       ),
     ),
-    
     datePickerTheme: DatePickerThemeData(
-      backgroundColor: AppColor.lightScheme.background,
+        backgroundColor: AppColor.lightScheme.background,
         // cancelButtonStyle: ElevatedButton.styleFrom(
 
         //     foregroundColor: AppColor.lightScheme.onSecondary,
@@ -74,10 +81,6 @@ class AppTheme {
         //     MaterialStatePropertyAll(AppColor.lightScheme.onSecondary),
         // dayForegroundColor:
         //     MaterialStatePropertyAll(AppColor.lightScheme.onSecondary),
-        headerForegroundColor: AppColor.lightScheme.primary
-        
-        ),
-  
-  )
-  ;
+        headerForegroundColor: AppColor.lightScheme.primary),
+  );
 }

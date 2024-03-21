@@ -39,9 +39,17 @@ class RouteName {
   static const String aboutApp = 'about_app_view';
   static const String updatePassword = 'update_password_view';
   static const String helpAndFeedback = 'Help_and_feedback_view';
+  static const String taxDocument = 'tax_document_view';
 
   //Athlete Profile
   static const String athleteEditProfile = 'athlete_edit_profile_view';
+
+  //Athlete Jobs
+  static const String athleteJobs = 'athlete_jobs_view';
+  
+  //Athlete Search Business Profile
+  static const String athleteSearchBusiness = 'athlete_search_business_view';
+  static const String athleteBusinessByCategory = 'athlete_business_by_category_view';
 
   //Athlete Wallet
   static const String athleteBankDetail = 'athlete_bank_detail_view';

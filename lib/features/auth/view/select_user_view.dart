@@ -7,6 +7,7 @@ class SelectUserView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).colorScheme;
+    final textStyles = Theme.of(context).textTheme;
     return Scaffold(
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 0.055.sw),
@@ -14,13 +15,19 @@ class SelectUserView extends ConsumerWidget {
           0.128.sh.verticalSpace,
           G.logoImageBox(),
           0.166.sh.verticalSpace,
-          CustomText.authHeading(AppStrings.selectUserTitle, context),
+          Text(
+            AppStrings.selectUserTitle.toUpperCase(),
+            style: textStyles.headlineSmall,
+            textAlign: TextAlign.center,
+          ),
           0.047.sh.verticalSpace,
           CustomTextButton(
             text: AppStrings.signInAsAthlete,
             bgColor: colors.secondary,
             onTap: () {
-              ref.read(authProviderNotifier.notifier).setUserType(UserType.athlete);
+              ref
+                  .read(authProviderNotifier.notifier)
+                  .setUserType(UserType.athlete);
               Navigator.pushNamed(context, RouteName.preLogin);
             },
           ),
@@ -29,7 +36,9 @@ class SelectUserView extends ConsumerWidget {
             text: AppStrings.signInAsBusiness,
             bgColor: colors.secondary,
             onTap: () {
-              ref.read(authProviderNotifier.notifier).setUserType(UserType.business);
+              ref
+                  .read(authProviderNotifier.notifier)
+                  .setUserType(UserType.business);
               // Navigator.pushNamed(context, RouteName.preLogin);
             },
           ),
