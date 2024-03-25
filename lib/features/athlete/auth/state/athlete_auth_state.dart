@@ -1,10 +1,8 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:io';
 import 'package:highlight/model/athletic_achievement_model.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class AuthState {
-  final UserType userType;
+class AthleteAuthState {
   final int currentTabIndex;
   final bool isRemeber;
   File? profilePicture;
@@ -21,8 +19,7 @@ class AuthState {
     AppStrings.signUp,
   ];
 
-  AuthState({
-    required this.userType,
+  AthleteAuthState({
     this.currentTabIndex = 0,
     this.isRemeber = true,
     this.dob,
@@ -30,14 +27,13 @@ class AuthState {
     this.selectedYear,
     this.profilePicture,
     this.resume,
-    this.coverLetter,    
-    this.otpFor = OTPFor.signUp,    
+    this.coverLetter,
+    this.otpFor = OTPFor.signUp,
     this.media = const [],
     this.achievements = const [],
   });
 
-  AuthState copyWith({
-    UserType? userType,
+  AthleteAuthState copyWith({
     int? currentTabIndex,
     bool? isRemeber,
     File? profilePicture,
@@ -50,8 +46,7 @@ class AuthState {
     List<AthleticAchievment>? achievements,
     List<File?>? media,
   }) {
-    return AuthState(
-      userType: userType ?? this.userType,
+    return AthleteAuthState(
       currentTabIndex: currentTabIndex ?? this.currentTabIndex,
       isRemeber: isRemeber ?? this.isRemeber,
       profilePicture: profilePicture ?? this.profilePicture,
@@ -61,8 +56,9 @@ class AuthState {
       achievements: achievements ?? this.achievements,
       media: media ?? this.media,
       otpFor: otpFor ?? this.otpFor,
-      resume: resume == 'null' ? null :  resume ?? this.resume,
-      coverLetter: coverLetter == 'null' ? null : coverLetter  ?? this.coverLetter,
+      resume: resume == 'null' ? null : resume ?? this.resume,
+      coverLetter:
+          coverLetter == 'null' ? null : coverLetter ?? this.coverLetter,
     );
   }
 }

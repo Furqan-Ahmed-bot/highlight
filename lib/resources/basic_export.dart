@@ -10,7 +10,6 @@ export 'package:intl_phone_field/intl_phone_field.dart';
 export 'package:dotted_border/dotted_border.dart';
 export 'package:syncfusion_flutter_sliders/sliders.dart';
 
-
 //  Theme
 export 'package:highlight/resources/theme/theme.dart';
 export 'package:highlight/resources/theme/color_scheme.dart';
@@ -21,8 +20,7 @@ export 'package:highlight/utils/routes/route_argument.dart';
 export 'package:highlight/utils/routes/route_name.dart';
 export 'package:highlight/utils/routes/routes.dart';
 
-
-// Resources 
+// Resources
 export 'package:highlight/resources/app_assets.dart';
 export 'package:highlight/resources/app_string.dart';
 export 'package:highlight/resources/global.dart';
@@ -30,35 +28,34 @@ export 'package:highlight/resources/global.dart';
 // Helper Functions
 export 'package:highlight/services/helper_functions.dart';
 
-// View 
+// View
 export 'package:highlight/features/splash/splash_view.dart';
 
 // > Auth
 export 'package:highlight/features/splash/select_user_view.dart';
 
-
 // > Widget
-export 'package:highlight/resources/widgets/images.dart';
-export 'package:highlight/resources/widgets/buttons.dart';
-export 'package:highlight/resources/widgets/texts.dart';
-export 'package:highlight/resources/widgets/text_fields.dart';
-export 'package:highlight/resources/widgets/app_bar.dart';
-export 'package:highlight/resources/widgets/profile_picture.dart';
-export 'package:highlight/resources/widgets/tiles.dart';
-export 'package:highlight/resources/widgets/cards.dart';
-export 'package:highlight/resources/widgets/dialogs.dart';
-export 'package:highlight/resources/widgets/tab_bar.dart';
-export 'package:highlight/resources/widgets/switch.dart';
-
+export 'package:highlight/features/widgets/images.dart';
+export 'package:highlight/features/widgets/buttons.dart';
+export 'package:highlight/features/widgets/texts.dart';
+export 'package:highlight/features/widgets/text_fields.dart';
+export 'package:highlight/features/widgets/app_bar.dart';
+export 'package:highlight/features/widgets/profile_picture.dart';
+export 'package:highlight/features/widgets/tiles.dart';
+export 'package:highlight/features/widgets/cards.dart';
+export 'package:highlight/features/widgets/dialogs.dart';
+export 'package:highlight/features/widgets/tab_bar.dart';
+export 'package:highlight/features/widgets/switch.dart';
 
 // Utils
 export 'package:highlight/utils/app_config.dart';
 export 'package:highlight/utils/app_enum.dart';
 
-// extension 
+// extension
 export 'package:highlight/resources/extensions/string_extensions.dart';
 export 'package:highlight/features/athlete/athlete_home_fragment/provider/athlete_home_provider.dart';
 
-
-// models 
+// models
 export 'package:highlight/model/job_model.dart';
+export 'package:highlight/model/card_detail_model.dart';
+export 'package:highlight/model/payment_method_model.dart';

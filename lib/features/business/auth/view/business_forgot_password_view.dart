@@ -1,19 +1,19 @@
+import 'package:highlight/features/business/auth/provider/business_auth_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
-import 'package:highlight/features/athlete/auth/provider/auth_provider.dart';
 
-class ChangePasswordView extends ConsumerWidget {
-  const ChangePasswordView({super.key});
+class BusinessForgotPasswordView extends ConsumerWidget {
+  const BusinessForgotPasswordView({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final authController = ref.read(authProviderNotifier.notifier);
+    final authController = ref.read(businessAuthProvider.notifier);
     return Scaffold(
       appBar: CustomAppBar.auth(
         context,
         onLeadingTap: () {
           if (Navigator.canPop(context)) {
             Navigator.pop(context);
-          } 
+          }
         },
       ),
       body: ListView(
@@ -22,26 +22,20 @@ class ChangePasswordView extends ConsumerWidget {
           0.035.sh.verticalSpace,
           G.logoImageBox(),
           80.h.verticalSpace,
-          CustomText.authHeading(AppStrings.enterYourNewPassword, context),
+          CustomText.authHeading(AppStrings.enterVerificationEmail, context),
           80.h.verticalSpace,
           AuthTextField(
-            label: AppStrings.newPassword,
-            hint: AppStrings.enterPassword,
-            icon: AppAssets.svg.lockGrey,
-          ),
-          16.h.verticalSpace,
-          AuthTextField(
-            label: AppStrings.confirmNewPassword,
-            hint: AppStrings.enterPassword,
-            icon: AppAssets.svg.lockGrey,
+            label: AppStrings.emaiID,
+            hint: AppStrings.enterEmail,
+            icon: AppAssets.svg.email,
           ),
           40.h.verticalSpace,
           CustomTextButton(
             onTap: () {
-              Navigator.pop(context);
-              Navigator.pop(context);
+              authController.setOtpFor(OTPFor.forgot);
+              Navigator.pushNamed(context, RouteName.businessVerification);
             },
-            text: AppStrings.reset,
+            text: AppStrings.continueStr,
             shadowColor: const Color(0x59060606),
           ),
         ],

@@ -1,12 +1,12 @@
-import 'package:highlight/features/athlete/auth/provider/auth_provider.dart';
-import 'package:highlight/features/athlete/auth/provider/count_down_controller.dart';
+import 'package:highlight/features/athlete/auth/provider/athlete_auth_provider.dart';
+import 'package:highlight/features/athlete/auth/provider/athlete_count_down_controller.dart';
 import 'package:highlight/resources/basic_export.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:circular_countdown_timer/circular_countdown_timer.dart';
 
-class VerificationView extends StatelessWidget {
+class AthleteVerificationView extends StatelessWidget {
   final String loginWith;
-  VerificationView({
+  AthleteVerificationView({
     super.key,
     this.loginWith = "",
   });
@@ -70,15 +70,15 @@ class VerificationView extends StatelessWidget {
           Consumer(builder: (_, ref, c) {
             return CustomTextButton(
               onTap: () {
-                if (ref.watch(authProviderNotifier).otpFor == OTPFor.forgot) {
+                if (ref.watch(athleteAuthProvider).otpFor == OTPFor.forgot) {
                   Navigator.popAndPushNamed(
                     context,
-                    RouteName.changePassword,
+                    RouteName.athleteResetPassword,
                   );
                 } else {
                   Navigator.popAndPushNamed(
                     context,
-                    RouteName.createProfilePersonalInfo,
+                    RouteName.athleteCreateProfilePersonalInfo,
                   );
                 }
               },
@@ -89,7 +89,7 @@ class VerificationView extends StatelessWidget {
           0.116.sh.verticalSpace,
           Consumer(
             builder: (_, ref, c) {
-              final countController = ref.watch(counterProviderNotifier);
+              final countController = ref.watch(athleteCounterProviderNotifier);
               return CircularCountDownTimer(
                 duration: 15,
                 controller: countController,
@@ -140,8 +140,9 @@ class VerificationView extends StatelessWidget {
                 context,
                 AppStrings.didNotRecieveCode,
                 AppStrings.resend,
-                () =>
-                    ref.read(counterProviderNotifier.notifier).restartTimer()),
+                () => ref
+                    .read(athleteCounterProviderNotifier.notifier)
+                    .restartTimer()),
           ),
           0.021.sh.verticalSpace,
         ],

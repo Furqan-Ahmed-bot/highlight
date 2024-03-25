@@ -1,4 +1,4 @@
-import 'package:highlight/features/athlete/auth/provider/auth_provider.dart';
+import 'package:highlight/features/athlete/auth/provider/athlete_auth_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 final canPopProvider = StateProvider.autoDispose<bool>((ref) => false);
@@ -9,8 +9,8 @@ class AthleteEditProfileView extends ConsumerWidget {
   final TextEditingController dobController = TextEditingController();
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final authProvider = ref.watch(authProviderNotifier);
-    final authController = ref.read(authProviderNotifier.notifier);
+    final authProvider = ref.watch(athleteAuthProvider);
+    final authController = ref.read(athleteAuthProvider.notifier);
     final canPop = ref.watch(canPopProvider);
     final textStyles = Theme.of(context).textTheme;
 
@@ -229,7 +229,7 @@ class AthleteEditProfileView extends ConsumerWidget {
                   ),
                 ),
                 Consumer(builder: (_, ref, c) {
-                  final media = ref.watch(authProviderNotifier).media;
+                  final media = ref.watch(athleteAuthProvider).media;
 
                   return Text(
                     '${media.length}/6',
@@ -245,8 +245,8 @@ class AthleteEditProfileView extends ConsumerWidget {
               height: 0.3.sh,
               width: 1.sw,
               child: Consumer(builder: (_, ref, c) {
-                final media = ref.watch(authProviderNotifier).media;
-                final authController = ref.read(authProviderNotifier.notifier);
+                final media = ref.watch(athleteAuthProvider).media;
+                final authController = ref.read(athleteAuthProvider.notifier);
                 return GridView.builder(
                     gridDelegate:
                         const SliverGridDelegateWithFixedCrossAxisCount(
@@ -327,11 +327,9 @@ class AthleteEditProfileView extends ConsumerWidget {
                     Consumer(builder: (_, ref, c) {
                       return CustomTextButton(
                         onTap: () {
-                          ref
-                              .read(authProviderNotifier.notifier)
-                              .addAchievement(
-                                  name: nameController.text.trim(),
-                                  medals: medalController.text.trim());
+                          ref.read(athleteAuthProvider.notifier).addAchievement(
+                              name: nameController.text.trim(),
+                              medals: medalController.text.trim());
                           Navigator.pop(context);
                         },
                         text: AppStrings.add,

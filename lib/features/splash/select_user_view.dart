@@ -1,4 +1,4 @@
-import 'package:highlight/features/athlete/auth/provider/auth_provider.dart';
+import 'package:highlight/features/splash/provider/splash_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class SelectUserView extends ConsumerWidget {
@@ -25,10 +25,8 @@ class SelectUserView extends ConsumerWidget {
             text: AppStrings.signInAsAthlete,
             bgColor: colors.secondary,
             onTap: () {
-              ref
-                  .read(authProviderNotifier.notifier)
-                  .setUserType(UserType.athlete);
-              Navigator.pushNamed(context, RouteName.preLogin);
+              ref.read(splashProvider.notifier).setUserType(UserType.athlete);
+              Navigator.pushNamed(context, RouteName.athletePreLogin);
             },
           ),
           0.032.sh.verticalSpace,
@@ -36,10 +34,8 @@ class SelectUserView extends ConsumerWidget {
             text: AppStrings.signInAsBusiness,
             bgColor: colors.secondary,
             onTap: () {
-              ref
-                  .read(authProviderNotifier.notifier)
-                  .setUserType(UserType.business);
-              // Navigator.pushNamed(context, RouteName.preLogin);
+              ref.read(splashProvider.notifier).setUserType(UserType.business);
+              Navigator.pushNamed(context, RouteName.businessPreLogin);
             },
           ),
         ],

@@ -1,12 +1,10 @@
 import 'package:highlight/resources/basic_export.dart';
-import 'package:highlight/features/athlete/auth/provider/auth_provider.dart';
 
-class ForgotPasswordView extends ConsumerWidget {
-  const ForgotPasswordView({super.key});
+class AthleteResetPasswordView extends ConsumerWidget {
+  const AthleteResetPasswordView({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final authController = ref.read(authProviderNotifier.notifier);
     return Scaffold(
       appBar: CustomAppBar.auth(
         context,
@@ -14,7 +12,6 @@ class ForgotPasswordView extends ConsumerWidget {
           if (Navigator.canPop(context)) {
             Navigator.pop(context);
           }
-          
         },
       ),
       body: ListView(
@@ -23,20 +20,26 @@ class ForgotPasswordView extends ConsumerWidget {
           0.035.sh.verticalSpace,
           G.logoImageBox(),
           80.h.verticalSpace,
-          CustomText.authHeading(AppStrings.enterVerificationEmail, context),
+          CustomText.authHeading(AppStrings.enterYourNewPassword, context),
           80.h.verticalSpace,
           AuthTextField(
-            label: AppStrings.emaiID,
-            hint: AppStrings.enterEmail,
-            icon: AppAssets.svg.email,
+            label: AppStrings.newPassword,
+            hint: AppStrings.enterPassword,
+            icon: AppAssets.svg.lockGrey,
+          ),
+          16.h.verticalSpace,
+          AuthTextField(
+            label: AppStrings.confirmNewPassword,
+            hint: AppStrings.enterPassword,
+            icon: AppAssets.svg.lockGrey,
           ),
           40.h.verticalSpace,
           CustomTextButton(
             onTap: () {
-              authController.setOtpFor(OTPFor.forgot);
-              Navigator.pushNamed(context, RouteName.verification);
+              Navigator.pop(context);
+              Navigator.pop(context);
             },
-            text: AppStrings.continueStr,
+            text: AppStrings.reset,
             shadowColor: const Color(0x59060606),
           ),
         ],

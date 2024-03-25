@@ -60,8 +60,8 @@ class G {
               blurRadius: 16)
         ],
       );
-  static BoxDecoration tileDecoration1(colors) => BoxDecoration(
-        color: colors.onPrimary,
+  static BoxDecoration tileDecoration1(colors,{Color? bgColor}) => BoxDecoration(
+        color: bgColor ?? colors.onPrimary,
         borderRadius: BorderRadius.circular(7.r),
         border: Border.all(
           color: colors.onInverseSurface.withOpacity(0.1),

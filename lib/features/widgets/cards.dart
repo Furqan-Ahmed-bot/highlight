@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:highlight/features/athlete/athlete_home_fragment/services/athlete_home_sevices.dart';
 import 'package:highlight/resources/basic_export.dart';
-import 'package:highlight/resources/widgets/bottom_sheet.dart';
+import 'package:highlight/features/widgets/bottom_sheet.dart';
 
 class CustomCard {
   static Widget uploadFileWithDottedBorder(

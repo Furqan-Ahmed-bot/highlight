@@ -1,22 +1,22 @@
-import 'package:highlight/features/athlete/auth/provider/auth_provider.dart';
+import 'package:highlight/features/business/auth/provider/business_auth_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class CreateProfilePersonalInfoView extends ConsumerWidget {
-   CreateProfilePersonalInfoView({super.key});
-
+class BusinessCreateProfileBusinessInfoView extends ConsumerWidget {
+  BusinessCreateProfileBusinessInfoView({super.key});
   final TextEditingController dobController = TextEditingController();
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final authProvider = ref.watch(authProviderNotifier);
-    final authController = ref.read(authProviderNotifier.notifier);
+    final authProvider = ref.watch(businessAuthProvider);
+    final authController = ref.read(businessAuthProvider.notifier);
+    final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: CustomAppBar.auth(context,
-          title: AppStrings.createProfile, 
-          titleColor:  Theme.of(context).colorScheme.primaryContainer,
-          actionStr: '1/3'),
+          title: AppStrings.createProfile,
+          titleColor: Theme.of(context).colorScheme.primaryContainer,
+          actionStr: '2/2'),
       body: ListView(
-        padding: EdgeInsets.symmetric(horizontal: 0.055.sw,vertical: 34.h),
+        padding: EdgeInsets.symmetric(horizontal: 0.055.sw, vertical: 34.h),
         children: [
           Center(
               child: ProfilePicture(
@@ -57,15 +57,6 @@ class CreateProfilePersonalInfoView extends ConsumerWidget {
           ),
           0.016.sh.verticalSpace,
           AuthTextField(
-            hint: AppStrings.selectGender,
-            label: AppStrings.gender,
-            icon: AppAssets.images.genderGrey,
-            iconH: 20.h,
-            iconW: 20.w,
-
-          ),
-          0.016.sh.verticalSpace,
-          AuthTextField(
             hint: AppStrings.enterAddress,
             label: AppStrings.address,
             icon: AppAssets.svg.locationGrey,
@@ -76,19 +67,15 @@ class CreateProfilePersonalInfoView extends ConsumerWidget {
             label: AppStrings.phoneNum,
             icon: AppAssets.svg.phoneGrey,
           ),
-          0.016.sh.verticalSpace,
-                AuthTextField(
-            hint: AppStrings.enterZoomID,
-            label: AppStrings.zoomId,
-            icon: AppAssets.svg.profileGrey,
-          ),
-            0.014.sh.verticalSpace,
-            CustomTextButton(
+          20.h.verticalSpace,
+          CustomTextButton(
             onTap: () => Navigator.pushNamed(
-              context, RouteName.createProfileAcademicInfo),
+              context,
+              RouteName.businessCreateProfileBusinessInfo,
+            ),
+            bgColor: colors.primary,
             text: AppStrings.continueStr,
           ),
-          //  0.014.sh.verticalSpace,
         ],
       ),
     );

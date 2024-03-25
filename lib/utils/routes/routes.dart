@@ -8,14 +8,19 @@ import 'package:highlight/features/athlete/athlete_wallet/view/athlete_bank_deta
 import 'package:highlight/features/athlete/athlete_wallet/view/athlete_my_wallet_view.dart';
 import 'package:highlight/features/athlete/athlete_wallet/view/athlete_select_bank_view.dart';
 import 'package:highlight/features/athlete/athlete_wallet/view/athlete_withdraw_view.dart';
-import 'package:highlight/features/athlete/auth/view/change_password_view.dart';
-import 'package:highlight/features/athlete/auth/view/create_profile_academic_info_view.dart';
-import 'package:highlight/features/athlete/auth/view/create_profile_attachment_view.dart';
-import 'package:highlight/features/athlete/auth/view/create_profile_personal_info_view.dart';
-import 'package:highlight/features/athlete/auth/view/forgot_password_view.dart';
-import 'package:highlight/features/athlete/auth/view/prelogin_view.dart';
-import 'package:highlight/features/athlete/auth/view/sign_in_view.dart';
-import 'package:highlight/features/athlete/auth/view/verification_view.dart';
+import 'package:highlight/features/athlete/auth/view/athlete_sign_in_view.dart';
+import 'package:highlight/features/athlete/auth/view/athlete_reset_password_view.dart';
+import 'package:highlight/features/athlete/auth/view/athlete_create_profile_academic_info_view.dart';
+import 'package:highlight/features/athlete/auth/view/athlete_create_profile_attachment_view.dart';
+import 'package:highlight/features/athlete/auth/view/athlete_create_profile_personal_info_view.dart';
+import 'package:highlight/features/athlete/auth/view/athlete_forgot_password_view.dart';
+import 'package:highlight/features/athlete/auth/view/athlete_prelogin_view.dart';
+import 'package:highlight/features/business/auth/view/business_create_profile_business_info_view.dart';
+import 'package:highlight/features/business/auth/view/business_create_profile_personal_info_view.dart';
+import 'package:highlight/features/business/auth/view/business_forgot_password_view.dart';
+import 'package:highlight/features/business/auth/view/business_reset_password_view.dart';
+import 'package:highlight/features/business/auth/view/business_signin_view.dart';
+import 'package:highlight/features/athlete/auth/view/athlete_verification_view.dart';
 import 'package:highlight/features/athlete/athlete_business_profile/view/business_profile_view.dart';
 import 'package:highlight/features/athlete/athlete_business_profile/view/edit_business_profile_view.dart';
 import 'package:highlight/features/athlete/athlete_business_profile/view/my_business_profile_view.dart';
@@ -27,6 +32,11 @@ import 'package:highlight/features/athlete/home/view/main_home_view.dart';
 import 'package:highlight/features/athlete/job/view/job_apply_view.dart';
 import 'package:highlight/features/athlete/job/view/job_detail_view.dart';
 import 'package:highlight/features/athlete/job/view/report_job_view.dart';
+import 'package:highlight/features/business/auth/view/business_prelogin_view.dart';
+import 'package:highlight/features/business/auth/view/business_free_subscription_plan_view.dart';
+import 'package:highlight/features/business/auth/view/business_verification_view.dart';
+import 'package:highlight/features/business/payment/view/add_card_view.dart';
+import 'package:highlight/features/business/payment/view/select_payment_method_view.dart';
 import 'package:highlight/features/others/view/about_app_view.dart';
 import 'package:highlight/features/others/view/notification_view.dart';
 import 'package:highlight/features/others/view/terms_and_conditions_view.dart';
@@ -42,25 +52,26 @@ class Routes {
       // Splash
       case RouteName.splash:
         return pushTo(const SplashView());
-      // Auth
       case RouteName.selectUser:
         return pushTo(const SelectUserView());
-      case RouteName.preLogin:
-        return pushTo(const PreloginView());
-      case RouteName.signIn:
-        return pushTo(const SignInView());
-      case RouteName.verification:
-        return pushTo(VerificationView());
-      case RouteName.createProfilePersonalInfo:
-        return pushTo(CreateProfilePersonalInfoView());
-      case RouteName.createProfileAcademicInfo:
-        return pushTo(CreateProfileAcademicInfoView());
-      case RouteName.createProfileAttachment:
-        return pushTo(CreateProfileAttachementView());
-      case RouteName.forgotPassword:
-        return pushTo(const ForgotPasswordView());
-      case RouteName.changePassword:
-        return pushTo(const ChangePasswordView());
+
+      // Athlete Auth
+      case RouteName.athletePreLogin:
+        return pushTo(const AthletePreloginView());
+      case RouteName.athleteSignIn:
+        return pushTo(const AhtleteSignInView());
+      case RouteName.athleteVerification:
+        return pushTo(AthleteVerificationView());
+      case RouteName.athleteCreateProfilePersonalInfo:
+        return pushTo(AthleteCreateProfilePersonalInfoView());
+      case RouteName.athleteCreateProfileAcademicInfo:
+        return pushTo(AthleteCreateProfileAcademicInfoView());
+      case RouteName.athleteCreateProfileAttachment:
+        return pushTo(AthleteCreateProfileAttachementView());
+      case RouteName.athleteForgotPassword:
+        return pushTo(const AthleteForgotPasswordView());
+      case RouteName.athleteResetPassword:
+        return pushTo(const AthleteResetPasswordView());
 
       // Main Home
       case RouteName.mainHome:
@@ -150,6 +161,31 @@ class Routes {
         return pushTo(const GroupChatView());
       case RouteName.groupMember:
         return pushTo(const GroupMemberView());
+
+      // Business
+      // > Auth
+      case RouteName.businessPreLogin:
+        return pushTo(const BusinessPreloginView());
+      case RouteName.businessSignIn:
+        return pushTo(const BusinessSignInView());
+      case RouteName.businessforgotPassword:
+        return pushTo(const BusinessForgotPasswordView());
+      case RouteName.businessVerification:
+        return pushTo(BusinessVerificationView());
+      case RouteName.businessResetPassword:
+        return pushTo(const BusinessResetPasswordView());
+      case RouteName.businessCreateProfilePersonalInfo:
+        return pushTo(BusinessCreateProfilePersonalInfoView());
+      case RouteName.businessCreateProfileBusinessInfo:
+        return pushTo(BusinessCreateProfileBusinessInfoView());
+      case RouteName.businessFreeSubscriptionPlanView:
+        return pushTo(const BusinessFreeSubscriptionPlanView());
+
+      // > Payment
+      case RouteName.businessSelectPayment:
+        return pushTo(const BusinessSelectPaymentView());
+      case RouteName.businessAddCard:
+        return pushTo(BusinessAddCardView());
 
       default:
         return pushTo(

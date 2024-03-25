@@ -1,14 +1,14 @@
-import 'package:highlight/features/athlete/auth/provider/auth_provider.dart';
+import 'package:highlight/features/athlete/auth/provider/athlete_auth_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class CreateProfileAcademicInfoView extends ConsumerWidget {
-  CreateProfileAcademicInfoView({super.key});
+class AthleteCreateProfileAcademicInfoView extends ConsumerWidget {
+  AthleteCreateProfileAcademicInfoView({super.key});
 
   final TextEditingController dobController = TextEditingController();
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final authProvider = ref.watch(authProviderNotifier);
-    final authController = ref.read(authProviderNotifier.notifier);
+    final authProvider = ref.watch(athleteAuthProvider);
+    final authController = ref.read(athleteAuthProvider.notifier);
     final textStyles = Theme.of(context).textTheme;
 
     return Scaffold(
@@ -128,7 +128,7 @@ class CreateProfileAcademicInfoView extends ConsumerWidget {
 
           CustomTextButton(
             onTap: () =>
-                Navigator.pushNamed(context, RouteName.createProfileAttachment),
+                Navigator.pushNamed(context, RouteName.athleteCreateProfileAttachment),
             text: AppStrings.continueStr,
           ),
           //  0.014.sh.verticalSpace,
@@ -182,11 +182,9 @@ class CreateProfileAcademicInfoView extends ConsumerWidget {
                     Consumer(builder: (_, ref, c) {
                       return CustomTextButton(
                         onTap: () {
-                          ref
-                              .read(authProviderNotifier.notifier)
-                              .addAchievement(
-                                  name: nameController.text.trim(),
-                                  medals: medalController.text.trim());
+                          ref.read(athleteAuthProvider.notifier).addAchievement(
+                              name: nameController.text.trim(),
+                              medals: medalController.text.trim());
                           Navigator.pop(context);
                         },
                         text: AppStrings.add,
@@ -201,6 +199,4 @@ class CreateProfileAcademicInfoView extends ConsumerWidget {
       },
     );
   }
-
-
 }

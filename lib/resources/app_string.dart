@@ -41,6 +41,8 @@ class AppStrings {
   static const String selectPackage = 'Select Package';
   // > Payment
   static const String selectPayment = 'Select Payment';
+  static const String selectCard = 'Select Card';
+  static const String selectPaymentMethod = 'Select Payment Method';
   static const String thankYou = 'Thank You!';
   static const String logout1 = 'Logout!';
   static const String delete1 = 'Delete!';
@@ -219,10 +221,11 @@ class AppStrings {
   static const String aboutCar = 'About Car';
   static const String location = 'Location';
   static const String parkingLotInfo = 'Parking lot info';
-  static const String cardHolderName = 'Card Holder Name';
+  static const String cardHolder = 'Card Holder';
   static const String cardNum = 'Card Number';
   static const String expDate = 'Exp. Date';
   static const String cvc = 'CVC';
+  static const String cardNumHint = '1ABC234';
   static const String searchLocation = "Search Location";
   static const String reviewHint = "Write a review here";
   static const String subject = "Subject";
@@ -301,6 +304,9 @@ class AppStrings {
   static const String taxInfoSubmittedSubtitle =
       'Your tax info has been submitted';
 
+  static const String freeTrialPremiumBusiness =
+      '2 months free trial as a Premium Business';
+
   // Buttons
   static String loginWith(String as) => 'Login with $as';
   static String signInAsAthlete = 'Sign-in as an Athlete';
@@ -363,6 +369,8 @@ class AppStrings {
   static const String change = 'Change';
   static const String no = 'No';
   static const String transfer = 'Transfer';
+  static const String tryFreeTrial = 'Try Free Trial';
+  static const String tryLater = 'Try Later';
 
   // > Products
   static const String adapters = "Adapters";

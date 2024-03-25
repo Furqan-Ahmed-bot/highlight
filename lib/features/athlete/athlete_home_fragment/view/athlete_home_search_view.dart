@@ -1,5 +1,5 @@
 import 'package:highlight/resources/basic_export.dart';
-import 'package:highlight/resources/widgets/bottom_sheet.dart';
+import 'package:highlight/features/widgets/bottom_sheet.dart';
 
 class AthleteHomeSearchView extends ConsumerWidget {
   AthleteHomeSearchView({super.key});

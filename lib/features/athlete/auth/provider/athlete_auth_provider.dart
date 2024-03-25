@@ -1,16 +1,14 @@
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:highlight/features/athlete/auth/state/auth_state.dart';
+import 'package:highlight/features/athlete/auth/state/athlete_auth_state.dart';
 import 'package:highlight/model/athletic_achievement_model.dart';
-import 'package:highlight/utils/app_config.dart';
 import 'package:highlight/utils/app_enum.dart';
 
-class AuthProvider extends StateNotifier<AuthState> {
-  AuthProvider()
+class AthleteAuthProvider extends StateNotifier<AthleteAuthState> {
+  AthleteAuthProvider()
       : super(
-          AuthState(
-            userType: AppConfig.userType,
+          AthleteAuthState(
             achievements: [
               AthleticAchievment(
                   medals: '2', name: 'Commonwealth Games winner'),
@@ -20,10 +18,6 @@ class AuthProvider extends StateNotifier<AuthState> {
 
   void setProfilePicture(File image) {
     state = state.copyWith(profilePicture: image);
-  }
-
-  void setUserType(UserType type) {
-    state = state.copyWith(userType: type);
   }
 
   void setCurrentTab(int currentTabIndex) {
@@ -112,7 +106,7 @@ class AuthProvider extends StateNotifier<AuthState> {
   void setOtpFor(OTPFor val) => state = state.copyWith(otpFor: val);
 }
 
-final AutoDisposeStateNotifierProvider<AuthProvider, AuthState>
-    authProviderNotifier =
-    AutoDisposeStateNotifierProvider<AuthProvider, AuthState>(
-        (ref) => AuthProvider());
+final AutoDisposeStateNotifierProvider<AthleteAuthProvider, AthleteAuthState>
+    athleteAuthProvider =
+    AutoDisposeStateNotifierProvider<AthleteAuthProvider, AthleteAuthState>(
+        (ref) => AthleteAuthProvider());

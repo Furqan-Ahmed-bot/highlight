@@ -1,19 +1,21 @@
 class RouteName {
   // splash
   static const String splash = 'splash_view';
-  // Auth
   static const String selectUser = 'select_user_view';
-  static const String preLogin = 'prelogin_view';
-  static const String signIn = 'sign_in_view';
-  static const String verification = 'verification_view';
-  static const String createProfilePersonalInfo =
+
+  //Athlete
+  //>Auth
+  static const String athletePreLogin = 'athlete_prelogin_view';
+  static const String athleteSignIn = 'athlete_sign_in_view';
+  static const String athleteVerification = 'athlete_verification_view';
+  static const String athleteForgotPassword = 'athlete_forgot_password_view';
+  static const String athleteResetPassword = 'athlete_reset_password_view';
+  static const String athleteCreateProfilePersonalInfo =
       'create_profile_personal_info_view';
-  static const String createProfileAcademicInfo =
+  static const String athleteCreateProfileAcademicInfo =
       'create_profile_academic_info_view';
-  static const String createProfileAttachment =
+  static const String athleteCreateProfileAttachment =
       'create_profile_attachement_view';
-  static const String forgotPassword = 'forgot_password_view';
-  static const String changePassword = 'change_password_view';
 
   // Main Home
   static const String mainHome = 'main_home_view';
@@ -46,10 +48,11 @@ class RouteName {
 
   //Athlete Jobs
   static const String athleteJobs = 'athlete_jobs_view';
-  
+
   //Athlete Search Business Profile
   static const String athleteSearchBusiness = 'athlete_search_business_view';
-  static const String athleteBusinessByCategory = 'athlete_business_by_category_view';
+  static const String athleteBusinessByCategory =
+      'athlete_business_by_category_view';
 
   //Athlete Wallet
   static const String athleteBankDetail = 'athlete_bank_detail_view';
@@ -62,4 +65,22 @@ class RouteName {
   static const String showBusinessProfile = 'business_profile_view';
   static const String myBusinessProfile = 'my_business_profile_view';
   static const String editBusinessProfile = 'edit_business_profile_view';
+
+  //Business
+  //>Auth
+  static const String businessPreLogin = 'business_prelogin_view';
+  static const String businessSignIn = 'business_sign_in_view';
+  static const String businessforgotPassword = 'business_forgot_password_view';
+  static const String businessVerification = 'business_verification_view';
+  static const String businessResetPassword = 'business_reset_password_view';
+  static const String businessCreateProfilePersonalInfo =
+      'business_createProfile_personalInfo_view';
+  static const String businessCreateProfileBusinessInfo =
+      'business_createProfile_businessInfo_view';
+  static const String businessFreeSubscriptionPlanView =
+      'business_free_subscriptionPlan_view';
+
+  // > Payment
+  static const String businessSelectPayment = 'business_select_payment_view';
+  static const String businessAddCard = 'business_add_card_view';
 }

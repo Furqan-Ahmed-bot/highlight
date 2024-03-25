@@ -1,14 +1,14 @@
 import 'package:highlight/resources/basic_export.dart';
-import 'package:highlight/features/athlete/auth/provider/auth_provider.dart';
+import 'package:highlight/features/athlete/auth/provider/athlete_auth_provider.dart';
 
-class SignInView extends ConsumerWidget {
-  const SignInView({super.key});
+class AhtleteSignInView extends ConsumerWidget {
+  const AhtleteSignInView({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final textStyles = Theme.of(context).textTheme;
-    final authProvider = ref.watch(authProviderNotifier);
-    final authController = ref.read(authProviderNotifier.notifier);
+    final authProvider = ref.watch(athleteAuthProvider);
+    final authController = ref.read(athleteAuthProvider.notifier);
     final currentTab = authProvider.signTabs[authProvider.currentTabIndex];
     return Scaffold(
       appBar: CustomAppBar.auth(
@@ -73,7 +73,7 @@ class SignInView extends ConsumerWidget {
                 InkWell(
                   onTap: () => Navigator.pushNamed(
                     context,
-                    RouteName.forgotPassword,
+                    RouteName.athleteForgotPassword,
                   ),
                   child: Text(
                     AppStrings.forgotPassword,
@@ -86,13 +86,12 @@ class SignInView extends ConsumerWidget {
           0.043.sh.verticalSpace,
           CustomTextButton(
             onTap: () {
-              if (currentTab ==
-                  AppStrings.signIn) {
+              if (currentTab == AppStrings.signIn) {
                 Navigator.pushNamedAndRemoveUntil(
                     context, RouteName.mainHome, (route) => false);
               } else {
                 authController.setOtpFor(OTPFor.signUp);
-                Navigator.pushNamed(context, RouteName.verification);
+                Navigator.pushNamed(context, RouteName.athleteVerification);
               }
               // Navigator.pushNamed(context, RouteName.createProfile);
             },
@@ -101,23 +100,15 @@ class SignInView extends ConsumerWidget {
           ),
           if (currentTab == AppStrings.signIn) ...[
             160.h.verticalSpace,
-            CustomText.authFooter(
-                context,
-                AppStrings.dontHaveAnAccount,
-                AppStrings.signUpHere,
-                () => authController.setCurrentTab(1))
+            CustomText.authFooter(context, AppStrings.dontHaveAnAccount,
+                AppStrings.signUpHere, () => authController.setCurrentTab(1))
           ] else ...[
             98.h.verticalSpace,
-            CustomText.authFooter(
-                context,
-                AppStrings.alreadyHaveAnAccount,
-                AppStrings.signInHere,
-                () => authController.setCurrentTab(0))
+            CustomText.authFooter(context, AppStrings.alreadyHaveAnAccount,
+                AppStrings.signInHere, () => authController.setCurrentTab(0))
           ]
         ],
       ),
     );
   }
-
- 
 }

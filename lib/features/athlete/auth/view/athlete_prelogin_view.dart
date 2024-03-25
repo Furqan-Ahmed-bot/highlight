@@ -1,10 +1,8 @@
-import 'dart:io';
-
-import 'package:highlight/features/athlete/auth/provider/auth_provider.dart';
+import 'package:highlight/features/athlete/auth/provider/athlete_auth_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class PreloginView extends StatelessWidget {
-  const PreloginView({super.key});
+class AthletePreloginView extends StatelessWidget {
+  const AthletePreloginView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +26,7 @@ class PreloginView extends StatelessWidget {
           CustomTextButton(
             onTap: () => Navigator.pushNamed(
               context,
-              RouteName.signIn,
+              RouteName.athleteSignIn,
             ),
             text: AppStrings.loginWith(AppStrings.emailAddress),
             iconStr: AppAssets.svg.mailWhite,
@@ -40,11 +38,8 @@ class PreloginView extends StatelessWidget {
           0.032.sh.verticalSpace,
           CustomTextButton(
             onTap: () {
-              if (AppConfig.userType == UserType.athlete) {
-                Navigator.pushNamedAndRemoveUntil(
-                    context, RouteName.mainHome, (route) => false);
-              }
-              // Navigator.pushNamed(context, RouteName.createProfile);
+              Navigator.pushNamedAndRemoveUntil(
+                  context, RouteName.mainHome, (route) => false);
             },
             text: AppStrings.loginWith(AppStrings.facebook),
             iconStr: AppAssets.svg.fbWhite,
@@ -56,12 +51,8 @@ class PreloginView extends StatelessWidget {
           0.032.sh.verticalSpace,
           CustomTextButton(
             onTap: () {
-              if (AppConfig.userType == UserType.athlete) {
-                Navigator.pushNamedAndRemoveUntil(
-                    context, RouteName.mainHome, (route) => false);
-              }
-
-              // Navigator.pushNamed(context, RouteName.createProfile);
+              Navigator.pushNamedAndRemoveUntil(
+                  context, RouteName.mainHome, (route) => false);
             },
             text: AppStrings.loginWith(AppStrings.google),
             iconStr: AppAssets.svg.googleWhite,
@@ -73,12 +64,8 @@ class PreloginView extends StatelessWidget {
           0.032.sh.verticalSpace,
           CustomTextButton(
             onTap: () {
-              if (AppConfig.userType == UserType.athlete) {
-                Navigator.pushNamedAndRemoveUntil(
-                    context, RouteName.mainHome, (route) => false);
-              }
-
-              // Navigator.pushNamed(context, RouteName.createProfile);
+              Navigator.pushNamedAndRemoveUntil(
+                  context, RouteName.mainHome, (route) => false);
             },
             text: AppStrings.loginWith(AppStrings.apple),
             iconStr: AppAssets.svg.appleWhite,
@@ -92,8 +79,8 @@ class PreloginView extends StatelessWidget {
             return CustomText.authFooter(
                 context, AppStrings.dontHaveAnAccount, AppStrings.signUpHere,
                 () {
-              ref.read(authProviderNotifier.notifier).setCurrentTab(1);
-              Navigator.pushNamed(context, RouteName.signIn);
+              ref.read(athleteAuthProvider.notifier).setCurrentTab(1);
+              Navigator.pushNamed(context, RouteName.athleteSignIn);
             });
           }),
         ],

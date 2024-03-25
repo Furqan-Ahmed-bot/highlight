@@ -77,6 +77,17 @@ class AppSvgs {
   final String addIconBlue =
       "${AppConfig.assetSvgPath}Icon material-add-box.svg";
   final String purse = "${AppConfig.assetSvgPath}purse.svg";
+
+  // card
+  final String masterCard = "${AppConfig.assetSvgPath}master_card_icon.svg";
+  final String visaCard = "${AppConfig.assetSvgPath}master_card_icon.svg";
+  final String applePay = "${AppConfig.assetSvgPath}Icon metro-apple_pay.svg";
+  final String googlePay = "${AppConfig.assetSvgPath}google_pay.svg";
+  final String payPal = "${AppConfig.assetSvgPath}paypal.svg";
+  final String masterCardLarge =
+      "${AppConfig.assetSvgPath}master_card_large.svg";
+  final String applePayLarge = "${AppConfig.assetSvgPath}apple_pay_large.svg";
+  final String payPalLarge = "${AppConfig.assetSvgPath}paypal_large.svg";
 }
 
 class AppImages {
@@ -100,4 +111,11 @@ class AppImages {
 
   // images
   final String athlete1 = "${AppConfig.assetImagePath}Rectangle 16930.jpg";
+
+  // card
+  final String masterCard = "${AppConfig.assetImagePath}Rectangle 16930.jpg";
+  final String visaCard = "${AppConfig.assetImagePath}Rectangle 16930.jpg";
+  final String applePay = "${AppConfig.assetImagePath}Rectangle 16930.jpg";
+  final String googlePay = "${AppConfig.assetImagePath}Rectangle 16930.jpg";
+  final String payPal = "${AppConfig.assetImagePath}Rectangle 16930.jpg";
 }

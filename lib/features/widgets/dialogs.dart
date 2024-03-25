@@ -373,4 +373,66 @@ class CustomDialog {
       },
     );
   }
+
+  static dynamic freeSubscriptionConfirmation(
+    context, {
+    VoidCallback? onConfirm,
+    VoidCallback? onCancel,
+  }) {
+    final colors = Theme.of(context).colorScheme;
+
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) {
+        return Material(
+          color: Colors.transparent,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: 60.w,
+                  vertical: 50.h,
+                ),
+                margin: const EdgeInsets.symmetric(horizontal: 24),
+                decoration: BoxDecoration(
+                  color: colors.onPrimary,
+                  borderRadius: BorderRadius.circular(30.r),
+                ),
+                child: Column(
+                  children: [
+                    Text(
+                      AppStrings.freeTrialPremiumBusiness,
+                      textAlign: TextAlign.center,
+                      style: GoogleFonts.lato(
+                          fontSize: 21.sp,
+                          color: colors.primary,
+                          fontWeight: FontWeight.w400),
+                    ),
+                    30.h.verticalSpace,
+                    CustomTextButton(
+                      text: AppStrings.tryFreeTrial,
+                      bgColor: colors.onPrimary,
+                      bdColor: colors.primary,
+                      fixedSize: Size(262.w, 44.h),
+                      onTap: onConfirm,
+                    ),
+                    20.h.verticalSpace,
+                    CustomTextButton(
+                      text: AppStrings.tryLater,
+                      bgColor: colors.primary,
+                      fixedSize: Size(262.w, 44.h),
+                      onTap: onCancel,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
 }

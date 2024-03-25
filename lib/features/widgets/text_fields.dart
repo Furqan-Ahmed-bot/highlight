@@ -86,7 +86,7 @@ class AuthTextField extends StatelessWidget {
                   keyboardType: type,
                   controller: controller,
                   readOnly: readOnly,
-                  
+
                   onTap: onTap,
                   autofocus: false,
                   // initialValue: initialValue,
@@ -506,89 +506,104 @@ class CardTextField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (label != null)
+        if (label != null) ...[
           Text(
             label ?? '',
-            style: textStyles.titleLarge?.copyWith(
-                fontWeight: FontWeight.w400, color: colors.onPrimary),
+            style: textStyles.labelMedium,
           ),
-        if (label != null) 0.010.sh.verticalSpace,
-        TextFormField(
-          validator: validation,
-          style: textStyles.titleMedium,
-          controller: controller,
-          readOnly: readOnly,
-          onTap: onTap,
-          maxLength: maxLength,
-          keyboardType: type,
-          buildCounter: (context,
-                  {required currentLength, required isFocused, maxLength}) =>
-              const SizedBox.shrink(),
-          autovalidateMode: AutovalidateMode.onUserInteraction,
-          decoration: InputDecoration(
-            fillColor: colors.onPrimaryContainer.withOpacity(0.33),
-            filled: true,
-            hintText: hint,
-            hintStyle: textStyles.titleMedium!.copyWith(
-                color: colors.onBackground, fontWeight: FontWeight.w300),
-            prefixIcon: icon == null
-                ? null
-                : Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 0.051.sw,
+          0.006.sh.verticalSpace,
+        ],
+        Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(7.r),
+            boxShadow: [
+              BoxShadow(
+                blurRadius: 20,
+                offset: const Offset(0, 4),
+                color: colors.surface.withOpacity(
+                  0.10,
+                ),
+              )
+            ],
+          ),
+          child: TextFormField(
+            validator: validation,
+            style: textStyles.titleMedium,
+            controller: controller,
+            readOnly: readOnly,
+            onTap: onTap,
+            maxLength: maxLength,
+            keyboardType: type,
+            buildCounter: (context,
+                    {required currentLength, required isFocused, maxLength}) =>
+                const SizedBox.shrink(),
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            decoration: InputDecoration(
+              fillColor: colors.background,
+              filled: true,
+              hintText: hint,
+              hintStyle: textStyles.bodySmall!.copyWith(
+                color: colors.onBackground,
+              ),
+              prefixIcon: icon == null
+                  ? null
+                  : Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 0.051.sw,
+                      ),
+                      // padding: const EdgeInsets.all(8.0),
+                      child: SvgPicture.asset(
+                        icon ?? '',
+                      ),
                     ),
-                    // padding: const EdgeInsets.all(8.0),
-                    child: SvgPicture.asset(
-                      icon ?? '',
-                    ),
-                  ),
-            suffixIcon: suffixIcon != null
-                ? Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 0.051.sw,
-                    ),
-                    // padding: const EdgeInsets.all(8.0),
-                    child: SvgPicture.asset(
-                      suffixIcon ?? '',
-                    ),
-                  )
-                : null,
-            contentPadding:
-                EdgeInsets.symmetric(horizontal: 0.051.sw, vertical: 0.018.sh),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(radius ?? 5.r),
-              borderSide: BorderSide(
-                color: colors.onInverseSurface.withOpacity(0.10),
+              suffixIcon: suffixIcon != null
+                  ? Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 0.051.sw,
+                      ),
+                      // padding: const EdgeInsets.all(8.0),
+                      child: SvgPicture.asset(
+                        suffixIcon ?? '',
+                      ),
+                    )
+                  : null,
+              contentPadding: EdgeInsets.symmetric(
+                  horizontal: 0.051.sw, vertical: 0.018.sh),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(radius ?? 7.r),
+                borderSide: BorderSide(
+                  color: colors.onInverseSurface.withOpacity(0.10),
+                ),
               ),
-            ),
-            errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(radius ?? 5.r),
-              borderSide: BorderSide(
-                color: colors.onInverseSurface.withOpacity(0.10),
+              errorBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(radius ?? 7.r),
+                borderSide: BorderSide(
+                  color: colors.onInverseSurface.withOpacity(0.10),
+                ),
               ),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(radius ?? 5.r),
-              borderSide: BorderSide(
-                color: colors.onInverseSurface.withOpacity(0.10),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(radius ?? 7.r),
+                borderSide: BorderSide(
+                  color: colors.onInverseSurface.withOpacity(0.10),
+                ),
               ),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(radius ?? 5.r),
-              borderSide: BorderSide(
-                color: colors.onInverseSurface.withOpacity(0.10),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(radius ?? 7.r),
+                borderSide: BorderSide(
+                  color: colors.onInverseSurface.withOpacity(0.10),
+                ),
               ),
-            ),
-            disabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(radius ?? 5.r),
-              borderSide: BorderSide(
-                color: colors.onInverseSurface.withOpacity(0.10),
+              disabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(radius ?? 7.r),
+                borderSide: BorderSide(
+                  color: colors.onInverseSurface.withOpacity(0.10),
+                ),
               ),
-            ),
-            focusedErrorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(radius ?? 5.r),
-              borderSide: BorderSide(
-                color: colors.onInverseSurface.withOpacity(0.10),
+              focusedErrorBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(radius ?? 7.r),
+                borderSide: BorderSide(
+                  color: colors.onInverseSurface.withOpacity(0.10),
+                ),
               ),
             ),
           ),

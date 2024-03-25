@@ -1,9 +1,8 @@
-import 'dart:io';
-import 'package:highlight/features/athlete/auth/provider/auth_provider.dart';
+import 'package:highlight/features/athlete/auth/provider/athlete_auth_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class CreateProfileAttachementView extends StatelessWidget {
-  CreateProfileAttachementView({super.key});
+class AthleteCreateProfileAttachementView extends StatelessWidget {
+  AthleteCreateProfileAttachementView({super.key});
   final TextEditingController bioController = TextEditingController();
 
   @override
@@ -14,9 +13,8 @@ class CreateProfileAttachementView extends StatelessWidget {
     return Scaffold(
       appBar: CustomAppBar.auth(context,
           title: AppStrings.createProfile,
-          
-          titleColor:  Theme.of(context).colorScheme.primaryContainer,
-           actionStr: '3/3'),
+          titleColor: Theme.of(context).colorScheme.primaryContainer,
+          actionStr: '3/3'),
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 0.055.sw, vertical: 34.h),
         children: [
@@ -38,7 +36,7 @@ class CreateProfileAttachementView extends StatelessWidget {
                 ),
               ),
               Consumer(builder: (_, ref, c) {
-                final media = ref.watch(authProviderNotifier).media;
+                final media = ref.watch(athleteAuthProvider).media;
 
                 return Text(
                   '${media.length}/6',
@@ -54,8 +52,8 @@ class CreateProfileAttachementView extends StatelessWidget {
             height: 0.3.sh,
             width: 1.sw,
             child: Consumer(builder: (_, ref, c) {
-              final media = ref.watch(authProviderNotifier).media;
-              final authController = ref.read(authProviderNotifier.notifier);
+              final media = ref.watch(athleteAuthProvider).media;
+              final authController = ref.read(athleteAuthProvider.notifier);
               return GridView.builder(
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 3,
@@ -105,7 +103,7 @@ class CreateProfileAttachementView extends StatelessWidget {
               fixedSize: Size(181.w, 52.h),
             ),
             CustomTextButton(
-              onTap: () =>Navigator.pushNamedAndRemoveUntil(
+              onTap: () => Navigator.pushNamedAndRemoveUntil(
                   context, RouteName.mainHome, (route) => false),
               fixedSize: Size(181.w, 52.h),
               text: AppStrings.continueStr,
@@ -115,7 +113,4 @@ class CreateProfileAttachementView extends StatelessWidget {
       ),
     );
   }
-
-
-
 }
