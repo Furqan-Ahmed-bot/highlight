@@ -34,7 +34,7 @@ export 'package:highlight/services/helper_functions.dart';
 export 'package:highlight/features/splash/splash_view.dart';
 
 // > Auth
-export 'package:highlight/features/auth/view/select_user_view.dart';
+export 'package:highlight/features/splash/select_user_view.dart';
 
 
 // > Widget
@@ -57,7 +57,7 @@ export 'package:highlight/utils/app_enum.dart';
 
 // extension 
 export 'package:highlight/resources/extensions/string_extensions.dart';
-export 'package:highlight/features/athlete_home_fragment/provider/athlete_home_provider.dart';
+export 'package:highlight/features/athlete/athlete_home_fragment/provider/athlete_home_provider.dart';
 
 
 // models 

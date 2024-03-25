@@ -1,39 +1,39 @@
-import 'package:highlight/features/athlete_home_fragment/view/athlete_home_search_view.dart';
-import 'package:highlight/features/athlete_jobs/view/athlete_jobs_view.dart';
-import 'package:highlight/features/athlete_profile/view/athlete_edit_profile_view.dart';
-import 'package:highlight/features/athlete_search_business_profile_view.dart/view/athlete_business_by_category_view.dart';
-import 'package:highlight/features/athlete_search_business_profile_view.dart/view/athlete_search_business_view.dart';
-import 'package:highlight/features/athlete_wallet/view/athlete_add_bank_view.dart';
-import 'package:highlight/features/athlete_wallet/view/athlete_bank_details_view.dart';
-import 'package:highlight/features/athlete_wallet/view/athlete_my_wallet_view.dart';
-import 'package:highlight/features/athlete_wallet/view/athlete_select_bank_view.dart';
-import 'package:highlight/features/athlete_wallet/view/athlete_withdraw_view.dart';
-import 'package:highlight/features/auth/view/change_password_view.dart';
-import 'package:highlight/features/auth/view/create_profile_academic_info_view.dart';
-import 'package:highlight/features/auth/view/create_profile_attachment_view.dart';
-import 'package:highlight/features/auth/view/create_profile_personal_info_view.dart';
-import 'package:highlight/features/auth/view/forgot_password_view.dart';
-import 'package:highlight/features/auth/view/prelogin_view.dart';
-import 'package:highlight/features/auth/view/sign_in_view.dart';
-import 'package:highlight/features/auth/view/verification_view.dart';
-import 'package:highlight/features/business_profile/view/business_profile_view.dart';
-import 'package:highlight/features/business_profile/view/edit_business_profile_view.dart';
-import 'package:highlight/features/business_profile/view/my_business_profile_view.dart';
-import 'package:highlight/features/chat/view/group_chat_view.dart';
-import 'package:highlight/features/chat/view/group_members_view.dart';
-import 'package:highlight/features/chat/view/single_chat_view.dart';
-import 'package:highlight/features/help_and_feedback/view/help_and_feedback_view.dart';
-import 'package:highlight/features/home/view/main_home_view.dart';
-import 'package:highlight/features/job/view/job_apply_view.dart';
-import 'package:highlight/features/job/view/job_detail_view.dart';
-import 'package:highlight/features/job/view/report_job_view.dart';
+import 'package:highlight/features/athlete/athlete_home_fragment/view/athlete_home_search_view.dart';
+import 'package:highlight/features/athlete/athlete_jobs/view/athlete_jobs_view.dart';
+import 'package:highlight/features/athlete/athlete_profile/view/athlete_edit_profile_view.dart';
+import 'package:highlight/features/athlete/athlete_business_profile/view/athlete_business_by_category_view.dart';
+import 'package:highlight/features/athlete/athlete_business_profile/view/athlete_search_business_view.dart';
+import 'package:highlight/features/athlete/athlete_wallet/view/athlete_add_bank_view.dart';
+import 'package:highlight/features/athlete/athlete_wallet/view/athlete_bank_details_view.dart';
+import 'package:highlight/features/athlete/athlete_wallet/view/athlete_my_wallet_view.dart';
+import 'package:highlight/features/athlete/athlete_wallet/view/athlete_select_bank_view.dart';
+import 'package:highlight/features/athlete/athlete_wallet/view/athlete_withdraw_view.dart';
+import 'package:highlight/features/athlete/auth/view/change_password_view.dart';
+import 'package:highlight/features/athlete/auth/view/create_profile_academic_info_view.dart';
+import 'package:highlight/features/athlete/auth/view/create_profile_attachment_view.dart';
+import 'package:highlight/features/athlete/auth/view/create_profile_personal_info_view.dart';
+import 'package:highlight/features/athlete/auth/view/forgot_password_view.dart';
+import 'package:highlight/features/athlete/auth/view/prelogin_view.dart';
+import 'package:highlight/features/athlete/auth/view/sign_in_view.dart';
+import 'package:highlight/features/athlete/auth/view/verification_view.dart';
+import 'package:highlight/features/athlete/athlete_business_profile/view/business_profile_view.dart';
+import 'package:highlight/features/athlete/athlete_business_profile/view/edit_business_profile_view.dart';
+import 'package:highlight/features/athlete/athlete_business_profile/view/my_business_profile_view.dart';
+import 'package:highlight/features/athlete/chat/view/group_chat_view.dart';
+import 'package:highlight/features/athlete/chat/view/group_members_view.dart';
+import 'package:highlight/features/athlete/chat/view/single_chat_view.dart';
+import 'package:highlight/features/athlete/help_and_feedback/view/help_and_feedback_view.dart';
+import 'package:highlight/features/athlete/home/view/main_home_view.dart';
+import 'package:highlight/features/athlete/job/view/job_apply_view.dart';
+import 'package:highlight/features/athlete/job/view/job_detail_view.dart';
+import 'package:highlight/features/athlete/job/view/report_job_view.dart';
 import 'package:highlight/features/others/view/about_app_view.dart';
 import 'package:highlight/features/others/view/notification_view.dart';
-import 'package:highlight/features/others/view/privacy_policy_view.dart';
-import 'package:highlight/features/others/view/settings_view.dart';
-import 'package:highlight/features/others/view/tax_documents_view.dart';
 import 'package:highlight/features/others/view/terms_and_conditions_view.dart';
-import 'package:highlight/features/others/view/update_password_view.dart';
+import 'package:highlight/features/others/view/privacy_policy_view.dart';
+import 'package:highlight/features/athlete/athlete_settings/view/settings_view.dart';
+import 'package:highlight/features/athlete/athlete_settings/view/tax_documents_view.dart';
+import 'package:highlight/features/athlete/athlete_settings/view/update_password_view.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class Routes {
@@ -112,7 +112,7 @@ class Routes {
 
       //Athlete Search business
       case RouteName.athleteSearchBusiness:
-        return pushTo(AthleteSearchBusinessView());
+        return pushTo(const AthleteSearchBusinessView());
       case RouteName.athleteBusinessByCategory:
         final MyArguments? args = settings.arguments as MyArguments?;
         return pushTo(AthleteBusinessByCategoryView(
