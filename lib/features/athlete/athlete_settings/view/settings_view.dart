@@ -108,9 +108,6 @@ class SettingsView extends StatelessWidget {
     required String title,
     VoidCallback? onTap,
   }) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     ValueNotifier<bool> isNotificationOn = ValueNotifier(true);
 
     return InkWell(
@@ -118,14 +115,14 @@ class SettingsView extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
         decoration: BoxDecoration(
-          color: colors.onPrimary,
+          color: context.onPrimary,
           borderRadius: BorderRadius.circular(7.r),
           border: Border.all(
-            color: colors.onInverseSurface.withOpacity(0.1),
+            color: context.onInverseSurface.withOpacity(0.1),
           ),
           boxShadow: [
             BoxShadow(
-                color: colors.surface.withOpacity(0.1),
+                color: context.surface.withOpacity(0.1),
                 offset: const Offset(0, 4),
                 blurRadius: 20)
           ],
@@ -141,7 +138,7 @@ class SettingsView extends StatelessWidget {
                       children: [
                         Text(
                           title,
-                          style: textStyles.titleMedium,
+                          style: context.titleMedium,
                         ),
                         ValueListenableBuilder(
                           valueListenable: isNotificationOn,
@@ -157,7 +154,7 @@ class SettingsView extends StatelessWidget {
                   )
                 : Text(
                     title,
-                    style: textStyles.titleMedium,
+                    style: context.titleMedium,
                   ),
           ],
         ),

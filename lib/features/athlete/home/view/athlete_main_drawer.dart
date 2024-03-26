@@ -1,23 +1,17 @@
 import 'dart:io';
 
-import 'package:highlight/features/athlete/home/provider/user_main_home_provider.dart';
+import 'package:highlight/features/athlete/home/provider/athlete_main_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class MainHomeDrawer extends StatelessWidget {
+class AthleteHomeDrawer extends StatelessWidget {
   final GlobalKey<ScaffoldState> mainHomeKey;
-  const MainHomeDrawer({super.key, required this.mainHomeKey});
+  const AthleteHomeDrawer({super.key, required this.mainHomeKey});
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-    final homeFragments = AppConfig.userType == UserType.athlete
-        ? athletehomeFragments
-        : businesshomeFragments;
-
     return SafeArea(
       child: Drawer(
-        backgroundColor: colors.onPrimary,
+        backgroundColor: context.onPrimary,
         elevation: 0.0,
         width: 360.w,
         shape: RoundedRectangleBorder(
@@ -36,14 +30,14 @@ class MainHomeDrawer extends StatelessWidget {
                   height: 50.h,
                   width: 50.w,
                   decoration: BoxDecoration(
-                      color: colors.onPrimary,
+                      color: context.onPrimary,
                       borderRadius: BorderRadius.only(
                         topRight: Radius.circular(20.r),
                         bottomLeft: Radius.circular(20.r),
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: colors.tertiary.withOpacity(0.1),
+                          color: context.tertiary.withOpacity(0.1),
                           offset: const Offset(-2, 2),
                           blurRadius: 15,
                         )
@@ -62,7 +56,7 @@ class MainHomeDrawer extends StatelessWidget {
                 child: InkWell(
                     onTap: () {
                       mainHomeKey.currentState!.closeDrawer();
-                      ref.read(mainHomeProvider.notifier).setIndex(4);
+                      ref.read(athleteMainHomeProvider.notifier).setIndex(4);
                     },
                     child: CustomImages.userAvatar(
                       context,
@@ -76,7 +70,7 @@ class MainHomeDrawer extends StatelessWidget {
             0.016.sh.verticalSpace,
             Text(
               "John Smith",
-              style: textStyles.labelLarge?.copyWith(
+              style: context.labelLarge?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
               textAlign: TextAlign.center,
@@ -84,8 +78,8 @@ class MainHomeDrawer extends StatelessWidget {
             0.006.sh.verticalSpace,
             Text(
               "john.smith@domain.com",
-              style: textStyles.bodySmall?.copyWith(
-                color: colors.surfaceVariant,
+              style: context.bodySmall?.copyWith(
+                color: context.surfaceVariant,
               ),
               textAlign: TextAlign.center,
             ),
@@ -99,7 +93,7 @@ class MainHomeDrawer extends StatelessWidget {
                     iconSvg: AppAssets.svg.homeBlue,
                     onTap: () {
                       mainHomeKey.currentState!.closeDrawer();
-                      ref.read(mainHomeProvider.notifier).setIndex(0);
+                      ref.read(athleteMainHomeProvider.notifier).setIndex(0);
                     },
                   );
                 }),
@@ -109,7 +103,7 @@ class MainHomeDrawer extends StatelessWidget {
                     iconSvg: AppAssets.svg.profileBlue,
                     onTap: () {
                       mainHomeKey.currentState!.closeDrawer();
-                      ref.read(mainHomeProvider.notifier).setIndex(4);
+                      ref.read(athleteMainHomeProvider.notifier).setIndex(4);
                     },
                   );
                 }),
@@ -169,7 +163,7 @@ class MainHomeDrawer extends StatelessWidget {
               onTap: () => CustomDialog.logoutDialog(context),
               title: AppStrings.logout,
               iconSvg: AppAssets.svg.logOut,
-              bgColor: colors.primary,
+              bgColor: context.primary,
               padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 48.w),
             ),
             34.h.verticalSpace,

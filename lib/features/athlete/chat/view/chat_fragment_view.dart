@@ -40,7 +40,7 @@ class ChatFragmentView extends StatelessWidget {
     );
   }
 
-  Widget buildMessagesUi(context) {
+  Widget buildMessagesUi(BuildContext context) {
     return ListView.separated(
       padding: EdgeInsets.symmetric(
         horizontal: 0.055.sw,
@@ -56,7 +56,7 @@ class ChatFragmentView extends StatelessWidget {
     );
   }
 
-  Widget buildGroupsUi(context) {
+  Widget buildGroupsUi(BuildContext context) {
     return ListView.separated(
       padding: EdgeInsets.symmetric(
         horizontal: 0.055.sw,

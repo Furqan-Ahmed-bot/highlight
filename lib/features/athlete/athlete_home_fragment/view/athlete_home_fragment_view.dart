@@ -1,3 +1,4 @@
+import 'package:highlight/features/athlete/athlete_home_fragment/provider/athlete_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 import 'package:highlight/features/widgets/bottom_sheet.dart';
 
@@ -37,7 +38,7 @@ class _AthleteHomeFragmentViewState
         38.h.verticalSpace,
         filterTile(
           context,
-          onTap: () => CustomBottomSheet.filterSheet(context),
+          onTap: () => CustomBottomSheet.filterSheetforAthlete(context),
         ),
         15.h.verticalSpace,
         Expanded(
@@ -52,24 +53,21 @@ class _AthleteHomeFragmentViewState
     );
   }
 
-  Widget filterTile(context, {VoidCallback? onTap}) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
+  Widget filterTile(BuildContext context, {VoidCallback? onTap}) {
     return InkWell(
       onTap: onTap,
       child: Container(
         margin: EdgeInsets.symmetric(horizontal: 0.055.sw),
         padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 14.h),
         decoration: BoxDecoration(
-          color: colors.onPrimary,
+          color: context.onPrimary,
           borderRadius: BorderRadius.circular(7.r),
           border: Border.all(
-            color: colors.primary.withOpacity(0.1),
+            color: context.primary.withOpacity(0.1),
           ),
           boxShadow: [
             BoxShadow(
-                color: colors.shadow.withOpacity(
+                color: context.shadow.withOpacity(
                   0.16,
                 ),
                 blurRadius: 18,
@@ -81,8 +79,8 @@ class _AthleteHomeFragmentViewState
           children: [
             Text(
               AppStrings.filter,
-              style: textStyles.bodySmall?.copyWith(
-                color: colors.onBackground,
+              style: context.bodySmall?.copyWith(
+                color: context.onBackground,
               ),
             ),
             SvgPicture.asset(AppAssets.svg.arrowDropDown)

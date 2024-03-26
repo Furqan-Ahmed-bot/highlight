@@ -5,9 +5,6 @@ class AthleteMyProfileView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return ListView(
       padding: EdgeInsets.symmetric(
         horizontal: 0.055.sw,
@@ -20,7 +17,7 @@ class AthleteMyProfileView extends StatelessWidget {
         20.h.verticalSpace,
         Text(
           AppStrings.photosVideos,
-          style: textStyles.labelLarge?.copyWith(
+          style: context.labelLarge?.copyWith(
             fontWeight: FontWeight.w900,
           ),
         ),
@@ -41,7 +38,7 @@ class AthleteMyProfileView extends StatelessWidget {
                 height: 117.h,
                 width: 117.w,
                 decoration: BoxDecoration(
-                  color: colors.primary,
+                  color: context.primary,
                   borderRadius: BorderRadius.circular(7.r),
                   image: DecorationImage(
                     image: AssetImage(AppAssets.images.athlete1),
@@ -57,12 +54,9 @@ class AthleteMyProfileView extends StatelessWidget {
   }
 
   Widget mainDetailBox(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: G.cardDecoration1(colors),
+      decoration: G.cardDecoration1(context),
       child: Column(
         children: [
           Row(
@@ -82,39 +76,39 @@ class AthleteMyProfileView extends StatelessWidget {
                 children: [
                   Text(
                     'Jhon Smith',
-                    style: textStyles.labelLarge?.copyWith(
+                    style: context.labelLarge?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   3.h.verticalSpace,
                   Text(
                     'Athletics',
-                    style: textStyles.bodySmall?.copyWith(
-                      color: colors.secondary,
+                    style: context.bodySmall?.copyWith(
+                      color: context.secondary,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
                   3.h.verticalSpace,
                   Text(
                     '23, Male, New York, USA',
-                    style: textStyles.bodySmall?.copyWith(
-                      color: colors.outline,
+                    style: context.bodySmall?.copyWith(
+                      color: context.outline,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
                   2.h.verticalSpace,
                   Text(
                     'john.sith@domai.com',
-                    style: textStyles.bodySmall?.copyWith(
-                      color: colors.outline,
+                    style: context.bodySmall?.copyWith(
+                      color: context.outline,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
                   2.h.verticalSpace,
                   Text(
                     '+1 2345 67890',
-                    style: textStyles.bodySmall?.copyWith(
-                      color: colors.outline,
+                    style: context.bodySmall?.copyWith(
+                      color: context.outline,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -137,7 +131,7 @@ class AthleteMyProfileView extends StatelessWidget {
                 child: VerticalDivider(
                   thickness: 1,
                   width: 78.w,
-                  color: colors.outline,
+                  color: context.outline,
                 ),
               ),
               detailCountBox(
@@ -150,7 +144,7 @@ class AthleteMyProfileView extends StatelessWidget {
                 child: VerticalDivider(
                   thickness: 1,
                   width: 78.w,
-                  color: colors.outline,
+                  color: context.outline,
                 ),
               ),
               detailCountBox(
@@ -166,12 +160,9 @@ class AthleteMyProfileView extends StatelessWidget {
   }
 
   Widget secondaryDetailBox(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Container(
       padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 20.w),
-      decoration: G.cardDecoration1(colors),
+      decoration: G.cardDecoration1(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -232,9 +223,9 @@ class AthleteMyProfileView extends StatelessWidget {
           child: label == AppStrings.rating
               ? Text(
                   icon,
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
+                  style: context.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
                 )
               : SvgPicture.asset(
                   icon,
@@ -245,25 +236,22 @@ class AthleteMyProfileView extends StatelessWidget {
         7.5.h.verticalSpace,
         Text(
           label,
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                fontWeight: FontWeight.w500,
-              ),
+          style: context.labelSmall?.copyWith(
+            fontWeight: FontWeight.w500,
+          ),
         ),
       ],
     );
   }
 
-  Widget socialMediaBar(context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
+  Widget socialMediaBar(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           'Social Media Followers:',
-          style: textStyles.titleMedium?.copyWith(
+          style: context.titleMedium?.copyWith(
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -272,8 +260,8 @@ class AthleteMyProfileView extends StatelessWidget {
         7.w.horizontalSpace,
         Text(
           '2.3k',
-          style: textStyles.titleMedium?.copyWith(
-            color: colors.outline,
+          style: context.titleMedium?.copyWith(
+            color: context.outline,
           ),
         ),
         12.w.horizontalSpace,
@@ -281,25 +269,22 @@ class AthleteMyProfileView extends StatelessWidget {
         7.w.horizontalSpace,
         Text(
           '2.5k',
-          style: textStyles.titleMedium?.copyWith(
-            color: colors.outline,
+          style: context.titleMedium?.copyWith(
+            color: context.outline,
           ),
         ),
       ],
     );
   }
 
-  Widget aboutDetailRow(context, {required String label, value}) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
+  Widget aboutDetailRow(BuildContext context, {required String label, value}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           '$label:',
-          style: textStyles.titleMedium?.copyWith(
+          style: context.titleMedium?.copyWith(
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -308,8 +293,8 @@ class AthleteMyProfileView extends StatelessWidget {
           constraints: BoxConstraints(minWidth: 39.w, maxWidth: 256.w),
           child: Text(
             value,
-            style: textStyles.titleMedium?.copyWith(
-              color: colors.outline,
+            style: context.titleMedium?.copyWith(
+              color: context.outline,
             ),
           ),
         ),
@@ -317,22 +302,20 @@ class AthleteMyProfileView extends StatelessWidget {
     );
   }
 
-  List<Widget> aboutDetailColumn(context, {required String label, value}) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
+  List<Widget> aboutDetailColumn(BuildContext context,
+      {required String label, value}) {
     return [
       Text(
         '$label:',
-        style: textStyles.titleMedium?.copyWith(
+        style: context.titleMedium?.copyWith(
           fontWeight: FontWeight.w500,
         ),
       ),
       10.h.horizontalSpace,
       Text(
         value,
-        style: textStyles.titleMedium?.copyWith(
-          color: colors.outline,
+        style: context.titleMedium?.copyWith(
+          color: context.outline,
         ),
       ),
     ];

@@ -5,13 +5,11 @@ class SingleChatView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
     return Scaffold(
       appBar: CustomAppBar.auth(
         context,
         title: 'Business ABC',
-        titleColor: colors.primary,
+        titleColor: context.primary,
       ),
       body: Container(
         margin: EdgeInsets.only(top: 30.h),
@@ -20,12 +18,12 @@ class SingleChatView extends StatelessWidget {
             topLeft: Radius.circular(30.r),
             topRight: Radius.circular(30.r),
           ),
-          color: colors.onPrimary,
+          color: context.onPrimary,
           boxShadow: [
             BoxShadow(
               offset: const Offset(0, -6),
               blurRadius: 25,
-              color: colors.surface.withOpacity(.12),
+              color: context.surface.withOpacity(.12),
             )
           ],
         ),
@@ -46,10 +44,10 @@ class SingleChatView extends StatelessWidget {
               width: 1.sw,
               height: 103.h,
               decoration: BoxDecoration(
-                color: colors.onPrimary,
+                color: context.onPrimary,
                 boxShadow: [
                   BoxShadow(
-                    color: colors.surface.withOpacity(0.06),
+                    color: context.surface.withOpacity(0.06),
                     offset: const Offset(0, -6),
                     blurRadius: 20,
                   ),

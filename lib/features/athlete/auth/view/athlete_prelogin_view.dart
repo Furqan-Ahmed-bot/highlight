@@ -39,7 +39,7 @@ class AthletePreloginView extends StatelessWidget {
           CustomTextButton(
             onTap: () {
               Navigator.pushNamedAndRemoveUntil(
-                  context, RouteName.mainHome, (route) => false);
+                  context, RouteName.athleteMainHome, (route) => false);
             },
             text: AppStrings.loginWith(AppStrings.facebook),
             iconStr: AppAssets.svg.fbWhite,
@@ -52,7 +52,7 @@ class AthletePreloginView extends StatelessWidget {
           CustomTextButton(
             onTap: () {
               Navigator.pushNamedAndRemoveUntil(
-                  context, RouteName.mainHome, (route) => false);
+                  context, RouteName.athleteMainHome, (route) => false);
             },
             text: AppStrings.loginWith(AppStrings.google),
             iconStr: AppAssets.svg.googleWhite,
@@ -65,7 +65,7 @@ class AthletePreloginView extends StatelessWidget {
           CustomTextButton(
             onTap: () {
               Navigator.pushNamedAndRemoveUntil(
-                  context, RouteName.mainHome, (route) => false);
+                  context, RouteName.athleteMainHome, (route) => false);
             },
             text: AppStrings.loginWith(AppStrings.apple),
             iconStr: AppAssets.svg.appleWhite,

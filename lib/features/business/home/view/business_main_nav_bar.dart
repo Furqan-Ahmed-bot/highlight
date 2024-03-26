@@ -1,19 +1,15 @@
 // CustomNavBar
 
-import 'package:highlight/features/athlete/home/provider/user_main_home_provider.dart';
+import 'package:highlight/features/business/home/provider/Business_main_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class CustomNavBar extends ConsumerWidget {
-  const CustomNavBar({super.key});
+class BusinessHomeNavBar extends ConsumerWidget {
+  const BusinessHomeNavBar({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colors = Theme.of(context).colorScheme;
-    final currentIndex = ref.watch(mainHomeProvider);
-    final controller = ref.read(mainHomeProvider.notifier);
-    final homeFragments = AppConfig.userType == UserType.athlete
-        ? athletehomeFragments
-        : businesshomeFragments;
+    final currentIndex = ref.watch(businessMainHomeProvider);
+    final controller = ref.read(businessMainHomeProvider.notifier);
 
     return Container(
       margin: EdgeInsets.only(
@@ -24,7 +20,7 @@ class CustomNavBar extends ConsumerWidget {
       ),
       padding: EdgeInsets.symmetric(vertical: 6.h),
       decoration: BoxDecoration(
-        color: colors.primary,
+        color: context.primary,
         borderRadius: BorderRadius.circular(16.r),
       ),
       child: ClipRRect(
@@ -34,11 +30,11 @@ class CustomNavBar extends ConsumerWidget {
           onTap: (value) => controller.setIndex(value),
           elevation: 0.0,
           backgroundColor: Colors.transparent,
-          selectedItemColor: colors.onPrimary,
-          unselectedItemColor: colors.onPrimary.withOpacity(0.5),
+          selectedItemColor: context.onPrimary,
+          unselectedItemColor: context.onPrimary.withOpacity(0.5),
           showUnselectedLabels: true,
           showSelectedLabels: true,
-          selectedLabelStyle:  GoogleFonts.lato(
+          selectedLabelStyle: GoogleFonts.lato(
             fontSize: 11.sp,
             fontWeight: FontWeight.w400,
           ),
@@ -49,33 +45,31 @@ class CustomNavBar extends ConsumerWidget {
           selectedFontSize: 12.sp,
           unselectedFontSize: 12.sp,
           iconSize: 28.sp,
-
-
           type: BottomNavigationBarType.fixed,
-
           items: List.generate(
-            homeFragments.length,
+            businesshomeFragments.length,
             (i) => BottomNavigationBarItem(
               icon: SizedBox(
-                  height: 24.h,
-                  width: 24.w,
-                  child: !homeFragments[i].icon.contains('svg')
-                      ? Image.asset(
-                          homeFragments[i].icon,
-                          color: colors.onPrimary.withOpacity(0.5),
-                        )
-                      : SvgPicture.asset(
-                          homeFragments[i].icon,
-                          color: colors.onPrimary.withOpacity(0.5),
-                        ),),
+                height: 24.h,
+                width: 24.w,
+                child: !businesshomeFragments[i].icon.contains('svg')
+                    ? Image.asset(
+                        businesshomeFragments[i].icon,
+                        color: context.onPrimary.withOpacity(0.5),
+                      )
+                    : SvgPicture.asset(
+                        businesshomeFragments[i].icon,
+                        color: context.onPrimary.withOpacity(0.5),
+                      ),
+              ),
               activeIcon: SizedBox(
                 height: 24.h,
                 width: 24.w,
                 child: SvgPicture.asset(
-                  homeFragments[i].activeIcon,
+                  businesshomeFragments[i].activeIcon,
                 ),
               ),
-              label: homeFragments[i].label,
+              label: businesshomeFragments[i].label,
               backgroundColor: Colors.transparent,
             ),
           ),

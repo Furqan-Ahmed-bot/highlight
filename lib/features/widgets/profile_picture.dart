@@ -11,7 +11,6 @@ class ProfilePicture extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     return SizedBox.square(
       dimension: size ?? 135.h,
       child: Stack(
@@ -32,7 +31,7 @@ class ProfilePicture extends StatelessWidget {
               child: Container(
                 decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    border: Border.all(color: colors.onPrimary, width: 5)),
+                    border: Border.all(color: context.onPrimary, width: 5)),
                 child: ClipOval(
                   child: file != null
                       ? Image.file(
@@ -59,11 +58,11 @@ class ProfilePicture extends StatelessWidget {
                   padding: EdgeInsets.zero,
                   style: IconButton.styleFrom(
                     fixedSize: Size.square(0.049.sh),
-                    backgroundColor: colors.onPrimary,
-                    
+                    backgroundColor: context.onPrimary,
                     side: BorderSide(
-                        width: 2, color: colors.inverseSurface.withOpacity(0.30)),
-                    foregroundColor: colors.onSecondary,
+                        width: 2,
+                        color: context.inverseSurface.withOpacity(0.30)),
+                    foregroundColor: context.onSecondary,
                   ),
                   onPressed: onTap ?? () {},
                   icon: SvgPicture.asset(AppAssets.svg.camera)),

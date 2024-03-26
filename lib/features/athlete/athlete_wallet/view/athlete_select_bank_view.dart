@@ -10,8 +10,6 @@ class AthleteSelectBankView extends ConsumerWidget {
     final banks = ref.watch(athleteWalletPovider).athleteBanks;
     final selectedBank = ref.watch(athleteWalletPovider).withdrawBank;
     final walletController = ref.read(athleteWalletPovider.notifier);
-    final textStyles = Theme.of(context).textTheme;
-    final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: CustomAppBar.auth(
@@ -51,10 +49,10 @@ class AthleteSelectBankView extends ConsumerWidget {
                 },
                 child: Text(
                   AppStrings.addNow,
-                  style: textStyles.bodySmall?.copyWith(
+                  style: context.bodySmall?.copyWith(
                     fontWeight: FontWeight.w500,
                     decoration: TextDecoration.underline,
-                    decorationColor: colors.primary,
+                    decorationColor: context.primary,
                   ),
                 ),
               ),
@@ -76,7 +74,7 @@ class AthleteSelectBankView extends ConsumerWidget {
               RouteName.athleteWithdraw,
             );
           },
-          bgColor: colors.primary,
+          bgColor: context.primary,
           text: AppStrings.confirm,
         ),
       ),
@@ -89,13 +87,10 @@ class AthleteSelectBankView extends ConsumerWidget {
     VoidCallback? onTap,
     bool isSelected = false,
   }) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return InkWell(
       onTap: onTap,
       child: Container(
-        decoration: G.tileDecoration1(colors),
+        decoration: G.tileDecoration1(context),
         margin: EdgeInsets.only(
           bottom: 16.h,
         ),
@@ -126,11 +121,11 @@ class AthleteSelectBankView extends ConsumerWidget {
                   children: [
                     Text(
                       bank.name,
-                      style: textStyles.titleMedium,
+                      style: context.titleMedium,
                     ),
                     Text(
                       bank.accountNumber,
-                      style: textStyles.titleSmall,
+                      style: context.titleSmall,
                     ),
                   ],
                 ),
@@ -142,6 +137,4 @@ class AthleteSelectBankView extends ConsumerWidget {
       ),
     );
   }
-
-
 }

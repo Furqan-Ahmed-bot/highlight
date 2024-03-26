@@ -17,9 +17,7 @@ class AppColor {
       onSurface: Color(0xFF2D2D2D),
       primaryContainer: Color(0xff1E1E1E),
       tertiary: Colors.black,
-      outline: Color(0XFFB9B9B9)
-      // primaryContainer: Color(0xFF333F51),
-      ,
+      outline: Color(0XFFB9B9B9),
       inverseSurface: Color(0x4D0B105C),
       secondaryContainer: Color(0xffC2C2C2),
       onInverseSurface: Color(0XFF3A3A3C),

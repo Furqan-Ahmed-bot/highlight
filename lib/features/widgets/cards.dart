@@ -1,26 +1,21 @@
 import 'dart:io';
-
-import 'package:highlight/features/athlete/athlete_home_fragment/services/athlete_home_sevices.dart';
 import 'package:highlight/resources/basic_export.dart';
 import 'package:highlight/features/widgets/bottom_sheet.dart';
 
 class CustomCard {
   static Widget uploadFileWithDottedBorder(
-    context, {
+    BuildContext context, {
     String? title,
     File? file,
     VoidCallback? onTap,
     VoidCallback? onDelete,
   }) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return InkWell(
       onTap: onTap,
       child: Container(
         height: 143.h,
         decoration: BoxDecoration(
-          color: colors.onPrimary,
+          color: context.onPrimary,
           borderRadius: BorderRadius.circular(
             7.r,
           ),
@@ -31,7 +26,7 @@ class CustomCard {
           child: DottedBorder(
             strokeWidth: 1,
             dashPattern: const [7, 7],
-            color: colors.onInverseSurface.withOpacity(0.80),
+            color: context.onInverseSurface.withOpacity(0.80),
             child: Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -58,8 +53,9 @@ class CustomCard {
                         file != null
                             ? HelperFuctions.getFileName(file)
                             : (title ?? AppStrings.uploadResumeAndCoverLetter),
-                        style: textStyles.titleMedium?.copyWith(
-                          color: file != null ? colors.primary : colors.outline,
+                        style: context.titleMedium?.copyWith(
+                          color:
+                              file != null ? context.primary : context.outline,
                         ),
                       ),
                       if (file != null) ...[
@@ -79,7 +75,7 @@ class CustomCard {
                             iconSize: 12,
                             icon: Icon(
                               Icons.close,
-                              color: colors.onPrimary,
+                              color: context.onPrimary,
                             ),
                           ),
                         )
@@ -96,20 +92,17 @@ class CustomCard {
   }
 
   static Widget uploadFile(
-    context, {
+    BuildContext context, {
     String? title,
     File? file,
     VoidCallback? onTap,
     VoidCallback? onDelete,
   }) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return InkWell(
       onTap: onTap,
       child: Container(
         height: 186.h,
-        decoration: G.cardDecoration1(colors),
+        decoration: G.cardDecoration1(context),
         child: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -136,8 +129,8 @@ class CustomCard {
                     file != null
                         ? HelperFuctions.getFileName(file)
                         : (title ?? AppStrings.uploadResumeAndCoverLetter),
-                    style: textStyles.titleMedium?.copyWith(
-                      color: file != null ? colors.primary : colors.outline,
+                    style: context.titleMedium?.copyWith(
+                      color: file != null ? context.primary : context.outline,
                     ),
                   ),
                   if (file != null) ...[
@@ -157,7 +150,7 @@ class CustomCard {
                         iconSize: 12,
                         icon: Icon(
                           Icons.close,
-                          color: colors.onPrimary,
+                          color: context.onPrimary,
                         ),
                       ),
                     )
@@ -172,12 +165,10 @@ class CustomCard {
   }
 
   static Widget postJob(BuildContext context, {JobModel? job, String? id}) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
     job ??= JobModel.fromMap(G.demoJob(id: id));
     return Container(
       padding: EdgeInsets.all(10.h),
-      decoration: G.cardDecoration1(colors),
+      decoration: G.cardDecoration1(context),
       child: Column(
         children: [
           Row(
@@ -198,15 +189,15 @@ class CustomCard {
                       children: [
                         Text(
                           job.name,
-                          style: textStyles.titleMedium?.copyWith(
+                          style: context.titleMedium?.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                         3.h.verticalSpace,
                         Text(
                           job.timeStamp.capatiliaze(),
-                          style: textStyles.bodySmall?.copyWith(
-                            color: colors.outline,
+                          style: context.bodySmall?.copyWith(
+                            color: context.outline,
                           ),
                         ),
                       ],
@@ -220,7 +211,7 @@ class CustomCard {
                 },
                 child: Icon(
                   Icons.more_vert,
-                  color: colors.tertiary,
+                  color: context.tertiary,
                   size: 25.sp,
                 ),
               )
@@ -252,8 +243,8 @@ class CustomCard {
           12.h.verticalSpace,
           Text(
             job.imageCaption,
-            style: textStyles.bodySmall?.copyWith(
-              color: colors.outline,
+            style: context.bodySmall?.copyWith(
+              color: context.outline,
             ),
             maxLines: 2,
           ),
@@ -269,7 +260,7 @@ class CustomCard {
                   3.w.horizontalSpace,
                   Text(
                     AppStrings.save,
-                    style: textStyles.bodySmall,
+                    style: context.bodySmall,
                   ),
                 ],
               ),
@@ -293,15 +284,15 @@ class CustomCard {
                     115.w,
                     32.h,
                   ),
-                  backgroundColor: colors.primary,
+                  backgroundColor: context.primary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(7.r),
                   ),
                 ),
                 child: Text(
                   AppStrings.applyNow,
-                  style: textStyles.labelSmall?.copyWith(
-                    color: colors.onPrimary,
+                  style: context.labelSmall?.copyWith(
+                    color: context.onPrimary,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -319,8 +310,6 @@ class CustomCard {
     String? id,
     String? status,
   }) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
     job ??= JobModel.fromMap(G.demoJob(id: id, status: status));
     return InkWell(
       onTap: () => Navigator.pushNamed(
@@ -332,7 +321,7 @@ class CustomCard {
       ),
       child: Container(
         padding: EdgeInsets.all(20.h),
-        decoration: G.cardDecoration1(colors),
+        decoration: G.cardDecoration1(context),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -354,31 +343,31 @@ class CustomCard {
                   children: [
                     Text(
                       job.name,
-                      style: textStyles.titleLarge?.copyWith(
+                      style: context.titleLarge?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     3.h.verticalSpace,
                     Text(
                       'Business Type',
-                      style: textStyles.bodySmall?.copyWith(
-                        color: colors.outline,
+                      style: context.bodySmall?.copyWith(
+                        color: context.outline,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
                     3.h.verticalSpace,
                     Text(
                       'Jul 2022 - Present',
-                      style: textStyles.bodySmall?.copyWith(
-                        color: colors.outline,
+                      style: context.bodySmall?.copyWith(
+                        color: context.outline,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
                     3.h.verticalSpace,
                     Text(
                       'New York, US',
-                      style: textStyles.bodySmall?.copyWith(
-                        color: colors.outline,
+                      style: context.bodySmall?.copyWith(
+                        color: context.outline,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -392,7 +381,7 @@ class CustomCard {
                   : job.status == 'open'
                       ? ''
                       : job.status.capatiliaze(),
-              style: textStyles.titleMedium?.copyWith(
+              style: context.titleMedium?.copyWith(
                 color: AppColor.lightGreen,
               ),
             )
@@ -403,11 +392,10 @@ class CustomCard {
   }
 
   static Widget scheduleJob(BuildContext context, {JobModel? job, String? id}) {
-    final colors = Theme.of(context).colorScheme;
     job ??= JobModel.fromMap(G.demoJob(id: id));
     return Container(
       padding: EdgeInsets.symmetric(vertical: 13.h, horizontal: 20.w),
-      decoration: G.cardDecoration1(colors),
+      decoration: G.cardDecoration1(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -440,14 +428,12 @@ class CustomCard {
   }
 
   static Widget savedJob(BuildContext context, {JobModel? job, String? id}) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
     job ??= JobModel.fromMap(G.demoJob(id: id));
     ValueNotifier<bool> isFavorite = ValueNotifier(true);
 
     return Container(
       padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 12.w),
-      decoration: G.cardDecoration1(colors),
+      decoration: G.cardDecoration1(context),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -468,8 +454,8 @@ class CustomCard {
               children: [
                 Text(
                   'The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested.',
-                  style: textStyles.bodySmall?.copyWith(
-                    color: colors.surfaceVariant,
+                  style: context.bodySmall?.copyWith(
+                    color: context.surfaceVariant,
                   ),
                   maxLines: 3,
                 ),
@@ -478,7 +464,7 @@ class CustomCard {
                       borderRadius: BorderRadius.circular(7.r),
                       boxShadow: [
                         BoxShadow(
-                          color: colors.primary.withOpacity(
+                          color: context.primary.withOpacity(
                             0.3,
                           ),
                           blurRadius: 25,
@@ -506,15 +492,15 @@ class CustomCard {
                         130.w,
                         32.h,
                       ),
-                      backgroundColor: colors.primary,
+                      backgroundColor: context.primary,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(7.r),
                       ),
                     ),
                     child: Text(
                       AppStrings.applyNow,
-                      style: textStyles.labelSmall?.copyWith(
-                        color: colors.onPrimary,
+                      style: context.labelSmall?.copyWith(
+                        color: context.onPrimary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -539,18 +525,15 @@ class CustomCard {
     );
   }
 
-  static Widget scheduleDetailRow(context,
+  static Widget scheduleDetailRow(BuildContext context,
       {required String label, required String value}) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           '$label:',
-          style: textStyles.bodySmall?.copyWith(
+          style: context.bodySmall?.copyWith(
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -558,8 +541,8 @@ class CustomCard {
           constraints: BoxConstraints(minWidth: 39.w, maxWidth: 256.w),
           child: Text(
             value,
-            style: textStyles.bodySmall?.copyWith(
-              color: colors.outline,
+            style: context.bodySmall?.copyWith(
+              color: context.outline,
             ),
           ),
         ),
@@ -567,26 +550,23 @@ class CustomCard {
     );
   }
 
-  static List<Widget> scheduleDetailColumn(context,
+  static List<Widget> scheduleDetailColumn(BuildContext context,
       {required String label, value}) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return [
       Text(
         '$label:',
-        style: textStyles.bodySmall?.copyWith(
+        style: context.bodySmall?.copyWith(
           fontWeight: FontWeight.w500,
         ),
       ),
       9.h.verticalSpace,
       Text(
         value,
-        style: textStyles.bodySmall?.copyWith(
-          color: colors.secondary,
+        style: context.bodySmall?.copyWith(
+          color: context.secondary,
           fontWeight: FontWeight.w300,
           decoration: TextDecoration.underline,
-          decorationColor: colors.secondary,
+          decorationColor: context.secondary,
         ),
       ),
     ];
@@ -596,14 +576,12 @@ class CustomCard {
     BuildContext context, {
     bool premium = true,
   }) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
     ValueNotifier<bool> isFavorite = ValueNotifier(false);
     return InkWell(
       onTap: () => Navigator.pushNamed(context, RouteName.showBusinessProfile),
       child: Container(
         width: 382.w,
-        decoration: G.cardDecoration1(colors),
+        decoration: G.cardDecoration1(context),
         padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 12.w),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -628,7 +606,7 @@ class CustomCard {
                       children: [
                         Text(
                           'Business ABC',
-                          style: textStyles.titleLarge?.copyWith(
+                          style: context.titleLarge?.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -639,8 +617,8 @@ class CustomCard {
                     3.h.verticalSpace,
                     Text(
                       '23, Male, New York',
-                      style: textStyles.bodySmall?.copyWith(
-                        color: colors.outline,
+                      style: context.bodySmall?.copyWith(
+                        color: context.outline,
                       ),
                     ),
                   ],
@@ -654,12 +632,12 @@ class CustomCard {
                 width: 36.w,
                 padding: EdgeInsets.all(6.h),
                 decoration: BoxDecoration(
-                    color: colors.onPrimary,
+                    color: context.onPrimary,
                     shape: BoxShape.circle,
                     border: Border.all(color: const Color(0X1A03384C)),
                     boxShadow: [
                       BoxShadow(
-                        color: colors.shadow.withOpacity(0.1),
+                        color: context.shadow.withOpacity(0.1),
                         offset: const Offset(0, 3),
                         blurRadius: 10,
                       )
@@ -681,15 +659,12 @@ class CustomCard {
   }
 
   static Widget chatCard(BuildContext context, {String? title}) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Container(
       padding: EdgeInsets.symmetric(
         vertical: 20.h,
         horizontal: 10.w,
       ),
-      decoration: G.cardDecoration1(colors),
+      decoration: G.cardDecoration1(context),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -713,15 +688,15 @@ class CustomCard {
                   children: [
                     Text(
                       title ?? 'Bussiness ABC',
-                      style: textStyles.titleLarge?.copyWith(
-                        color: colors.inversePrimary,
+                      style: context.titleLarge?.copyWith(
+                        color: context.inversePrimary,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     Text(
                       '12:30',
-                      style: textStyles.labelSmall?.copyWith(
-                        color: colors.surfaceVariant,
+                      style: context.labelSmall?.copyWith(
+                        color: context.surfaceVariant,
                       ),
                     ),
                   ],
@@ -732,8 +707,8 @@ class CustomCard {
                 constraints: BoxConstraints(minWidth: 39.w, maxWidth: 256.w),
                 child: Text(
                   '1.10.33 from "de Finibus Bonorum etadipiscing elit tincidunt taciti Dolor sit',
-                  style: textStyles.titleMedium?.copyWith(
-                    color: colors.surfaceVariant,
+                  style: context.titleMedium?.copyWith(
+                    color: context.surfaceVariant,
                   ),
                   maxLines: 2,
                 ),
@@ -749,9 +724,6 @@ class CustomCard {
     BuildContext context, {
     bool isMe = false,
   }) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -777,11 +749,11 @@ class CustomCard {
                 padding: EdgeInsets.only(
                     top: 10.h, left: 10.w, right: 40.w, bottom: 20.h),
                 decoration: BoxDecoration(
-                  color: isMe ? colors.onPrimary : colors.primary,
+                  color: isMe ? context.onPrimary : context.primary,
                   border: Border.all(
                     color: isMe
-                        ? colors.onInverseSurface.withOpacity(0.1)
-                        : colors.onPrimary.withOpacity(0.1),
+                        ? context.onInverseSurface.withOpacity(0.1)
+                        : context.onPrimary.withOpacity(0.1),
                   ),
                   borderRadius: BorderRadius.only(
                     bottomLeft: Radius.circular(7.r),
@@ -792,14 +764,14 @@ class CustomCard {
                   boxShadow: [
                     isMe
                         ? BoxShadow(
-                            color: colors.surface.withOpacity(
+                            color: context.surface.withOpacity(
                               0.06,
                             ),
                             blurRadius: 20,
                             offset: const Offset(0, 6),
                           )
                         : BoxShadow(
-                            color: colors.primary.withOpacity(
+                            color: context.primary.withOpacity(
                               0.35,
                             ),
                             blurRadius: 25,
@@ -809,8 +781,8 @@ class CustomCard {
                 ),
                 child: Text(
                   'Lorem ipsum dolor sit amet consectetur adipiscing elit',
-                  style: textStyles.titleMedium?.copyWith(
-                    color: isMe ? colors.surfaceVariant : colors.onPrimary,
+                  style: context.titleMedium?.copyWith(
+                    color: isMe ? context.surfaceVariant : context.onPrimary,
                     fontWeight: FontWeight.w300,
                   ),
                 ),
@@ -818,8 +790,8 @@ class CustomCard {
               10.h.verticalSpace,
               Text(
                 '12:31',
-                style: textStyles.labelSmall?.copyWith(
-                  color: colors.surfaceVariant,
+                style: context.labelSmall?.copyWith(
+                  color: context.surfaceVariant,
                   fontWeight: FontWeight.w300,
                 ),
               ),
@@ -842,11 +814,9 @@ class CustomCard {
   }
 
   static Widget notification(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
     return Container(
       padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 12.w),
-      decoration: G.cardDecoration1(colors),
+      decoration: G.cardDecoration1(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -857,24 +827,92 @@ class CustomCard {
               Expanded(
                 child: Text(
                   'William Roy schedule Zoom Meeting',
-                  style: textStyles.titleMedium?.copyWith(
+                  style: context.titleMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
               Text(
                 'Today',
-                style: textStyles.labelSmall,
+                style: context.labelSmall,
               ),
             ],
           ),
           10.h.verticalSpace,
           Text(
             'The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested.',
-            style: textStyles.bodySmall?.copyWith(
-              color: colors.outline,
+            style: context.bodySmall?.copyWith(
+              color: context.outline,
             ),
             maxLines: 2,
+          ),
+        ],
+      ),
+    );
+  }
+
+  static Widget athleteSuggestion(BuildContext context) {
+    return SizedBox(
+      height: 200.h,
+      width: 153.w,
+      child: Stack(
+        children: [
+          Positioned(
+            top: 32.h,
+            bottom: 15.h,
+            right: 0,
+            left: 0,
+            child: Container(
+              decoration: G.cardDecoration1(context),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  52.h.verticalSpace,
+                  Text(
+                    'William Roy',
+                    style: context.labelLarge,
+                  ),
+                  7.h.verticalSpace,
+                  Text(
+                    'Athletics',
+                    style: context.bodySmall.copyWith(
+                      color: context.secondary,
+                    ),
+                  ),
+                  7.h.verticalSpace,
+                  Text(
+                    '23, Male, New York',
+                    style: context.bodySmall.copyWith(
+                      color: context.outline,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Align(
+            alignment: Alignment.topCenter,
+            child: CustomImages.userAvatar(
+              context,
+              height: 72.h,
+              width: 72.w,
+              borderLinearWidth: 3.5,
+              borderWhiteWidth: 3,
+            ),
+          ),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: CustomTextButton(
+              fixedSize: Size(113.w, 32.h),
+              widget: Text(
+                AppStrings.message,
+                style: context.labelSmall.copyWith(
+                  color: context.onPrimary,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
           ),
         ],
       ),

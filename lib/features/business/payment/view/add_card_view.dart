@@ -19,9 +19,6 @@ class BusinessAddCardView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Scaffold(
       appBar: CustomAppBar.auth(
         context,
@@ -35,7 +32,7 @@ class BusinessAddCardView extends StatelessWidget {
         children: [
           Text(
             AppStrings.selectCard,
-            style: textStyles.labelLarge,
+            style: context.labelLarge,
           ),
           17.h.verticalSpace,
           ValueListenableBuilder(
@@ -52,10 +49,10 @@ class BusinessAddCardView extends StatelessWidget {
                       height: 107.h,
                       width: 120.w,
                       decoration: G.tileDecoration1(
-                        colors,
+                        context,
                         bgColor: selectedIndex == i
-                            ? colors.primary.withOpacity(0.8)
-                            : colors.onPrimary,
+                            ? context.primary.withOpacity(0.8)
+                            : context.onPrimary,
                       ),
                       child: Center(
                         child: SvgPicture.asset(options[i]),
@@ -170,7 +167,7 @@ class BusinessAddCardView extends StatelessWidget {
                     cvc: cvc.text.trim(),
                   );
             },
-            bgColor: colors.primary,
+            bgColor: context.primary,
             text: AppStrings.continueStr,
           );
         }),

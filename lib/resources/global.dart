@@ -5,9 +5,10 @@ import 'package:highlight/resources/basic_export.dart';
 class G {
   static Log(v) => log(v.toString());
 
-  static Widget divider(context, {double? h, Color? color, double? thickness}) {
+  static Widget divider(BuildContext context,
+      {double? h, Color? color, double? thickness}) {
     return Divider(
-      color: color ?? Theme.of(context).colorScheme.onBackground,
+      color: color ?? context.onBackground,
       height: h ?? 40.h,
       thickness: thickness ?? 1,
     );
@@ -20,55 +21,57 @@ class G {
         ),
       );
 
-  static List<BoxShadow> primaryShadow(context) => [
+  static List<BoxShadow> primaryShadow(BuildContext context) => [
         BoxShadow(
           blurRadius: 20,
           offset: const Offset(0, 4),
-          color: Theme.of(context).colorScheme.surface.withOpacity(
-                0.10,
-              ),
+          color: context.surface.withOpacity(
+            0.10,
+          ),
         ),
       ];
 
-  static Widget errorWidget(context, {String? error}) {
+  static Widget errorWidget(BuildContext context, {String? error}) {
     return Center(
       child: Text(error ?? AppStrings.somethingWentWrong),
     );
   }
 
-  static Widget loadingWidget(context, {double? size}) {
+  static Widget loadingWidget(BuildContext context, {double? size}) {
     return Center(
       child: SizedBox.square(
         dimension: size ?? 50.h,
         child: CircularProgressIndicator(
-          color: Theme.of(context).colorScheme.secondary,
+          color: context.secondary,
         ),
       ),
     );
   }
 
-  static BoxDecoration cardDecoration1(colors) => BoxDecoration(
-        color: colors.onPrimary,
+  static BoxDecoration cardDecoration1(BuildContext context) => BoxDecoration(
+        color: context.onPrimary,
         borderRadius: BorderRadius.circular(15.r),
         border: Border.all(
-          color: colors.primary.withOpacity(0.1),
+          color: context.primary.withOpacity(0.1),
         ),
         boxShadow: [
           BoxShadow(
-              color: colors.tertiary.withOpacity(0.06),
+              color: context.tertiary.withOpacity(0.06),
               offset: const Offset(0, 3),
               blurRadius: 16)
         ],
       );
-  static BoxDecoration tileDecoration1(colors,{Color? bgColor}) => BoxDecoration(
-        color: bgColor ?? colors.onPrimary,
+  static BoxDecoration tileDecoration1(BuildContext context,
+          {Color? bgColor}) =>
+      BoxDecoration(
+        color: bgColor ?? context.onPrimary,
         borderRadius: BorderRadius.circular(7.r),
         border: Border.all(
-          color: colors.onInverseSurface.withOpacity(0.1),
+          color: context.onInverseSurface.withOpacity(0.1),
         ),
         boxShadow: [
           BoxShadow(
-            color: colors.surface.withOpacity(0.1),
+            color: context.surface.withOpacity(0.1),
             offset: const Offset(0, 4),
             blurRadius: 20,
           ),
@@ -102,4 +105,30 @@ class G {
         'zoom_meeting_link':
             'The standard chunk of Lorem Ipsum used since the 1500s is below for those interested. Section',
       };
+
+  static Widget viewAllBar(BuildContext context,
+      {required String label, VoidCallback? onTap}) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          label,
+          style: context.labelLarge.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        InkWell(
+          onTap: onTap,
+          child: Text(
+            AppStrings.viewAll,
+            style: context.bodySmall.copyWith(
+              fontWeight: FontWeight.bold,
+              decoration: TextDecoration.underline,
+              decorationColor: context.primary,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 }

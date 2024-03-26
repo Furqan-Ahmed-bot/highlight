@@ -10,8 +10,6 @@ class AthleteWithdrawView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final bank = ref.watch(athleteWalletPovider).withdrawBank;
     final walletController = ref.read(athleteWalletPovider.notifier);
-    final textStyles = Theme.of(context).textTheme;
-    final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: CustomAppBar.auth(
@@ -34,7 +32,7 @@ class AthleteWithdrawView extends ConsumerWidget {
           20.h.verticalSpace,
           AuthTextField(
             hint: '\$0.00',
-            textStyle: textStyles.displayMedium,
+            textStyle: context.displayMedium,
             type: TextInputType.number,
             padding: EdgeInsets.symmetric(
               vertical: 13.h,
@@ -44,7 +42,7 @@ class AthleteWithdrawView extends ConsumerWidget {
           ),
           40.h.verticalSpace,
           CustomTextButton(
-            bgColor: colors.primary,
+            bgColor: context.primary,
             text: AppStrings.confirm,
             onTap: () {
               CustomDialog.successDialog(
@@ -63,10 +61,8 @@ class AthleteWithdrawView extends ConsumerWidget {
     );
   }
 
-  Widget buildWalletBalanceCard(context, {required String balance}) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
+  Widget buildWalletBalanceCard(BuildContext context,
+      {required String balance}) {
     return Container(
       padding: EdgeInsets.symmetric(
         vertical: 25.h,
@@ -76,13 +72,13 @@ class AthleteWithdrawView extends ConsumerWidget {
         borderRadius: BorderRadius.circular(
           7.r,
         ),
-        color: colors.onPrimary,
+        color: context.onPrimary,
         border: Border.all(
-          color: colors.onInverseSurface.withOpacity(0.2),
+          color: context.onInverseSurface.withOpacity(0.2),
         ),
         boxShadow: [
           BoxShadow(
-            color: colors.surface.withOpacity(0.1),
+            color: context.surface.withOpacity(0.1),
             offset: const Offset(0, 4),
             blurRadius: 20,
           ),
@@ -103,14 +99,14 @@ class AthleteWithdrawView extends ConsumerWidget {
             children: [
               Text(
                 AppStrings.yourBalance,
-                style: textStyles.bodySmall,
-                // style: textStyles.,
+                style: context.bodySmall,
+                // style:  context.,
               ),
               7.h.verticalSpace,
               Text(
                 balance,
-                style: textStyles.headlineMedium,
-                // style: textStyles.,
+                style: context.headlineMedium,
+                // style:  context.,
               ),
             ],
           ),
@@ -121,11 +117,8 @@ class AthleteWithdrawView extends ConsumerWidget {
 
   Widget bankDetailTile(BuildContext context,
       {required AthleteBankModel bank, VoidCallback? onDelete}) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Container(
-      decoration: G.tileDecoration1(colors),
+      decoration: G.tileDecoration1(context),
       margin: EdgeInsets.only(
         bottom: 16.h,
       ),
@@ -153,11 +146,11 @@ class AthleteWithdrawView extends ConsumerWidget {
             children: [
               Text(
                 bank.name,
-                style: textStyles.titleMedium,
+                style: context.titleMedium,
               ),
               Text(
                 bank.accountNumber,
-                style: textStyles.titleSmall,
+                style: context.titleSmall,
               ),
             ],
           ),

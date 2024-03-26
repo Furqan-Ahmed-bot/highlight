@@ -13,7 +13,7 @@ class AthleteCreateProfilePersonalInfoView extends ConsumerWidget {
     return Scaffold(
       appBar: CustomAppBar.auth(context,
           title: AppStrings.createProfile,
-          titleColor: Theme.of(context).colorScheme.primaryContainer,
+          titleColor: context.primaryContainer,
           actionStr: '1/3'),
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 0.055.sw, vertical: 34.h),
@@ -92,6 +92,4 @@ class AthleteCreateProfilePersonalInfoView extends ConsumerWidget {
       ),
     );
   }
-
-
 }

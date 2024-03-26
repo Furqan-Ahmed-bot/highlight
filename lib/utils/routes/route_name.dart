@@ -17,10 +17,8 @@ class RouteName {
   static const String athleteCreateProfileAttachment =
       'create_profile_attachement_view';
 
-  // Main Home
-  static const String mainHome = 'main_home_view';
-
   // Athlete Home
+  static const String athleteMainHome = 'athlete_main_home_view';
   static const String athleteHomeSearch = 'athlete_home_search_view';
 
   // Job
@@ -83,4 +81,11 @@ class RouteName {
   // > Payment
   static const String businessSelectPayment = 'business_select_payment_view';
   static const String businessAddCard = 'business_add_card_view';
+
+  // > Home
+  static const String businessMainHome = 'business_main_home_view';
+
+  // Business Home Fragment
+  static const String athleteCategory = 'athlete_category_view';
+  static const String searchAthlete = 'search_athlete_view';
 }

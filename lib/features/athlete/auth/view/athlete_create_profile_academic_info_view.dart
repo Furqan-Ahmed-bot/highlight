@@ -9,13 +9,12 @@ class AthleteCreateProfileAcademicInfoView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final authProvider = ref.watch(athleteAuthProvider);
     final authController = ref.read(athleteAuthProvider.notifier);
-    final textStyles = Theme.of(context).textTheme;
 
     return Scaffold(
       appBar: CustomAppBar.auth(
         context,
         title: AppStrings.createProfile,
-        titleColor: Theme.of(context).colorScheme.primaryContainer,
+        titleColor: context.primaryContainer,
         actionStr: '2/3',
       ),
       body: ListView(
@@ -50,7 +49,7 @@ class AthleteCreateProfileAcademicInfoView extends ConsumerWidget {
 
           Text(
             AppStrings.attachment,
-            style: textStyles.labelMedium,
+            style: context.labelMedium,
           ),
           0.006.sh.verticalSpace,
           CustomCard.uploadFileWithDottedBorder(
@@ -84,21 +83,21 @@ class AthleteCreateProfileAcademicInfoView extends ConsumerWidget {
           0.017.sh.verticalSpace,
           Text(
             AppStrings.athleticAchievements,
-            style: textStyles.labelLarge,
+            style: context.labelLarge,
           ),
           0.015.sh.verticalSpace,
           Row(
             children: [
               Text(
                 AppStrings.medals,
-                style: textStyles.labelMedium
-                    ?.copyWith(fontWeight: FontWeight.w700),
+                style:
+                    context.labelMedium?.copyWith(fontWeight: FontWeight.w700),
               ),
               0.106.sw.horizontalSpace,
               Text(
                 AppStrings.gameChampionship,
-                style: textStyles.labelMedium
-                    ?.copyWith(fontWeight: FontWeight.w700),
+                style:
+                    context.labelMedium?.copyWith(fontWeight: FontWeight.w700),
               ),
             ],
           ),
@@ -127,8 +126,8 @@ class AthleteCreateProfileAcademicInfoView extends ConsumerWidget {
           0.017.sh.verticalSpace,
 
           CustomTextButton(
-            onTap: () =>
-                Navigator.pushNamed(context, RouteName.athleteCreateProfileAttachment),
+            onTap: () => Navigator.pushNamed(
+                context, RouteName.athleteCreateProfileAttachment),
             text: AppStrings.continueStr,
           ),
           //  0.014.sh.verticalSpace,
@@ -137,15 +136,13 @@ class AthleteCreateProfileAcademicInfoView extends ConsumerWidget {
     );
   }
 
-  dynamic addAchievment(context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
+  dynamic addAchievment(BuildContext context) {
     final TextEditingController nameController = TextEditingController();
     final TextEditingController medalController = TextEditingController();
 
     showDialog(
       context: context,
-      builder: (context) {
+      builder: (BuildContext context) {
         return Material(
           color: Colors.transparent,
           child: Column(
@@ -154,7 +151,7 @@ class AthleteCreateProfileAcademicInfoView extends ConsumerWidget {
             children: [
               Container(
                 decoration: BoxDecoration(
-                    color: colors.background,
+                    color: context.background,
                     borderRadius: BorderRadius.circular(7.r)),
                 padding: EdgeInsets.symmetric(
                     vertical: 0.032.sh, horizontal: 0.055.sw),
@@ -163,7 +160,7 @@ class AthleteCreateProfileAcademicInfoView extends ConsumerWidget {
                   children: [
                     Text(
                       AppStrings.addAchievement,
-                      style: textStyles.titleLarge,
+                      style: context.titleLarge,
                     ),
                     0.021.sh.verticalSpace,
                     AuthTextField(

@@ -20,9 +20,6 @@ class CustomImages {
     double? borderLinearWidth,
     double? borderWhiteWidth,
   }) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Container(
       height: height ?? 50.h,
       width: width ?? 50.w,
@@ -42,7 +39,7 @@ class CustomImages {
         decoration: BoxDecoration(
             shape: BoxShape.circle,
             border: Border.all(
-                color: colors.onPrimary, width: borderWhiteWidth ?? 1)),
+                color: context.onPrimary, width: borderWhiteWidth ?? 1)),
         child: ClipOval(
           child: file != null
               ? Image.file(
@@ -59,7 +56,6 @@ class CustomImages {
   }
 
   static Widget addImageBox(context, onTap) {
-    final colors = Theme.of(context).colorScheme;
     final textStyle = Theme.of(context).textTheme;
 
     return InkWell(
@@ -69,16 +65,16 @@ class CustomImages {
         width: 117.w,
         decoration: BoxDecoration(boxShadow: [
           BoxShadow(
-            color: colors.surface.withOpacity(0.1),
+            color: context.surface.withOpacity(0.1),
             offset: const Offset(0, 4),
             blurRadius: 20,
           )
-        ], color: colors.onPrimary, borderRadius: BorderRadius.circular(7.r)),
+        ], color: context.onPrimary, borderRadius: BorderRadius.circular(7.r)),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(7.r),
           child: DottedBorder(
             radius: Radius.circular(7.r),
-            color: colors.outline,
+            color: context.outline,
             dashPattern: const [7, 7],
             child: SizedBox(
               height: 117.h,
@@ -89,14 +85,14 @@ class CustomImages {
                 children: [
                   Icon(
                     Icons.add_circle,
-                    color: colors.outline,
+                    color: context.outline,
                     size: 30,
                   ),
                   10.h.verticalSpace,
                   Text(
                     AppStrings.addMore,
                     style: textStyle.bodySmall?.copyWith(
-                      color: colors.outline,
+                      color: context.outline,
                     ),
                   ),
                 ],
@@ -108,8 +104,8 @@ class CustomImages {
     );
   }
 
-  static Widget imageBox(context, {File? image, VoidCallback? onDelete}) {
-    final colors = Theme.of(context).colorScheme;
+  static Widget imageBox(BuildContext context,
+      {File? image, VoidCallback? onDelete}) {
     final textStyle = Theme.of(context).textTheme;
 
     return SizedBox(
@@ -126,12 +122,12 @@ class CustomImages {
               decoration: BoxDecoration(
                 boxShadow: [
                   BoxShadow(
-                    color: colors.surface.withOpacity(0.1),
+                    color: context.surface.withOpacity(0.1),
                     offset: const Offset(0, 4),
                     blurRadius: 20,
                   ),
                 ],
-                color: colors.primary,
+                color: context.primary,
                 borderRadius: BorderRadius.circular(7.r),
                 image: image != null
                     ? DecorationImage(
@@ -153,13 +149,13 @@ class CustomImages {
                   padding: EdgeInsets.zero,
                   iconSize: 15,
                   shape: OvalBorder(
-                      side: BorderSide(color: colors.onSecondary, width: 2)),
-                  backgroundColor: colors.error,
+                      side: BorderSide(color: context.onSecondary, width: 2)),
+                  backgroundColor: context.error,
                   fixedSize: const Size.square(25),
                 ),
                 icon: Icon(
                   Icons.close,
-                  color: colors.onSecondary,
+                  color: context.onSecondary,
                 ),
               ),
             ),

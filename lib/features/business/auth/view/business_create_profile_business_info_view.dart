@@ -4,16 +4,17 @@ import 'package:highlight/resources/basic_export.dart';
 class BusinessCreateProfileBusinessInfoView extends ConsumerWidget {
   BusinessCreateProfileBusinessInfoView({super.key});
   final TextEditingController dobController = TextEditingController();
+  ValueNotifier<String?> selectedIndustry = ValueNotifier(null);
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final authProvider = ref.watch(businessAuthProvider);
     final authController = ref.read(businessAuthProvider.notifier);
-    final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: CustomAppBar.auth(context,
           title: AppStrings.createProfile,
-          titleColor: Theme.of(context).colorScheme.primaryContainer,
+          titleColor: context.primaryContainer,
           actionStr: '2/2'),
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 0.055.sw, vertical: 34.h),
@@ -31,52 +32,70 @@ class BusinessCreateProfileBusinessInfoView extends ConsumerWidget {
           )),
           50.h.verticalSpace,
           AuthTextField(
-            hint: AppStrings.enterFullName,
-            label: AppStrings.fullName,
-            icon: AppAssets.svg.profileGrey,
+            hint: AppStrings.enteryourorganizationname,
+            label: AppStrings.organizationName,
           ),
           0.016.sh.verticalSpace,
-          AuthTextField(
-            hint: AppStrings.enterDOB,
-            label: AppStrings.dobLabel,
-            controller: dobController,
-            icon: AppAssets.svg.calendarGrey,
-            readOnly: true,
-            initialValue: HelperFuctions.getFormattedDate(
-                authProvider.dob ?? DateTime.now()),
-            onTap: () async {
-              await HelperFuctions.selectDate(context).then((value) {
-                if (value != null) {
-                  G.Log(value);
-                  authController.setDob(value);
-                  dobController.text = HelperFuctions.getFormattedDate(value);
-                  G.Log('select Dob  ${authProvider.dob}');
-                }
-              });
+          ValueListenableBuilder(
+            valueListenable: selectedIndustry,
+            builder: (_, value, c) {
+              return AuthDropdown(
+                label: AppStrings.industryType,
+                hint: AppStrings.selectIndustryType,
+                options: AppStrings.industryTypes,
+                selectedOption: value,
+                onChanged: (newVal) => selectedIndustry.value = newVal,
+              );
             },
           ),
           0.016.sh.verticalSpace,
           AuthTextField(
-            hint: AppStrings.enterAddress,
-            label: AppStrings.address,
-            icon: AppAssets.svg.locationGrey,
+            hint: AppStrings.enterFounded,
+            label: AppStrings.founded,
           ),
           0.016.sh.verticalSpace,
           AuthTextField(
-            hint: AppStrings.enterPhone,
-            label: AppStrings.phoneNum,
-            icon: AppAssets.svg.phoneGrey,
+            hint: AppStrings.companyOverview,
+            label: AppStrings.companyOverview,
+            minLine: 5,
+            maxLine: 5,
           ),
-          20.h.verticalSpace,
-          CustomTextButton(
-            onTap: () => Navigator.pushNamed(
-              context,
-              RouteName.businessCreateProfileBusinessInfo,
-            ),
-            bgColor: colors.primary,
-            text: AppStrings.continueStr,
+          0.016.sh.verticalSpace,
+          AuthTextField(
+            hint: AppStrings.enteryourbusinessPhoneNumber,
+            label: AppStrings.businessPhoneNumber,
+          ),
+          0.016.sh.verticalSpace,
+          AuthTextField(
+            hint: AppStrings.enteryourbusinessemailaddress,
+            label: AppStrings.businessEmailAddress,
+          ),
+          0.016.sh.verticalSpace,
+          AuthTextField(
+            hint: AppStrings.enteryourbusinesswebsite,
+            label: AppStrings.businessWebsite,
+          ),
+          0.016.sh.verticalSpace,
+          AuthTextField(
+            hint: AppStrings.enterZoomID,
+            label: AppStrings.zoomId,
+            icon: AppAssets.svg.profileGrey,
           ),
         ],
+      ),
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.only(
+          left: 0.055.sw,
+          right: 0.055.sw,
+          bottom: 0.035.sh,
+          top: 0.016.sh,
+        ),
+        child: CustomTextButton(
+          onTap: () => Navigator.pushNamedAndRemoveUntil(
+              context, RouteName.businessMainHome, (route) => false),
+          bgColor: context.primary,
+          text: AppStrings.continueStr,
+        ),
       ),
     );
   }

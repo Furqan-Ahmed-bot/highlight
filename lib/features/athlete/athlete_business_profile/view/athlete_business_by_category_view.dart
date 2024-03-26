@@ -9,12 +9,11 @@ class AthleteBusinessByCategoryView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: CustomAppBar.auth(
         context,
         title: category,
-        titleColor: colors.primary,
+        titleColor: context.primary,
       ),
       body: ListView.separated(
         padding: EdgeInsets.symmetric(

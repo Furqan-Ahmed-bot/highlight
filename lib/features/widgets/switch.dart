@@ -1,9 +1,8 @@
 import 'package:highlight/resources/basic_export.dart';
 
 class CustomSwitch {
-  static Widget green(context, {required bool value, VoidCallback? onTap}) {
-    final colors = Theme.of(context).colorScheme;
-
+  static Widget green(BuildContext context,
+      {required bool value, VoidCallback? onTap}) {
     return Consumer(
       builder: (_, ref, c) {
         return InkWell(
@@ -14,7 +13,7 @@ class CustomSwitch {
             width: 32.w,
             padding: const EdgeInsets.all(2.1),
             decoration: BoxDecoration(
-                color: value ? colors.onSurfaceVariant : colors.outline,
+                color: value ? context.onSurfaceVariant : context.outline,
                 borderRadius: BorderRadius.circular(20.r)),
             child: Row(
               mainAxisAlignment:
@@ -23,7 +22,7 @@ class CustomSwitch {
                 CircleAvatar(
                   radius: 6,
                   backgroundColor:
-                      value ? colors.onSecondary : colors.background,
+                      value ? context.onSecondary : context.background,
                 ),
               ],
             ),

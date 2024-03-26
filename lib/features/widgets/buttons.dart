@@ -17,6 +17,7 @@ class CustomTextButton extends StatelessWidget {
   final Widget? widget;
   final LinearGradient? bgGradient;
   final Color? shadowColor;
+  final EdgeInsetsGeometry? padding;
   const CustomTextButton({
     super.key,
     this.text,
@@ -35,14 +36,16 @@ class CustomTextButton extends StatelessWidget {
     this.widget,
     this.bgGradient,
     this.shadowColor,
+    this.padding,
   });
 
   @override
   Widget build(BuildContext context) {
     final textStyle = Theme.of(context).textTheme;
-    final colors = Theme.of(context).colorScheme;
 
     return Container(
+      width: fixedSize?.width,
+      height: fixedSize?.height,
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(radius ?? 7.r),
           gradient: bgGradient,
@@ -53,7 +56,7 @@ class CustomTextButton extends StatelessWidget {
               spreadRadius: -12,
               color: shadowColor ??
                   (bgColor == null
-                      ? colors.surface.withOpacity(0.1)
+                      ? context.surface.withOpacity(0.1)
                       : bgColor!.withOpacity(0.4)),
             ),
           ]),
@@ -67,12 +70,12 @@ class CustomTextButton extends StatelessWidget {
           // maximumSize: MaterialStatePropertyAll(maximumSize),
           backgroundColor: MaterialStatePropertyAll(bgGradient != null
               ? Colors.transparent
-              : bgColor ?? colors.primary),
+              : bgColor ?? context.primary),
           overlayColor: MaterialStateProperty.resolveWith<Color?>((states) {
             if (states.contains(MaterialState.pressed)) {
-              return bgColor == colors.secondary
-                  ? colors.onSecondary.withOpacity(0.2)
-                  : colors.secondary.withOpacity(0.4);
+              return bgColor == context.secondary
+                  ? context.onSecondary.withOpacity(0.2)
+                  : context.secondary.withOpacity(0.4);
             }
             return null;
           }),
@@ -86,6 +89,9 @@ class CustomTextButton extends StatelessWidget {
                 borderRadius: BorderRadius.circular(radius ?? 7.r),
                 side: BorderSide(
                     width: bdWidth ?? 1, color: bdColor ?? Colors.transparent)),
+          ),
+          padding: MaterialStatePropertyAll(
+            padding,
           ),
         ),
         child: Row(
@@ -115,13 +121,13 @@ class CustomTextButton extends StatelessWidget {
                   text ?? '',
                   style: iconStr != ''
                       ? textStyle.titleMedium?.copyWith(
-                          color: colors.onPrimary,
+                          color: context.onPrimary,
                           fontWeight: FontWeight.w500,
                         )
                       : textStyle.titleLarge?.copyWith(
-                          color: bgColor == colors.onPrimary
-                              ? colors.primary
-                              : colors.onPrimary),
+                          color: bgColor == context.onPrimary
+                              ? context.primary
+                              : context.onPrimary),
                 ),
           ],
         ),
@@ -152,9 +158,6 @@ class CustomDrawerButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textStyles = Theme.of(context).textTheme;
-    final colors = Theme.of(context).colorScheme;
-
     return Padding(
       padding: EdgeInsets.only(
         right: 115.w,
@@ -165,7 +168,7 @@ class CustomDrawerButton extends StatelessWidget {
             ? BoxDecoration(
                 boxShadow: [
                   BoxShadow(
-                    color: colors.primary.withOpacity(0.35),
+                    color: context.primary.withOpacity(0.35),
                     blurRadius: 20,
                     offset: const Offset(0, 18),
                     spreadRadius: -12,
@@ -176,7 +179,7 @@ class CustomDrawerButton extends StatelessWidget {
         child: ElevatedButton(
           onPressed: onTap ?? () {},
           style: ElevatedButton.styleFrom(
-            shadowColor: colors.primary.withOpacity(0.01),
+            shadowColor: context.primary.withOpacity(0.01),
             backgroundColor: bgColor ?? Colors.transparent,
             elevation: 0.0,
             padding: padding ??
@@ -184,8 +187,8 @@ class CustomDrawerButton extends StatelessWidget {
                   left: title == AppStrings.logout ? 48.w : 40.w,
                 ),
             foregroundColor: title == AppStrings.logout
-                ? colors.onPrimary
-                : colors.primary.withOpacity(0.2),
+                ? context.onPrimary
+                : context.primary.withOpacity(0.2),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.only(
                 bottomRight: Radius.circular(10.r),
@@ -196,7 +199,7 @@ class CustomDrawerButton extends StatelessWidget {
           child: Row(
             children: [
               Container(
-                padding: EdgeInsets.all(iconPadding ??  0),
+                padding: EdgeInsets.all(iconPadding ?? 0),
                 height: 24.h,
                 width: 24.w,
                 child: iconSvg != null
@@ -208,10 +211,10 @@ class CustomDrawerButton extends StatelessWidget {
               16.w.horizontalSpace,
               Text(
                 title,
-                style: textStyles.titleLarge?.copyWith(
+                style: context.titleLarge?.copyWith(
                   color: title == AppStrings.logout
-                      ? colors.onPrimary
-                      : colors.primary,
+                      ? context.onPrimary
+                      : context.primary,
                   fontWeight: title == AppStrings.logout
                       ? FontWeight.bold
                       : FontWeight.w400,
@@ -240,9 +243,6 @@ class RadioElevatedButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: List.generate(
@@ -251,15 +251,16 @@ class RadioElevatedButton extends StatelessWidget {
           onTap: () => onChanged(options[i]),
           radius: 5.r,
           bdWidth: 2,
-          bgColor:
-              selectedOption == options[i] ? colors.secondary : colors.primary,
+          bgColor: selectedOption == options[i]
+              ? context.secondary
+              : context.primary,
           bdColor: selectedOption != options[i]
-              ? colors.outline
+              ? context.outline
               : Colors.transparent,
           fixedSize: Size(187.w, 55.h),
           widget: Text(
             "${options[i]} ${valueName ?? ""}",
-            style: textStyles.titleLarge?.copyWith(
+            style: context.titleLarge?.copyWith(
               fontWeight: FontWeight.w400,
             ),
           ),
@@ -275,32 +276,29 @@ class CustomRadionButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Container(
       height: 20.h,
       width: 20.w,
       padding: EdgeInsets.all(4.h),
       decoration: BoxDecoration(
         border: Border.all(
-          color: colors.primary,
+          color: context.primary,
         ),
         gradient: RadialGradient(
             center: Alignment.bottomCenter,
             radius: .9.r,
             colors: [
-              colors.onPrimary,
-              colors.onPrimary,
-              colors.onPrimary,
-              colors.outline.withOpacity(0.5),
+              context.onPrimary,
+              context.onPrimary,
+              context.onPrimary,
+              context.outline.withOpacity(0.5),
             ]),
         shape: BoxShape.circle,
       ),
       child: !value
           ? null
           : CircleAvatar(
-              backgroundColor: colors.primary,
+              backgroundColor: context.primary,
               radius: 7.5,
             ),
     );

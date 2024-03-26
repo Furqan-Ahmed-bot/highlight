@@ -41,9 +41,6 @@ class AthleteMyWalletView extends ConsumerWidget {
 
   Widget buildWalletBalanceCard(context,
       {required String balance, VoidCallback? onTransfer}) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Container(
       padding: EdgeInsets.symmetric(
         vertical: 25.h,
@@ -53,13 +50,13 @@ class AthleteMyWalletView extends ConsumerWidget {
         borderRadius: BorderRadius.circular(
           7.r,
         ),
-        color: colors.onPrimary,
+        color: context.onPrimary,
         border: Border.all(
-          color: colors.onInverseSurface.withOpacity(0.2),
+          color: context.onInverseSurface.withOpacity(0.2),
         ),
         boxShadow: [
           BoxShadow(
-            color: colors.surface.withOpacity(0.1),
+            color: context.surface.withOpacity(0.1),
             offset: const Offset(0, 4),
             blurRadius: 20,
           ),
@@ -83,14 +80,14 @@ class AthleteMyWalletView extends ConsumerWidget {
                 children: [
                   Text(
                     AppStrings.yourBalance,
-                    style: textStyles.bodySmall,
-                    // style: textStyles.,
+                    style: context.bodySmall,
+                    // style:  context.,
                   ),
                   7.h.verticalSpace,
                   Text(
                     balance,
-                    style: textStyles.headlineMedium,
-                    // style: textStyles.,
+                    style: context.headlineMedium,
+                    // style:  context.,
                   ),
                 ],
               ),
@@ -103,7 +100,7 @@ class AthleteMyWalletView extends ConsumerWidget {
               ),
               boxShadow: [
                 BoxShadow(
-                  color: colors.primary.withOpacity(0.35),
+                  color: context.primary.withOpacity(0.35),
                   offset: const Offset(0, 18),
                   blurRadius: 20,
                   spreadRadius: -12,
@@ -115,20 +112,20 @@ class AthleteMyWalletView extends ConsumerWidget {
               style: ElevatedButton.styleFrom(
                   minimumSize: Size(117.w, 50.h),
                   maximumSize: Size(117.w, 50.h),
-                  backgroundColor: colors.primary,
+                  backgroundColor: context.primary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(
                       7.r,
                     ),
                   ),
                   side: BorderSide(
-                    color: colors.onPrimary.withOpacity(0.1),
+                    color: context.onPrimary.withOpacity(0.1),
                   )),
               child: Text(
                 AppStrings.transfer,
-                style: textStyles.bodySmall?.copyWith(
+                style: context.bodySmall?.copyWith(
                   fontWeight: FontWeight.bold,
-                  color: colors.onPrimary,
+                  color: context.onPrimary,
                 ),
               ),
             ),
@@ -138,7 +135,7 @@ class AthleteMyWalletView extends ConsumerWidget {
     );
   }
 
-  Widget buildTransctions(context) {
+  Widget buildTransctions(BuildContext context) {
     return Expanded(
       child: ListView.separated(
         padding: EdgeInsets.symmetric(
@@ -155,10 +152,7 @@ class AthleteMyWalletView extends ConsumerWidget {
     );
   }
 
-  Widget transactionTile(context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
+  Widget transactionTile(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -181,14 +175,14 @@ class AthleteMyWalletView extends ConsumerWidget {
               children: [
                 Text(
                   AppStrings.transfer,
-                  style: textStyles.titleMedium?.copyWith(
+                  style: context.titleMedium?.copyWith(
                     fontWeight: FontWeight.w500,
                   ),
                 ),
                 9.h.verticalSpace,
                 Text(
                   'Aug 25, 2022 | 10:00 AM',
-                  style: textStyles.labelSmall,
+                  style: context.labelSmall,
                 ),
               ],
             ),
@@ -199,14 +193,14 @@ class AthleteMyWalletView extends ConsumerWidget {
           children: [
             Text(
               ' \$32.00',
-              style: textStyles.titleMedium?.copyWith(
+              style: context.titleMedium?.copyWith(
                 fontWeight: FontWeight.w500,
               ),
             ),
             9.h.verticalSpace,
             Text(
               'Credit',
-              style: textStyles.labelSmall,
+              style: context.labelSmall,
             ),
           ],
         ),

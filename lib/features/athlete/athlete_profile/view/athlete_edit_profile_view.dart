@@ -12,7 +12,6 @@ class AthleteEditProfileView extends ConsumerWidget {
     final authProvider = ref.watch(athleteAuthProvider);
     final authController = ref.read(athleteAuthProvider.notifier);
     final canPop = ref.watch(canPopProvider);
-    final textStyles = Theme.of(context).textTheme;
 
     return PopScope(
       canPop: canPop,
@@ -134,7 +133,7 @@ class AthleteEditProfileView extends ConsumerWidget {
             0.016.sh.verticalSpace,
             Text(
               AppStrings.attachment,
-              style: textStyles.labelMedium,
+              style: context.labelMedium,
             ),
             0.006.sh.verticalSpace,
             CustomCard.uploadFileWithDottedBorder(
@@ -167,20 +166,20 @@ class AthleteEditProfileView extends ConsumerWidget {
             0.016.sh.verticalSpace,
             Text(
               AppStrings.athleticAchievements,
-              style: textStyles.labelLarge,
+              style: context.labelLarge,
             ),
             0.015.sh.verticalSpace,
             Row(
               children: [
                 Text(
                   AppStrings.medals,
-                  style: textStyles.labelMedium
+                  style: context.labelMedium
                       ?.copyWith(fontWeight: FontWeight.w700),
                 ),
                 0.106.sw.horizontalSpace,
                 Text(
                   AppStrings.gameChampionship,
-                  style: textStyles.labelMedium
+                  style: context.labelMedium
                       ?.copyWith(fontWeight: FontWeight.w700),
                 ),
               ],
@@ -209,7 +208,7 @@ class AthleteEditProfileView extends ConsumerWidget {
             0.032.sh.verticalSpace,
             Text(
               AppStrings.biography,
-              style: textStyles.labelLarge,
+              style: context.labelLarge,
             ),
             0.017.sh.verticalSpace,
             AuthTextField(
@@ -224,7 +223,7 @@ class AthleteEditProfileView extends ConsumerWidget {
               children: [
                 Text(
                   AppStrings.addPhotosVideos,
-                  style: textStyles.titleLarge?.copyWith(
+                  style: context.titleLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -233,8 +232,8 @@ class AthleteEditProfileView extends ConsumerWidget {
 
                   return Text(
                     '${media.length}/6',
-                    style: textStyles.bodySmall?.copyWith(
-                      color: Theme.of(context).colorScheme.primaryContainer,
+                    style: context.bodySmall?.copyWith(
+                      color: context.primaryContainer,
                     ),
                   );
                 }),
@@ -282,15 +281,13 @@ class AthleteEditProfileView extends ConsumerWidget {
     );
   }
 
-  dynamic addAchievment(context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
+  dynamic addAchievment(BuildContext context) {
     final TextEditingController nameController = TextEditingController();
     final TextEditingController medalController = TextEditingController();
 
     showDialog(
       context: context,
-      builder: (context) {
+      builder: (BuildContext context) {
         return Material(
           color: Colors.transparent,
           child: Column(
@@ -299,7 +296,7 @@ class AthleteEditProfileView extends ConsumerWidget {
             children: [
               Container(
                 decoration: BoxDecoration(
-                    color: colors.background,
+                    color: context.background,
                     borderRadius: BorderRadius.circular(7.r)),
                 padding: EdgeInsets.symmetric(
                     vertical: 0.032.sh, horizontal: 0.055.sw),
@@ -308,7 +305,7 @@ class AthleteEditProfileView extends ConsumerWidget {
                   children: [
                     Text(
                       AppStrings.addAchievement,
-                      style: textStyles.titleLarge,
+                      style: context.titleLarge,
                     ),
                     0.021.sh.verticalSpace,
                     AuthTextField(

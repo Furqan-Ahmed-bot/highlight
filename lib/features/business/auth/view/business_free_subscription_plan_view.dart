@@ -5,10 +5,8 @@ class BusinessFreeSubscriptionPlanView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-
     return Scaffold(
-      backgroundColor: colors.onPrimary,
+      backgroundColor: context.onPrimary,
       body: ListView(
         padding: EdgeInsets.symmetric(
           horizontal: 24.w,
@@ -20,7 +18,7 @@ class BusinessFreeSubscriptionPlanView extends StatelessWidget {
             TextSpan(
               style: GoogleFonts.lato(
                 fontSize: 21.sp,
-                color: colors.primary,
+                color: context.primary,
                 fontWeight: FontWeight.w400,
               ),
               children: [
@@ -35,7 +33,7 @@ class BusinessFreeSubscriptionPlanView extends StatelessWidget {
                   text: '\$200/month ',
                   style: GoogleFonts.lato(
                     fontSize: 21.sp,
-                    color: colors.primary,
+                    color: context.primary,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -49,7 +47,7 @@ class BusinessFreeSubscriptionPlanView extends StatelessWidget {
           30.h.verticalSpace,
           CustomTextButton(
             text: AppStrings.continueStr,
-            bgColor: colors.primary,
+            bgColor: context.primary,
             onTap: () => Navigator.popAndPushNamed(
               context,
               RouteName.businessSelectPayment,
@@ -58,8 +56,8 @@ class BusinessFreeSubscriptionPlanView extends StatelessWidget {
           30.h.verticalSpace,
           CustomTextButton(
             text: AppStrings.tryLater,
-            bgColor: colors.onPrimary,
-            bdColor: colors.primary,
+            bgColor: context.onPrimary,
+            bdColor: context.primary,
             onTap: () => Navigator.popAndPushNamed(
               context,
               RouteName.businessCreateProfilePersonalInfo,

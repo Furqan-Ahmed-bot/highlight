@@ -6,13 +6,11 @@ class BusinessSelectPaymentView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colors = Theme.of(context).colorScheme;
     final paymentMethods =
         ref.watch(businessPaymentMethodProvider).paymentMethods;
     final selectedMethod =
         ref.watch(businessPaymentMethodProvider).selectedPaymentMethod;
     final controller = ref.read(businessPaymentMethodProvider.notifier);
-    final textStyles = Theme.of(context).textTheme;
 
     return Scaffold(
       appBar: CustomAppBar.auth(
@@ -54,10 +52,10 @@ class BusinessSelectPaymentView extends ConsumerWidget {
                 },
                 child: Text(
                   AppStrings.addCard,
-                  style: textStyles.bodySmall?.copyWith(
+                  style: context.bodySmall?.copyWith(
                     fontWeight: FontWeight.w500,
                     decoration: TextDecoration.underline,
-                    decorationColor: colors.primary,
+                    decorationColor: context.primary,
                   ),
                 ),
               ),
@@ -85,7 +83,7 @@ class BusinessSelectPaymentView extends ConsumerWidget {
               );
             },
           ),
-          bgColor: colors.primary,
+          bgColor: context.primary,
           text: AppStrings.continueStr,
         ),
       ),
@@ -98,13 +96,10 @@ class BusinessSelectPaymentView extends ConsumerWidget {
     VoidCallback? onTap,
     bool isSelected = false,
   }) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return InkWell(
       onTap: onTap,
       child: Container(
-        decoration: G.tileDecoration1(colors),
+        decoration: G.tileDecoration1(context),
         margin: EdgeInsets.only(
           bottom: 16.h,
         ),
@@ -127,7 +122,7 @@ class BusinessSelectPaymentView extends ConsumerWidget {
                 16.w.horizontalSpace,
                 Text(
                   paymentMethod.paymentTitle,
-                  style: textStyles.titleMedium,
+                  style: context.titleMedium,
                 ),
               ],
             ),

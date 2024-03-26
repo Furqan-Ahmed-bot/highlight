@@ -7,13 +7,10 @@ class AthleteCreateProfileAttachementView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textStyles = Theme.of(context).textTheme;
-    final colors = Theme.of(context).colorScheme;
-
     return Scaffold(
       appBar: CustomAppBar.auth(context,
           title: AppStrings.createProfile,
-          titleColor: Theme.of(context).colorScheme.primaryContainer,
+          titleColor: context.primaryContainer,
           actionStr: '3/3'),
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 0.055.sw, vertical: 34.h),
@@ -31,7 +28,7 @@ class AthleteCreateProfileAttachementView extends StatelessWidget {
             children: [
               Text(
                 AppStrings.addPhotosVideos,
-                style: textStyles.titleLarge?.copyWith(
+                style: context.titleLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -40,8 +37,8 @@ class AthleteCreateProfileAttachementView extends StatelessWidget {
 
                 return Text(
                   '${media.length}/6',
-                  style: textStyles.bodySmall?.copyWith(
-                    color: Theme.of(context).colorScheme.primaryContainer,
+                  style: context.bodySmall?.copyWith(
+                    color: context.primaryContainer,
                   ),
                 );
               }),
@@ -96,15 +93,15 @@ class AthleteCreateProfileAttachementView extends StatelessWidget {
           children: [
             CustomTextButton(
               onTap: () => Navigator.pushNamedAndRemoveUntil(
-                  context, RouteName.mainHome, (route) => false),
+                  context, RouteName.athleteMainHome, (route) => false),
               text: AppStrings.skip,
-              bgColor: colors.onPrimary,
-              bdColor: colors.primary,
+              bgColor: context.onPrimary,
+              bdColor: context.primary,
               fixedSize: Size(181.w, 52.h),
             ),
             CustomTextButton(
               onTap: () => Navigator.pushNamedAndRemoveUntil(
-                  context, RouteName.mainHome, (route) => false),
+                  context, RouteName.athleteMainHome, (route) => false),
               fixedSize: Size(181.w, 52.h),
               text: AppStrings.continueStr,
             ),

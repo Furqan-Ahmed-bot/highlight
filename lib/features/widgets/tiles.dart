@@ -10,15 +10,12 @@ class CustomTiles {
     required AthleticAchievment achievement,
     VoidCallback? onDelete,
   }) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
       decoration: BoxDecoration(
-        color: colors.onPrimary,
+        color: context.onPrimary,
         border: Border.all(
-          color: colors.onInverseSurface.withOpacity(0.10),
+          color: context.onInverseSurface.withOpacity(0.10),
         ),
         borderRadius: BorderRadius.circular(7.r),
         boxShadow: G.primaryShadow(context),
@@ -34,17 +31,17 @@ class CustomTiles {
               10.w.horizontalSpace,
               Text(
                 achievement.medals,
-                style: textStyles.titleMedium,
+                style: context.titleMedium,
               ),
               Container(
-                color: colors.outline,
+                color: context.outline,
                 margin: EdgeInsets.symmetric(horizontal: 16.w),
                 width: 1,
                 height: 32.h,
               ),
               Text(
                 achievement.name,
-                style: textStyles.titleMedium,
+                style: context.titleMedium,
               ),
             ],
           ),
@@ -63,7 +60,7 @@ class CustomTiles {
               iconSize: 15,
               icon: Icon(
                 Icons.close,
-                color: colors.onPrimary,
+                color: context.onPrimary,
               ),
             ),
           ),
@@ -76,16 +73,13 @@ class CustomTiles {
     BuildContext context, {
     VoidCallback? onTap,
   }) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return InkWell(
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          color: colors.onPrimary,
+          color: context.onPrimary,
           border: Border.all(
-            color: colors.onInverseSurface.withOpacity(0.10),
+            color: context.onInverseSurface.withOpacity(0.10),
           ),
           borderRadius: BorderRadius.circular(7.r),
           boxShadow: G.primaryShadow(context),
@@ -93,7 +87,7 @@ class CustomTiles {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(7.r),
           child: DottedBorder(
-            color: colors.outline,
+            color: context.outline,
             dashPattern: const [7, 7],
             padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
             child: Row(
@@ -101,14 +95,14 @@ class CustomTiles {
               children: [
                 Icon(
                   Icons.add_circle,
-                  color: colors.outline,
+                  color: context.outline,
                   size: 24.sp,
                 ),
                 10.w.horizontalSpace,
                 Text(
                   AppStrings.addAchievementMore,
-                  style: textStyles.bodySmall?.copyWith(
-                    color: colors.outline,
+                  style: context.bodySmall?.copyWith(
+                    color: context.outline,
                   ),
                 ),
               ],
@@ -119,14 +113,8 @@ class CustomTiles {
     );
   }
 
-  static Widget radioTextTile(
-    context, {
-    required String text,
-    required bool isSelected,
-    VoidCallback? onTap
-  }) {
-    final textStyles = Theme.of(context).textTheme;
-
+  static Widget radioTextTile(context,
+      {required String text, required bool isSelected, VoidCallback? onTap}) {
     return InkWell(
       onTap: onTap,
       child: Row(
@@ -134,7 +122,7 @@ class CustomTiles {
         children: [
           Padding(
             padding: EdgeInsets.only(top: 4.h),
-            child:  CustomRadionButton(
+            child: CustomRadionButton(
               value: isSelected,
             ),
           ),
@@ -143,7 +131,111 @@ class CustomTiles {
             width: 300.w,
             child: Text(
               text,
-              style: textStyles.titleMedium?.copyWith(
+              style: context.titleMedium?.copyWith(
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  static Widget searchTile(
+    BuildContext context, {
+    required VoidCallback? onFilterTap,
+    EdgeInsetsGeometry? padding,
+  }) {
+    return Padding(
+      padding:
+          padding ?? EdgeInsets.symmetric(horizontal: 0.055.sw, vertical: 30.h),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          SizedBox(
+            height: 44.h,
+            width: 328.w,
+            child: SearchFilterField(hint: AppStrings.searchHint),
+          ),
+          InkWell(
+            onTap: onFilterTap,
+            child: Container(
+              height: 44.h,
+              width: 44.w,
+              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 11.h),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(7.r),
+                border: Border.all(
+                  color: context.primary.withOpacity(0.1),
+                ),
+                color: context.onPrimary,
+                boxShadow: [
+                  BoxShadow(
+                    blurRadius: 18,
+                    offset: const Offset(0, 12),
+                    color: context.shadow.withOpacity(
+                      0.16,
+                    ),
+                  )
+                ],
+              ),
+              child: SvgPicture.asset(AppAssets.svg.filter),
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  static Widget athleteSuggestion(BuildContext context) {
+    return Container(
+      decoration: G.cardDecoration1(context),
+      padding: [20.h, 20.w].symetricPad(),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              CustomImages.userAvatar(
+                context,
+                height: 72.h,
+                width: 72.w,
+                borderLinearWidth: 3.5,
+                borderWhiteWidth: 3,
+              ),
+              12.w.horizontalSpace,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'William Roy',
+                    style: context.labelLarge,
+                  ),
+                  7.h.verticalSpace,
+                  Text(
+                    'Athletics',
+                    style: context.bodySmall.copyWith(
+                      color: context.secondary,
+                    ),
+                  ),
+                  7.h.verticalSpace,
+                  Text(
+                    '23, Male, New York',
+                    style: context.bodySmall.copyWith(
+                      color: context.outline,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          CustomTextButton(
+            fixedSize: Size(113.w, 32.h),
+            bgColor: context.primary,
+            widget: Text(
+              AppStrings.message,
+              style: context.labelSmall.copyWith(
+                color: context.onPrimary,
                 fontWeight: FontWeight.w500,
               ),
             ),

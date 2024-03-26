@@ -41,10 +41,10 @@ class CustomAppBar {
                   borderRadius: BorderRadius.circular(5.r),
                 ),
                 padding: const EdgeInsets.all(7),
-                backgroundColor: Theme.of(context).colorScheme.onPrimary),
+                backgroundColor: context.onPrimary),
             icon: Icon(
               Icons.arrow_back,
-              color: Theme.of(context).colorScheme.primary,
+              color: context.primary,
             ),
           ),
         ),
@@ -60,9 +60,8 @@ class CustomAppBar {
             onTap: onActionTap,
             child: Text(
               actionStr ?? "",
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w500,
-                  color: Theme.of(context).colorScheme.primaryContainer),
+              style: context.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w500, color: context.primaryContainer),
             ),
           ),
           0.055.sw.horizontalSpace,

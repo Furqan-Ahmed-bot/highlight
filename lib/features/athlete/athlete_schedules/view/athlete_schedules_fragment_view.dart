@@ -64,9 +64,6 @@ class _AthleteSchedulesFragmentViewState
   }
 
   dynamic rangeDatePickerDialog(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     ValueNotifier<RangeDateTime?> rangeDate = ValueNotifier(
       RangeDateTime(
         start: DateTime(2024, 3, 10),
@@ -82,17 +79,17 @@ class _AthleteSchedulesFragmentViewState
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Container(
-              color: colors.tertiary,
+              color: context.tertiary,
               child: Center(
                 child: Container(
                   width: 382.w,
                   // height: 555.h,
                   decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(30.r),
-                      color: colors.onPrimary,
+                      color: context.onPrimary,
                       boxShadow: [
                         BoxShadow(
-                          color: colors.onPrimary.withOpacity(0.2),
+                          color: context.onPrimary.withOpacity(0.2),
                           blurRadius: 25,
                         )
                       ]),
@@ -108,7 +105,7 @@ class _AthleteSchedulesFragmentViewState
                           ),
                           Text(
                             'Select Dates',
-                            style: textStyles.labelLarge?.copyWith(
+                            style: context.labelLarge?.copyWith(
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -120,14 +117,15 @@ class _AthleteSchedulesFragmentViewState
                                 height: 53.h,
                                 width: 63.w,
                                 decoration: BoxDecoration(
-                                    color: colors.onPrimary,
+                                    color: context.onPrimary,
                                     borderRadius: BorderRadius.only(
                                       topRight: Radius.circular(15.r),
                                       bottomLeft: Radius.circular(25.r),
                                     ),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: colors.tertiary.withOpacity(0.1),
+                                        color:
+                                            context.tertiary.withOpacity(0.1),
                                         offset: const Offset(-2, 2),
                                         blurRadius: 15,
                                       )
@@ -158,80 +156,74 @@ class _AthleteSchedulesFragmentViewState
                                 formatButtonVisible: false,
                                 headerPadding: EdgeInsets.zero,
                                 decoration: BoxDecoration(
-                                  color: colors.primary,
+                                  color: context.primary,
                                 ),
                                 titleCentered: true,
-                                titleTextStyle:
-                                    textStyles.titleMedium!.copyWith(
-                                  color: colors.onPrimary,
+                                titleTextStyle: context.titleMedium!.copyWith(
+                                  color: context.onPrimary,
                                 ),
                                 leftChevronIcon: Icon(
                                   Icons.arrow_back_ios_new_rounded,
-                                  color: colors.onPrimary,
+                                  color: context.onPrimary,
                                   size: 20,
                                 ),
                                 rightChevronIcon: Icon(
                                   Icons.arrow_forward_ios_sharp,
-                                  color: colors.onPrimary,
+                                  color: context.onPrimary,
                                   size: 20,
                                 ),
                               ),
                               daysOfWeekHeight: 40,
                               daysOfWeekStyle: DaysOfWeekStyle(
-                                  weekdayStyle:
-                                      textStyles.titleMedium!.copyWith(
-                                    color: colors.outlineVariant,
+                                  weekdayStyle: context.titleMedium!.copyWith(
+                                    color: context.outlineVariant,
                                     fontWeight: FontWeight.w900,
                                   ),
-                                  weekendStyle:
-                                      textStyles.titleMedium!.copyWith(
-                                    color: colors.outlineVariant,
+                                  weekendStyle: context.titleMedium!.copyWith(
+                                    color: context.outlineVariant,
                                     fontWeight: FontWeight.w900,
                                   )),
                               calendarStyle: CalendarStyle(
                                 tablePadding: EdgeInsets.symmetric(
                                     vertical: 20.h, horizontal: 15.w),
                                 isTodayHighlighted: false,
-                                defaultTextStyle:
-                                    textStyles.titleMedium!.copyWith(
-                                  color: colors.outlineVariant,
+                                defaultTextStyle: context.titleMedium!.copyWith(
+                                  color: context.outlineVariant,
                                   fontWeight: FontWeight.w400,
                                 ),
-                                weekendTextStyle:
-                                    textStyles.titleMedium!.copyWith(
-                                  color: colors.outlineVariant,
+                                weekendTextStyle: context.titleMedium!.copyWith(
+                                  color: context.outlineVariant,
                                   fontWeight: FontWeight.w400,
                                 ),
                                 rangeStartTextStyle:
-                                    textStyles.titleMedium!.copyWith(
-                                  color: colors.onPrimary,
+                                    context.titleMedium!.copyWith(
+                                  color: context.onPrimary,
                                   fontWeight: FontWeight.w400,
                                 ),
                                 rangeEndTextStyle:
-                                    textStyles.titleMedium!.copyWith(
-                                  color: colors.onPrimary,
+                                    context.titleMedium!.copyWith(
+                                  color: context.onPrimary,
                                   fontWeight: FontWeight.w400,
                                 ),
                                 rangeStartDecoration: BoxDecoration(
-                                  color: colors.secondary,
+                                  color: context.secondary,
                                   shape: BoxShape.circle,
                                 ),
                                 rangeEndDecoration: BoxDecoration(
-                                  color: colors.secondary,
+                                  color: context.secondary,
                                   shape: BoxShape.circle,
                                 ),
                                 cellPadding: EdgeInsets.symmetric(
                                     vertical: 7.h, horizontal: 8.w),
                                 cellMargin: EdgeInsets.all(2.h),
                                 withinRangeTextStyle:
-                                    textStyles.titleMedium!.copyWith(
-                                  color: colors.outlineVariant,
+                                    context.titleMedium!.copyWith(
+                                  color: context.outlineVariant,
                                   fontWeight: FontWeight.w400,
                                 ),
                                 rangeHighlightColor: const Color(0XFFC2C0FF),
-                                outsideTextStyle:
-                                    textStyles.titleMedium!.copyWith(
-                                  color: colors.outline,
+                                outsideTextStyle: context.titleMedium!.copyWith(
+                                  color: context.outline,
                                   fontWeight: FontWeight.w400,
                                 ),
                                 outsideDaysVisible: true,
@@ -253,7 +245,7 @@ class _AthleteSchedulesFragmentViewState
                         child: CustomTextButton(
                           onTap: () => Navigator.pop(context),
                           text: AppStrings.apply,
-                          bgColor: colors.primary,
+                          bgColor: context.primary,
                         ),
                       )
                     ],

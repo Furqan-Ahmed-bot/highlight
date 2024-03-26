@@ -10,8 +10,6 @@ class AthleteBankDetailsView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final banks = ref.watch(athleteWalletPovider).athleteBanks;
     final walletController = ref.read(athleteWalletPovider.notifier);
-    final textStyles = Theme.of(context).textTheme;
-    final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: CustomAppBar.auth(
@@ -53,10 +51,10 @@ class AthleteBankDetailsView extends ConsumerWidget {
                 },
                 child: Text(
                   AppStrings.addNow,
-                  style: textStyles.bodySmall?.copyWith(
+                  style: context.bodySmall?.copyWith(
                     fontWeight: FontWeight.w500,
                     decoration: TextDecoration.underline,
-                    decorationColor: colors.primary,
+                    decorationColor: context.primary,
                   ),
                 ),
               ),
@@ -69,9 +67,6 @@ class AthleteBankDetailsView extends ConsumerWidget {
 
   Widget bankDetailTile(BuildContext context,
       {required AthleteBankModel bank, VoidCallback? onDelete}) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Slidable(
       endActionPane: ActionPane(
         motion: const BehindMotion(),
@@ -94,7 +89,7 @@ class AthleteBankDetailsView extends ConsumerWidget {
         ],
       ),
       child: Container(
-        decoration: G.tileDecoration1(colors),
+        decoration: G.tileDecoration1(context),
         margin: EdgeInsets.only(
           bottom: 16.h,
         ),
@@ -122,11 +117,11 @@ class AthleteBankDetailsView extends ConsumerWidget {
               children: [
                 Text(
                   bank.name,
-                  style: textStyles.titleMedium,
+                  style: context.titleMedium,
                 ),
                 Text(
                   bank.accountNumber,
-                  style: textStyles.titleSmall,
+                  style: context.titleSmall,
                 ),
               ],
             ),

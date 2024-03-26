@@ -1,22 +1,19 @@
 import 'package:flutter/services.dart';
-import 'package:highlight/features/athlete/home/provider/user_main_home_provider.dart';
-import 'package:highlight/features/athlete/home/view/main_app_bar.dart';
-import 'package:highlight/features/athlete/home/view/main_drawer.dart';
-import 'package:highlight/features/athlete/home/view/main_nav_bar.dart';
+import 'package:highlight/features/business/home/provider/Business_main_home_provider.dart';
+import 'package:highlight/features/business/home/view/Business_home_app_bar.dart';
+import 'package:highlight/features/business/home/view/Business_main_drawer.dart';
+import 'package:highlight/features/business/home/view/Business_main_nav_bar.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class MainHomeView extends ConsumerWidget {
-  MainHomeView({super.key});
+class BusinessMainHomeView extends ConsumerWidget {
+  BusinessMainHomeView({super.key});
 
   final GlobalKey<ScaffoldState> mainHomeKey = GlobalKey<ScaffoldState>();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final currentIndex = ref.watch(mainHomeProvider);
+    final currentIndex = ref.watch(businessMainHomeProvider);
     final popTime = ref.watch(popInvokeTime);
-    final homeFragments = AppConfig.userType == UserType.athlete
-        ? athletehomeFragments
-        : businesshomeFragments;
     return PopScope(
       canPop: false,
       onPopInvoked: (didPop) {
@@ -41,15 +38,15 @@ class MainHomeView extends ConsumerWidget {
         key: mainHomeKey,
         appBar: PreferredSize(
           preferredSize: Size(1.sw, 55.h),
-          child: CustomMainAppBar(
+          child: BusinessHomeAppBar(
             mainHomeKey: mainHomeKey,
           ),
         ),
-        body: homeFragments[currentIndex].body,
-        drawer: MainHomeDrawer(
+        body: businesshomeFragments[currentIndex].body,
+        drawer: BusinessHomeDrawer(
           mainHomeKey: mainHomeKey,
         ),
-        bottomNavigationBar: const SafeArea(child: CustomNavBar()),
+        bottomNavigationBar: const SafeArea(child: BusinessHomeNavBar()),
       ),
     );
   }

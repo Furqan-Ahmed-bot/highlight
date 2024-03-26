@@ -5,12 +5,11 @@ class GroupMemberView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: CustomAppBar.auth(
         context,
         title: AppStrings.groupMembers,
-        titleColor: colors.primary,
+        titleColor: context.primary,
       ),
       body: ListView.separated(
         padding: EdgeInsets.symmetric(
@@ -28,9 +27,6 @@ class GroupMemberView extends StatelessWidget {
   }
 
   Widget groupMemberTile(BuildContext context, {bool isAdmin = false}) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -49,15 +45,15 @@ class GroupMemberView extends StatelessWidget {
               children: [
                 Text(
                   'Jane Cooper',
-                  style: textStyles.titleLarge?.copyWith(
+                  style: context.titleLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 7.h.verticalSpace,
                 Text(
                   '23, Male, New York',
-                  style: textStyles.bodySmall?.copyWith(
-                    color: colors.outline,
+                  style: context.bodySmall?.copyWith(
+                    color: context.outline,
                   ),
                 ),
               ],
@@ -72,20 +68,20 @@ class GroupMemberView extends StatelessWidget {
             ),
             decoration: BoxDecoration(
                 border: Border.all(
-                  color: colors.primary,
+                  color: context.primary,
                 ),
                 borderRadius: BorderRadius.circular(7.r),
-                color: colors.onPrimary,
+                color: context.onPrimary,
                 boxShadow: [
                   BoxShadow(
                     blurRadius: 20,
                     offset: const Offset(0, 4),
-                    color: colors.surface.withOpacity(0.1),
+                    color: context.surface.withOpacity(0.1),
                   ),
                 ]),
             child: Text(
               'Admin',
-              style: textStyles.labelSmall?.copyWith(
+              style: context.labelSmall?.copyWith(
                 fontWeight: FontWeight.w500,
               ),
             ),

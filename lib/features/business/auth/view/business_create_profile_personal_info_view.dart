@@ -8,12 +8,11 @@ class BusinessCreateProfilePersonalInfoView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final authProvider = ref.watch(businessAuthProvider);
     final authController = ref.read(businessAuthProvider.notifier);
-    final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: CustomAppBar.auth(context,
           title: AppStrings.createProfile,
-          titleColor: Theme.of(context).colorScheme.primaryContainer,
+          titleColor: context.primaryContainer,
           actionStr: '1/2'),
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 0.055.sw, vertical: 34.h),
@@ -82,7 +81,7 @@ class BusinessCreateProfilePersonalInfoView extends ConsumerWidget {
             context,
             RouteName.businessCreateProfileBusinessInfo,
           ),
-          bgColor: colors.primary,
+          bgColor: context.primary,
           text: AppStrings.continueStr,
         ),
       ),

@@ -46,6 +46,7 @@ export 'package:highlight/features/widgets/cards.dart';
 export 'package:highlight/features/widgets/dialogs.dart';
 export 'package:highlight/features/widgets/tab_bar.dart';
 export 'package:highlight/features/widgets/switch.dart';
+export 'package:highlight/features/widgets/bottom_sheet.dart';
 
 // Utils
 export 'package:highlight/utils/app_config.dart';
@@ -53,7 +54,10 @@ export 'package:highlight/utils/app_enum.dart';
 
 // extension
 export 'package:highlight/resources/extensions/string_extensions.dart';
-export 'package:highlight/features/athlete/athlete_home_fragment/provider/athlete_home_provider.dart';
+export 'package:highlight/resources/extensions/padding_extensions.dart';
+export 'package:highlight/resources/extensions/context_extension.dart';
+export 'package:highlight/resources/extensions/widget_extension.dart';
+export 'package:highlight/resources/extensions/double_extension.dart';
 
 // models
 export 'package:highlight/model/job_model.dart';

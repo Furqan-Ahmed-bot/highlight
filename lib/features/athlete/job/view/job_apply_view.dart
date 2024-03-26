@@ -10,8 +10,6 @@ class JobApplyView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
     return Scaffold(
       appBar: CustomAppBar.auth(
         context,
@@ -25,14 +23,14 @@ class JobApplyView extends StatelessWidget {
         children: [
           Text(
             AppStrings.reviewYourProfileBeforeSubmission,
-            style: textStyles.titleLarge?.copyWith(
+            style: context.titleLarge?.copyWith(
               fontWeight: FontWeight.w400,
             ),
           ),
           20.h.verticalSpace,
           Container(
             padding: const EdgeInsets.all(20),
-            decoration: G.cardDecoration1(colors),
+            decoration: G.cardDecoration1(context),
             child: Column(
               children: [
                 Row(
@@ -52,23 +50,23 @@ class JobApplyView extends StatelessWidget {
                       children: [
                         Text(
                           'Jhon Smith',
-                          style: textStyles.labelLarge?.copyWith(
+                          style: context.labelLarge?.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                         3.h.verticalSpace,
                         Text(
                           'Athletics',
-                          style: textStyles.bodySmall?.copyWith(
-                            color: colors.secondary,
+                          style: context.bodySmall?.copyWith(
+                            color: context.secondary,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
                         3.h.verticalSpace,
                         Text(
                           '23, Male, New York, USA',
-                          style: textStyles.bodySmall?.copyWith(
-                            color: colors.outline,
+                          style: context.bodySmall?.copyWith(
+                            color: context.outline,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -91,7 +89,7 @@ class JobApplyView extends StatelessWidget {
                       child: VerticalDivider(
                         thickness: 1,
                         width: 78.w,
-                        color: colors.outline,
+                        color: context.outline,
                       ),
                     ),
                     detailCountBox(
@@ -104,7 +102,7 @@ class JobApplyView extends StatelessWidget {
                       child: VerticalDivider(
                         thickness: 1,
                         width: 78.w,
-                        color: colors.outline,
+                        color: context.outline,
                       ),
                     ),
                     detailCountBox(
@@ -120,26 +118,26 @@ class JobApplyView extends StatelessWidget {
           20.h.verticalSpace,
           Container(
             padding: const EdgeInsets.all(20),
-            decoration: G.cardDecoration1(colors),
+            decoration: G.cardDecoration1(context),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   AppStrings.biography,
-                  style: textStyles.labelLarge?.copyWith(
+                  style: context.labelLarge?.copyWith(
                     fontWeight: FontWeight.w900,
                   ),
                 ),
                 15.h.verticalSpace,
                 Text(
                   job.description,
-                  style: textStyles.bodySmall?.copyWith(
-                    color: colors.outline,
+                  style: context.bodySmall?.copyWith(
+                    color: context.outline,
                   ),
                 ),
                 20.h.verticalSpace,
                 Divider(
-                  color: colors.outline,
+                  color: context.outline,
                   height: 1,
                 ),
                 13.h.verticalSpace,
@@ -190,22 +188,19 @@ class JobApplyView extends StatelessWidget {
   }
 
   Widget detailRow(BuildContext context, String label, val) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Text.rich(
       TextSpan(
         children: [
           TextSpan(
             text: '$label:     ',
-            style: textStyles.titleMedium?.copyWith(
+            style: context.titleMedium?.copyWith(
               fontWeight: FontWeight.bold,
             ),
           ),
           TextSpan(
             text: val,
-            style: textStyles.titleMedium?.copyWith(
-              color: colors.outline,
+            style: context.titleMedium?.copyWith(
+              color: context.outline,
             ),
           ),
         ],
@@ -221,9 +216,9 @@ class JobApplyView extends StatelessWidget {
           child: label == AppStrings.rating
               ? Text(
                   icon,
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w500,
-                      ),
+                  style: context.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w500,
+                  ),
                 )
               : SvgPicture.asset(
                   icon,
@@ -234,13 +229,11 @@ class JobApplyView extends StatelessWidget {
         7.5.h.verticalSpace,
         Text(
           label,
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                fontWeight: FontWeight.w500,
-              ),
+          style: context.labelSmall?.copyWith(
+            fontWeight: FontWeight.w500,
+          ),
         ),
       ],
     );
   }
-
-
 }

@@ -11,7 +11,6 @@ class BusinessProfileView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: CustomAppBar.auth(
         context,
@@ -63,7 +62,7 @@ class BusinessProfileView extends StatelessWidget {
     );
   }
 
-  Widget jobTabUI(context) {
+  Widget jobTabUI(BuildContext context) {
     return ListView.separated(
       itemBuilder: (_, i) => CustomCard.postJob(context, id: '$i'),
       separatorBuilder: (_, i) => G.divider(context, h: 40.h),
@@ -71,13 +70,11 @@ class BusinessProfileView extends StatelessWidget {
     );
   }
 
-  Widget aboutTabUI(context) {
-    final colors = Theme.of(context).colorScheme;
-
+  Widget aboutTabUI(BuildContext context) {
     return SingleChildScrollView(
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 30.h, horizontal: 20.w),
-        decoration: G.cardDecoration1(colors),
+        decoration: G.cardDecoration1(context),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -140,17 +137,14 @@ class BusinessProfileView extends StatelessWidget {
     );
   }
 
-  Widget aboutDetailRow(context, {required String label, value}) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
+  Widget aboutDetailRow(BuildContext context, {required String label, value}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           '$label:',
-          style: textStyles.titleMedium?.copyWith(
+          style: context.titleMedium?.copyWith(
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -159,8 +153,8 @@ class BusinessProfileView extends StatelessWidget {
           constraints: BoxConstraints(minWidth: 39.w, maxWidth: 256.w),
           child: Text(
             value,
-            style: textStyles.titleMedium?.copyWith(
-              color: colors.outline,
+            style: context.titleMedium?.copyWith(
+              color: context.outline,
             ),
           ),
         ),
@@ -168,25 +162,22 @@ class BusinessProfileView extends StatelessWidget {
     );
   }
 
-  List<Widget> aboutDetailColumn(context, {required String label, value}) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
+  List<Widget> aboutDetailColumn(BuildContext context,
+      {required String label, value}) {
     return [
       Text(
         '$label:',
-        style: textStyles.titleMedium?.copyWith(
+        style: context.titleMedium?.copyWith(
           fontWeight: FontWeight.w500,
         ),
       ),
       10.h.horizontalSpace,
       Text(
         value,
-        style: textStyles.titleMedium?.copyWith(
-          color: colors.outline,
+        style: context.titleMedium?.copyWith(
+          color: context.outline,
         ),
       ),
     ];
   }
-
 }

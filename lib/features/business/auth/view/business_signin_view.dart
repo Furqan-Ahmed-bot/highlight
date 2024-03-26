@@ -6,7 +6,6 @@ class BusinessSignInView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final textStyles = Theme.of(context).textTheme;
     final authProvider = ref.watch(businessAuthProvider);
     final authController = ref.read(businessAuthProvider.notifier);
     final currentTab = authProvider.signTabs[authProvider.currentTabIndex];
@@ -66,7 +65,7 @@ class BusinessSignInView extends ConsumerWidget {
                     10.w.horizontalSpace,
                     Text(
                       AppStrings.rememberMe,
-                      style: textStyles.bodySmall,
+                      style: context.bodySmall,
                     ),
                   ],
                 ),
@@ -77,7 +76,7 @@ class BusinessSignInView extends ConsumerWidget {
                   ),
                   child: Text(
                     AppStrings.forgotPassword,
-                    style: textStyles.bodySmall,
+                    style: context.bodySmall,
                   ),
                 ),
               ],
@@ -87,8 +86,8 @@ class BusinessSignInView extends ConsumerWidget {
           CustomTextButton(
             onTap: () {
               if (currentTab == AppStrings.signIn) {
-                // Navigator.pushNamedAndRemoveUntil(
-                //     context, RouteName.mainHome, (route) => false);
+                Navigator.pushNamedAndRemoveUntil(
+                    context, RouteName.businessMainHome, (route) => false);
               } else {
                 authController.setOtpFor(OTPFor.signUp);
                 Navigator.pushNamed(context, RouteName.businessVerification);

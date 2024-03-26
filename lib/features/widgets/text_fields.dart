@@ -53,16 +53,13 @@ class AuthTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (label != null) ...[
           Text(
             label ?? '',
-            style: textStyles.labelMedium,
+            style: context.labelMedium,
           ),
           0.006.sh.verticalSpace,
         ],
@@ -73,7 +70,7 @@ class AuthTextField extends StatelessWidget {
                 BoxShadow(
                   blurRadius: 20,
                   offset: const Offset(0, 4),
-                  color: colors.surface.withOpacity(
+                  color: context.surface.withOpacity(
                     0.10,
                   ),
                 )
@@ -82,7 +79,7 @@ class AuthTextField extends StatelessWidget {
               valueListenable: isObsecure,
               builder: (_, _isObsecure, c) {
                 return TextFormField(
-                  style: textStyle ?? textStyles.titleMedium,
+                  style: textStyle ?? context.titleMedium,
                   keyboardType: type,
                   controller: controller,
                   readOnly: readOnly,
@@ -100,13 +97,13 @@ class AuthTextField extends StatelessWidget {
                   // focusNode: _focus,
                   onTapOutside: (event) => FocusScope.of(context).unfocus(),
                   decoration: InputDecoration(
-                    fillColor: colors.background,
+                    fillColor: context.background,
                     filled: true,
                     hintText: hint,
                     hintStyle:
-                        textStyle?.copyWith(color: colors.onBackground) ??
-                            textStyles.bodySmall!.copyWith(
-                              color: hintColor ?? colors.onBackground,
+                        textStyle?.copyWith(color: context.onBackground) ??
+                            context.bodySmall!.copyWith(
+                              color: hintColor ?? context.onBackground,
                             ),
                     prefixIcon: icon == null
                         ? null
@@ -137,7 +134,7 @@ class AuthTextField extends StatelessWidget {
                               _isObsecure
                                   ? Icons.visibility_off
                                   : Icons.visibility,
-                              color: colors.secondaryContainer,
+                              color: context.secondaryContainer,
                             ),
                           ))
                         : (suffixIcon != null
@@ -157,37 +154,37 @@ class AuthTextField extends StatelessWidget {
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(radius ?? 7.r),
                       borderSide: BorderSide(
-                        color: colors.onInverseSurface.withOpacity(0.10),
+                        color: context.onInverseSurface.withOpacity(0.10),
                       ),
                     ),
                     errorBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(radius ?? 7.r),
                       borderSide: BorderSide(
-                        color: colors.onInverseSurface.withOpacity(0.10),
+                        color: context.onInverseSurface.withOpacity(0.10),
                       ),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(radius ?? 7.r),
                       borderSide: BorderSide(
-                        color: colors.onInverseSurface.withOpacity(0.10),
+                        color: context.onInverseSurface.withOpacity(0.10),
                       ),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(radius ?? 7.r),
                       borderSide: BorderSide(
-                        color: colors.onInverseSurface.withOpacity(0.10),
+                        color: context.onInverseSurface.withOpacity(0.10),
                       ),
                     ),
                     disabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(radius ?? 7.r),
                       borderSide: BorderSide(
-                        color: colors.onInverseSurface.withOpacity(0.10),
+                        color: context.onInverseSurface.withOpacity(0.10),
                       ),
                     ),
                     focusedErrorBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(radius ?? 7.r),
                       borderSide: BorderSide(
-                        color: colors.onInverseSurface.withOpacity(0.10),
+                        color: context.onInverseSurface.withOpacity(0.10),
                       ),
                     ),
                   ),
@@ -230,9 +227,6 @@ class AuthPhoneField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return readOnly
         ? IgnorePointer(
             child: phoneField(context),
@@ -240,12 +234,10 @@ class AuthPhoneField extends StatelessWidget {
         : phoneField(context);
   }
 
-  Widget phoneField(context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
+  Widget phoneField(BuildContext context) {
     return IntlPhoneField(
       // controller: controller.phoneController,focusNode: focusNode,
-      style: textStyles.titleMedium,
+      style: context.titleMedium,
       controller: controller,
 
       showCountryFlag: false,
@@ -267,13 +259,13 @@ class AuthPhoneField extends StatelessWidget {
       dropdownIcon: const Icon(Icons.keyboard_arrow_down_rounded),
       readOnly: readOnly,
       decoration: InputDecoration(
-        fillColor: colors.background,
+        fillColor: context.background,
         counterText: '',
         filled: true,
         hintText: hint,
-        hintStyle: textStyles.titleMedium!.copyWith(
+        hintStyle: context.titleMedium!.copyWith(
             fontWeight: FontWeight.w300,
-            color: colors.onSecondary.withOpacity(0.8)),
+            color: context.onSecondary.withOpacity(0.8)),
         contentPadding: EdgeInsets.symmetric(vertical: 0.018.sh),
 
         suffixIcon: isVerified
@@ -286,18 +278,18 @@ class AuthPhoneField extends StatelessWidget {
                     CircleAvatar(
                       maxRadius: 6,
                       minRadius: 5,
-                      backgroundColor: colors.onSurfaceVariant,
+                      backgroundColor: context.onSurfaceVariant,
                       child: Icon(
                         Icons.check,
-                        color: colors.onSecondary,
+                        color: context.onSecondary,
                         size: 10.sp,
                       ),
                     ),
                     3.w.horizontalSpace,
                     Text(
                       AppStrings.verified,
-                      style: textStyles.bodySmall
-                          ?.copyWith(color: colors.onPrimary),
+                      style:
+                          context.bodySmall?.copyWith(color: context.onPrimary),
                     ),
                     0.051.sw.horizontalSpace,
                   ],
@@ -307,37 +299,37 @@ class AuthPhoneField extends StatelessWidget {
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(5.r),
           borderSide: BorderSide(
-            color: colors.onInverseSurface.withOpacity(0.10),
+            color: context.onInverseSurface.withOpacity(0.10),
           ),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(5.r),
           borderSide: BorderSide(
-            color: colors.onInverseSurface.withOpacity(0.10),
+            color: context.onInverseSurface.withOpacity(0.10),
           ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(5.r),
           borderSide: BorderSide(
-            color: colors.onInverseSurface.withOpacity(0.10),
+            color: context.onInverseSurface.withOpacity(0.10),
           ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(5.r),
           borderSide: BorderSide(
-            color: colors.onInverseSurface.withOpacity(0.10),
+            color: context.onInverseSurface.withOpacity(0.10),
           ),
         ),
         disabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(5.r),
           borderSide: BorderSide(
-            color: colors.onInverseSurface.withOpacity(0.10),
+            color: context.onInverseSurface.withOpacity(0.10),
           ),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(5.r),
           borderSide: BorderSide(
-            color: colors.onInverseSurface.withOpacity(0.10),
+            color: context.onInverseSurface.withOpacity(0.10),
           ),
         ),
 
@@ -365,16 +357,13 @@ class AuthDropdown extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (label != null) ...[
           Text(
             label ?? '',
-            style: textStyles.labelMedium,
+            style: context.labelMedium,
           ),
           0.006.sh.verticalSpace,
         ],
@@ -385,7 +374,7 @@ class AuthDropdown extends StatelessWidget {
                 BoxShadow(
                   blurRadius: 20,
                   offset: const Offset(0, 4),
-                  color: colors.surface.withOpacity(
+                  color: context.surface.withOpacity(
                     0.10,
                   ),
                 )
@@ -395,8 +384,8 @@ class AuthDropdown extends StatelessWidget {
             isExpanded: true,
             hint: Text(
               hint ?? '',
-              style: textStyles.bodySmall!.copyWith(
-                color: colors.onBackground,
+              style: context.bodySmall!.copyWith(
+                color: context.onBackground,
               ),
             ),
             items: options.map((String option) {
@@ -408,44 +397,44 @@ class AuthDropdown extends StatelessWidget {
             onChanged: onChanged,
             icon: SvgPicture.asset(AppAssets.svg.arrowDropDown),
             decoration: InputDecoration(
-              fillColor: colors.onPrimary,
+              fillColor: context.onPrimary,
               filled: true,
               contentPadding: EdgeInsets.symmetric(
                   horizontal: 0.051.sw, vertical: 0.018.sh),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(7.r),
                 borderSide: BorderSide(
-                  color: colors.onInverseSurface.withOpacity(0.10),
+                  color: context.onInverseSurface.withOpacity(0.10),
                 ),
               ),
               errorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(7.r),
                 borderSide: BorderSide(
-                  color: colors.onInverseSurface.withOpacity(0.10),
+                  color: context.onInverseSurface.withOpacity(0.10),
                 ),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(7.r),
                 borderSide: BorderSide(
-                  color: colors.onInverseSurface.withOpacity(0.10),
+                  color: context.onInverseSurface.withOpacity(0.10),
                 ),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(7.r),
                 borderSide: BorderSide(
-                  color: colors.onInverseSurface.withOpacity(0.10),
+                  color: context.onInverseSurface.withOpacity(0.10),
                 ),
               ),
               disabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(7.r),
                 borderSide: BorderSide(
-                  color: colors.onInverseSurface.withOpacity(0.10),
+                  color: context.onInverseSurface.withOpacity(0.10),
                 ),
               ),
               focusedErrorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(7.r),
                 borderSide: BorderSide(
-                  color: colors.onInverseSurface.withOpacity(0.10),
+                  color: context.onInverseSurface.withOpacity(0.10),
                 ),
               ),
             ),
@@ -500,16 +489,13 @@ class CardTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (label != null) ...[
           Text(
             label ?? '',
-            style: textStyles.labelMedium,
+            style: context.labelMedium,
           ),
           0.006.sh.verticalSpace,
         ],
@@ -520,7 +506,7 @@ class CardTextField extends StatelessWidget {
               BoxShadow(
                 blurRadius: 20,
                 offset: const Offset(0, 4),
-                color: colors.surface.withOpacity(
+                color: context.surface.withOpacity(
                   0.10,
                 ),
               )
@@ -528,7 +514,7 @@ class CardTextField extends StatelessWidget {
           ),
           child: TextFormField(
             validator: validation,
-            style: textStyles.titleMedium,
+            style: context.titleMedium,
             controller: controller,
             readOnly: readOnly,
             onTap: onTap,
@@ -539,11 +525,11 @@ class CardTextField extends StatelessWidget {
                 const SizedBox.shrink(),
             autovalidateMode: AutovalidateMode.onUserInteraction,
             decoration: InputDecoration(
-              fillColor: colors.background,
+              fillColor: context.background,
               filled: true,
               hintText: hint,
-              hintStyle: textStyles.bodySmall!.copyWith(
-                color: colors.onBackground,
+              hintStyle: context.bodySmall!.copyWith(
+                color: context.onBackground,
               ),
               prefixIcon: icon == null
                   ? null
@@ -572,37 +558,37 @@ class CardTextField extends StatelessWidget {
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(radius ?? 7.r),
                 borderSide: BorderSide(
-                  color: colors.onInverseSurface.withOpacity(0.10),
+                  color: context.onInverseSurface.withOpacity(0.10),
                 ),
               ),
               errorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(radius ?? 7.r),
                 borderSide: BorderSide(
-                  color: colors.onInverseSurface.withOpacity(0.10),
+                  color: context.onInverseSurface.withOpacity(0.10),
                 ),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(radius ?? 7.r),
                 borderSide: BorderSide(
-                  color: colors.onInverseSurface.withOpacity(0.10),
+                  color: context.onInverseSurface.withOpacity(0.10),
                 ),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(radius ?? 7.r),
                 borderSide: BorderSide(
-                  color: colors.onInverseSurface.withOpacity(0.10),
+                  color: context.onInverseSurface.withOpacity(0.10),
                 ),
               ),
               disabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(radius ?? 7.r),
                 borderSide: BorderSide(
-                  color: colors.onInverseSurface.withOpacity(0.10),
+                  color: context.onInverseSurface.withOpacity(0.10),
                 ),
               ),
               focusedErrorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(radius ?? 7.r),
                 borderSide: BorderSide(
-                  color: colors.onInverseSurface.withOpacity(0.10),
+                  color: context.onInverseSurface.withOpacity(0.10),
                 ),
               ),
             ),
@@ -635,22 +621,19 @@ class SearchFilterField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Container(
       decoration:
           BoxDecoration(borderRadius: BorderRadius.circular(7.r), boxShadow: [
         BoxShadow(
           blurRadius: 18,
           offset: const Offset(0, 12),
-          color: colors.shadow.withOpacity(
+          color: context.shadow.withOpacity(
             0.16,
           ),
         )
       ]),
       child: TextFormField(
-        style: textStyles.titleMedium,
+        style: context.titleMedium,
         controller: controller,
         readOnly: readOnly,
         onTap: onTap,
@@ -660,8 +643,8 @@ class SearchFilterField extends StatelessWidget {
         autovalidateMode: AutovalidateMode.onUserInteraction,
         decoration: InputDecoration(
           hintText: hint,
-          hintStyle: textStyles.bodySmall!.copyWith(
-            color: colors.onBackground,
+          hintStyle: context.bodySmall!.copyWith(
+            color: context.onBackground,
           ),
           suffixIcon: Padding(
             padding: EdgeInsets.only(
@@ -683,44 +666,44 @@ class SearchFilterField extends StatelessWidget {
               AppAssets.svg.searchGrey,
             ),
           ),
-          fillColor: colors.onPrimary,
+          fillColor: context.onPrimary,
           filled: true,
           contentPadding:
               EdgeInsets.symmetric(horizontal: 0.051.sw, vertical: 0.011.sh),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(7.r),
             borderSide: BorderSide(
-              color: colors.onInverseSurface.withOpacity(0.10),
+              color: context.onInverseSurface.withOpacity(0.10),
             ),
           ),
           errorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(7.r),
             borderSide: BorderSide(
-              color: colors.onInverseSurface.withOpacity(0.10),
+              color: context.onInverseSurface.withOpacity(0.10),
             ),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(7.r),
             borderSide: BorderSide(
-              color: colors.onInverseSurface.withOpacity(0.10),
+              color: context.onInverseSurface.withOpacity(0.10),
             ),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(7.r),
             borderSide: BorderSide(
-              color: colors.onInverseSurface.withOpacity(0.10),
+              color: context.onInverseSurface.withOpacity(0.10),
             ),
           ),
           disabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(7.r),
             borderSide: BorderSide(
-              color: colors.onInverseSurface.withOpacity(0.10),
+              color: context.onInverseSurface.withOpacity(0.10),
             ),
           ),
           focusedErrorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(7.r),
             borderSide: BorderSide(
-              color: colors.onInverseSurface.withOpacity(0.10),
+              color: context.onInverseSurface.withOpacity(0.10),
             ),
           ),
         ),
@@ -734,15 +717,12 @@ class ChatTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(7.r),
         boxShadow: [
           BoxShadow(
-            color: colors.shadow.withOpacity(
+            color: context.shadow.withOpacity(
               0.16,
             ),
             offset: const Offset(
@@ -754,14 +734,14 @@ class ChatTextField extends StatelessWidget {
         ],
       ),
       child: TextFormField(
-        style: textStyles.titleMedium,
+        style: context.titleMedium,
         // controller: controller,
 
         decoration: InputDecoration(
           fillColor: const Color(0xffFDFDFD),
           filled: true,
           hintText: AppStrings.typeMessage,
-          hintStyle: textStyles.labelSmall!.copyWith(
+          hintStyle: context.labelSmall!.copyWith(
             color: const Color(0xff667080),
             fontWeight: FontWeight.w300,
             fontStyle: FontStyle.italic,
@@ -785,14 +765,14 @@ class ChatTextField extends StatelessWidget {
                   width: 46.w,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(4.r),
-                    color: colors.secondary,
+                    color: context.secondary,
                     border: Border.all(
-                      color: colors.secondary.withOpacity(0.5),
+                      color: context.secondary.withOpacity(0.5),
                       width: 2,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: colors.secondary.withOpacity(
+                        color: context.secondary.withOpacity(
                           0.2,
                         ),
                         offset: const Offset(
@@ -816,37 +796,37 @@ class ChatTextField extends StatelessWidget {
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(7.r),
             borderSide: BorderSide(
-              color: colors.primary.withOpacity(0.3),
+              color: context.primary.withOpacity(0.3),
             ),
           ),
           errorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(7.r),
             borderSide: BorderSide(
-              color: colors.primary.withOpacity(0.3),
+              color: context.primary.withOpacity(0.3),
             ),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(7.r),
             borderSide: BorderSide(
-              color: colors.primary.withOpacity(0.3),
+              color: context.primary.withOpacity(0.3),
             ),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(7.r),
             borderSide: BorderSide(
-              color: colors.primary.withOpacity(0.3),
+              color: context.primary.withOpacity(0.3),
             ),
           ),
           disabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(7.r),
             borderSide: BorderSide(
-              color: colors.primary.withOpacity(0.3),
+              color: context.primary.withOpacity(0.3),
             ),
           ),
           focusedErrorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(7.r),
             borderSide: BorderSide(
-              color: colors.primary.withOpacity(0.3),
+              color: context.primary.withOpacity(0.3),
             ),
           ),
         ),

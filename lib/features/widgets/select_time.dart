@@ -41,16 +41,14 @@ class CustomTimeSelectorView extends ConsumerWidget {
   final List<String> amPmList = ['AM', 'PM'];
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final textStyles = Theme.of(context).textTheme;
-    final colors = Theme.of(context).colorScheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           title ?? AppStrings.selectTime,
-          style: textStyles.titleLarge?.copyWith(
+          style: context.titleLarge?.copyWith(
             fontWeight: FontWeight.w400,
-            color: colors.onPrimary,
+            color: context.onPrimary,
           ),
         ),
         0.016.sh.verticalSpace,
@@ -87,15 +85,15 @@ class CustomTimeSelectorView extends ConsumerWidget {
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(5.r)),
                         backgroundColor: amPm == amPmList[index]
-                            ? colors.secondary
-                            : colors.background),
+                            ? context.secondary
+                            : context.background),
                     icon: Text(
                       amPmList[index],
-                      style: textStyles.titleMedium?.copyWith(
+                      style: context.titleMedium?.copyWith(
                         fontWeight: FontWeight.w300,
                         color: amPm == amPmList[index]
-                            ? colors.onSecondary
-                            : colors.onPrimary,
+                            ? context.onSecondary
+                            : context.onPrimary,
                       ),
                     ),
                   ),

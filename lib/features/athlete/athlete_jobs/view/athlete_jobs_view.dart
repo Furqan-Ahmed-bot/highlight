@@ -34,7 +34,7 @@ class AthleteJobsView extends StatelessWidget {
   }
 
   // Widget buildJobsUI(context, String currentTab) {
-  Widget buildJobsUI(context, {String? status}) {
+  Widget buildJobsUI(BuildContext context, {String? status}) {
     return ListView.separated(
       padding: EdgeInsets.symmetric(
         horizontal: 24.w,

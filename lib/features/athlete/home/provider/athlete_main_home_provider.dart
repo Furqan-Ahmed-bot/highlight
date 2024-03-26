@@ -7,17 +7,17 @@ import 'package:highlight/features/athlete/chat/view/chat_fragment_view.dart';
 import 'package:highlight/model/home_fragment_model.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-final mainHomeProvider =
-    StateNotifierProvider.autoDispose<MainHomeProvider, int>(
+final athleteMainHomeProvider =
+    StateNotifierProvider.autoDispose<AthleteMainHomeProvider, int>(
   (ref) {
-    return MainHomeProvider();
+    return AthleteMainHomeProvider();
   },
 );
 
 final popInvokeTime = StateProvider.autoDispose<DateTime?>((ref) => null);
 
-class MainHomeProvider extends StateNotifier<int> {
-  MainHomeProvider() : super(0);
+class AthleteMainHomeProvider extends StateNotifier<int> {
+  AthleteMainHomeProvider() : super(0);
 
   void setIndex(int v) {
     if (v != state) {
@@ -61,35 +61,5 @@ final List<HomeFragment> athletehomeFragments = [
     icon: AppAssets.svg.profileGrey,
     activeIcon: AppAssets.svg.profileActive,
     body: const AthleteMyProfileView(),
-  ),
-];
-final List<HomeFragment> businesshomeFragments = [
-  HomeFragment(
-    title: AppStrings.home,
-    label: AppStrings.home,
-    icon: AppAssets.svg.home,
-    activeIcon: AppAssets.svg.homeActive,
-    body: Container(),
-  ),
-  HomeFragment(
-    title: AppStrings.schedules,
-    label: AppStrings.schedules,
-    icon: AppAssets.svg.schedule,
-    activeIcon: AppAssets.svg.scheduleActive,
-    body: Container(),
-  ),
-  HomeFragment(
-    title: AppStrings.chats,
-    label: AppStrings.chats,
-    icon: AppAssets.svg.chat,
-    activeIcon: AppAssets.svg.chatActive,
-    body: Container(),
-  ),
-  HomeFragment(
-    title: AppStrings.profile,
-    label: AppStrings.profile,
-    icon: AppAssets.svg.profileGrey,
-    activeIcon: AppAssets.svg.profileActive,
-    body: Container(),
   ),
 ];

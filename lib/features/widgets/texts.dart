@@ -2,23 +2,24 @@ import 'package:highlight/resources/basic_export.dart';
 import 'package:flutter/gestures.dart';
 
 class CustomText {
-  static Widget authFooter(BuildContext context, [String? label, action,VoidCallback? onAction]) =>
+  static Widget authFooter(BuildContext context,
+          [String? label, action, VoidCallback? onAction]) =>
       Column(
         mainAxisAlignment: MainAxisAlignment.end,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Text(
             label ?? "",
-            style: Theme.of(context).textTheme.bodySmall,
+            style: context.bodySmall,
           ),
           InkWell(
-            onTap: onAction ?? (){},
+            onTap: onAction ?? () {},
             child: Text(
               action ?? "",
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    fontWeight: FontWeight.w500,
-                    color: Theme.of(context).colorScheme.secondary,
-                  ),
+              style: context.bodySmall?.copyWith(
+                fontWeight: FontWeight.w500,
+                color: context.secondary,
+              ),
             ),
           ),
         ],
@@ -30,8 +31,8 @@ class CustomText {
   //           children: [
   //             TextSpan(
   //               text: "${AppStrings.bySignInAgree}\n",
-  //               style: Theme.of(context).textTheme.bodySmall!.copyWith(
-  //                     color: Theme.of(context).colorScheme.onPrimaryContainer,
+  //               style:  context.bodySmall!.copyWith(
+  //                     color:  context.onPrimaryContainer,
   //                   ),
   //               recognizer: TapGestureRecognizer()
   //                 ..onTap = () => Navigator.pushNamed(
@@ -41,7 +42,7 @@ class CustomText {
   //             ),
   //             TextSpan(
   //               text: AppStrings.termsAndC,
-  //               style: Theme.of(context).textTheme.bodyMedium,
+  //               style:  context.bodyMedium,
   //               recognizer: TapGestureRecognizer()
   //                 ..onTap = () => Navigator.pushNamed(
   //                       context,
@@ -50,11 +51,11 @@ class CustomText {
   //             ),
   //             TextSpan(
   //               text: ' | ',
-  //               style: Theme.of(context).textTheme.bodyMedium,
+  //               style:  context.bodyMedium,
   //             ),
   //             TextSpan(
   //               text: AppStrings.privacyP,
-  //               style: Theme.of(context).textTheme.bodyMedium,
+  //               style:  context.bodyMedium,
   //               recognizer: TapGestureRecognizer()
   //                 ..onTap = () => Navigator.pushNamed(
   //                       context,
@@ -69,19 +70,19 @@ class CustomText {
   //     );
 
   static Widget authHeading(String text, BuildContext context) => Text(
-            text,
-            style: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: Theme.of(context).colorScheme.onSurface,
-            ),
-            textAlign: TextAlign.center,
-          );
+        text,
+        style: context.labelLarge?.copyWith(
+          color: context.onSurface,
+        ),
+        textAlign: TextAlign.center,
+      );
   static Widget authSubheading(String text, BuildContext context) => Text(
         text,
-        style: Theme.of(context).textTheme.titleSmall,
+        style: context.titleSmall,
       );
 
   static Widget formHeading(String text, BuildContext context) => Text(
         text,
-        style: Theme.of(context).textTheme.displayLarge,
+        style: context.displayLarge,
       );
 }

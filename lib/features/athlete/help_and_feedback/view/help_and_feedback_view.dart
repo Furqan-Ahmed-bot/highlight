@@ -8,9 +8,6 @@ class HelpAndFeedbackView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Scaffold(
       appBar: CustomAppBar.auth(
         context,
@@ -36,7 +33,7 @@ class HelpAndFeedbackView extends StatelessWidget {
             children: [
               Text(
                 AppStrings.addPhotos,
-                style: textStyles.labelLarge?.copyWith(
+                style: context.labelLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -87,14 +84,12 @@ class HelpAndFeedbackView extends StatelessWidget {
         child: CustomTextButton(
           onTap: () => CustomDialog.successDialog(
             context,
-
             buttonText: AppStrings.goBack,
             subTitle: AppStrings.feedbackSubmitted,
-            onTap: () =>  Navigator.popUntil(context, (route) => route.isFirst),
-            )
-             ,
+            onTap: () => Navigator.popUntil(context, (route) => route.isFirst),
+          ),
           text: AppStrings.submit,
-          bgColor: colors.primary,
+          bgColor: context.primary,
         ),
       ),
     );

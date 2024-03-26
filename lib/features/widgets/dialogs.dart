@@ -8,9 +8,6 @@ class CustomDialog {
     VoidCallback? onTap,
     double? buttonRadius,
   }) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return showDialog(
       context: context,
       builder: (context) => Material(
@@ -23,10 +20,10 @@ class CustomDialog {
               padding: EdgeInsets.symmetric(vertical: 30.h),
               decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(30.r),
-                  color: colors.onPrimary,
+                  color: context.onPrimary,
                   boxShadow: [
                     BoxShadow(
-                      color: colors.onPrimary.withOpacity(0.2),
+                      color: context.onPrimary.withOpacity(0.2),
                       blurRadius: 25,
                     )
                   ]),
@@ -42,7 +39,7 @@ class CustomDialog {
                   24.h.verticalSpace,
                   Text(
                     AppStrings.thankYou,
-                    style: textStyles.headlineLarge?.copyWith(
+                    style: context.headlineLarge?.copyWith(
                       fontWeight: FontWeight.w900,
                     ),
                   ),
@@ -50,7 +47,7 @@ class CustomDialog {
                     12.h.verticalSpace,
                     Text(
                       subTitle,
-                      style: textStyles.titleMedium,
+                      style: context.titleMedium,
                       textAlign: TextAlign.center,
                     )
                   ],
@@ -58,7 +55,7 @@ class CustomDialog {
                   CustomTextButton(
                     onTap: onTap,
                     text: buttonText,
-                    bgColor: colors.primary,
+                    bgColor: context.primary,
                     fixedSize: Size(181.w, 44.h),
                   ),
                 ],
@@ -77,13 +74,10 @@ class CustomDialog {
     VoidCallback? onTap,
     double? buttonRadius,
   }) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) {
+      builder: (BuildContext context) {
         return Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -92,7 +86,7 @@ class CustomDialog {
               padding: const EdgeInsets.all(30),
               margin: const EdgeInsets.symmetric(horizontal: 24),
               decoration: BoxDecoration(
-                color: colors.onPrimary,
+                color: context.onPrimary,
                 borderRadius: BorderRadius.circular(30.r),
               ),
               child: Column(
@@ -100,14 +94,13 @@ class CustomDialog {
                   Text(
                     AppStrings.logout1,
                     textAlign: TextAlign.center,
-                    style: textStyles.headlineLarge?.copyWith(
+                    style: context.headlineLarge?.copyWith(
                       fontWeight: FontWeight.w900,
                     ),
                   ),
                   12.h.verticalSpace,
                   Text(AppStrings.logoutSub,
-                      textAlign: TextAlign.center,
-                      style: textStyles.titleMedium),
+                      textAlign: TextAlign.center, style: context.titleMedium),
                   21.h.verticalSpace,
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -116,20 +109,20 @@ class CustomDialog {
                         onPressed: () => Navigator.pop(context),
                         style: ElevatedButton.styleFrom(
                           fixedSize: Size(125.w, 44.h),
-                          backgroundColor: colors.onPrimary,
+                          backgroundColor: context.onPrimary,
                           padding: EdgeInsets.zero,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(7.r),
                             side: BorderSide(
-                              color: colors.primary,
+                              color: context.primary,
                               width: 1,
                             ),
                           ),
                         ),
                         child: Text(
                           AppStrings.cancel,
-                          style: textStyles.titleMedium?.copyWith(
+                          style: context.titleMedium?.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
                           textAlign: TextAlign.center,
@@ -142,20 +135,20 @@ class CustomDialog {
                         style: ElevatedButton.styleFrom(
                           fixedSize: Size(125.w, 44.h),
                           padding: EdgeInsets.zero,
-                          backgroundColor: colors.primary,
+                          backgroundColor: context.primary,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(7.r),
                             side: BorderSide(
-                              color: colors.onPrimary.withOpacity(0.1),
+                              color: context.onPrimary.withOpacity(0.1),
                               width: 1,
                             ),
                           ),
                         ),
                         child: Text(
                           AppStrings.logout,
-                          style: textStyles.titleMedium?.copyWith(
-                            color: colors.onPrimary,
+                          style: context.titleMedium?.copyWith(
+                            color: context.onPrimary,
                             fontWeight: FontWeight.bold,
                           ),
                           textAlign: TextAlign.center,
@@ -179,13 +172,10 @@ class CustomDialog {
     VoidCallback? onDelete,
     double? buttonRadius,
   }) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) {
+      builder: (BuildContext context) {
         return Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -194,7 +184,7 @@ class CustomDialog {
               padding: const EdgeInsets.all(30),
               margin: const EdgeInsets.symmetric(horizontal: 24),
               decoration: BoxDecoration(
-                color: colors.onPrimary,
+                color: context.onPrimary,
                 borderRadius: BorderRadius.circular(30.r),
               ),
               child: Column(
@@ -202,14 +192,13 @@ class CustomDialog {
                   Text(
                     AppStrings.delete1,
                     textAlign: TextAlign.center,
-                    style: textStyles.headlineLarge?.copyWith(
+                    style: context.headlineLarge?.copyWith(
                       fontWeight: FontWeight.w900,
                     ),
                   ),
                   12.h.verticalSpace,
                   Text(subTitle ?? AppStrings.deleteAccountSubTitle,
-                      textAlign: TextAlign.center,
-                      style: textStyles.titleMedium),
+                      textAlign: TextAlign.center, style: context.titleMedium),
                   21.h.verticalSpace,
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -218,20 +207,20 @@ class CustomDialog {
                         onPressed: onDelete,
                         style: ElevatedButton.styleFrom(
                           fixedSize: Size(125.w, 44.h),
-                          backgroundColor: colors.onPrimary,
+                          backgroundColor: context.onPrimary,
                           padding: EdgeInsets.zero,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(7.r),
                             side: BorderSide(
-                              color: colors.primary,
+                              color: context.primary,
                               width: 1,
                             ),
                           ),
                         ),
                         child: Text(
                           AppStrings.yesDelete,
-                          style: textStyles.titleMedium?.copyWith(
+                          style: context.titleMedium?.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
                           textAlign: TextAlign.center,
@@ -243,20 +232,20 @@ class CustomDialog {
                         style: ElevatedButton.styleFrom(
                           fixedSize: Size(125.w, 44.h),
                           padding: EdgeInsets.zero,
-                          backgroundColor: colors.primary,
+                          backgroundColor: context.primary,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(7.r),
                             side: BorderSide(
-                              color: colors.onPrimary.withOpacity(0.1),
+                              color: context.onPrimary.withOpacity(0.1),
                               width: 1,
                             ),
                           ),
                         ),
                         child: Text(
                           AppStrings.no,
-                          style: textStyles.titleMedium?.copyWith(
-                            color: colors.onPrimary,
+                          style: context.titleMedium?.copyWith(
+                            color: context.onPrimary,
                             fontWeight: FontWeight.bold,
                           ),
                           textAlign: TextAlign.center,
@@ -273,14 +262,11 @@ class CustomDialog {
     );
   }
 
-  static dynamic backWithoutSaveDialog(context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
+  static dynamic backWithoutSaveDialog(BuildContext context) {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) {
+      builder: (BuildContext context) {
         return Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -289,7 +275,7 @@ class CustomDialog {
               padding: const EdgeInsets.all(30),
               margin: const EdgeInsets.symmetric(horizontal: 24),
               decoration: BoxDecoration(
-                color: colors.onPrimary,
+                color: context.onPrimary,
                 borderRadius: BorderRadius.circular(30.r),
               ),
               child: Column(
@@ -297,14 +283,13 @@ class CustomDialog {
                   Text(
                     AppStrings.yourChanges,
                     textAlign: TextAlign.center,
-                    style: textStyles.headlineLarge?.copyWith(
+                    style: context.headlineLarge?.copyWith(
                       fontWeight: FontWeight.w900,
                     ),
                   ),
                   12.h.verticalSpace,
                   Text(AppStrings.backWithoutSavingSubTitle,
-                      textAlign: TextAlign.center,
-                      style: textStyles.titleMedium),
+                      textAlign: TextAlign.center, style: context.titleMedium),
                   21.h.verticalSpace,
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -316,20 +301,20 @@ class CustomDialog {
                         },
                         style: ElevatedButton.styleFrom(
                           fixedSize: Size(125.w, 44.h),
-                          backgroundColor: colors.onPrimary,
+                          backgroundColor: context.onPrimary,
                           padding: EdgeInsets.zero,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(7.r),
                             side: BorderSide(
-                              color: colors.primary,
+                              color: context.primary,
                               width: 1,
                             ),
                           ),
                         ),
                         child: Text(
                           AppStrings.save,
-                          style: textStyles.titleMedium?.copyWith(
+                          style: context.titleMedium?.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
                           textAlign: TextAlign.center,
@@ -344,20 +329,20 @@ class CustomDialog {
                         style: ElevatedButton.styleFrom(
                           fixedSize: Size(125.w, 44.h),
                           padding: EdgeInsets.zero,
-                          backgroundColor: colors.primary,
+                          backgroundColor: context.primary,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(7.r),
                             side: BorderSide(
-                              color: colors.onPrimary.withOpacity(0.1),
+                              color: context.onPrimary.withOpacity(0.1),
                               width: 1,
                             ),
                           ),
                         ),
                         child: Text(
                           AppStrings.dontSave,
-                          style: textStyles.titleMedium?.copyWith(
-                            color: colors.onPrimary,
+                          style: context.titleMedium?.copyWith(
+                            color: context.onPrimary,
                             fontWeight: FontWeight.bold,
                           ),
                           textAlign: TextAlign.center,
@@ -379,12 +364,10 @@ class CustomDialog {
     VoidCallback? onConfirm,
     VoidCallback? onCancel,
   }) {
-    final colors = Theme.of(context).colorScheme;
-
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) {
+      builder: (BuildContext context) {
         return Material(
           color: Colors.transparent,
           child: Column(
@@ -398,7 +381,7 @@ class CustomDialog {
                 ),
                 margin: const EdgeInsets.symmetric(horizontal: 24),
                 decoration: BoxDecoration(
-                  color: colors.onPrimary,
+                  color: context.onPrimary,
                   borderRadius: BorderRadius.circular(30.r),
                 ),
                 child: Column(
@@ -408,21 +391,21 @@ class CustomDialog {
                       textAlign: TextAlign.center,
                       style: GoogleFonts.lato(
                           fontSize: 21.sp,
-                          color: colors.primary,
+                          color: context.primary,
                           fontWeight: FontWeight.w400),
                     ),
                     30.h.verticalSpace,
                     CustomTextButton(
                       text: AppStrings.tryFreeTrial,
-                      bgColor: colors.onPrimary,
-                      bdColor: colors.primary,
+                      bgColor: context.onPrimary,
+                      bdColor: context.primary,
                       fixedSize: Size(262.w, 44.h),
                       onTap: onConfirm,
                     ),
                     20.h.verticalSpace,
                     CustomTextButton(
                       text: AppStrings.tryLater,
-                      bgColor: colors.primary,
+                      bgColor: context.primary,
                       fixedSize: Size(262.w, 44.h),
                       onTap: onCancel,
                     ),

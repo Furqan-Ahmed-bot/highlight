@@ -28,13 +28,16 @@ import 'package:highlight/features/athlete/chat/view/group_chat_view.dart';
 import 'package:highlight/features/athlete/chat/view/group_members_view.dart';
 import 'package:highlight/features/athlete/chat/view/single_chat_view.dart';
 import 'package:highlight/features/athlete/help_and_feedback/view/help_and_feedback_view.dart';
-import 'package:highlight/features/athlete/home/view/main_home_view.dart';
+import 'package:highlight/features/athlete/home/view/athlete_main_home_view.dart';
 import 'package:highlight/features/athlete/job/view/job_apply_view.dart';
 import 'package:highlight/features/athlete/job/view/job_detail_view.dart';
 import 'package:highlight/features/athlete/job/view/report_job_view.dart';
 import 'package:highlight/features/business/auth/view/business_prelogin_view.dart';
 import 'package:highlight/features/business/auth/view/business_free_subscription_plan_view.dart';
 import 'package:highlight/features/business/auth/view/business_verification_view.dart';
+import 'package:highlight/features/business/business_home_fragment/view/athlete_category_view.dart';
+import 'package:highlight/features/business/business_home_fragment/view/search_athlete_view.dart';
+import 'package:highlight/features/business/home/view/business_main_home_view.dart';
 import 'package:highlight/features/business/payment/view/add_card_view.dart';
 import 'package:highlight/features/business/payment/view/select_payment_method_view.dart';
 import 'package:highlight/features/others/view/about_app_view.dart';
@@ -73,9 +76,9 @@ class Routes {
       case RouteName.athleteResetPassword:
         return pushTo(const AthleteResetPasswordView());
 
-      // Main Home
-      case RouteName.mainHome:
-        return pushTo(MainHomeView());
+      // Athlete Main Home
+      case RouteName.athleteMainHome:
+        return pushTo(AthleteMainHomeView());
 
       // Athlete Home
       case RouteName.athleteHomeSearch:
@@ -186,6 +189,19 @@ class Routes {
         return pushTo(const BusinessSelectPaymentView());
       case RouteName.businessAddCard:
         return pushTo(BusinessAddCardView());
+
+      // > Main Home
+      case RouteName.businessMainHome:
+        return pushTo(BusinessMainHomeView());
+
+      // Business Home Fragment
+      case RouteName.athleteCategory:
+        final MyArguments? args = settings.arguments as MyArguments?;
+        return pushTo(AthleteCategoryView(
+          category: args?.data ?? '',
+        ));
+      case RouteName.searchAthlete:
+        return pushTo( SearchAthleteView());
 
       default:
         return pushTo(

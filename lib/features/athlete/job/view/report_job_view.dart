@@ -6,15 +6,13 @@ class ReportJobView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
     final jobProvider = ref.watch(jobStateProvider);
     final jobController = ref.read(jobStateProvider.notifier);
     return Scaffold(
       appBar: CustomAppBar.auth(
         context,
         title: AppStrings.reportReason,
-        titleColor: colors.primary,
+        titleColor: context.primary,
       ),
       body: ListView(
         padding: EdgeInsets.symmetric(
@@ -24,7 +22,7 @@ class ReportJobView extends ConsumerWidget {
         children: [
           Text(
             'Lorem ipsum dolor sit amet consectetur adipiscing \nelit odio, mattis quam tortor',
-            style: textStyles.titleMedium?.copyWith(
+            style: context.titleMedium?.copyWith(
               fontWeight: FontWeight.w500,
             ),
           ),

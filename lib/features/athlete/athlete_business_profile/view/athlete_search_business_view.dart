@@ -5,12 +5,11 @@ class AthleteSearchBusinessView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colors = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: CustomAppBar.auth(
         context,
         title: AppStrings.search,
-        titleColor: colors.primary,
+        titleColor: context.primary,
       ),
       body: Column(
         children: [
@@ -27,7 +26,7 @@ class AthleteSearchBusinessView extends ConsumerWidget {
     );
   }
 
-  Widget searchResultUi(context) {
+  Widget searchResultUi(BuildContext context) {
     return Expanded(
       child: ListView(
         children: [
@@ -41,9 +40,9 @@ class AthleteSearchBusinessView extends ConsumerWidget {
             ),
             child: Text(
               AppStrings.all,
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: context.labelLarge?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
           ...List.generate(
@@ -62,9 +61,6 @@ class AthleteSearchBusinessView extends ConsumerWidget {
   }
 
   Widget resultByCategory(context, String category) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Column(
       children: [
         Padding(
@@ -76,7 +72,7 @@ class AthleteSearchBusinessView extends ConsumerWidget {
             children: [
               Text(
                 category,
-                style: textStyles.labelLarge?.copyWith(
+                style: context.labelLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -90,10 +86,10 @@ class AthleteSearchBusinessView extends ConsumerWidget {
                 ),
                 child: Text(
                   AppStrings.viewAll,
-                  style: textStyles.bodySmall?.copyWith(
+                  style: context.bodySmall?.copyWith(
                     fontWeight: FontWeight.bold,
                     decoration: TextDecoration.underline,
-                    decorationColor: colors.primary,
+                    decorationColor: context.primary,
                   ),
                 ),
               ),

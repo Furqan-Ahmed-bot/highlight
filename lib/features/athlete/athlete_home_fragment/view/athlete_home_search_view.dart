@@ -1,5 +1,4 @@
 import 'package:highlight/resources/basic_export.dart';
-import 'package:highlight/features/widgets/bottom_sheet.dart';
 
 class AthleteHomeSearchView extends ConsumerWidget {
   AthleteHomeSearchView({super.key});
@@ -17,13 +16,11 @@ class AthleteHomeSearchView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
     return Scaffold(
       appBar: CustomAppBar.auth(
         context,
         title: AppStrings.search,
-        titleColor: colors.primary,
+        titleColor: context.primary,
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(
@@ -31,7 +28,12 @@ class AthleteHomeSearchView extends ConsumerWidget {
         ),
         child: Column(
           children: [
-            searchBox(context),
+            CustomTiles.searchTile(
+              context,
+              onFilterTap: CustomBottomSheet.filterSheetforAthlete(
+                context,
+              ),
+            ),
             10.h.verticalSpace,
             tabBar(context),
             15.h.verticalSpace,
@@ -42,55 +44,7 @@ class AthleteHomeSearchView extends ConsumerWidget {
     );
   }
 
-  Widget searchBox(context) {
-    final colors = Theme.of(context).colorScheme;
-
-    return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: 0.055.sw,
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          SizedBox(
-            height: 44.h,
-            width: 328.w,
-            child: SearchFilterField(hint: AppStrings.searchHint),
-          ),
-          InkWell(
-            onTap: () => CustomBottomSheet.filterSheet(context),
-            child: Container(
-              height: 44.h,
-              width: 44.w,
-              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 11.h),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(7.r),
-                border: Border.all(
-                  color: colors.primary.withOpacity(0.1),
-                ),
-                color: colors.onPrimary,
-                boxShadow: [
-                  BoxShadow(
-                    blurRadius: 18,
-                    offset: const Offset(0, 12),
-                    color: colors.shadow.withOpacity(
-                      0.16,
-                    ),
-                  )
-                ],
-              ),
-              child: SvgPicture.asset(AppAssets.svg.filter),
-            ),
-          )
-        ],
-      ),
-    );
-  }
-
-  Widget tabBar(context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
+  Widget tabBar(BuildContext context) {
     return SizedBox(
       height: 64.h,
       child: ListView.separated(
@@ -110,15 +64,16 @@ class AthleteHomeSearchView extends ConsumerWidget {
                   padding: EdgeInsets.symmetric(horizontal: 20.w),
                   decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(7.r),
-                      color: tabs[i] == v ? colors.secondary : colors.onPrimary,
+                      color:
+                          tabs[i] == v ? context.secondary : context.onPrimary,
                       border: Border.all(
                         color: tabs[i] == v
-                            ? colors.onInverseSurface.withOpacity(0.2)
-                            : colors.outline,
+                            ? context.onInverseSurface.withOpacity(0.2)
+                            : context.outline,
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: colors.surface.withOpacity(0.1),
+                          color: context.surface.withOpacity(0.1),
                           offset: const Offset(0, 4),
                           blurRadius: 20,
                         ),
@@ -126,8 +81,9 @@ class AthleteHomeSearchView extends ConsumerWidget {
                   child: Center(
                     child: Text(
                       tabs[i],
-                      style: textStyles.titleMedium?.copyWith(
-                        color: tabs[i] == v ? colors.onPrimary : colors.outline,
+                      style: context.titleMedium?.copyWith(
+                        color:
+                            tabs[i] == v ? context.onPrimary : context.outline,
                       ),
                     ),
                   ),
@@ -140,7 +96,7 @@ class AthleteHomeSearchView extends ConsumerWidget {
     );
   }
 
-  Widget searchResultUi(context) {
+  Widget searchResultUi(BuildContext context) {
     return Expanded(
       child: ListView(
         padding: EdgeInsets.symmetric(

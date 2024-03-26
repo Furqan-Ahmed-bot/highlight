@@ -118,6 +118,10 @@ class AppStrings {
   static const String founded = 'Founded';
   static const String overview = 'Overview';
   static const String enterTheAmountofTransfer = 'Enter the Amount of transfer';
+  static const String companyOverview = 'Company Overview';
+  static const String businessPhoneNumber = 'Business Phone Number';
+  static const String businessEmailAddress = 'Business Email Address';
+  static const String businessWebsite = 'Business Website';
 
   //> profile
   static const String age = 'Age';
@@ -133,6 +137,7 @@ class AppStrings {
   static const String totalCharges = 'Total charges';
   static const String totalDistance = 'Total Distance';
   static const String rating = 'Rating';
+  static const String followers = 'Followers';
   static const String overallRaiting = 'Overall Raiting';
   static const String status = 'Status';
   static const String online = 'Online';
@@ -188,6 +193,7 @@ class AppStrings {
   static const String athleticAchievements = "Athletic Achievements";
   static const String medals = "Medals";
   static const String gameChampionship = "Game / Championship";
+  static const String industryType = "Industry Type";
 
   //Hints
   static const String firstName = 'First Name';
@@ -197,6 +203,7 @@ class AppStrings {
   static const String schoolName = 'School Name';
   static const String school = 'School';
   static const String sport = 'Sport';
+  static const String categories = 'Categories';
   static const String jobType = 'Job Type';
   static const String datePosted = 'Date Posted';
   static const String minimumCompensation = 'Minimum Compensation';
@@ -244,6 +251,14 @@ class AppStrings {
   static const String companyName = "Company Name";
   static const String typeMessage = "Type message...";
   static const String typeYourMessageHere = "Type your message here...";
+  static const String enteryourbusinessPhoneNumber =
+      "Enter your business phone number";
+  static const String enteryourbusinessemailaddress =
+      "Enter your business email address";
+  static const String enteryourbusinesswebsite = "Enter your business website";
+  static const String enterFounded = "Enter founded";
+  static const String enteryourorganizationname =
+      "Enter your organization name";
 
 // SubTitle
 // > Auth
@@ -371,6 +386,7 @@ class AppStrings {
   static const String transfer = 'Transfer';
   static const String tryFreeTrial = 'Try Free Trial';
   static const String tryLater = 'Try Later';
+  static const String message = 'Message';
 
   // > Products
   static const String adapters = "Adapters";
@@ -432,6 +448,32 @@ class AppStrings {
     'Others'
   ];
 
+  static List<String> athleticsCategories = [
+    'New',
+    'Popular',
+    'All',
+    'Regional Athletes',
+    'University Athletes',
+  ];
+
+  static List<int> filterRating = List.generate(5, (i) => i + 1);
+  static List<String> filterFollower = [
+    '10',
+    '100',
+    '1k',
+    '2k',
+    '3k',
+    '4k',
+    'Other',
+  ];
+
+  static List<String> industryTypes = [
+    'Industry 1',
+    'Industry 2',
+    'Industry 3',
+    'Industry 4',
+  ];
+
   static List<String> jobTypes = [
     'Social Media',
     'Meet & Greet',
@@ -439,6 +481,7 @@ class AppStrings {
     'Photoshoots',
     'Others',
   ];
+
   static List<String> datePosteds = [
     'Any Time',
     'Past 24 hours',

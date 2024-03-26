@@ -9,7 +9,6 @@ class TaxDocumentView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     final textStyle = Theme.of(context).textTheme;
     return Scaffold(
       appBar: CustomAppBar.auth(
@@ -23,12 +22,12 @@ class TaxDocumentView extends StatelessWidget {
             topLeft: Radius.circular(30.r),
             topRight: Radius.circular(30.r),
           ),
-          color: colors.onPrimary,
+          color: context.onPrimary,
           boxShadow: [
             BoxShadow(
               offset: const Offset(0, -6),
               blurRadius: 25,
-              color: colors.surface.withOpacity(.12),
+              color: context.surface.withOpacity(.12),
             )
           ],
         ),
@@ -66,7 +65,7 @@ class TaxDocumentView extends StatelessWidget {
             Text(
               AppStrings.faqs,
               style: textStyle.titleLarge?.copyWith(
-                color: colors.tertiary,
+                color: context.tertiary,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -92,7 +91,7 @@ class TaxDocumentView extends StatelessWidget {
                     text:
                         'Tax forms are created end reported by PayPal, Inc,Learn more about ',
                     style: textStyle.titleMedium?.copyWith(
-                      color: colors.surfaceVariant,
+                      color: context.surfaceVariant,
                     ),
                   ),
                   TextSpan(
@@ -102,7 +101,7 @@ class TaxDocumentView extends StatelessWidget {
                   TextSpan(
                     text: 'in our Help Center.',
                     style: textStyle.titleMedium?.copyWith(
-                      color: colors.surfaceVariant,
+                      color: context.surfaceVariant,
                     ),
                   ),
                 ],

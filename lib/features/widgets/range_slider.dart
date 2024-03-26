@@ -11,9 +11,6 @@ class CustomSlider extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Scaffold(
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -22,7 +19,7 @@ class CustomSlider extends ConsumerWidget {
           Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10.r),
-              color: colors.onPrimaryContainer.withOpacity(0.33),
+              color: context.onPrimaryContainer.withOpacity(0.33),
             ),
             padding: EdgeInsets.symmetric(
               vertical: 0.018.sh,
@@ -33,7 +30,7 @@ class CustomSlider extends ConsumerWidget {
               children: [
                 Text(
                   AppStrings.distance,
-                  style: textStyles.titleMedium?.copyWith(
+                  style: context.titleMedium?.copyWith(
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -42,32 +39,32 @@ class CustomSlider extends ConsumerWidget {
                   builder: (_, ref, c) {
                     final state = ref.watch(sliderProvider);
                     final stateController = ref.read(sliderProvider.notifier);
-                    return  Container(
+                    return Container(
                       height: 13,
                       child: Row(
                         children: [
                           Draggable(
                             affinity: Axis.horizontal,
-                            axis:  Axis.horizontal,
+                            axis: Axis.horizontal,
                             childWhenDragging: CircleAvatar(
                               radius: 7,
-                              backgroundColor: colors.onSecondary,
-                            ) ,
+                              backgroundColor: context.onSecondary,
+                            ),
                             onDragEnd: (details) => G.Log(details),
                             feedback: const SizedBox.shrink(),
                             child: CircleAvatar(
                               radius: 7,
-                              backgroundColor: colors.onSecondary,
+                              backgroundColor: context.onSecondary,
                             ),
                           ),
                           Container(
                             height: 7,
-                            color: colors.secondary,
+                            color: context.secondary,
                             width: 100,
                           ),
                           CircleAvatar(
                             radius: 7,
-                            backgroundColor: colors.onSecondary,
+                            backgroundColor: context.onSecondary,
                           ),
                         ],
                       ),

@@ -15,7 +15,6 @@ class BusinessVerificationView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     final textStyle = Theme.of(context).textTheme;
     return Scaffold(
       appBar: CustomAppBar.auth(context),
@@ -29,7 +28,7 @@ class BusinessVerificationView extends StatelessWidget {
           Text(
             AppStrings.verficationSubEmail,
             style: textStyle.bodySmall?.copyWith(
-              color: colors.onSurface,
+              color: context.onSurface,
             ),
             textAlign: TextAlign.center,
           ),
@@ -48,16 +47,16 @@ class BusinessVerificationView extends StatelessWidget {
             pinTheme: PinTheme(
               shape: PinCodeFieldShape.box,
               borderRadius: BorderRadius.circular(7.r),
-              disabledColor: colors.onInverseSurface.withOpacity(0.20),
-              activeFillColor: colors.onSecondary,
-              selectedFillColor: colors.onSecondary,
-              selectedColor: colors.onInverseSurface.withOpacity(0.20),
-              inactiveFillColor: colors.onSecondary,
+              disabledColor: context.onInverseSurface.withOpacity(0.20),
+              activeFillColor: context.onSecondary,
+              selectedFillColor: context.onSecondary,
+              selectedColor: context.onInverseSurface.withOpacity(0.20),
+              inactiveFillColor: context.onSecondary,
               borderWidth: 1,
               fieldHeight: 52.h,
               fieldWidth: 52.w,
-              inactiveColor: colors.onInverseSurface.withOpacity(0.20),
-              activeColor: colors.onInverseSurface.withOpacity(0.20),
+              inactiveColor: context.onInverseSurface.withOpacity(0.20),
+              activeColor: context.onInverseSurface.withOpacity(0.20),
               inactiveBorderWidth: 1,
               activeBorderWidth: 1,
               disabledBorderWidth: 1,
@@ -98,7 +97,7 @@ class BusinessVerificationView extends StatelessWidget {
                 }
               },
               text: AppStrings.continueStr,
-              bgColor: colors.primary,
+              bgColor: context.primary,
             );
           }),
           0.116.sh.verticalSpace,
@@ -122,14 +121,14 @@ class BusinessVerificationView extends StatelessWidget {
                     Color(0XFF172671),
                   ],
                 ),
-                ringColor: colors.background,
+                ringColor: context.background,
                 backgroundColor: Colors.transparent,
                 strokeWidth: 15.0,
 
                 strokeCap: StrokeCap.butt,
                 textStyle: textStyle.labelLarge?.copyWith(
                   fontWeight: FontWeight.w400,
-                  color: colors.primary,
+                  color: context.primary,
                 ),
                 textFormat: CountdownTextFormat.MM_SS,
                 isTimerTextShown: true,

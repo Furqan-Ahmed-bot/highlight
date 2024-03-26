@@ -11,13 +11,11 @@ class JobDetailView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
     return Scaffold(
       appBar: CustomAppBar.auth(
         context,
         title: AppStrings.jobDetails,
-        titleColor: colors.primary,
+        titleColor: context.primary,
       ),
       body: ListView(
         padding: EdgeInsets.symmetric(
@@ -40,15 +38,15 @@ class JobDetailView extends StatelessWidget {
                     children: [
                       Text(
                         job.name,
-                        style: textStyles.titleMedium?.copyWith(
+                        style: context.titleMedium?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       3.h.verticalSpace,
                       Text(
                         job.timeStamp.capatiliaze(),
-                        style: textStyles.bodySmall?.copyWith(
-                          color: colors.outline,
+                        style: context.bodySmall?.copyWith(
+                          color: context.outline,
                         ),
                       ),
                     ],
@@ -61,7 +59,7 @@ class JobDetailView extends StatelessWidget {
                 },
                 child: Icon(
                   Icons.more_vert,
-                  color: colors.tertiary,
+                  color: context.tertiary,
                   size: 25.sp,
                 ),
               )
@@ -98,8 +96,8 @@ class JobDetailView extends StatelessWidget {
                     children: [
                       Text(
                         AppStrings.sponsorship,
-                        style: textStyles.labelSmall?.copyWith(
-                          color: colors.onPrimary,
+                        style: context.labelSmall?.copyWith(
+                          color: context.onPrimary,
                         ),
                       ),
                       ElevatedButton(
@@ -114,10 +112,10 @@ class JobDetailView extends StatelessWidget {
                             79.w,
                             32.h,
                           ),
-                          backgroundColor: colors.onPrimary.withOpacity(0.5),
+                          backgroundColor: context.onPrimary.withOpacity(0.5),
                           shape: RoundedRectangleBorder(
                             side: BorderSide(
-                              color: colors.primary,
+                              color: context.primary,
                             ),
                             borderRadius: BorderRadius.circular(32.r),
                           ),
@@ -134,7 +132,7 @@ class JobDetailView extends StatelessWidget {
                             3.w.horizontalSpace,
                             Text(
                               AppStrings.save,
-                              style: textStyles.bodySmall,
+                              style: context.bodySmall,
                             ),
                           ],
                         ),
@@ -148,8 +146,8 @@ class JobDetailView extends StatelessWidget {
           12.h.verticalSpace,
           Text(
             job.imageCaption,
-            style: textStyles.bodySmall?.copyWith(
-              color: colors.outline,
+            style: context.bodySmall?.copyWith(
+              color: context.outline,
             ),
             maxLines: 2,
           ),
@@ -160,7 +158,7 @@ class JobDetailView extends StatelessWidget {
             children: [
               Text(
                 AppStrings.tags,
-                style: textStyles.titleLarge?.copyWith(
+                style: context.titleLarge?.copyWith(
                   fontWeight: FontWeight.w900,
                 ),
               ),
@@ -171,7 +169,7 @@ class JobDetailView extends StatelessWidget {
                   padding: EdgeInsets.only(right: 18.w),
                   child: Text(
                     job.tags[index],
-                    style: textStyles.bodySmall?.copyWith(
+                    style: context.bodySmall?.copyWith(
                       decoration: TextDecoration.underline,
                     ),
                   ),
@@ -182,21 +180,21 @@ class JobDetailView extends StatelessWidget {
           20.h.verticalSpace,
           Text(
             AppStrings.description,
-            style: textStyles.labelLarge?.copyWith(
+            style: context.labelLarge?.copyWith(
               fontWeight: FontWeight.w900,
             ),
           ),
           15.h.verticalSpace,
           Text(
             job.description,
-            style: textStyles.bodySmall?.copyWith(
-              color: colors.outline,
+            style: context.bodySmall?.copyWith(
+              color: context.outline,
             ),
           ),
           20.h.verticalSpace,
           Text(
             AppStrings.requirements,
-            style: textStyles.labelLarge?.copyWith(
+            style: context.labelLarge?.copyWith(
               fontWeight: FontWeight.w900,
             ),
           ),
@@ -210,7 +208,7 @@ class JobDetailView extends StatelessWidget {
                   decoration: BoxDecoration(
                     border: Border(
                       bottom: BorderSide(
-                        color: colors.outline,
+                        color: context.outline,
                       ),
                     ),
                   ),
@@ -220,7 +218,7 @@ class JobDetailView extends StatelessWidget {
                       Padding(
                         padding: EdgeInsets.only(top: 8.h),
                         child: CircleAvatar(
-                          backgroundColor: colors.outline,
+                          backgroundColor: context.outline,
                           radius: 5,
                         ),
                       ),
@@ -229,8 +227,8 @@ class JobDetailView extends StatelessWidget {
                         width: 361.w,
                         child: Text(
                           job.requirements[i],
-                          style: textStyles.bodySmall?.copyWith(
-                            color: colors.outline,
+                          style: context.bodySmall?.copyWith(
+                            color: context.outline,
                           ),
                         ),
                       ),
@@ -257,7 +255,7 @@ class JobDetailView extends StatelessWidget {
                   RouteName.jobApply,
                   arguments: MyArguments(data: job),
                 ),
-                bgColor: colors.primary,
+                bgColor: context.primary,
                 text: AppStrings.applyNow,
               ),
             )
@@ -278,7 +276,7 @@ class JobDetailView extends StatelessWidget {
                         Navigator.pop(context);
                       },
                     ),
-                    bgColor: colors.primary,
+                    bgColor: context.primary,
                     text: AppStrings.markAsCompleted,
                   ),
                 )

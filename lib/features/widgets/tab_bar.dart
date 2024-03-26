@@ -1,9 +1,7 @@
 import 'package:highlight/resources/basic_export.dart';
 
 class CustomTabBar {
-  static Widget detault(context, List<String> tabs) {
-    final colors = Theme.of(context).colorScheme;
-
+  static Widget detault(BuildContext context, List<String> tabs) {
     return Container(
       height: 52.h,
       margin: EdgeInsets.only(
@@ -14,7 +12,7 @@ class CustomTabBar {
       ),
       padding: EdgeInsets.all(5.h),
       decoration: BoxDecoration(
-        color: colors.onSecondary,
+        color: context.onSecondary,
         borderRadius: BorderRadius.circular(
           7.r,
         ),
@@ -25,19 +23,16 @@ class CustomTabBar {
           BoxShadow(
             blurRadius: 20,
             offset: const Offset(0, 4),
-            color: colors.surface.withOpacity(
+            color: context.surface.withOpacity(
               0.10,
             ),
           )
         ],
       ),
       child: TabBar(
-
         tabs: List.generate(
-
           tabs.length,
           (i) => Tab(
-            
             text: tabs[i].capatiliaze(),
           ),
         ),
@@ -46,18 +41,16 @@ class CustomTabBar {
   }
 
   static Widget tabBar(
-    context, {
+    BuildContext context, {
     required List<String> options,
     required int currentIndex,
     required Function(int) onChanged,
   }) {
-    final colors = Theme.of(context).colorScheme;
-
     return Container(
       height: 52.h,
       padding: EdgeInsets.all(5.h),
       decoration: BoxDecoration(
-        color: colors.onSecondary,
+        color: context.onSecondary,
         borderRadius: BorderRadius.circular(
           7.r,
         ),
@@ -68,7 +61,7 @@ class CustomTabBar {
           BoxShadow(
             blurRadius: 20,
             offset: const Offset(0, 4),
-            color: colors.surface.withOpacity(
+            color: context.surface.withOpacity(
               0.10,
             ),
           )
@@ -87,21 +80,18 @@ class CustomTabBar {
   }
 
   static Widget tab(
-    context, {
+    BuildContext context, {
     required String label,
     VoidCallback? onTap,
     required bool isSelected,
   }) {
-    final colors = Theme.of(context).colorScheme;
-    final textStyles = Theme.of(context).textTheme;
-
     return Expanded(
       child: InkWell(
         onTap: onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 300),
           decoration: BoxDecoration(
-            color: isSelected ? colors.secondary : null,
+            color: isSelected ? context.secondary : null,
             borderRadius: BorderRadius.circular(
               4.r,
             ),
@@ -112,9 +102,9 @@ class CustomTabBar {
           child: Center(
             child: Text(
               label,
-              style: textStyles.titleLarge?.copyWith(
+              style: context.titleLarge?.copyWith(
                 fontWeight: FontWeight.w900,
-                color: isSelected ? colors.onPrimary : colors.onBackground,
+                color: isSelected ? context.onPrimary : context.onBackground,
               ),
             ),
           ),

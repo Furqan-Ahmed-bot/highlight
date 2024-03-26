@@ -6,7 +6,6 @@ class AhtleteSignInView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final textStyles = Theme.of(context).textTheme;
     final authProvider = ref.watch(athleteAuthProvider);
     final authController = ref.read(athleteAuthProvider.notifier);
     final currentTab = authProvider.signTabs[authProvider.currentTabIndex];
@@ -66,7 +65,7 @@ class AhtleteSignInView extends ConsumerWidget {
                     10.w.horizontalSpace,
                     Text(
                       AppStrings.rememberMe,
-                      style: textStyles.bodySmall,
+                      style: context.bodySmall,
                     ),
                   ],
                 ),
@@ -77,7 +76,7 @@ class AhtleteSignInView extends ConsumerWidget {
                   ),
                   child: Text(
                     AppStrings.forgotPassword,
-                    style: textStyles.bodySmall,
+                    style: context.bodySmall,
                   ),
                 ),
               ],
@@ -88,7 +87,7 @@ class AhtleteSignInView extends ConsumerWidget {
             onTap: () {
               if (currentTab == AppStrings.signIn) {
                 Navigator.pushNamedAndRemoveUntil(
-                    context, RouteName.mainHome, (route) => false);
+                    context, RouteName.athleteMainHome, (route) => false);
               } else {
                 authController.setOtpFor(OTPFor.signUp);
                 Navigator.pushNamed(context, RouteName.athleteVerification);
