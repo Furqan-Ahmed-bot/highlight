@@ -1,6 +1,6 @@
 // CustomNavBar
 
-import 'package:highlight/features/business/home/provider/Business_main_home_provider.dart';
+import 'package:highlight/features/business/home/provider/business_main_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class BusinessHomeNavBar extends ConsumerWidget {

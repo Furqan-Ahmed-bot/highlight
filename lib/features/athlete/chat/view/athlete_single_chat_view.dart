@@ -1,7 +1,7 @@
 import 'package:highlight/resources/basic_export.dart';
 
-class SingleChatView extends StatelessWidget {
-  const SingleChatView({super.key});
+class AthleteSingleChatView extends StatelessWidget {
+  const AthleteSingleChatView({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -3,7 +3,7 @@ import 'package:highlight/features/athlete/athlete_home_fragment/view/athlete_ho
 import 'package:highlight/features/athlete/athlete_profile/view/athlete_my_profile_fragment_view.dart';
 import 'package:highlight/features/athlete/athlete_saved_jobs/view/saved_job_fragment_view.dart';
 import 'package:highlight/features/athlete/athlete_schedules/view/athlete_schedules_fragment_view.dart';
-import 'package:highlight/features/athlete/chat/view/chat_fragment_view.dart';
+import 'package:highlight/features/athlete/chat/view/athlete_chat_fragment_view.dart';
 import 'package:highlight/model/home_fragment_model.dart';
 import 'package:highlight/resources/basic_export.dart';
 
@@ -46,7 +46,7 @@ final List<HomeFragment> athletehomeFragments = [
     label: AppStrings.chats,
     icon: AppAssets.svg.chat,
     activeIcon: AppAssets.svg.chatActive,
-    body: ChatFragmentView(),
+    body: AthleteChatFragmentView(),
   ),
   HomeFragment(
     title: AppStrings.savedJobs,

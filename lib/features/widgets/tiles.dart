@@ -113,7 +113,7 @@ class CustomTiles {
     );
   }
 
-  static Widget radioTextTile(context,
+  static Widget radioTextTile(BuildContext context,
       {required String text, required bool isSelected, VoidCallback? onTap}) {
     return InkWell(
       onTap: onTap,
@@ -194,40 +194,46 @@ class CustomTiles {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Row(
-            children: [
-              CustomImages.userAvatar(
-                context,
-                height: 72.h,
-                width: 72.w,
-                borderLinearWidth: 3.5,
-                borderWhiteWidth: 3,
-              ),
-              12.w.horizontalSpace,
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'William Roy',
-                    style: context.labelLarge,
-                  ),
-                  7.h.verticalSpace,
-                  Text(
-                    'Athletics',
-                    style: context.bodySmall.copyWith(
-                      color: context.secondary,
+          InkWell(
+            onTap: () => Navigator.pushNamed(
+              context,
+              RouteName.athleteProfile,
+            ),
+            child: Row(
+              children: [
+                CustomImages.userAvatar(
+                  context,
+                  height: 72.h,
+                  width: 72.w,
+                  borderLinearWidth: 3.5,
+                  borderWhiteWidth: 3,
+                ),
+                12.w.horizontalSpace,
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'William Roy',
+                      style: context.labelLarge,
                     ),
-                  ),
-                  7.h.verticalSpace,
-                  Text(
-                    '23, Male, New York',
-                    style: context.bodySmall.copyWith(
-                      color: context.outline,
+                    7.h.verticalSpace,
+                    Text(
+                      'Athletics',
+                      style: context.bodySmall.copyWith(
+                        color: context.secondary,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-            ],
+                    7.h.verticalSpace,
+                    Text(
+                      '23, Male, New York',
+                      style: context.bodySmall.copyWith(
+                        color: context.outline,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
           CustomTextButton(
             fixedSize: Size(113.w, 32.h),

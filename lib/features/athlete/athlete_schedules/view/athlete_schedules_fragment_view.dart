@@ -43,11 +43,15 @@ class _AthleteSchedulesFragmentViewState
           child: SearchFilterField(
             hint: AppStrings.searchHint,
             suffix: SizedBox(
-                height: 24.h,
-                width: 24.w,
-                child: InkWell(
-                    onTap: () => rangeDatePickerDialog(context),
-                    child: SvgPicture.asset(AppAssets.svg.calendarBlue))),
+              height: 24.h,
+              width: 24.w,
+              child: InkWell(
+                onTap: () => rangeDatePickerDialog(context),
+                child: SvgPicture.asset(
+                  AppAssets.svg.calendarBlue,
+                ),
+              ),
+            ),
           ),
         ),
         Expanded(

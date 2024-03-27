@@ -1,6 +1,3 @@
-// CustomNavBar
-
-import 'package:highlight/features/athlete/home/provider/athlete_main_home_provider.dart';
 import 'package:highlight/features/business/home/provider/business_main_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
@@ -11,7 +8,7 @@ class BusinessHomeAppBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final currentIndex = ref.watch(businessMainHomeProvider);
-
+    
     return AppBar(
       // toolbarHeight: 78.h,
       automaticallyImplyLeading: false,
@@ -51,7 +48,7 @@ class BusinessHomeAppBar extends ConsumerWidget {
               ],
             )
           : Text(
-              athletehomeFragments[currentIndex].title,
+              businesshomeFragments[currentIndex].title,
               style: context.titleMedium.copyWith(
                 color: context.primary,
                 fontWeight: FontWeight.w600,

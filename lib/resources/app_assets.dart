@@ -77,6 +77,11 @@ class AppSvgs {
   final String addIconBlue =
       "${AppConfig.assetSvgPath}Icon material-add-box.svg";
   final String purse = "${AppConfig.assetSvgPath}purse.svg";
+  final String chatBlue = "${AppConfig.assetSvgPath}Group 12580.svg";
+  final String jobAlertInActive = "${AppConfig.assetSvgPath}job_alert_grey.svg";
+  final String jobAlertActive = "${AppConfig.assetSvgPath}job_alert_active.svg";
+  final String createJob = "${AppConfig.assetSvgPath}create_job_grey.svg";
+  final String addChat = "${AppConfig.assetSvgPath}add_chat.svg";
 
   // card
   final String masterCard = "${AppConfig.assetSvgPath}master_card_icon.svg";

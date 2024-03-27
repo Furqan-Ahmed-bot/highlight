@@ -22,11 +22,9 @@ import 'package:highlight/features/business/auth/view/business_reset_password_vi
 import 'package:highlight/features/business/auth/view/business_signin_view.dart';
 import 'package:highlight/features/athlete/auth/view/athlete_verification_view.dart';
 import 'package:highlight/features/athlete/athlete_business_profile/view/business_profile_view.dart';
-import 'package:highlight/features/athlete/athlete_business_profile/view/edit_business_profile_view.dart';
-import 'package:highlight/features/athlete/athlete_business_profile/view/my_business_profile_view.dart';
-import 'package:highlight/features/athlete/chat/view/group_chat_view.dart';
-import 'package:highlight/features/athlete/chat/view/group_members_view.dart';
-import 'package:highlight/features/athlete/chat/view/single_chat_view.dart';
+import 'package:highlight/features/athlete/chat/view/athlete_group_chat_view.dart';
+import 'package:highlight/features/athlete/chat/view/athlete_group_members_view.dart';
+import 'package:highlight/features/athlete/chat/view/athlete_single_chat_view.dart';
 import 'package:highlight/features/athlete/help_and_feedback/view/help_and_feedback_view.dart';
 import 'package:highlight/features/athlete/home/view/athlete_main_home_view.dart';
 import 'package:highlight/features/athlete/job/view/job_apply_view.dart';
@@ -36,7 +34,14 @@ import 'package:highlight/features/business/auth/view/business_prelogin_view.dar
 import 'package:highlight/features/business/auth/view/business_free_subscription_plan_view.dart';
 import 'package:highlight/features/business/auth/view/business_verification_view.dart';
 import 'package:highlight/features/business/business_home_fragment/view/athlete_category_view.dart';
+import 'package:highlight/features/business/business_home_fragment/view/athlete_profile_view.dart';
 import 'package:highlight/features/business/business_home_fragment/view/search_athlete_view.dart';
+import 'package:highlight/features/business/chat/view/business_create_group_view.dart';
+import 'package:highlight/features/business/chat/view/business_edit_group_view.dart';
+import 'package:highlight/features/business/chat/view/business_group_chat_view.dart';
+import 'package:highlight/features/business/chat/view/business_group_members_view.dart';
+import 'package:highlight/features/business/chat/view/business_single_chat_view.dart';
+import 'package:highlight/features/business/chat/view/business_start_new_chat_view.dart';
 import 'package:highlight/features/business/home/view/business_main_home_view.dart';
 import 'package:highlight/features/business/payment/view/add_card_view.dart';
 import 'package:highlight/features/business/payment/view/select_payment_method_view.dart';
@@ -145,25 +150,21 @@ class Routes {
       case RouteName.athleteWithdraw:
         return pushTo(const AthleteWithdrawView());
 
-      //Athlete Profile
+      //Athlete MY Profile
       case RouteName.athleteEditProfile:
         return pushTo(AthleteEditProfileView());
 
       // Business Profile
       case RouteName.showBusinessProfile:
         return pushTo(BusinessProfileView());
-      case RouteName.myBusinessProfile:
-        return pushTo(const MyBusinessProfileView());
-      case RouteName.editBusinessProfile:
-        return pushTo(const EditBusinessProfileView());
 
       // Chat
-      case RouteName.singleChat:
-        return pushTo(const SingleChatView());
-      case RouteName.groupChat:
-        return pushTo(const GroupChatView());
-      case RouteName.groupMember:
-        return pushTo(const GroupMemberView());
+      case RouteName.athleteSingleChat:
+        return pushTo(const AthleteSingleChatView());
+      case RouteName.athleteGroupChat:
+        return pushTo(const AthleteGroupChatView());
+      case RouteName.athleteGroupMember:
+        return pushTo(const AthleteGroupMemberView());
 
       // Business
       // > Auth
@@ -201,7 +202,23 @@ class Routes {
           category: args?.data ?? '',
         ));
       case RouteName.searchAthlete:
-        return pushTo( SearchAthleteView());
+        return pushTo(SearchAthleteView());
+      case RouteName.athleteProfile:
+        return pushTo(const AthleteProfileView());
+
+      // > Chat
+      case RouteName.businessSingleChat:
+        return pushTo(const BusinessSingleChatView());
+      case RouteName.businessGroupChat:
+        return pushTo(const BusinessGroupChatView());
+      case RouteName.businessGroupMember:
+        return pushTo(const BusinessGroupMemberView());
+      case RouteName.businessStartNewChat:
+        return pushTo(const BusinessStartNewChatView());
+      case RouteName.businessCreateGroupChat:
+        return pushTo(BusinessCreateGroupChatView());
+      case RouteName.businessEditGroupChat:
+        return pushTo(BusinessEditGroupChatView());
 
       default:
         return pushTo(

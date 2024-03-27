@@ -27,9 +27,9 @@ class RouteName {
   static const String reportJob = 'report_job_view';
 
   //Chat
-  static const String singleChat = 'single_chat_view';
-  static const String groupChat = 'group_chat_view';
-  static const String groupMember = 'group_member_view';
+  static const String athleteSingleChat = 'athlete_single_chat_view';
+  static const String athleteGroupChat = 'athlete_group_chat_view';
+  static const String athleteGroupMember = 'athlete_group_member_view';
 
   //Other
   static const String notifications = 'notifications_view';
@@ -59,12 +59,12 @@ class RouteName {
   static const String athleteSelectBank = 'athlete_select_bank_view';
   static const String athleteWithdraw = 'athlete_withdraw_view';
 
-  //Business Profile
+  //business Profile
   static const String showBusinessProfile = 'business_profile_view';
   static const String myBusinessProfile = 'my_business_profile_view';
   static const String editBusinessProfile = 'edit_business_profile_view';
 
-  //Business
+  //business
   //>Auth
   static const String businessPreLogin = 'business_prelogin_view';
   static const String businessSignIn = 'business_sign_in_view';
@@ -88,4 +88,14 @@ class RouteName {
   // Business Home Fragment
   static const String athleteCategory = 'athlete_category_view';
   static const String searchAthlete = 'search_athlete_view';
+  static const String athleteProfile = 'athlete_profile_view';
+
+  // > Chat
+  static const String businessSingleChat = 'business_single_chat_view';
+  static const String businessGroupChat = 'business_group_chat_view';
+  static const String businessGroupMember = 'business_group_member_view';
+  static const String businessStartNewChat = 'business_start_new_chat_view';
+  static const String businessCreateGroupChat =
+      'business_create_group_chat_view';
+  static const String businessEditGroupChat = 'business_edit_group_chat_view';
 }

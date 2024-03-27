@@ -1,7 +1,13 @@
 //StateNotifier Provider instance
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:highlight/features/business/business_home_fragment/view/business_home_fragment_view.dart';
+import 'package:highlight/features/business/business_job_alert_fragment/view/job_alert_fragment_view.dart';
+import 'package:highlight/features/business/chat/view/business_chat_fragment_view.dart';
 import 'package:highlight/model/home_fragment_model.dart';
-import 'package:highlight/resources/basic_export.dart';
+import 'package:highlight/resources/app_assets.dart';
+import 'package:highlight/resources/app_string.dart';
+import 'package:highlight/resources/global.dart';
 
 final businessMainHomeProvider =
     StateNotifierProvider.autoDispose<BusinessMainHomeProvider, int>(
@@ -16,6 +22,7 @@ class BusinessMainHomeProvider extends StateNotifier<int> {
   BusinessMainHomeProvider() : super(0);
 
   void setIndex(int v) {
+    G.Log(v);
     if (v != state) {
       state = v;
     }
@@ -24,11 +31,31 @@ class BusinessMainHomeProvider extends StateNotifier<int> {
 
 final List<HomeFragment> businesshomeFragments = [
   HomeFragment(
-    title: AppStrings.home,
-    label: AppStrings.home,
-    icon: AppAssets.svg.home,
-    activeIcon: AppAssets.svg.homeActive,
-    body: BusinessHomeFragmentView()
+      title: AppStrings.home,
+      label: AppStrings.home,
+      icon: AppAssets.svg.home,
+      activeIcon: AppAssets.svg.homeActive,
+      body: const BusinessHomeFragmentView()),
+  HomeFragment(
+    title: AppStrings.jobsAlerts,
+    label: AppStrings.jobsAlerts,
+    icon: AppAssets.svg.jobAlertInActive,
+    activeIcon: AppAssets.svg.jobAlertActive,
+    body: JobAlertFragmentView(),
+  ),
+  HomeFragment(
+    title: '',
+    label: AppStrings.createJob,
+    icon: AppAssets.svg.createJob,
+    activeIcon: AppAssets.svg.createJob,
+    body: Container(),
+  ),
+  HomeFragment(
+    title: AppStrings.chat,
+    label: AppStrings.chats,
+    icon: AppAssets.svg.chat,
+    activeIcon: AppAssets.svg.chatActive,
+    body: BusinessChatFragmentView(),
   ),
   HomeFragment(
     title: AppStrings.mySchedules,
@@ -37,33 +64,6 @@ final List<HomeFragment> businesshomeFragments = [
     activeIcon: AppAssets.svg.scheduleActive,
     body: Container(
       color: Colors.blue,
-    ),
-  ),
-  HomeFragment(
-    title: AppStrings.chat,
-    label: AppStrings.chats,
-    icon: AppAssets.svg.chat,
-    activeIcon: AppAssets.svg.chatActive,
-    body: Container(
-      color: Colors.pink,
-    ),
-  ),
-  HomeFragment(
-    title: AppStrings.savedJobs,
-    label: AppStrings.saved,
-    icon: AppAssets.images.saved,
-    activeIcon: AppAssets.svg.savedActive,
-    body: Container(
-      color: Colors.orange,
-    ),
-  ),
-  HomeFragment(
-    title: AppStrings.myProfile,
-    label: AppStrings.profile,
-    icon: AppAssets.svg.profileGrey,
-    activeIcon: AppAssets.svg.profileActive,
-    body: Container(
-      color: Colors.green,
     ),
   ),
 ];

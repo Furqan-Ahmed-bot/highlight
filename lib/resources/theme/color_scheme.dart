@@ -2,35 +2,36 @@ import 'package:highlight/resources/basic_export.dart';
 
 class AppColor {
   static ColorScheme lightScheme = const ColorScheme(
-      brightness: Brightness.light,
-      primary: Color(0XFF172671),
-      onPrimary: Color(0XFFFFFFFF),
-      onPrimaryContainer: Color(0xff0D2333),
-      onSurfaceVariant: Color(0XFF07DD40),
-      secondary: Color(0XFFF6530F),
-      onSecondary: Color(0XFFFFFFFF),
-      error: Colors.red,
-      onError: Color(0XFFFFFFFF),
-      background: Color(0XFFFAFAFA),
-      onBackground: Color(0XFFCCCCCC),
-      surface: Color(0xff141414),
-      onSurface: Color(0xFF2D2D2D),
-      primaryContainer: Color(0xff1E1E1E),
-      tertiary: Colors.black,
-      outline: Color(0XFFB9B9B9),
-      inverseSurface: Color(0x4D0B105C),
-      secondaryContainer: Color(0xffC2C2C2),
-      onInverseSurface: Color(0XFF3A3A3C),
-      shadow: Color(0xffA0A0A0),
-      outlineVariant: Color(0XFF1C1C1C),
-      inversePrimary: Color(0XFF10234E),
-      surfaceVariant: Color(0XFF9C9C9C)
-      );
+    brightness: Brightness.light,
+    primary: Color(0XFF172671),
+    onPrimary: Color(0XFFFFFFFF),
+    onPrimaryContainer: Color(0xff0D2333),
+    onSurfaceVariant: Color(0XFF07DD40),
+    secondary: Color(0XFFF6530F),
+    onSecondary: Color(0XFFFFFFFF),
+    error: Color(0XFFCE0E02),
+    onError: Color(0XFFFFFFFF),
+    background: Color(0XFFFAFAFA),
+    onBackground: Color(0XFFCCCCCC),
+    surface: Color(0xff141414),
+    onSurface: Color(0xFF2D2D2D),
+    primaryContainer: Color(0xff1E1E1E),
+    tertiary: Colors.black,
+    outline: Color(0XFFB9B9B9),
+    inverseSurface: Color(0x4D0B105C),
+    secondaryContainer: Color(0xffC2C2C2),
+    onInverseSurface: Color(0XFF3A3A3C),
+    shadow: Color(0xffA0A0A0),
+    outlineVariant: Color(0XFF1C1C1C),
+    inversePrimary: Color(0XFF10234E),
+    surfaceVariant: Color(0XFF9C9C9C),
+  );
 
   static const Color ratingBarBg = Color(0xffDDE2E8);
   static const Color rating1 = Color(0xffFE5858);
   static const Color rating2 = Color(0xff48576E);
   static const Color lightGreen = Color(0xff00AD07);
+  static const Color green = Color(0xff0BA423);
   static const Color rating4 = Color(0xff29B6F6);
   static const Color rating5 = Color(0xff007AB1);
 

@@ -1,8 +1,8 @@
 import 'package:flutter/services.dart';
-import 'package:highlight/features/business/home/provider/Business_main_home_provider.dart';
-import 'package:highlight/features/business/home/view/Business_home_app_bar.dart';
-import 'package:highlight/features/business/home/view/Business_main_drawer.dart';
-import 'package:highlight/features/business/home/view/Business_main_nav_bar.dart';
+import 'package:highlight/features/business/home/provider/business_main_home_provider.dart';
+import 'package:highlight/features/business/home/view/business_home_app_bar.dart';
+import 'package:highlight/features/business/home/view/business_main_drawer.dart';
+import 'package:highlight/features/business/home/view/business_main_nav_bar.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class BusinessMainHomeView extends ConsumerWidget {

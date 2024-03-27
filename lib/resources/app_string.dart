@@ -5,6 +5,7 @@ class AppStrings {
   static const String addPhotosVideos = 'Add Photos/Videos';
   static const String addPhotos = 'Add Photos';
   static const String jobDetails = 'Job Details';
+  static const String jobRequest = 'Job Request';
   static const String businessProfile = 'Business Profile';
   static const String premiumBusinesses = 'Premium Businesses';
   static const String myfavorites = 'My Favorites';
@@ -57,6 +58,7 @@ class AppStrings {
   static const String paymentDetails = 'Payment Details';
   static const String booking = 'Booking';
   static const String myBookings = 'My Bookings';
+  static const String userProfile = 'User Profile';
   static const String myProfile = 'My Profile';
   static const String newBookings = 'New bookings';
   static const String previousBooking = 'Previous booking';
@@ -64,6 +66,8 @@ class AppStrings {
   static const String productDetails = 'Product Details';
   static const String cart = 'Cart';
   static const String groupMembers = 'Group Members';
+  static const String createGroup = 'Create Group';
+  static const String startNewChat = 'Start New Chat';
   static const String residentialPowerOutage = 'Residential Power Outage';
   static const String commercialorFleetServices =
       'Commercial or Fleet Services';
@@ -85,6 +89,7 @@ class AppStrings {
   static const String copyLink = 'Copy Link';
   static const String hideJob = 'Hide Job';
   static const String reportJob = 'Report Job';
+  static const String reportProfile = 'Report Profile';
   static const String password = 'Password';
   static const String changePassword = 'Change Password';
   static const String bankDetails = 'Bank Details';
@@ -188,12 +193,20 @@ class AppStrings {
   static const String chats = "Chats";
   static const String saved = "Saved";
   static const String savedJobs = "Saved Jobs";
+  static const String jobsAlerts = "Jobs Alerts";
+  static const String createJob = "Create Job";
   static const String profile = "Profile";
   static const String activeForJob = "Active For Job";
   static const String athleticAchievements = "Athletic Achievements";
   static const String medals = "Medals";
   static const String gameChampionship = "Game / Championship";
   static const String industryType = "Industry Type";
+  static const String groupName = "Group Name";
+  static const String addMembers = "Add Members";
+  static const String addMember = "Add Member";
+  static const String removeMember = "Remove Member";
+  static const String editGroup = "Edit Group";
+  static const String deleteGroup = "Delete Group";
 
   //Hints
   static const String firstName = 'First Name';
@@ -259,6 +272,7 @@ class AppStrings {
   static const String enterFounded = "Enter founded";
   static const String enteryourorganizationname =
       "Enter your organization name";
+  static const String enteryourGroupName = "Enter your Group name";
 
 // SubTitle
 // > Auth
@@ -310,6 +324,8 @@ class AppStrings {
       'Are you sure you want to \nexit without saving?';
   static const String deleteAccountSubTitle =
       'Are your sure you want to delete this account?';
+  static const String deleteGroupSubTitle =
+      'Are your sure you want to delete\nthis group?';
   static const String deleteSubTitle = 'Are your sure you want to delete?';
   static const String feedbackSubmitted = 'Your feedback has been submitted';
   static const String jobApplicationSubmitted =
@@ -387,6 +403,7 @@ class AppStrings {
   static const String tryFreeTrial = 'Try Free Trial';
   static const String tryLater = 'Try Later';
   static const String message = 'Message';
+  static const String waitList = 'Wait List';
 
   // > Products
   static const String adapters = "Adapters";

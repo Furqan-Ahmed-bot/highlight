@@ -813,6 +813,19 @@ class CustomCard {
     );
   }
 
+  static Widget meetingSchedule(BuildContext context) {
+    return Container(
+      decoration: G.cardDecoration1(context),
+      padding: 20.0.allPad(),
+      child: Column(
+        children: [
+          
+        ],
+
+      ),
+    );
+  }
+
   static Widget notification(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 12.w),
@@ -852,67 +865,193 @@ class CustomCard {
   }
 
   static Widget athleteSuggestion(BuildContext context) {
-    return SizedBox(
-      height: 200.h,
-      width: 153.w,
-      child: Stack(
-        children: [
-          Positioned(
-            top: 32.h,
-            bottom: 15.h,
-            right: 0,
-            left: 0,
-            child: Container(
-              decoration: G.cardDecoration1(context),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  52.h.verticalSpace,
-                  Text(
-                    'William Roy',
-                    style: context.labelLarge,
-                  ),
-                  7.h.verticalSpace,
-                  Text(
-                    'Athletics',
-                    style: context.bodySmall.copyWith(
-                      color: context.secondary,
+    return InkWell(
+      onTap: () => Navigator.pushNamed(context, RouteName.athleteProfile),
+      child: SizedBox(
+        height: 200.h,
+        width: 153.w,
+        child: Stack(
+          children: [
+            Positioned(
+              top: 32.h,
+              bottom: 15.h,
+              right: 0,
+              left: 0,
+              child: Container(
+                decoration: G.cardDecoration1(context),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    52.h.verticalSpace,
+                    Text(
+                      'William Roy',
+                      style: context.labelLarge,
                     ),
-                  ),
-                  7.h.verticalSpace,
-                  Text(
-                    '23, Male, New York',
-                    style: context.bodySmall.copyWith(
-                      color: context.outline,
+                    7.h.verticalSpace,
+                    Text(
+                      'Athletics',
+                      style: context.bodySmall.copyWith(
+                        color: context.secondary,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          Align(
-            alignment: Alignment.topCenter,
-            child: CustomImages.userAvatar(
-              context,
-              height: 72.h,
-              width: 72.w,
-              borderLinearWidth: 3.5,
-              borderWhiteWidth: 3,
-            ),
-          ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: CustomTextButton(
-              fixedSize: Size(113.w, 32.h),
-              widget: Text(
-                AppStrings.message,
-                style: context.labelSmall.copyWith(
-                  color: context.onPrimary,
-                  fontWeight: FontWeight.w500,
+                    7.h.verticalSpace,
+                    Text(
+                      '23, Male, New York',
+                      style: context.bodySmall.copyWith(
+                        color: context.outline,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
+            Align(
+              alignment: Alignment.topCenter,
+              child: CustomImages.userAvatar(
+                context,
+                height: 72.h,
+                width: 72.w,
+                borderLinearWidth: 3.5,
+                borderWhiteWidth: 3,
+              ),
+            ),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: CustomTextButton(
+                fixedSize: Size(113.w, 32.h),
+                widget: Text(
+                  AppStrings.message,
+                  style: context.labelSmall.copyWith(
+                    color: context.onPrimary,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  static Widget businessJobRequest(BuildContext context, String status) {
+    return Container(
+      decoration: G.cardDecoration1(context),
+      padding: 20.0.allPad(),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                AppStrings.jobRequest,
+                style: context.titleMedium,
+              ),
+              Text(
+                "Today",
+                style: context.labelSmall.copyWith(
+                  color: context.outline,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+            ],
+          ),
+          20.h.verticalSpace,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CustomImages.userAvatar(
+                context,
+                height: 65.h,
+                width: 65.h,
+                borderLinearWidth: 3,
+                borderWhiteWidth: 3,
+              ),
+              16.w.horizontalSpace,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "William Roy sent a job request",
+                      style: context.titleMedium.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      "Lorem ipsum dolor sit amet consectetur adipiscing taciti aenean luctus nullam",
+                      style: context.bodySmall.copyWith(
+                        color: context.outline,
+                      ),
+                      maxLines: 2,
+                    ),
+                    30.h.verticalSpace,
+                    if (status == 'accepted')
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          CustomTextButton(
+                            fixedSize: Size(113.w, 32.h),
+                            bgColor: context.primary,
+                            widget: Text(
+                              AppStrings.message,
+                              style: context.labelSmall.copyWith(
+                                color: context.onPrimary,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                        ],
+                      )
+                    else
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          if (status == 'none')
+                            InkWell(
+                              onTap: () {},
+                              child: Text(
+                                AppStrings.waitList,
+                                style: context.titleMedium.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  decoration: TextDecoration.underline,
+                                  decorationColor: context.primary,
+                                ),
+                              ),
+                            ),
+                          30.w.horizontalSpace,
+                          InkWell(
+                            onTap: () {},
+                            child: Text(
+                              AppStrings.reject,
+                              style: context.titleMedium.copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: context.error,
+                                decoration: TextDecoration.underline,
+                                decorationColor: context.error,
+                              ),
+                            ),
+                          ),
+                          30.w.horizontalSpace,
+                          InkWell(
+                            onTap: () {},
+                            child: Text(
+                              AppStrings.accept,
+                              style: context.titleMedium.copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: AppColor.green,
+                                decoration: TextDecoration.underline,
+                                decorationColor: AppColor.green,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ],
       ),

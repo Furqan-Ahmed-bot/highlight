@@ -1,0 +1,253 @@
+import 'package:highlight/resources/basic_export.dart';
+
+class BusinessGroupChatView extends StatelessWidget {
+  const BusinessGroupChatView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomAppBar.auth(
+        context,
+        title: 'Business ABC Job Group',
+        action: IconButton(
+          onPressed: () => groupOptionsSheet(context),
+          icon: Icon(
+            Icons.more_vert,
+            color: context.tertiary,
+          ),
+        ),
+      ),
+      body: Container(
+        margin: EdgeInsets.only(top: 30.h),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(30.r),
+            topRight: Radius.circular(30.r),
+          ),
+          color: context.onPrimary,
+          boxShadow: [
+            BoxShadow(
+              offset: const Offset(0, -6),
+              blurRadius: 25,
+              color: context.surface.withOpacity(.12),
+            )
+          ],
+        ),
+        child: Column(
+          children: [
+            groupBar(context),
+            builMessagesUi(context),
+            sendMessageBar(context),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget groupBar(BuildContext context) {
+    return Column(
+      children: [
+        SizedBox(
+          height: 30,
+          child: Row(
+            children: [
+              Row(
+                children: [
+                  SvgPicture.asset(
+                    AppAssets.svg.groupChat,
+                  ),
+                  10.w.horizontalSpace,
+                  Text(
+                    AppStrings.groupMembers,
+                    style: context.titleMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+              Expanded(
+                child: InkWell(
+                  onTap: () => Navigator.pushNamed(
+                    context,
+                    RouteName.businessGroupMember,
+                  ),
+                  child: Stack(
+                    alignment: Alignment.topRight,
+                    children: List.generate(
+                      5,
+                      (i) => Positioned(
+                        right: 15.w * i,
+                        child: CustomImages.userAvatar(
+                          context,
+                          height: 30.h,
+                          width: 30.w,
+                          borderLinearWidth: 0,
+                          borderWhiteWidth: 2,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        Divider(
+          color: const Color(0xff9BA8BB),
+          height: 20.h,
+          thickness: 1,
+        ),
+      ],
+    ).symetricPad(20.h, 24.w);
+  }
+
+  Widget builMessagesUi(BuildContext context) {
+    return Expanded(
+      child: ListView.separated(
+        padding: EdgeInsets.symmetric(
+          horizontal: 0.055.sw,
+          vertical: 0.016.sh,
+        ),
+        itemCount: 4,
+        separatorBuilder: (_, i) => 16.h.verticalSpace,
+        itemBuilder: (_, i) => CustomCard.message(context, isMe: i > 1),
+      ),
+    );
+  }
+
+  Widget sendMessageBar(BuildContext context) {
+    return Container(
+      width: 1.sw,
+      height: 103.h,
+      decoration: BoxDecoration(
+        color: context.onPrimary,
+        boxShadow: [
+          BoxShadow(
+            color: context.surface.withOpacity(0.06),
+            offset: const Offset(0, -6),
+            blurRadius: 20,
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.all(23),
+      child: ChatTextField(),
+    );
+  }
+
+  dynamic groupOptionsSheet(BuildContext context) {
+    return showModalBottomSheet(
+      context: context,
+      builder: (BuildContext context) {
+        return Container(
+          width: 1.sw,
+          height: 210.h,
+          decoration: BoxDecoration(
+            color: context.onPrimary,
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(15.r),
+              topRight: Radius.circular(15.r),
+            ),
+          ),
+          child: Column(
+            children: [
+              Align(
+                alignment: Alignment.topRight,
+                child: InkWell(
+                  onTap: () => Navigator.pop(context),
+                  child: Container(
+                    height: 53.h,
+                    width: 63.w,
+                    decoration: BoxDecoration(
+                        color: context.onPrimary,
+                        borderRadius: BorderRadius.only(
+                          topRight: Radius.circular(15.r),
+                          bottomLeft: Radius.circular(30.r),
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: context.tertiary.withOpacity(0.1),
+                            offset: const Offset(-2, 2),
+                            blurRadius: 15,
+                          )
+                        ]),
+                    child: Icon(
+                      Icons.close,
+                      size: 30.sp,
+                      color: const Color(0XFF002461),
+                    ),
+                  ),
+                ),
+              ),
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 20.w,
+                  ),
+                  child: Column(
+                    children: [
+                      17.h.verticalSpace,
+                      InkWell(
+                        onTap: () => Navigator.popAndPushNamed(
+                          context,
+                          RouteName.businessEditGroupChat,
+                        ),
+                        child: Row(
+                          children: [
+                            15.w.horizontalSpace,
+                            SvgPicture.asset(AppAssets.svg.editProfile),
+                            28.w.horizontalSpace,
+                            Text(
+                              AppStrings.editGroup,
+                              style: context.titleLarge.copyWith(
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Divider(
+                        color: const Color(0XFF9BA8BB),
+                        height: 36.h,
+                        thickness: 1,
+                      ),
+                      InkWell(
+                        onTap: () => CustomDialog.delete(
+                          context,
+                          subTitle: AppStrings.deleteGroupSubTitle,
+                          onDelete: () {
+                            Navigator.pop(context);
+                            Navigator.pop(context);
+                            Navigator.pop(context);
+                          },
+                        ),
+                        child: Row(
+                          children: [
+                            15.w.horizontalSpace,
+                            SvgPicture.asset(AppAssets.svg.binRed),
+                            28.w.horizontalSpace,
+                            Text(
+                              AppStrings.deleteGroup,
+                              style: context.titleLarge.copyWith(
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Divider(
+                        color: const Color(0XFF9BA8BB),
+                        height: 36.h,
+                        thickness: 1,
+                      ),
+                    ],
+                  ),
+                ),
+              )
+            ],
+          ),
+        );
+      },
+    );
+  }
+}

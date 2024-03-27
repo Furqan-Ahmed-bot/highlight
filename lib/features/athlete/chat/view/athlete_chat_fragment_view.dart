@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class ChatFragmentView extends StatelessWidget {
-  ChatFragmentView({super.key});
+class AthleteChatFragmentView extends StatelessWidget {
+  AthleteChatFragmentView({super.key});
 
   final List<String> tabs = [
     'Messages',
@@ -50,7 +50,7 @@ class ChatFragmentView extends StatelessWidget {
       itemBuilder: (_, i) => InkWell(
           onTap: () => Navigator.pushNamed(
                 context,
-                RouteName.singleChat,
+                RouteName.athleteSingleChat,
               ),
           child: CustomCard.chatCard(context)),
     );
@@ -66,7 +66,7 @@ class ChatFragmentView extends StatelessWidget {
       itemBuilder: (_, i) => InkWell(
         onTap: () => Navigator.pushNamed(
           context,
-          RouteName.groupChat,
+          RouteName.athleteGroupChat,
         ),
         child: CustomCard.chatCard(
           context,

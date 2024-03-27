@@ -1,7 +1,7 @@
 import 'package:highlight/resources/basic_export.dart';
 
-class GroupMemberView extends StatelessWidget {
-  const GroupMemberView({super.key});
+class AthleteGroupMemberView extends StatelessWidget {
+  const AthleteGroupMemberView({super.key});
 
   @override
   Widget build(BuildContext context) {

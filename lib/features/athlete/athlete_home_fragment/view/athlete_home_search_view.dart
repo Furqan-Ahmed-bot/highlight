@@ -125,4 +125,6 @@ class AthleteHomeSearchView extends ConsumerWidget {
       ),
     );
   }
+
+
 }

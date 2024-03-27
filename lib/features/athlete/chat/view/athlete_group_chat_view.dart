@@ -1,7 +1,7 @@
 import 'package:highlight/resources/basic_export.dart';
 
-class GroupChatView extends StatelessWidget {
-  const GroupChatView({super.key});
+class AthleteGroupChatView extends StatelessWidget {
+  const AthleteGroupChatView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +59,7 @@ class GroupChatView extends StatelessWidget {
                           child: InkWell(
                             onTap: () => Navigator.pushNamed(
                               context,
-                              RouteName.groupMember,
+                              RouteName.athleteGroupMember,
                             ),
                             child: Stack(
                               alignment: Alignment.topRight,
