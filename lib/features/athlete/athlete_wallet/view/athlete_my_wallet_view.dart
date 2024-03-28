@@ -1,6 +1,3 @@
-import 'package:flutter_slidable/flutter_slidable.dart';
-import 'package:highlight/features/athlete/athlete_wallet/provider/athlete_wallet_provider.dart';
-import 'package:highlight/model/athlete_bank_model.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class AthleteMyWalletView extends ConsumerWidget {
@@ -8,8 +5,6 @@ class AthleteMyWalletView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final walletController = ref.read(athleteWalletPovider.notifier);
-
     return Scaffold(
       appBar: CustomAppBar.auth(
         context,
@@ -39,7 +34,7 @@ class AthleteMyWalletView extends ConsumerWidget {
     );
   }
 
-  Widget buildWalletBalanceCard(context,
+  Widget buildWalletBalanceCard(BuildContext context,
       {required String balance, VoidCallback? onTransfer}) {
     return Container(
       padding: EdgeInsets.symmetric(
@@ -175,7 +170,7 @@ class AthleteMyWalletView extends ConsumerWidget {
               children: [
                 Text(
                   AppStrings.transfer,
-                  style: context.titleMedium?.copyWith(
+                  style: context.titleMedium.copyWith(
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -193,7 +188,7 @@ class AthleteMyWalletView extends ConsumerWidget {
           children: [
             Text(
               ' \$32.00',
-              style: context.titleMedium?.copyWith(
+              style: context.titleMedium.copyWith(
                 fontWeight: FontWeight.w500,
               ),
             ),

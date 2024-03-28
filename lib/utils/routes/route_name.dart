@@ -103,6 +103,14 @@ class RouteName {
   // > Create Job Fragment
   static const String businessCreateJob = 'business_create_job_view';
 
+  // > Business Wallet Fragment
+  static const String businessAddFund = 'business_add_fund_view';
+
+
+  // Business Jobs 
+  static const String businessJobs = 'business_jobs_view';
+
+
 
 
 }

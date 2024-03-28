@@ -2,7 +2,11 @@ import 'package:highlight/features/business/payment/provider/payment_method_prov
 import 'package:highlight/resources/basic_export.dart';
 
 class BusinessSelectPaymentView extends ConsumerWidget {
-  const BusinessSelectPaymentView({super.key});
+  final PaymentFor paymentFor;
+  const BusinessSelectPaymentView({
+    super.key,
+    required this.paymentFor,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -71,18 +75,24 @@ class BusinessSelectPaymentView extends ConsumerWidget {
           top: 0.016.sh,
         ),
         child: CustomTextButton(
-          onTap: () => CustomDialog.successDialog(
-            context,
-            buttonText: AppStrings.goBack,
-            onTap: () {
-              Navigator.pop(context);
-              Navigator.pop(context);
-              Navigator.pushNamed(
+          onTap: () {
+            if (paymentFor == PaymentFor.subscription) {
+              CustomDialog.successDialog(
                 context,
-                RouteName.businessCreateProfilePersonalInfo,
+                buttonText: AppStrings.goBack,
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.pop(context);
+                  Navigator.pushNamed(
+                    context,
+                    RouteName.businessCreateProfilePersonalInfo,
+                  );
+                },
               );
-            },
-          ),
+            } else if (paymentFor == PaymentFor.fundForPostJob) {
+              CustomDialog.jobSuccessfullyPosted(context);
+            }
+          },
           bgColor: context.primary,
           text: AppStrings.continueStr,
         ),

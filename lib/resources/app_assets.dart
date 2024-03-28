@@ -83,6 +83,7 @@ class AppSvgs {
   final String createJob = "${AppConfig.assetSvgPath}create_job_grey.svg";
   final String addChat = "${AppConfig.assetSvgPath}add_chat.svg";
   final String videoCam = "${AppConfig.assetSvgPath}video_cam.svg";
+  final String alert = "${AppConfig.assetSvgPath}alert.svg";
 
   // card
   final String masterCard = "${AppConfig.assetSvgPath}master_card_icon.svg";
@@ -94,6 +95,7 @@ class AppSvgs {
       "${AppConfig.assetSvgPath}master_card_large.svg";
   final String applePayLarge = "${AppConfig.assetSvgPath}apple_pay_large.svg";
   final String payPalLarge = "${AppConfig.assetSvgPath}paypal_large.svg";
+  final String addFund = "${AppConfig.assetSvgPath}add_fund.svg";
 }
 
 class AppImages {

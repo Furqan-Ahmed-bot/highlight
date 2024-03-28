@@ -37,6 +37,8 @@ import 'package:highlight/features/business/business_create_job_fragment/view/bu
 import 'package:highlight/features/business/business_home_fragment/view/athlete_category_view.dart';
 import 'package:highlight/features/business/business_home_fragment/view/athlete_profile_view.dart';
 import 'package:highlight/features/business/business_home_fragment/view/search_athlete_view.dart';
+import 'package:highlight/features/business/business_jobs/view/business_jobs_view.dart';
+import 'package:highlight/features/business/business_wallet/view/business_add_funds_view.dart';
 import 'package:highlight/features/business/chat/view/business_create_group_view.dart';
 import 'package:highlight/features/business/chat/view/business_edit_group_view.dart';
 import 'package:highlight/features/business/chat/view/business_group_chat_view.dart';
@@ -189,7 +191,12 @@ class Routes {
 
       // > Payment
       case RouteName.businessSelectPayment:
-        return pushTo(const BusinessSelectPaymentView());
+        final MyArguments? args = settings.arguments as MyArguments?;
+        return pushTo(
+          BusinessSelectPaymentView(
+            paymentFor: args?.data ?? PaymentFor.subscription,
+          ),
+        );
       case RouteName.businessAddCard:
         return pushTo(BusinessAddCardView());
 
@@ -228,6 +235,14 @@ class Routes {
       // > Create Job Fragment
       case RouteName.businessCreateJob:
         return pushTo(BusinessCreateJobFragment());
+
+      // > Business Wallet
+      case RouteName.businessAddFund:
+        return pushTo(const BusinessAddFundView());
+
+      // > Business Jobs
+      case RouteName.businessJobs:
+        return pushTo(BusinessJobsView());
 
       default:
         return pushTo(

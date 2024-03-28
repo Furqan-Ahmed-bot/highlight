@@ -51,6 +51,9 @@ class BusinessFreeSubscriptionPlanView extends StatelessWidget {
             onTap: () => Navigator.popAndPushNamed(
               context,
               RouteName.businessSelectPayment,
+              arguments: const MyArguments(
+                data: PaymentFor.subscription,
+              ),
             ),
           ),
           30.h.verticalSpace,

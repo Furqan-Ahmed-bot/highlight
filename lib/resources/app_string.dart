@@ -87,6 +87,7 @@ class AppStrings {
   static const String job = 'Job';
   static const String selectJob = 'Select Job';
   static const String jobs = 'Jobs';
+  static const String alert = 'Alert';
   static const String biography = 'Biography';
   static const String description = 'Description';
   static const String requirements = 'Requirements';
@@ -128,10 +129,12 @@ class AppStrings {
   static const String founded = 'Founded';
   static const String overview = 'Overview';
   static const String enterTheAmountofTransfer = 'Enter the Amount of transfer';
+  static const String enterAmount = 'Please enter amount';
   static const String companyOverview = 'Company Overview';
   static const String businessPhoneNumber = 'Business Phone Number';
   static const String businessEmailAddress = 'Business Email Address';
   static const String businessWebsite = 'Business Website';
+  static const String addFundsToMyWallet = 'Add Funds to My Wallet';
 
   //> profile
   static const String age = 'Age';
@@ -390,6 +393,7 @@ class AppStrings {
   static const String learnMore = 'Learn more';
   static const String goToBack = 'Go to back';
   static const String goBack = 'Go back';
+  static const String backToHome = 'Back To Home';
   static const String yesDelete = 'Yes, Delete';
   static const String apply = 'Apply';
   static const String applyNow = 'Apply Now';
@@ -530,7 +534,7 @@ class AppStrings {
     '\$400',
   ];
   static List<String> compensations = [
-    'Other',
+    'ther',
     '\$50',
     '\$100',
     '\$200',

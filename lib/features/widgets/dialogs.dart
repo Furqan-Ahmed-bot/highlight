@@ -2,7 +2,7 @@ import 'package:highlight/resources/basic_export.dart';
 
 class CustomDialog {
   static dynamic successDialog(
-    context, {
+    BuildContext context, {
     String subTitle = '',
     String buttonText = '',
     VoidCallback? onTap,
@@ -39,7 +39,7 @@ class CustomDialog {
                   24.h.verticalSpace,
                   Text(
                     AppStrings.thankYou,
-                    style: context.headlineLarge?.copyWith(
+                    style: context.headlineLarge.copyWith(
                       fontWeight: FontWeight.w900,
                     ),
                   ),
@@ -67,8 +67,100 @@ class CustomDialog {
     );
   }
 
+  static dynamic jobSuccessfullyPosted(BuildContext context) {
+    return showDialog(
+      context: context,
+      builder: (context) => Material(
+        color: Colors.transparent,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              width: 382.w,
+              padding: EdgeInsets.symmetric(vertical: 30.h),
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(30.r),
+                  color: context.onPrimary,
+                  boxShadow: [
+                    BoxShadow(
+                      color: context.onPrimary.withOpacity(0.2),
+                      blurRadius: 25,
+                    )
+                  ]),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  SvgPicture.asset(
+                    AppAssets.svg.success,
+                    height: 104.h,
+                    width: 104.w,
+                  ),
+                  24.h.verticalSpace,
+                  Text(
+                    AppStrings.thankYou,
+                    style: context.headlineLarge.copyWith(
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  12.h.verticalSpace,
+                  Text(
+                    'Your job has been posted successfully',
+                    style: context.titleMedium,
+                    textAlign: TextAlign.center,
+                  ),
+                  30.h.verticalSpace,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      CustomTextButton(
+                        onTap: () => Navigator.popUntil(
+                          context,
+                          (route) => route.isFirst,
+                        ),
+                        bgColor: context.primary,
+                        padding: EdgeInsets.zero,
+                        widget: Text(
+                          AppStrings.backToHome,
+                          style: context.titleMedium.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: context.onPrimary,
+                          ),
+                        ),
+                        fixedSize: Size(124.w, 44.h),
+                      ),
+                      30.w.horizontalSpace,
+                      CustomTextButton(
+                        onTap: () => Navigator.pushNamedAndRemoveUntil(
+                          context,
+                          RouteName.businessJobs,
+                          (route) => route.isFirst,
+                        ),
+                        widget: Text(
+                          AppStrings.jobs,
+                          style: context.titleMedium.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        bdColor: context.primary,
+                        bgColor: context.onPrimary,
+                        padding: EdgeInsets.zero,
+                        shadowColor: context.surface.withOpacity(0.1),
+                        fixedSize: Size(124.w, 44.h),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   static dynamic logoutDialog(
-    context, {
+    BuildContext context, {
     String subTitle = '',
     String buttonText = '',
     VoidCallback? onTap,
@@ -94,7 +186,7 @@ class CustomDialog {
                   Text(
                     AppStrings.logout1,
                     textAlign: TextAlign.center,
-                    style: context.headlineLarge?.copyWith(
+                    style: context.headlineLarge.copyWith(
                       fontWeight: FontWeight.w900,
                     ),
                   ),
@@ -122,7 +214,7 @@ class CustomDialog {
                         ),
                         child: Text(
                           AppStrings.cancel,
-                          style: context.titleMedium?.copyWith(
+                          style: context.titleMedium.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
                           textAlign: TextAlign.center,
@@ -147,7 +239,7 @@ class CustomDialog {
                         ),
                         child: Text(
                           AppStrings.logout,
-                          style: context.titleMedium?.copyWith(
+                          style: context.titleMedium.copyWith(
                             color: context.onPrimary,
                             fontWeight: FontWeight.bold,
                           ),
@@ -166,7 +258,7 @@ class CustomDialog {
   }
 
   static dynamic delete(
-    context, {
+    BuildContext context, {
     String? subTitle,
     String buttonText = '',
     VoidCallback? onDelete,
@@ -192,7 +284,7 @@ class CustomDialog {
                   Text(
                     AppStrings.delete1,
                     textAlign: TextAlign.center,
-                    style: context.headlineLarge?.copyWith(
+                    style: context.headlineLarge.copyWith(
                       fontWeight: FontWeight.w900,
                     ),
                   ),
@@ -220,7 +312,7 @@ class CustomDialog {
                         ),
                         child: Text(
                           AppStrings.yesDelete,
-                          style: context.titleMedium?.copyWith(
+                          style: context.titleMedium.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
                           textAlign: TextAlign.center,
@@ -244,7 +336,7 @@ class CustomDialog {
                         ),
                         child: Text(
                           AppStrings.no,
-                          style: context.titleMedium?.copyWith(
+                          style: context.titleMedium.copyWith(
                             color: context.onPrimary,
                             fontWeight: FontWeight.bold,
                           ),
@@ -283,7 +375,7 @@ class CustomDialog {
                   Text(
                     AppStrings.yourChanges,
                     textAlign: TextAlign.center,
-                    style: context.headlineLarge?.copyWith(
+                    style: context.headlineLarge.copyWith(
                       fontWeight: FontWeight.w900,
                     ),
                   ),
@@ -314,7 +406,7 @@ class CustomDialog {
                         ),
                         child: Text(
                           AppStrings.save,
-                          style: context.titleMedium?.copyWith(
+                          style: context.titleMedium.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
                           textAlign: TextAlign.center,
@@ -341,7 +433,111 @@ class CustomDialog {
                         ),
                         child: Text(
                           AppStrings.dontSave,
-                          style: context.titleMedium?.copyWith(
+                          style: context.titleMedium.copyWith(
+                            color: context.onPrimary,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  static dynamic businessFundsAlert(
+    BuildContext context, {
+    VoidCallback? onCancel,
+    VoidCallback? onConfirm,
+  }) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(30),
+              margin: const EdgeInsets.symmetric(horizontal: 24),
+              decoration: BoxDecoration(
+                color: context.onPrimary,
+                borderRadius: BorderRadius.circular(30.r),
+              ),
+              child: Column(
+                children: [
+                  CircleAvatar(
+                    radius: 52.r,
+                    backgroundColor: context.outline.withOpacity(0.5),
+                    child: SvgPicture.asset(AppAssets.svg.alert),
+                  ),
+                  24.h.verticalSpace,
+                  Text(
+                    AppStrings.alert,
+                    textAlign: TextAlign.center,
+                    style: context.headlineLarge.copyWith(
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  12.h.verticalSpace,
+                  Text(
+                    'Wallet Recharge Required: Please\nadd funds to your wallet',
+                    textAlign: TextAlign.center,
+                    style: context.titleMedium,
+                  ),
+                  30.h.verticalSpace,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      ElevatedButton(
+                        onPressed: onCancel,
+                        style: ElevatedButton.styleFrom(
+                          fixedSize: Size(141.w, 44.h),
+                          backgroundColor: context.onPrimary,
+                          padding: EdgeInsets.zero,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(7.r),
+                            side: BorderSide(
+                              color: context.primary,
+                              width: 1,
+                            ),
+                          ),
+                        ),
+                        child: Text(
+                          AppStrings.cancel,
+                          style: context.titleMedium.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                      20.w.horizontalSpace,
+                      ElevatedButton(
+                        onPressed: onConfirm,
+                        style: ElevatedButton.styleFrom(
+                          fixedSize: Size(141.w, 44.h),
+                          padding: EdgeInsets.zero,
+                          backgroundColor: context.primary,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(7.r),
+                            side: BorderSide(
+                              color: context.onPrimary.withOpacity(0.1),
+                              width: 1,
+                            ),
+                          ),
+                        ),
+                        child: Text(
+                          AppStrings.addNow,
+                          style: context.titleMedium.copyWith(
                             color: context.onPrimary,
                             fontWeight: FontWeight.bold,
                           ),
@@ -360,7 +556,7 @@ class CustomDialog {
   }
 
   static dynamic freeSubscriptionConfirmation(
-    context, {
+    BuildContext context, {
     VoidCallback? onConfirm,
     VoidCallback? onCancel,
   }) {

@@ -10,6 +10,7 @@ enum PaymentMethodType { applePay, googlePay, payPal, card }
 
 enum PaymentFor {
   subscription,
+  fundForPostJob,
   subscriptionUpgrade,
 }
 
