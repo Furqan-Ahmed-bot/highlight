@@ -150,7 +150,7 @@ class AuthTextField extends StatelessWidget {
                             : null),
                     contentPadding: padding ??
                         EdgeInsets.symmetric(
-                            horizontal: 0.051.sw, vertical: 0.018.sh),
+                            horizontal: 0.051.sw, vertical: 0.016.sh),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(radius ?? 7.r),
                       borderSide: BorderSide(
@@ -255,7 +255,7 @@ class AuthPhoneField extends StatelessWidget {
       keyboardType: TextInputType.phone,
 
       flagsButtonPadding:
-          EdgeInsets.symmetric(horizontal: 0.041.sw, vertical: 0.018.sh),
+          EdgeInsets.symmetric(horizontal: 0.041.sw, vertical: 0.016.sh),
       dropdownIcon: const Icon(Icons.keyboard_arrow_down_rounded),
       readOnly: readOnly,
       decoration: InputDecoration(
@@ -266,7 +266,7 @@ class AuthPhoneField extends StatelessWidget {
         hintStyle: context.titleMedium!.copyWith(
             fontWeight: FontWeight.w300,
             color: context.onSecondary.withOpacity(0.8)),
-        contentPadding: EdgeInsets.symmetric(vertical: 0.018.sh),
+        contentPadding: EdgeInsets.symmetric(vertical: 0.015.sh),
 
         suffixIcon: isVerified
             ? SizedBox(
@@ -400,7 +400,7 @@ class AuthDropdown extends StatelessWidget {
               fillColor: context.onPrimary,
               filled: true,
               contentPadding: EdgeInsets.symmetric(
-                  horizontal: 0.051.sw, vertical: 0.018.sh),
+                  horizontal: 0.051.sw, vertical: 0.016.sh),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(7.r),
                 borderSide: BorderSide(

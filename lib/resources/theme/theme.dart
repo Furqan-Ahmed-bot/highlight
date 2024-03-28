@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class AppTheme {
@@ -21,12 +22,10 @@ class AppTheme {
         ),
       ),
     ),
-    textSelectionTheme: TextSelectionThemeData(
-      selectionHandleColor: AppColor.lightScheme.primary,
-      cursorColor: AppColor.lightScheme.primary,
-      selectionColor: AppColor.lightScheme.primary.withOpacity(0.3),
-    ),
-    appBarTheme: const AppBarTheme(
+    appBarTheme: AppBarTheme(
+        systemOverlayStyle: SystemUiOverlayStyle(
+            statusBarIconBrightness: Brightness.dark,
+            statusBarColor: AppColor.lightScheme.background),
         backgroundColor: Colors.transparent,
         elevation: 0.0,
         surfaceTintColor: Colors.transparent),
@@ -39,7 +38,6 @@ class AppTheme {
       color: AppColor.lightScheme.primary,
     ),
     tabBarTheme: TabBarTheme(
-      
       tabAlignment: TabAlignment.fill,
       dividerColor: Colors.transparent,
       unselectedLabelStyle: AppText.theme.titleMedium?.copyWith(

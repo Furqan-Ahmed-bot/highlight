@@ -36,26 +36,41 @@ class CustomCard {
                       ? SizedBox(
                           height: 50.h,
                           width: 50.w,
-                          child: SvgPicture.asset(
-                            AppAssets.svg.file,
-                            fit: BoxFit.cover,
-                          ),
+                          child: file.isImage()
+                              ? Icon(
+                                  Icons.image,
+                                  size: 50.sp,
+                                )
+                              : SvgPicture.asset(
+                                  AppAssets.svg.file,
+                                  fit: BoxFit.cover,
+                                ),
                         )
                       : SizedBox(
                           height: 18.h,
                           width: 18.w,
-                          child: SvgPicture.asset(AppAssets.svg.uploadFile)),
+                          child: SvgPicture.asset(
+                            AppAssets.svg.uploadFile,
+                          ),
+                        ),
                   10.h.verticalSpace,
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(
-                        file != null
-                            ? HelperFuctions.getFileName(file)
-                            : (title ?? AppStrings.uploadResumeAndCoverLetter),
-                        style: context.titleMedium?.copyWith(
-                          color:
-                              file != null ? context.primary : context.outline,
+                      SizedBox(
+                        width: 300.w,
+                        child: Text(
+                          file != null
+                              ? HelperFuctions.getFileName(file)
+                              : (title ??
+                                  AppStrings.uploadResumeAndCoverLetter),
+                          style: context.titleMedium.copyWith(
+                            color: file != null
+                                ? context.primary
+                                : context.outline,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          textAlign: TextAlign.center,
                         ),
                       ),
                       if (file != null) ...[
@@ -129,7 +144,7 @@ class CustomCard {
                     file != null
                         ? HelperFuctions.getFileName(file)
                         : (title ?? AppStrings.uploadResumeAndCoverLetter),
-                    style: context.titleMedium?.copyWith(
+                    style: context.titleMedium.copyWith(
                       color: file != null ? context.primary : context.outline,
                     ),
                   ),
@@ -189,14 +204,14 @@ class CustomCard {
                       children: [
                         Text(
                           job.name,
-                          style: context.titleMedium?.copyWith(
+                          style: context.titleMedium.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                         3.h.verticalSpace,
                         Text(
                           job.timeStamp.capatiliaze(),
-                          style: context.bodySmall?.copyWith(
+                          style: context.bodySmall.copyWith(
                             color: context.outline,
                           ),
                         ),
@@ -243,7 +258,7 @@ class CustomCard {
           12.h.verticalSpace,
           Text(
             job.imageCaption,
-            style: context.bodySmall?.copyWith(
+            style: context.bodySmall.copyWith(
               color: context.outline,
             ),
             maxLines: 2,
@@ -291,7 +306,7 @@ class CustomCard {
                 ),
                 child: Text(
                   AppStrings.applyNow,
-                  style: context.labelSmall?.copyWith(
+                  style: context.labelSmall.copyWith(
                     color: context.onPrimary,
                     fontWeight: FontWeight.w600,
                   ),
@@ -343,14 +358,14 @@ class CustomCard {
                   children: [
                     Text(
                       job.name,
-                      style: context.titleLarge?.copyWith(
+                      style: context.titleLarge.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     3.h.verticalSpace,
                     Text(
                       'Business Type',
-                      style: context.bodySmall?.copyWith(
+                      style: context.bodySmall.copyWith(
                         color: context.outline,
                         fontWeight: FontWeight.w500,
                       ),
@@ -358,7 +373,7 @@ class CustomCard {
                     3.h.verticalSpace,
                     Text(
                       'Jul 2022 - Present',
-                      style: context.bodySmall?.copyWith(
+                      style: context.bodySmall.copyWith(
                         color: context.outline,
                         fontWeight: FontWeight.w500,
                       ),
@@ -366,7 +381,7 @@ class CustomCard {
                     3.h.verticalSpace,
                     Text(
                       'New York, US',
-                      style: context.bodySmall?.copyWith(
+                      style: context.bodySmall.copyWith(
                         color: context.outline,
                         fontWeight: FontWeight.w500,
                       ),
@@ -381,7 +396,7 @@ class CustomCard {
                   : job.status == 'open'
                       ? ''
                       : job.status.capatiliaze(),
-              style: context.titleMedium?.copyWith(
+              style: context.titleMedium.copyWith(
                 color: AppColor.lightGreen,
               ),
             )
@@ -454,7 +469,7 @@ class CustomCard {
               children: [
                 Text(
                   'The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested.',
-                  style: context.bodySmall?.copyWith(
+                  style: context.bodySmall.copyWith(
                     color: context.surfaceVariant,
                   ),
                   maxLines: 3,
@@ -499,7 +514,7 @@ class CustomCard {
                     ),
                     child: Text(
                       AppStrings.applyNow,
-                      style: context.labelSmall?.copyWith(
+                      style: context.labelSmall.copyWith(
                         color: context.onPrimary,
                         fontWeight: FontWeight.w600,
                       ),
@@ -523,53 +538,6 @@ class CustomCard {
         ],
       ),
     );
-  }
-
-  static Widget scheduleDetailRow(BuildContext context,
-      {required String label, required String value}) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          '$label:',
-          style: context.bodySmall?.copyWith(
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        ConstrainedBox(
-          constraints: BoxConstraints(minWidth: 39.w, maxWidth: 256.w),
-          child: Text(
-            value,
-            style: context.bodySmall?.copyWith(
-              color: context.outline,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  static List<Widget> scheduleDetailColumn(BuildContext context,
-      {required String label, value}) {
-    return [
-      Text(
-        '$label:',
-        style: context.bodySmall?.copyWith(
-          fontWeight: FontWeight.w500,
-        ),
-      ),
-      9.h.verticalSpace,
-      Text(
-        value,
-        style: context.bodySmall?.copyWith(
-          color: context.secondary,
-          fontWeight: FontWeight.w300,
-          decoration: TextDecoration.underline,
-          decorationColor: context.secondary,
-        ),
-      ),
-    ];
   }
 
   static Widget businessProfileSuggestion(
@@ -606,7 +574,7 @@ class CustomCard {
                       children: [
                         Text(
                           'Business ABC',
-                          style: context.titleLarge?.copyWith(
+                          style: context.titleLarge.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -617,7 +585,7 @@ class CustomCard {
                     3.h.verticalSpace,
                     Text(
                       '23, Male, New York',
-                      style: context.bodySmall?.copyWith(
+                      style: context.bodySmall.copyWith(
                         color: context.outline,
                       ),
                     ),
@@ -688,14 +656,14 @@ class CustomCard {
                   children: [
                     Text(
                       title ?? 'Bussiness ABC',
-                      style: context.titleLarge?.copyWith(
+                      style: context.titleLarge.copyWith(
                         color: context.inversePrimary,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     Text(
                       '12:30',
-                      style: context.labelSmall?.copyWith(
+                      style: context.labelSmall.copyWith(
                         color: context.surfaceVariant,
                       ),
                     ),
@@ -707,7 +675,7 @@ class CustomCard {
                 constraints: BoxConstraints(minWidth: 39.w, maxWidth: 256.w),
                 child: Text(
                   '1.10.33 from "de Finibus Bonorum etadipiscing elit tincidunt taciti Dolor sit',
-                  style: context.titleMedium?.copyWith(
+                  style: context.titleMedium.copyWith(
                     color: context.surfaceVariant,
                   ),
                   maxLines: 2,
@@ -781,7 +749,7 @@ class CustomCard {
                 ),
                 child: Text(
                   'Lorem ipsum dolor sit amet consectetur adipiscing elit',
-                  style: context.titleMedium?.copyWith(
+                  style: context.titleMedium.copyWith(
                     color: isMe ? context.surfaceVariant : context.onPrimary,
                     fontWeight: FontWeight.w300,
                   ),
@@ -790,7 +758,7 @@ class CustomCard {
               10.h.verticalSpace,
               Text(
                 '12:31',
-                style: context.labelSmall?.copyWith(
+                style: context.labelSmall.copyWith(
                   color: context.surfaceVariant,
                   fontWeight: FontWeight.w300,
                 ),
@@ -818,10 +786,59 @@ class CustomCard {
       decoration: G.cardDecoration1(context),
       padding: 20.0.allPad(),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          
+          Align(
+            alignment: AlignmentDirectional.center,
+            child: Text(
+              AppStrings.meetingSchedule,
+              style: context.titleLarge.copyWith(
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+          30.h.verticalSpace,
+          meetingScheduleRow(
+            context,
+            label: AppStrings.job,
+            value: 'Lorem ipsum dolor',
+          ),
+          10.h.verticalSpace,
+          meetingScheduleRow(
+            context,
+            label: AppStrings.date,
+            value: '1.12.2023',
+          ),
+          10.h.verticalSpace,
+          meetingScheduleRow(
+            context,
+            label: AppStrings.time,
+            value: '12:00 PM',
+          ),
+          10.h.verticalSpace,
+          meetingScheduleRow(
+            context,
+            label: AppStrings.job,
+            value: 'Lorem ipsum dolor',
+          ),
+          10.h.verticalSpace,
+          Text(
+            '${AppStrings.zoomMeetingLink}:',
+            style: context.titleMedium.copyWith(
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          10.h.verticalSpace,
+          Text(
+            "The standard chunk of Lorem Ipsum used since the 1500s is below for those interested. Section",
+            style: context.titleMedium.copyWith(
+              color: context.secondary,
+              fontWeight: FontWeight.w300,
+              decorationColor: context.secondary,
+              decoration: TextDecoration.underline,
+            ),
+          ),
         ],
-
       ),
     );
   }
@@ -840,7 +857,7 @@ class CustomCard {
               Expanded(
                 child: Text(
                   'William Roy schedule Zoom Meeting',
-                  style: context.titleMedium?.copyWith(
+                  style: context.titleMedium.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -854,7 +871,7 @@ class CustomCard {
           10.h.verticalSpace,
           Text(
             'The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested.',
-            style: context.bodySmall?.copyWith(
+            style: context.bodySmall.copyWith(
               color: context.outline,
             ),
             maxLines: 2,
@@ -1056,5 +1073,77 @@ class CustomCard {
         ],
       ),
     );
+  }
+
+  /// reusable widget for card
+  static Widget meetingScheduleRow(
+    BuildContext context, {
+    required String label,
+    required String value,
+  }) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          '$label:',
+          style: context.titleMedium.copyWith(
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        Text(
+          value,
+          style: context.titleMedium.copyWith(
+            color: context.outline,
+          ),
+        ),
+      ],
+    );
+  }
+
+  static Widget scheduleDetailRow(BuildContext context,
+      {required String label, required String value}) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          '$label:',
+          style: context.bodySmall.copyWith(
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        ConstrainedBox(
+          constraints: BoxConstraints(minWidth: 39.w, maxWidth: 256.w),
+          child: Text(
+            value,
+            style: context.bodySmall.copyWith(
+              color: context.outline,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  static List<Widget> scheduleDetailColumn(BuildContext context,
+      {required String label, value}) {
+    return [
+      Text(
+        '$label:',
+        style: context.bodySmall.copyWith(
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+      9.h.verticalSpace,
+      Text(
+        value,
+        style: context.bodySmall.copyWith(
+          color: context.secondary,
+          fontWeight: FontWeight.w300,
+          decoration: TextDecoration.underline,
+          decorationColor: context.secondary,
+        ),
+      ),
+    ];
   }
 }

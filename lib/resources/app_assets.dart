@@ -82,6 +82,7 @@ class AppSvgs {
   final String jobAlertActive = "${AppConfig.assetSvgPath}job_alert_active.svg";
   final String createJob = "${AppConfig.assetSvgPath}create_job_grey.svg";
   final String addChat = "${AppConfig.assetSvgPath}add_chat.svg";
+  final String videoCam = "${AppConfig.assetSvgPath}video_cam.svg";
 
   // card
   final String masterCard = "${AppConfig.assetSvgPath}master_card_icon.svg";

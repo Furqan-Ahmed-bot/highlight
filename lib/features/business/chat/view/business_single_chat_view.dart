@@ -10,7 +10,7 @@ class BusinessSingleChatView extends StatelessWidget {
         context,
         title: 'Business ABC',
         action: IconButton(
-          onPressed: () {},
+          onPressed: () => scheduleBottomSheet(context),
           style: IconButton.styleFrom(
             fixedSize: Size(38.w, 38.h),
             backgroundColor: context.onPrimary,
@@ -86,6 +86,115 @@ class BusinessSingleChatView extends StatelessWidget {
       ),
       padding: const EdgeInsets.all(23),
       child: ChatTextField(),
+    );
+  }
+
+  dynamic scheduleBottomSheet(BuildContext context) {
+    return showModalBottomSheet(
+      context: context,
+      builder: (BuildContext context) {
+        return Container(
+          width: 1.sw,
+          height: 210.h,
+          decoration: BoxDecoration(
+            color: context.onPrimary,
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(15.r),
+              topRight: Radius.circular(15.r),
+            ),
+          ),
+          child: Column(
+            children: [
+              Align(
+                alignment: Alignment.topRight,
+                child: InkWell(
+                  onTap: () => Navigator.pop(context),
+                  child: Container(
+                    height: 53.h,
+                    width: 63.w,
+                    decoration: BoxDecoration(
+                        color: context.onPrimary,
+                        borderRadius: BorderRadius.only(
+                          topRight: Radius.circular(15.r),
+                          bottomLeft: Radius.circular(30.r),
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: context.tertiary.withOpacity(0.1),
+                            offset: const Offset(-2, 2),
+                            blurRadius: 15,
+                          )
+                        ]),
+                    child: Icon(
+                      Icons.close,
+                      size: 30.sp,
+                      color: const Color(0XFF002461),
+                    ),
+                  ),
+                ),
+              ),
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 20.w,
+                  ),
+                  child: Column(
+                    children: [
+                      17.h.verticalSpace,
+                      InkWell(
+                        onTap: () {},
+                        child: Row(
+                          children: [
+                            15.w.horizontalSpace,
+                            SvgPicture.asset(AppAssets.svg.videoCam),
+                            28.w.horizontalSpace,
+                            Text(
+                              AppStrings.newMeeting,
+                              style: context.titleLarge.copyWith(
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Divider(
+                        color: const Color(0XFF9BA8BB),
+                        height: 36.h,
+                        thickness: 1,
+                      ),
+                      InkWell(
+                        onTap: () => Navigator.popAndPushNamed(
+                          context,
+                          RouteName.businessSetSchedule,
+                        ),
+                        child: Row(
+                          children: [
+                            15.w.horizontalSpace,
+                            SvgPicture.asset(AppAssets.svg.calendarBlue),
+                            28.w.horizontalSpace,
+                            Text(
+                              AppStrings.setSchedule,
+                              style: context.titleLarge.copyWith(
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Divider(
+                        color: const Color(0XFF9BA8BB),
+                        height: 36.h,
+                        thickness: 1,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

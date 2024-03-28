@@ -33,6 +33,7 @@ import 'package:highlight/features/athlete/job/view/report_job_view.dart';
 import 'package:highlight/features/business/auth/view/business_prelogin_view.dart';
 import 'package:highlight/features/business/auth/view/business_free_subscription_plan_view.dart';
 import 'package:highlight/features/business/auth/view/business_verification_view.dart';
+import 'package:highlight/features/business/business_create_job_fragment/view/business_create_job_fragment.dart';
 import 'package:highlight/features/business/business_home_fragment/view/athlete_category_view.dart';
 import 'package:highlight/features/business/business_home_fragment/view/athlete_profile_view.dart';
 import 'package:highlight/features/business/business_home_fragment/view/search_athlete_view.dart';
@@ -40,6 +41,7 @@ import 'package:highlight/features/business/chat/view/business_create_group_view
 import 'package:highlight/features/business/chat/view/business_edit_group_view.dart';
 import 'package:highlight/features/business/chat/view/business_group_chat_view.dart';
 import 'package:highlight/features/business/chat/view/business_group_members_view.dart';
+import 'package:highlight/features/business/chat/view/business_set_schedule_view.dart';
 import 'package:highlight/features/business/chat/view/business_single_chat_view.dart';
 import 'package:highlight/features/business/chat/view/business_start_new_chat_view.dart';
 import 'package:highlight/features/business/home/view/business_main_home_view.dart';
@@ -203,10 +205,11 @@ class Routes {
         ));
       case RouteName.searchAthlete:
         return pushTo(SearchAthleteView());
+
       case RouteName.athleteProfile:
         return pushTo(const AthleteProfileView());
 
-      // > Chat
+      // > Chat Fragment
       case RouteName.businessSingleChat:
         return pushTo(const BusinessSingleChatView());
       case RouteName.businessGroupChat:
@@ -219,6 +222,12 @@ class Routes {
         return pushTo(BusinessCreateGroupChatView());
       case RouteName.businessEditGroupChat:
         return pushTo(BusinessEditGroupChatView());
+      case RouteName.businessSetSchedule:
+        return pushTo(BusinessSetScheduleView());
+
+      // > Create Job Fragment
+      case RouteName.businessCreateJob:
+        return pushTo(BusinessCreateJobFragment());
 
       default:
         return pushTo(

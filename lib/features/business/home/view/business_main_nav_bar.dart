@@ -27,7 +27,16 @@ class BusinessHomeNavBar extends ConsumerWidget {
         borderRadius: BorderRadius.circular(16.r),
         child: BottomNavigationBar(
           currentIndex: currentIndex,
-          onTap: (value) => controller.setIndex(value),
+          onTap: (value) {
+            if (value == 2) {
+              Navigator.pushNamed(
+                context,
+                RouteName.businessCreateJob,
+              );
+            } else {
+              controller.setIndex(value);
+            }
+          },
           elevation: 0.0,
           backgroundColor: Colors.transparent,
           selectedItemColor: context.onPrimary,

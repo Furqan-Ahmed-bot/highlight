@@ -58,6 +58,7 @@ export 'package:highlight/resources/extensions/padding_extensions.dart';
 export 'package:highlight/resources/extensions/context_extension.dart';
 export 'package:highlight/resources/extensions/widget_extension.dart';
 export 'package:highlight/resources/extensions/double_extension.dart';
+export 'package:highlight/resources/extensions/file_extension.dart';
 
 // models
 export 'package:highlight/model/job_model.dart';

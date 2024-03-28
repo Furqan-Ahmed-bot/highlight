@@ -46,12 +46,9 @@ class CustomTimeSelectorView extends ConsumerWidget {
       children: [
         Text(
           title ?? AppStrings.selectTime,
-          style: context.titleLarge?.copyWith(
-            fontWeight: FontWeight.w400,
-            color: context.onPrimary,
-          ),
+          style: context.labelMedium,
         ),
-        0.016.sh.verticalSpace,
+        0.006.sh.verticalSpace,
         SizedBox(
           // height: 60.h,
           child: Row(
@@ -77,23 +74,25 @@ class CustomTimeSelectorView extends ConsumerWidget {
               ),
               ...List.generate(
                 amPmList.length,
-                (index) => SizedBox.square(
-                  dimension: 60.h,
-                  child: IconButton(
-                    onPressed: () => onAmChanged!(amPmList[index]),
-                    style: IconButton.styleFrom(
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(5.r)),
-                        backgroundColor: amPm == amPmList[index]
-                            ? context.secondary
-                            : context.background),
-                    icon: Text(
-                      amPmList[index],
-                      style: context.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w300,
-                        color: amPm == amPmList[index]
-                            ? context.onSecondary
-                            : context.onPrimary,
+                (index) => InkWell(
+                  onTap: () => onAmChanged!(amPmList[index]),
+                  child: Container(
+                    height: 55.h,
+                    width: 58.w,
+                    decoration: G.tileDecoration1(
+                      context,
+                      bgColor: amPm == amPmList[index]
+                          ? context.secondary
+                          : context.onSecondary,
+                    ),
+                    child: Center(
+                      child: Text(
+                        amPmList[index],
+                        style: context.bodySmall.copyWith(
+                          color: amPm == amPmList[index]
+                              ? context.onSecondary
+                              : context.outlineVariant,
+                        ),
                       ),
                     ),
                   ),

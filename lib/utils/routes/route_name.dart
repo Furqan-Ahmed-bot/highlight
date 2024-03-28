@@ -90,7 +90,7 @@ class RouteName {
   static const String searchAthlete = 'search_athlete_view';
   static const String athleteProfile = 'athlete_profile_view';
 
-  // > Chat
+  // > Chat Fragment
   static const String businessSingleChat = 'business_single_chat_view';
   static const String businessGroupChat = 'business_group_chat_view';
   static const String businessGroupMember = 'business_group_member_view';
@@ -98,4 +98,13 @@ class RouteName {
   static const String businessCreateGroupChat =
       'business_create_group_chat_view';
   static const String businessEditGroupChat = 'business_edit_group_chat_view';
+  static const String businessSetSchedule = 'business_set_schedule_view';
+
+  // > Create Job Fragment
+  static const String businessCreateJob = 'business_create_job_view';
+
+
+
 }
+
+

@@ -39,6 +39,4 @@ extension ThemeExtensions on BuildContext {
   Color get outlineVariant => Theme.of(this).colorScheme.outlineVariant;
   Color get inversePrimary => Theme.of(this).colorScheme.inversePrimary;
   Color get surfaceVariant => Theme.of(this).colorScheme.surfaceVariant;
-
-
 }

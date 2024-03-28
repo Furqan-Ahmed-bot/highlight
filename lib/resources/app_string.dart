@@ -76,11 +76,16 @@ class AppStrings {
 
   // labels
   static const String yourChanges = 'Your Changes';
+  static const String meetingSchedule = 'Meeting Schedule';
+  static const String setSchedule = 'Set Schedule';
+  static const String newMeeting = 'New Meeting';
   static const String accountNumber = 'Account Number';
   static const String routingNumber = 'Routing Number';
   static const String emaiID = 'Email ID';
   static const String tags = 'Tags';
+  static const String jobTitle = 'Job Title';
   static const String job = 'Job';
+  static const String selectJob = 'Select Job';
   static const String jobs = 'Jobs';
   static const String biography = 'Biography';
   static const String description = 'Description';
@@ -207,6 +212,8 @@ class AppStrings {
   static const String removeMember = "Remove Member";
   static const String editGroup = "Edit Group";
   static const String deleteGroup = "Delete Group";
+  static const String salary = "Salary";
+  static const String requiredTags = "Required Tags";
 
   //Hints
   static const String firstName = 'First Name';
@@ -220,6 +227,7 @@ class AppStrings {
   static const String jobType = 'Job Type';
   static const String datePosted = 'Date Posted';
   static const String minimumCompensation = 'Minimum Compensation';
+  static const String compensation = 'Compensation';
   static const String position = 'Position';
   static const String football = 'Football';
   static const String attachment = 'Attachment';
@@ -263,6 +271,9 @@ class AppStrings {
   static const String volts = "Volts";
   static const String companyName = "Company Name";
   static const String typeMessage = "Type message...";
+  static const String writeDescription = "Write description..";
+  static const String descritption = "Descritption";
+  static const String requiredQualification = "Required Qualification";
   static const String typeYourMessageHere = "Type your message here...";
   static const String enteryourbusinessPhoneNumber =
       "Enter your business phone number";
@@ -273,6 +284,8 @@ class AppStrings {
   static const String enteryourorganizationname =
       "Enter your organization name";
   static const String enteryourGroupName = "Enter your Group name";
+  static const String enterMeetingLink = "Enter meeting link";
+  static const String enterJobTitle = "Enter job title";
 
 // SubTitle
 // > Auth
@@ -298,6 +311,7 @@ class AppStrings {
   static const String enterYourPosition = 'Enter your position';
   static const String uploadResumeAndCoverLetter =
       'Upload Resume and Cover Letter';
+  static const String uploadImage = 'Upload Image';
   static const String uploadResume = 'Upload Resume';
   static const String uploadCoverLetter = 'Upload Cover Letter';
   static const String verficationSubEmail =
@@ -381,6 +395,7 @@ class AppStrings {
   static const String applyNow = 'Apply Now';
   static const String markAsCompleted = 'Mark as completed';
   static const String save = 'Save';
+  static const String done = 'Done';
   static const String dontSave = "Don't Save";
   static const String upgradePackage = 'Upgrade Package';
   static const String addtoCart = 'Add to Cart';
@@ -404,6 +419,8 @@ class AppStrings {
   static const String tryLater = 'Try Later';
   static const String message = 'Message';
   static const String waitList = 'Wait List';
+  static const String saveDraft = 'Save Draft';
+  static const String postJob = 'Post Job';
 
   // > Products
   static const String adapters = "Adapters";
@@ -507,6 +524,13 @@ class AppStrings {
   ];
   static List<String> minimumCompensations = [
     'None',
+    '\$50',
+    '\$100',
+    '\$200',
+    '\$400',
+  ];
+  static List<String> compensations = [
+    'Other',
     '\$50',
     '\$100',
     '\$200',

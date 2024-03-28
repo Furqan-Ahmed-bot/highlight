@@ -8,6 +8,10 @@ class HelperFuctions {
     return file.path.split('/').last;
   }
 
+  
+
+
+
   // static FilePicker picker = FilePicker();
 
   static bool isValidCardNumber(String value) {
@@ -113,7 +117,6 @@ class HelperFuctions {
       // source: ImageSource.gallery
       type: FileType.image,
       allowMultiple: true,
-      
     );
     List<File?> file = [];
     if (image != null && image.files.isNotEmpty) {
