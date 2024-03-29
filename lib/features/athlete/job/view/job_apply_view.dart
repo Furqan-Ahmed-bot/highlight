@@ -208,11 +208,11 @@ class JobApplyView extends StatelessWidget {
     );
   }
 
-  Widget detailCountBox(context, String icon, label) {
+  Widget detailCountBox(BuildContext context, String icon, label) {
     return Column(
       children: [
         SizedBox(
-          height: 24,
+          // height: 24,
           child: label == AppStrings.rating
               ? Text(
                   icon,

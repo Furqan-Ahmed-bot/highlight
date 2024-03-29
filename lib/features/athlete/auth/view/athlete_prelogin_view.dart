@@ -28,7 +28,7 @@ class AthletePreloginView extends StatelessWidget {
               context,
               RouteName.athleteSignIn,
             ),
-            text: AppStrings.loginWith(AppStrings.emailAddress),
+            text: AppStrings.loginWith('Username'),
             iconStr: AppAssets.svg.mailWhite,
             iconH: 13.h,
             iconW: 16.h,

@@ -148,7 +148,8 @@ class CustomTiles {
   }) {
     return Padding(
       padding:
-          padding ?? EdgeInsets.symmetric(horizontal: 0.055.sw, vertical: 30.h),
+          padding ?? EdgeInsets.symmetric(
+            horizontal: 0.055.sw, vertical: 30.h),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [

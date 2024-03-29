@@ -61,8 +61,10 @@ class AthleteHomeAppBar extends ConsumerWidget {
           SizedBox.fromSize(
             size: Size(28.w, 28.h),
             child: IconButton(
-              onPressed: () =>
-                  Navigator.pushNamed(context, RouteName.athleteHomeSearch),
+              onPressed: () => Navigator.pushNamed(
+                context,
+                RouteName.athleteHomeSearch,
+              ),
               style: IconButton.styleFrom(
                 fixedSize: Size(24.w, 24.h),
                 padding: EdgeInsets.zero,

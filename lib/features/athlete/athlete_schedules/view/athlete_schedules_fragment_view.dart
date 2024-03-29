@@ -34,7 +34,7 @@ class _AthleteSchedulesFragmentViewState
     );
   }
 
-  Widget buildScheduleJobsUi(context, jobs) {
+  Widget buildScheduleJobsUi(BuildContext context, jobs) {
     return Column(
       children: [
         28.h.verticalSpace,

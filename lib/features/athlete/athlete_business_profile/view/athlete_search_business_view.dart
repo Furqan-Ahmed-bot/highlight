@@ -60,7 +60,7 @@ class AthleteSearchBusinessView extends ConsumerWidget {
     );
   }
 
-  Widget resultByCategory(context, String category) {
+  Widget resultByCategory(BuildContext context, String category) {
     return Column(
       children: [
         Padding(

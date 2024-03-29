@@ -98,9 +98,10 @@ class CustomTextButton extends StatelessWidget {
           mainAxisAlignment: iconStr == ''
               ? MainAxisAlignment.center
               : MainAxisAlignment.start,
+          // mainAxisSize: MainAxisSize.,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            if (iconStr != '') 92.w.horizontalSpace,
+            if (iconStr != '') 0.213.sw.horizontalSpace,
             if (iconStr != '')
               SizedBox(
                 width: iconW ?? 0.051.sw,

@@ -520,7 +520,7 @@ class CardTextField extends StatelessWidget {
             onTap: onTap,
             maxLength: maxLength,
             keyboardType: type,
-            buildCounter: (context,
+            buildCounter: (BuildContext context,
                     {required currentLength, required isFocused, maxLength}) =>
                 const SizedBox.shrink(),
             autovalidateMode: AutovalidateMode.onUserInteraction,

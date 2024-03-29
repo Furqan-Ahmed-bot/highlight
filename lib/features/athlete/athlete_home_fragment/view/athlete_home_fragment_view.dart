@@ -32,7 +32,7 @@ class _AthleteHomeFragmentViewState
     );
   }
 
-  Widget buildJobsUi(context, jobs) {
+  Widget buildJobsUi(BuildContext context, jobs) {
     return Column(
       children: [
         38.h.verticalSpace,

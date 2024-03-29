@@ -33,7 +33,7 @@ class BusinessPaymentMethodProvider
     state = state.copyWith(selectedPaymentMethod: paymentMethod);
   }
 
-  void addCardMethod(context,
+  void addCardMethod(BuildContext context,
       {required String holderName, cardNum, cvc, required DateTime expiry}) {
     try {
       List<PaymentMethodModel> _paymentMethods = [...state.paymentMethods];

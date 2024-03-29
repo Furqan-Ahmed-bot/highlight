@@ -31,7 +31,7 @@ class _AthleteSavedJobFragmentViewState
     );
   }
 
-  Widget buildSavedJobsUi(context, jobs) {
+  Widget buildSavedJobsUi(BuildContext context, jobs) {
     return ListView.separated(
       padding: EdgeInsets.symmetric(vertical: 38.h, horizontal: 0.055.sw),
       itemBuilder: (_, i) => CustomCard.savedJob(context, job: jobs[i]),

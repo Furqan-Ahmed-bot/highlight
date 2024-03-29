@@ -4,15 +4,10 @@ import 'package:intl/intl.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class HelperFuctions {
+
   static String getFileName(File file) {
     return file.path.split('/').last;
   }
-
-  
-
-
-
-  // static FilePicker picker = FilePicker();
 
   static bool isValidCardNumber(String value) {
     // Remove any non-digit characters from the input
@@ -129,13 +124,12 @@ class HelperFuctions {
   }
 
   static Future<File?> pickFile() async {
-// Pick an image.
-
+    // Pick an image.
     FilePickerResult? result = await FilePicker.platform.pickFiles(
-        type: FileType.custom,
-        allowMultiple: false,
-        allowedExtensions: ['pdf']);
-
+      type: FileType.custom,
+      allowMultiple: false,
+      allowedExtensions: ['pdf'],
+    );
     File? file;
     if (result != null) {
       file = File(result.files.single.path!);
@@ -166,4 +160,5 @@ class HelperFuctions {
     String formattedPrice = formatter.format(price);
     return formattedPrice;
   }
+
 }

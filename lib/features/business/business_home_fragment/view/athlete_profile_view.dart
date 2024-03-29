@@ -225,7 +225,7 @@ class AthleteProfileView extends StatelessWidget {
     return Column(
       children: [
         SizedBox(
-          height: 24,
+          // height: 24,
           child: label == AppStrings.rating
               ? Text(
                   icon,
@@ -424,6 +424,4 @@ class AthleteProfileView extends StatelessWidget {
       },
     );
   }
-
-
 }

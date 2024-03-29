@@ -32,8 +32,8 @@ class SelectUserView extends ConsumerWidget {
             text: AppStrings.signInAsBusiness,
             bgColor: context.secondary,
             onTap: () {
-              ref.read(splashProvider.notifier).setUserType(UserType.business);
-              Navigator.pushNamed(context, RouteName.businessPreLogin);
+              // ref.read(splashProvider.notifier).setUserType(UserType.business);
+              // Navigator.pushNamed(context, RouteName.businessPreLogin);
             },
           ),
         ],

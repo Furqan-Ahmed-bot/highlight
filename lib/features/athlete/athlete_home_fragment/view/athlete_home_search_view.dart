@@ -1,6 +1,6 @@
 import 'package:highlight/resources/basic_export.dart';
 
-class AthleteHomeSearchView extends ConsumerWidget {
+class AthleteHomeSearchView extends StatelessWidget {
   AthleteHomeSearchView({super.key});
 
   final List<String> tabs = [
@@ -15,31 +15,27 @@ class AthleteHomeSearchView extends ConsumerWidget {
   ValueNotifier<String> currentTab = ValueNotifier('All');
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar.auth(
         context,
         title: AppStrings.search,
         titleColor: context.primary,
       ),
-      body: Padding(
-        padding: EdgeInsets.symmetric(
-          vertical: 0.032.sh,
-        ),
-        child: Column(
-          children: [
-            CustomTiles.searchTile(
+      body: Column(
+        children: [
+          15.h.verticalSpace,
+          CustomTiles.searchTile(
+            context,
+            padding: [10.h, 24.w].symetricPad(),
+            onFilterTap: () => CustomBottomSheet.filterSheetforAthlete(
               context,
-              onFilterTap: CustomBottomSheet.filterSheetforAthlete(
-                context,
-              ),
             ),
-            10.h.verticalSpace,
-            tabBar(context),
-            15.h.verticalSpace,
-            searchResultUi(context),
-          ],
-        ),
+          ),
+          tabBar(context),
+          15.h.verticalSpace,
+          searchResultUi(context),
+        ],
       ),
     );
   }
@@ -50,7 +46,7 @@ class AthleteHomeSearchView extends ConsumerWidget {
       child: ListView.separated(
         padding: EdgeInsets.only(
           top: 10.h,
-          bottom: 15,
+          bottom: 15.h,
           right: 0.055.sw,
           left: 0.055.sw,
         ),
@@ -125,6 +121,4 @@ class AthleteHomeSearchView extends ConsumerWidget {
       ),
     );
   }
-
-
 }

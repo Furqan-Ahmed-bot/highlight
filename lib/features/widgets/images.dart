@@ -55,7 +55,7 @@ class CustomImages {
     );
   }
 
-  static Widget addImageBox(context, onTap) {
+  static Widget addImageBox(BuildContext context, onTap) {
     final textStyle = Theme.of(context).textTheme;
 
     return InkWell(
