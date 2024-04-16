@@ -5,8 +5,11 @@ class AppStrings {
   static const String addPhotosVideos = 'Add Photos/Videos';
   static const String addPhotos = 'Add Photos';
   static const String jobDetails = 'Job Details';
+  static const String applicants = 'Applicants';
+  static const String employees = 'Employees';
   static const String jobRequest = 'Job Request';
   static const String businessProfile = 'Business Profile';
+  static const String myBusinessProfile = 'My Business Profile';
   static const String premiumBusinesses = 'Premium Businesses';
   static const String myfavorites = 'My Favorites';
   static const String viewAll = 'View All';
@@ -169,9 +172,11 @@ class AppStrings {
   static const String vTax = 'VAT Tax';
   static const String subTotal = 'Sub Total';
   static const String paymentMethod = 'Payment Method';
+  static const String paymentMethods = 'Payment Methods';
   static const String completed = 'Completed';
   static const String pushNotifications = 'Push Notifications';
   static const String aboutApp = 'About App';
+  static const String deleteJob = 'Delete Job';
   static const String deleteAccount = 'Delete Account';
   static const String deleteAccountHead = 'Delete Account?';
   static const String helpNfeedback = 'Help & Feedback';
@@ -197,12 +202,15 @@ class AppStrings {
   static const String schedules = "Schedules";
   static const String mySchedules = "My Schedules";
   static const String myWallet = "My Wallet";
+  static const String mySubscription = "My Subscription";
   static const String chat = "Chat";
   static const String chats = "Chats";
   static const String saved = "Saved";
   static const String savedJobs = "Saved Jobs";
   static const String jobsAlerts = "Jobs Alerts";
   static const String createJob = "Create Job";
+  static const String draftJobs = "Draft Jobs";
+  static const String editJob = "Edit Job";
   static const String profile = "Profile";
   static const String activeForJob = "Active For Job";
   static const String athleticAchievements = "Athletic Achievements";
@@ -375,6 +383,7 @@ class AppStrings {
   static const String proceed = "Proceed";
   static const String arrived = "Arrived";
   static const String jobCompleted = "Job Completed";
+  static const String jobDone = "Job Done";
   // > Home
   static const String rescueChargeNow = "Rescue Charge Now";
   static const String scheduleCharge = "Schedule a Charge";
@@ -400,6 +409,7 @@ class AppStrings {
   static const String markAsCompleted = 'Mark as completed';
   static const String save = 'Save';
   static const String done = 'Done';
+  static const String okay = 'Okay';
   static const String dontSave = "Don't Save";
   static const String upgradePackage = 'Upgrade Package';
   static const String addtoCart = 'Add to Cart';

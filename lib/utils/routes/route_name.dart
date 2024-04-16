@@ -102,17 +102,23 @@ class RouteName {
 
   // > Create Job Fragment
   static const String businessCreateJob = 'business_create_job_view';
+  static const String businessDraftJobs = 'business_draft_jobs_view';
+  static const String businessEditUnpostedJob =
+      'business_edit_unposted_job_view';
 
   // > Business Wallet Fragment
   static const String businessAddFund = 'business_add_fund_view';
 
-
-  // Business Jobs 
+  // Business Jobs
   static const String businessJobs = 'business_jobs_view';
+  static const String businessJobDetail = 'business_job_detail_view';
+  static const String businessJobApplicants = 'business_job_applicants_view';
+  static const String businessJobEmployees = 'business_job_employees_view';
+  static const String businessEmployeeDetail = 'business_job_employees_detail_view';
+  static const String businessEditPostedJob = 'business_edit_posted_job_view';
 
-
+  // Business My Profile
+  static const String businessMyProfle = 'business_my_profile_view';
 
 
 }
-
-

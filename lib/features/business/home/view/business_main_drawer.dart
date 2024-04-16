@@ -49,22 +49,19 @@ class BusinessHomeDrawer extends StatelessWidget {
               ),
             ),
             0.021.sh.verticalSpace,
-            Consumer(builder: (_, ref, v) {
-              return Center(
-                child: InkWell(
-                    onTap: () {
-                      mainHomeKey.currentState!.closeDrawer();
-                      ref.read(businessMainHomeProvider.notifier).setIndex(4);
-                    },
-                    child: CustomImages.userAvatar(
-                      context,
-                      height: 100.h,
-                      width: 100.w,
-                      borderLinearWidth: 5,
-                      borderWhiteWidth: 3,
-                    )),
-              );
-            }),
+            Consumer(
+              builder: (_, ref, v) {
+                return Center(
+                  child: CustomImages.userAvatar(
+                    context,
+                    height: 100.h,
+                    width: 100.w,
+                    borderLinearWidth: 5,
+                    borderWhiteWidth: 3,
+                  ),
+                );
+              },
+            ),
             0.016.sh.verticalSpace,
             Text(
               "John Smith",
@@ -75,7 +72,7 @@ class BusinessHomeDrawer extends StatelessWidget {
             ),
             0.006.sh.verticalSpace,
             Text(
-              "john.smith@domain.com",
+              "business.profile@domain.com",
               style: context.bodySmall?.copyWith(
                 color: context.surfaceVariant,
               ),
@@ -83,80 +80,97 @@ class BusinessHomeDrawer extends StatelessWidget {
             ),
             60.h.verticalSpace,
             Expanded(
-                child: Column(
-              children: [
-                Consumer(builder: (_, ref, c) {
-                  return CustomDrawerButton(
-                    title: AppStrings.home,
-                    iconSvg: AppAssets.svg.homeBlue,
+              child: Column(
+                children: [
+                  Consumer(
+                    builder: (_, ref, c) {
+                      return CustomDrawerButton(
+                        title: AppStrings.home,
+                        iconSvg: AppAssets.svg.homeBlue,
+                        onTap: () {
+                          mainHomeKey.currentState!.closeDrawer();
+                          ref
+                              .read(businessMainHomeProvider.notifier)
+                              .setIndex(0);
+                        },
+                      );
+                    },
+                  ),
+                  CustomDrawerButton(
+                    iconPadding: 2,
+                    title: AppStrings.jobs,
+                    iconSvg: AppAssets.svg.jobBlue,
+                    onTap: () {
+                      mainHomeKey.currentState?.closeDrawer();
+                      Navigator.pushNamed(
+                        context,
+                        RouteName.businessJobs,
+                      );
+                    },
+                  ),
+                  Consumer(
+                    builder: (_, ref, c) {
+                      return CustomDrawerButton(
+                        title: AppStrings.myProfile,
+                        iconSvg: AppAssets.svg.profileBlue,
+                        onTap: () {
+                          mainHomeKey.currentState!.closeDrawer();
+                          Navigator.pushNamed(
+                              context, RouteName.businessMyProfle);
+                        },
+                      );
+                    },
+                  ),
+                  CustomDrawerButton(
+                    iconPadding: 2,
+                    title: AppStrings.paymentMethods,
+                    iconSvg: AppAssets.svg.paymentBlue,
                     // onTap: () {
-                    //   mainHomeKey.currentState!.closeDrawer();
-                    //   ref.read(businessMainHomeProvider.notifier).setIndex(0);
+                    //   mainHomeKey.currentState?.closeDrawer();
+                    //   Navigator.pushNamed(
+                    //     context,
+                    //     RouteName.athleteSearchBusiness,
+                    //   );
                     // },
-                  );
-                }),
-                Consumer(builder: (_, ref, c) {
-                  return CustomDrawerButton(
-                    title: AppStrings.myProfile,
-                    iconSvg: AppAssets.svg.profileBlue,
+                  ),
+                  CustomDrawerButton(
+                    iconPadding: 2,
+                    title: AppStrings.myWallet,
+                    iconSvg: AppAssets.svg.walletBlue,
                     // onTap: () {
-                    //   mainHomeKey.currentState!.closeDrawer();
-                    //   ref.read(businessMainHomeProvider.notifier).setIndex(4);
+                    //   mainHomeKey.currentState?.closeDrawer();
+                    //   Navigator.pushNamed(context, RouteName.athleteMyWallet);
                     // },
-                  );
-                }),
-                CustomDrawerButton(
-                  iconPadding: 2,
-                  title: AppStrings.jobs,
-                  iconSvg: AppAssets.svg.jobBlue,
-                  // onTap: () {
-                  //   mainHomeKey.currentState?.closeDrawer();
-                  //   Navigator.pushNamed(
-                  //     context,
-                  //     RouteName.athleteJobs,
-                  //   );
-                  // },
-                ),
-                CustomDrawerButton(
-                  iconPadding: 2,
-                  title: AppStrings.business,
-                  iconSvg: AppAssets.svg.jobBlue,
-                  // onTap: () {
-                  //   mainHomeKey.currentState?.closeDrawer();
-                  //   Navigator.pushNamed(
-                  //     context,
-                  //     RouteName.athleteSearchBusiness,
-                  //   );
-                  // },
-                ),
-                CustomDrawerButton(
-                  iconPadding: 2,
-                  title: AppStrings.myWallet,
-                  iconSvg: AppAssets.svg.walletBlue,
-                  // onTap: () {
-                  //   mainHomeKey.currentState?.closeDrawer();
-                  //   Navigator.pushNamed(context, RouteName.athleteMyWallet);
-                  // },
-                ),
-                CustomDrawerButton(
-                  title: AppStrings.helpNFeedback,
-                  iconSvg: AppAssets.svg.reportBlue,
-                  // onTap: () {
-                  //   mainHomeKey.currentState?.closeDrawer();
-                  //   Navigator.pushNamed(context, RouteName.helpAndFeedback);
-                  // },
-                ),
-                CustomDrawerButton(
-                  // onTap: () {
-                  //   mainHomeKey.currentState?.closeDrawer();
-                  //   Navigator.pushNamed(context, RouteName.settings);
-                  // },
-                  title: AppStrings.settings,
-                  iconSvg: AppAssets.svg.settingBlue,
-                ),
-              ],
-            )),
-            30.h.verticalSpace,
+                  ),
+                  CustomDrawerButton(
+                    iconPadding: 2,
+                    title: AppStrings.mySubscription,
+                    iconSvg: AppAssets.svg.subscriptionBlue,
+                    // onTap: () {
+                    //   mainHomeKey.currentState?.closeDrawer();
+                    //   Navigator.pushNamed(context, RouteName.athleteMyWallet);
+                    // },
+                  ),
+                  CustomDrawerButton(
+                    title: AppStrings.helpNFeedback,
+                    iconSvg: AppAssets.svg.reportBlue,
+                    // onTap: () {
+                    //   mainHomeKey.currentState?.closeDrawer();
+                    //   Navigator.pushNamed(context, RouteName.helpAndFeedback);
+                    // },
+                  ),
+                  CustomDrawerButton(
+                    // onTap: () {
+                    //   mainHomeKey.currentState?.closeDrawer();
+                    //   Navigator.pushNamed(context, RouteName.settings);
+                    // },
+                    title: AppStrings.settings,
+                    iconSvg: AppAssets.svg.settingBlue,
+                  ),
+                ],
+              ),
+            ),
+            20.h.verticalSpace,
             CustomDrawerButton(
               onTap: () => CustomDialog.logoutDialog(context),
               title: AppStrings.logout,
@@ -164,7 +178,7 @@ class BusinessHomeDrawer extends StatelessWidget {
               bgColor: context.primary,
               padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 48.w),
             ),
-            34.h.verticalSpace,
+            80.h.verticalSpace,
           ],
         ),
       ),

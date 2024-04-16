@@ -66,7 +66,7 @@ class CustomDialog {
       ),
     );
   }
-
+ 
   static dynamic jobSuccessfullyPosted(BuildContext context) {
     return showDialog(
       context: context,

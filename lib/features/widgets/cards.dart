@@ -222,7 +222,7 @@ class CustomCard {
               ),
               InkWell(
                 onTap: () {
-                  CustomBottomSheet.jobOptionsSheet(context);
+                  CustomBottomSheet.athletejobOptionsSheet(context);
                 },
                 child: Icon(
                   Icons.more_vert,
@@ -1146,4 +1146,135 @@ class CustomCard {
       ),
     ];
   }
+
+  static Widget draftJob(BuildContext context, {JobModel? job, String? id}) {
+    job ??= JobModel.fromMap(G.demoJob(id: id));
+    return Container(
+      padding: EdgeInsets.all(10.h),
+      decoration: G.cardDecoration1(context),
+      child: Column(
+        children: [
+          SizedBox(
+            height: 163.h,
+            child: Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(7.r),
+                  child: Image.asset(job.image.isNotEmpty
+                          ? job.image
+                          : AppAssets.images.athlete1
+                      // job?.image ?? AppAssets.images.athlete1
+
+                      ),
+                ),
+                Positioned(
+                  top: 0,
+                  right: 0,
+                  child: IconButton(
+                    onPressed: () => Navigator.pushNamed(
+                      context,
+                      RouteName.businessEditUnpostedJob,
+                    ),
+                    icon: SvgPicture.asset(
+                      AppAssets.svg.editWhite,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          12.h.verticalSpace,
+          Text(
+            job.imageCaption,
+            style: context.bodySmall.copyWith(
+              color: context.outline,
+            ),
+            maxLines: 2,
+          ),
+        ],
+      ),
+    );
+  }
+
+  static Widget businessMyJob(
+    BuildContext context, {
+    JobModel? job,
+    String? id,
+    String? status,
+  }) {
+    job ??= JobModel.fromMap(G.demoJob(id: id, status: status));
+    return InkWell(
+      onTap: () {
+        Navigator.pushNamed(
+          context,
+          RouteName.businessJobDetail,
+          arguments: MyArguments(
+            data: job,
+          ),
+        );
+      },
+      child: Container(
+        padding: EdgeInsets.all(10.h),
+        decoration: G.cardDecoration1(context),
+        child: Column(
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    CustomImages.userAvatar(context),
+                    12.w.horizontalSpace,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          job.name,
+                          style: context.titleMedium.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        3.h.verticalSpace,
+                        Text(
+                          job.timeStamp.capatiliaze(),
+                          style: context.bodySmall.copyWith(
+                            color: context.outline,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            16.h.verticalSpace,
+            SizedBox(
+              height: 163.h,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(7.r),
+                child: Image.asset(
+                    job.image.isNotEmpty ? job.image : AppAssets.images.athlete1
+                    // job?.image ?? AppAssets.images.athlete1
+
+                    ),
+              ),
+            ),
+            12.h.verticalSpace,
+            Text(
+              job.imageCaption,
+              style: context.bodySmall.copyWith(
+                color: context.outline,
+              ),
+              maxLines: 2,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+
 }

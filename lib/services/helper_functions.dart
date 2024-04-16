@@ -1,9 +1,17 @@
 import 'dart:io';
+import 'dart:math';
 import 'package:file_picker/file_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class HelperFuctions {
+  static int getRandomInt(int from, to) {
+    var random = Random();
+    int lowerBound = 1;
+    int upperBound = 3;
+    int ri = lowerBound + random.nextInt(upperBound - lowerBound);
+    return ri;
+  }
 
   static String getFileName(File file) {
     return file.path.split('/').last;
@@ -160,5 +168,4 @@ class HelperFuctions {
     String formattedPrice = formatter.format(price);
     return formattedPrice;
   }
-
 }

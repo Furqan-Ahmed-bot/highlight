@@ -48,6 +48,7 @@ class AppSvgs {
   final String searchGrey = "${AppConfig.assetSvgPath}Group 12406 (1).svg";
   final String filter = "${AppConfig.assetSvgPath}Vector (1).svg";
   final String premium = "${AppConfig.assetSvgPath}Group 34345.svg";
+  final String premiumBW = "${AppConfig.assetSvgPath}premium_black_white.svg";
   final String favorite = "${AppConfig.assetSvgPath}favorite.svg";
   final String favoriteActive = "${AppConfig.assetSvgPath}favorite_active.svg";
   final String calendarBlue = "${AppConfig.assetSvgPath}calendar_blue.svg";
@@ -55,6 +56,8 @@ class AppSvgs {
   final String attachment = "${AppConfig.assetSvgPath}Path 315.svg";
   final String groupChat = "${AppConfig.assetSvgPath}group_chat_icon.svg";
   final String savedBlack = "${AppConfig.assetSvgPath}saved_black.svg";
+  final String savedBlueFilled =
+      "${AppConfig.assetSvgPath}saved_blue_filled.svg";
   final String facbookIcon = "${AppConfig.assetSvgPath}Social Icons.svg";
   final String instagramIcon = "${AppConfig.assetSvgPath}Social Icons (1).svg";
   final String editProfile = "${AppConfig.assetSvgPath}edit_profile.svg";
@@ -62,7 +65,9 @@ class AppSvgs {
   final String profileBlue = "${AppConfig.assetSvgPath}profile_blue.svg";
   final String reportBlue = "${AppConfig.assetSvgPath}Group 12523 (1).svg";
   final String jobBlue = "${AppConfig.assetSvgPath}job_blue.svg";
+  final String paymentBlue = "${AppConfig.assetSvgPath}card_blue.svg";
   final String walletBlue = "${AppConfig.assetSvgPath}wallet_blue.svg";
+  final String subscriptionBlue = "${AppConfig.assetSvgPath}subscription.svg";
   final String settingBlue = "${AppConfig.assetSvgPath}Group 12524.svg";
   final String logOut = "${AppConfig.assetSvgPath}Icon metro-exit.svg";
   final String lockBlue = "${AppConfig.assetSvgPath}lock_blue.svg";
@@ -84,6 +89,7 @@ class AppSvgs {
   final String addChat = "${AppConfig.assetSvgPath}add_chat.svg";
   final String videoCam = "${AppConfig.assetSvgPath}video_cam.svg";
   final String alert = "${AppConfig.assetSvgPath}alert.svg";
+  final String walletOrange = "${AppConfig.assetSvgPath}wallet_orange.svg";
 
   // card
   final String masterCard = "${AppConfig.assetSvgPath}master_card_icon.svg";
@@ -96,6 +102,7 @@ class AppSvgs {
   final String applePayLarge = "${AppConfig.assetSvgPath}apple_pay_large.svg";
   final String payPalLarge = "${AppConfig.assetSvgPath}paypal_large.svg";
   final String addFund = "${AppConfig.assetSvgPath}add_fund.svg";
+  final String editWhite = "${AppConfig.assetSvgPath}edit_white.svg";
 }
 
 class AppImages {
@@ -119,6 +126,7 @@ class AppImages {
 
   // images
   final String athlete1 = "${AppConfig.assetImagePath}Rectangle 16930.jpg";
+  final String premiumBW = "${AppConfig.assetImagePath}Group 34346 (1).png";
 
   // card
   final String masterCard = "${AppConfig.assetImagePath}Rectangle 16930.jpg";

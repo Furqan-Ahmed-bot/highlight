@@ -3,7 +3,7 @@ import 'package:highlight/features/business/business_home_fragment/provder/busin
 import 'package:highlight/resources/basic_export.dart';
 
 class CustomBottomSheet {
-  static dynamic jobOptionsSheet(BuildContext context) {
+  static dynamic athletejobOptionsSheet(BuildContext context) {
     return showModalBottomSheet(
       context: context,
       builder: (BuildContext context) {
@@ -61,7 +61,7 @@ class CustomBottomSheet {
                         28.w.horizontalSpace,
                         Text(
                           AppStrings.hideJob,
-                          style: context.titleLarge?.copyWith(
+                          style: context.titleLarge.copyWith(
                             fontWeight: FontWeight.w400,
                           ),
                         ),
@@ -84,7 +84,7 @@ class CustomBottomSheet {
                           28.w.horizontalSpace,
                           Text(
                             AppStrings.reportJob,
-                            style: context.titleLarge?.copyWith(
+                            style: context.titleLarge.copyWith(
                               fontWeight: FontWeight.w400,
                             ),
                           ),
@@ -103,7 +103,132 @@ class CustomBottomSheet {
                         28.w.horizontalSpace,
                         Text(
                           AppStrings.copyLink,
-                          style: context.titleLarge?.copyWith(
+                          style: context.titleLarge.copyWith(
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              )
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  static dynamic businessjobOptionsSheet(BuildContext context) {
+    return showModalBottomSheet(
+      context: context,
+      builder: (BuildContext context) {
+        return Container(
+          width: 1.sw,
+          height: 270.h,
+          decoration: BoxDecoration(
+            color: context.onPrimary,
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(30.r),
+              topRight: Radius.circular(15.r),
+            ),
+          ),
+          child: Column(
+            children: [
+              Align(
+                alignment: Alignment.topRight,
+                child: InkWell(
+                  onTap: () => Navigator.pop(context),
+                  child: Container(
+                    height: 53.h,
+                    width: 63.w,
+                    decoration: BoxDecoration(
+                        color: context.onPrimary,
+                        borderRadius: BorderRadius.only(
+                          topRight: Radius.circular(15.r),
+                          bottomLeft: Radius.circular(30.r),
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: context.tertiary.withOpacity(0.1),
+                            offset: const Offset(-2, 2),
+                            blurRadius: 15,
+                          )
+                        ]),
+                    child: Icon(
+                      Icons.close,
+                      size: 30.sp,
+                      color: const Color(0XFF002461),
+                    ),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: 20.w,
+                ),
+                child: Column(
+                  children: [
+                    19.h.verticalSpace,
+                    InkWell(
+                      onTap: () => Navigator.popAndPushNamed(
+                        context,
+                        RouteName.businessEditPostedJob,
+                      ),
+                      child: Row(
+                        children: [
+                          15.w.horizontalSpace,
+                          SvgPicture.asset(AppAssets.svg.editProfile),
+                          28.w.horizontalSpace,
+                          Text(
+                            AppStrings.editJob,
+                            style: context.titleLarge.copyWith(
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    19.h.verticalSpace,
+                    const Divider(
+                      color: Color(0XFF9BA8BB),
+                    ),
+                    16.h.verticalSpace,
+                    InkWell(
+                      onTap: () => CustomDialog.delete(
+                        context,
+                        onDelete: () => Navigator.popUntil(
+                          context,
+                          (route) => route.isFirst,
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          15.w.horizontalSpace,
+                          SvgPicture.asset(AppAssets.svg.binRed),
+                          28.w.horizontalSpace,
+                          Text(
+                            AppStrings.deleteJob,
+                            style: context.titleLarge.copyWith(
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    19.h.verticalSpace,
+                    const Divider(
+                      color: Color(0XFF9BA8BB),
+                    ),
+                    16.h.verticalSpace,
+                    Row(
+                      children: [
+                        15.w.horizontalSpace,
+                        SvgPicture.asset(AppAssets.svg.copy),
+                        28.w.horizontalSpace,
+                        Text(
+                          AppStrings.copyLink,
+                          style: context.titleLarge.copyWith(
                             fontWeight: FontWeight.w400,
                           ),
                         ),
@@ -220,7 +345,7 @@ class CustomBottomSheet {
           20.h.verticalSpace,
           Text(
             AppStrings.learnMore,
-            style: context.titleMedium?.copyWith(
+            style: context.titleMedium.copyWith(
               fontWeight: FontWeight.w500,
             ),
             textAlign: TextAlign.center,
@@ -243,7 +368,7 @@ class CustomBottomSheet {
         children: [
           Text(
             'Enter the info you use when\nfiling your taxes',
-            style: context.displayMedium?.copyWith(
+            style: context.displayMedium.copyWith(
               fontWeight: FontWeight.w500,
             ),
             textAlign: TextAlign.center,
@@ -295,7 +420,7 @@ class CustomBottomSheet {
           20.h.verticalSpace,
           Text(
             'What’s form 1099-K?',
-            style: context.titleMedium?.copyWith(
+            style: context.titleMedium.copyWith(
               color: context.secondary,
               fontWeight: FontWeight.w500,
             ),
@@ -353,7 +478,7 @@ class CustomBottomSheet {
                       ),
                       Text(
                         'Filters',
-                        style: context.labelLarge?.copyWith(
+                        style: context.labelLarge.copyWith(
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -485,7 +610,7 @@ class CustomBottomSheet {
                       ),
                       Text(
                         'Filters',
-                        style: context.labelLarge?.copyWith(
+                        style: context.labelLarge.copyWith(
                           fontWeight: FontWeight.w600,
                         ),
                       ),

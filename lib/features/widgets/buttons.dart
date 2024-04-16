@@ -159,70 +159,71 @@ class CustomDrawerButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.only(
+    return Container(
+      height: title != AppStrings.logout ? 24.h : null,
+      margin: EdgeInsets.only(
         right: 115.w,
-        bottom: title == AppStrings.logout ? 0.h : 10.h,
+        bottom: title == AppStrings.logout ? 0.h : 30.h,
       ),
-      child: Container(
-        decoration: title == AppStrings.logout
-            ? BoxDecoration(
-                boxShadow: [
-                  BoxShadow(
-                    color: context.primary.withOpacity(0.35),
-                    blurRadius: 20,
-                    offset: const Offset(0, 18),
-                    spreadRadius: -12,
-                  ),
-                ],
-              )
-            : null,
-        child: ElevatedButton(
-          onPressed: onTap ?? () {},
-          style: ElevatedButton.styleFrom(
-            shadowColor: context.primary.withOpacity(0.01),
-            backgroundColor: bgColor ?? Colors.transparent,
-            elevation: 0.0,
-            padding: padding ??
-                EdgeInsets.only(
-                  left: title == AppStrings.logout ? 48.w : 40.w,
+      decoration: title == AppStrings.logout
+          ? BoxDecoration(
+              boxShadow: [
+                BoxShadow(
+                  color: context.primary.withOpacity(0.35),
+                  blurRadius: 20,
+                  offset: const Offset(0, 18),
+                  spreadRadius: -12,
                 ),
-            foregroundColor: title == AppStrings.logout
-                ? context.onPrimary
-                : context.primary.withOpacity(0.2),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.only(
-                bottomRight: Radius.circular(10.r),
-                topRight: Radius.circular(10.r),
+              ],
+            )
+          : null,
+      child: ElevatedButton(
+        onPressed: onTap ?? () {},
+        style: ElevatedButton.styleFrom(
+          shadowColor: context.primary.withOpacity(0.01),
+          backgroundColor: bgColor ?? Colors.transparent,
+          elevation: 0.0,
+          padding: padding ??
+              EdgeInsets.only(
+                left: title == AppStrings.logout ? 48.w : 40.w,
+                bottom: 0.h,
+                top: 0.h,
               ),
+          foregroundColor: title == AppStrings.logout
+              ? context.onPrimary
+              : context.primary.withOpacity(0.2),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.only(
+              bottomRight: Radius.circular(10.r),
+              topRight: Radius.circular(10.r),
             ),
           ),
-          child: Row(
-            children: [
-              Container(
-                padding: EdgeInsets.all(iconPadding ?? 0),
-                height: 24.h,
-                width: 24.w,
-                child: iconSvg != null
-                    ? SvgPicture.asset(iconSvg!)
-                    : icon != null
-                        ? Image.asset(icon!)
-                        : null,
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: EdgeInsets.all(iconPadding ?? 0),
+              height: 24.h,
+              width: 24.w,
+              child: iconSvg != null
+                  ? SvgPicture.asset(iconSvg!)
+                  : icon != null
+                      ? Image.asset(icon!)
+                      : null,
+            ),
+            16.w.horizontalSpace,
+            Text(
+              title,
+              style: context.titleLarge?.copyWith(
+                color: title == AppStrings.logout
+                    ? context.onPrimary
+                    : context.primary,
+                fontWeight: title == AppStrings.logout
+                    ? FontWeight.bold
+                    : FontWeight.w400,
               ),
-              16.w.horizontalSpace,
-              Text(
-                title,
-                style: context.titleLarge?.copyWith(
-                  color: title == AppStrings.logout
-                      ? context.onPrimary
-                      : context.primary,
-                  fontWeight: title == AppStrings.logout
-                      ? FontWeight.bold
-                      : FontWeight.w400,
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

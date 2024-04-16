@@ -1,5 +1,4 @@
 import 'package:highlight/resources/basic_export.dart';
-import 'package:highlight/features/widgets/bottom_sheet.dart';
 
 class JobDetailView extends StatelessWidget {
   final JobModel job;
@@ -38,14 +37,14 @@ class JobDetailView extends StatelessWidget {
                     children: [
                       Text(
                         job.name,
-                        style: context.titleMedium?.copyWith(
+                        style: context.titleMedium.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       3.h.verticalSpace,
                       Text(
                         job.timeStamp.capatiliaze(),
-                        style: context.bodySmall?.copyWith(
+                        style: context.bodySmall.copyWith(
                           color: context.outline,
                         ),
                       ),
@@ -55,7 +54,7 @@ class JobDetailView extends StatelessWidget {
               ),
               InkWell(
                 onTap: () {
-                  CustomBottomSheet.jobOptionsSheet(context);
+                  CustomBottomSheet.athletejobOptionsSheet(context);
                 },
                 child: Icon(
                   Icons.more_vert,
@@ -96,7 +95,7 @@ class JobDetailView extends StatelessWidget {
                     children: [
                       Text(
                         AppStrings.sponsorship,
-                        style: context.labelSmall?.copyWith(
+                        style: context.labelSmall.copyWith(
                           color: context.onPrimary,
                         ),
                       ),
@@ -146,7 +145,7 @@ class JobDetailView extends StatelessWidget {
           12.h.verticalSpace,
           Text(
             job.imageCaption,
-            style: context.bodySmall?.copyWith(
+            style: context.bodySmall.copyWith(
               color: context.outline,
             ),
             maxLines: 2,
@@ -158,7 +157,7 @@ class JobDetailView extends StatelessWidget {
             children: [
               Text(
                 AppStrings.tags,
-                style: context.titleLarge?.copyWith(
+                style: context.titleLarge.copyWith(
                   fontWeight: FontWeight.w900,
                 ),
               ),
@@ -169,7 +168,7 @@ class JobDetailView extends StatelessWidget {
                   padding: EdgeInsets.only(right: 18.w),
                   child: Text(
                     job.tags[index],
-                    style: context.bodySmall?.copyWith(
+                    style: context.bodySmall.copyWith(
                       decoration: TextDecoration.underline,
                     ),
                   ),
@@ -180,21 +179,21 @@ class JobDetailView extends StatelessWidget {
           20.h.verticalSpace,
           Text(
             AppStrings.description,
-            style: context.labelLarge?.copyWith(
+            style: context.labelLarge.copyWith(
               fontWeight: FontWeight.w900,
             ),
           ),
           15.h.verticalSpace,
           Text(
             job.description,
-            style: context.bodySmall?.copyWith(
+            style: context.bodySmall.copyWith(
               color: context.outline,
             ),
           ),
           20.h.verticalSpace,
           Text(
             AppStrings.requirements,
-            style: context.labelLarge?.copyWith(
+            style: context.labelLarge.copyWith(
               fontWeight: FontWeight.w900,
             ),
           ),
@@ -227,7 +226,7 @@ class JobDetailView extends StatelessWidget {
                         width: 361.w,
                         child: Text(
                           job.requirements[i],
-                          style: context.bodySmall?.copyWith(
+                          style: context.bodySmall.copyWith(
                             color: context.outline,
                           ),
                         ),
@@ -283,4 +282,6 @@ class JobDetailView extends StatelessWidget {
               : null,
     );
   }
+
+
 }

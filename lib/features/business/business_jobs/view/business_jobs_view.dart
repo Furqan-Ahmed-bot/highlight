@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:highlight/resources/basic_export.dart';
 
 class BusinessJobsView extends StatelessWidget {
@@ -27,7 +29,10 @@ class BusinessJobsView extends StatelessWidget {
         body: TabBarView(
           children: List.generate(
             tabs.length,
-            (i) => buildJobsUI(context, status: tabs[i]),
+            (i) => buildJobsUI(
+              context,
+              status: tabs[i],
+            ),
           ),
         ),
       ),
@@ -41,13 +46,18 @@ class BusinessJobsView extends StatelessWidget {
         horizontal: 24.w,
         vertical: 20.h,
       ),
-      itemBuilder: (_, i) => CustomCard.athleteMyJob(
+      itemBuilder: (_, i) => CustomCard.businessMyJob(
         context,
         id: i.toString(),
-        status: status,
+        status:
+            status == 'all' ? tabs[HelperFuctions.getRandomInt(1, 3)] : status,
       ),
-      separatorBuilder: (_, i) => 20.h.verticalSpace,
-      itemCount: 4,
+      separatorBuilder: (_, i) => G.divider(
+        context,
+        h: 32.h,
+        color: context.outline.withOpacity(0.5),
+      ),
+      itemCount: 2,
     );
   }
 }

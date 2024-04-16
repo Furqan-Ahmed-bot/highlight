@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:highlight/features/business/business_home_fragment/view/business_home_fragment_view.dart';
 import 'package:highlight/features/business/business_job_alert_fragment/view/job_alert_fragment_view.dart';
+import 'package:highlight/features/business/business_schedule_fragment/view/business_schedule_fragment_view.dart';
 import 'package:highlight/features/business/chat/view/business_chat_fragment_view.dart';
 import 'package:highlight/model/home_fragment_model.dart';
 import 'package:highlight/resources/app_assets.dart';
@@ -62,8 +63,6 @@ final List<HomeFragment> businesshomeFragments = [
     label: AppStrings.schedules,
     icon: AppAssets.svg.schedule,
     activeIcon: AppAssets.svg.scheduleActive,
-    body: Container(
-      color: Colors.blue,
-    ),
+    body: BusinessScheduleFragmentView(),
   ),
 ];

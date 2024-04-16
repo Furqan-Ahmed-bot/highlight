@@ -34,10 +34,18 @@ import 'package:highlight/features/business/auth/view/business_prelogin_view.dar
 import 'package:highlight/features/business/auth/view/business_free_subscription_plan_view.dart';
 import 'package:highlight/features/business/auth/view/business_verification_view.dart';
 import 'package:highlight/features/business/business_create_job_fragment/view/business_create_job_fragment.dart';
+import 'package:highlight/features/business/business_create_job_fragment/view/business_draft_jobs_view.dart';
+import 'package:highlight/features/business/business_create_job_fragment/view/business_edit_job_view.dart';
 import 'package:highlight/features/business/business_home_fragment/view/athlete_category_view.dart';
 import 'package:highlight/features/business/business_home_fragment/view/athlete_profile_view.dart';
 import 'package:highlight/features/business/business_home_fragment/view/search_athlete_view.dart';
+import 'package:highlight/features/business/business_jobs/view/business_job_applicants_view.dart';
+import 'package:highlight/features/business/business_jobs/view/business_job_detail_view.dart';
+import 'package:highlight/features/business/business_jobs/view/business_job_edit_view.dart';
+import 'package:highlight/features/business/business_jobs/view/business_job_employees_view.dart';
 import 'package:highlight/features/business/business_jobs/view/business_jobs_view.dart';
+import 'package:highlight/features/business/business_jobs/view/employee_detail_view.dart';
+import 'package:highlight/features/business/business_my_profile/view/business_my_profile_view.dart';
 import 'package:highlight/features/business/business_wallet/view/business_add_funds_view.dart';
 import 'package:highlight/features/business/chat/view/business_create_group_view.dart';
 import 'package:highlight/features/business/chat/view/business_edit_group_view.dart';
@@ -235,6 +243,10 @@ class Routes {
       // > Create Job Fragment
       case RouteName.businessCreateJob:
         return pushTo(BusinessCreateJobFragment());
+      case RouteName.businessEditUnpostedJob:
+        return pushTo(BusinessEditUnpostedJob());
+      case RouteName.businessDraftJobs:
+        return pushTo(BusinessDraftJobsView());
 
       // > Business Wallet
       case RouteName.businessAddFund:
@@ -243,6 +255,23 @@ class Routes {
       // > Business Jobs
       case RouteName.businessJobs:
         return pushTo(BusinessJobsView());
+      case RouteName.businessEditPostedJob:
+        return pushTo(BusinessEditPostedJob());
+      case RouteName.businessJobDetail:
+        final MyArguments? args = settings.arguments as MyArguments?;
+        return pushTo(
+          BusinessJobDetailView(job: args?.data),
+        );
+      case RouteName.businessJobApplicants:
+        return pushTo(BusinessJobApplicantsView());
+      case RouteName.businessJobEmployees:
+        return pushTo(BusinessJobEmployeesView());
+      case RouteName.businessEmployeeDetail:
+        return pushTo(EmployeeDetailView());
+
+      // > Business My Profile
+      case RouteName.businessMyProfle:
+        return pushTo(BusinessMyProfileView());
 
       default:
         return pushTo(

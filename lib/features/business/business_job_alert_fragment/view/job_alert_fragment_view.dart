@@ -1,6 +1,7 @@
+import 'package:highlight/features/business/business_job_alert_fragment/provider/job_alert_fragment_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class JobAlertFragmentView extends StatelessWidget {
+class JobAlertFragmentView extends ConsumerWidget {
   JobAlertFragmentView({super.key});
 
   final List<String> tabs = [
@@ -10,10 +11,11 @@ class JobAlertFragmentView extends StatelessWidget {
   ];
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final initialIndex = ref.watch(jobAlerProvider);
     return DefaultTabController(
       length: tabs.length,
-      initialIndex: 0,
+      initialIndex: initialIndex,
       animationDuration: const Duration(milliseconds: 300),
       child: Scaffold(
         appBar: PreferredSize(
@@ -23,6 +25,7 @@ class JobAlertFragmentView extends StatelessWidget {
             child: CustomTabBar.detault(
               context,
               tabs,
+              
             ),
           ),
         ),
