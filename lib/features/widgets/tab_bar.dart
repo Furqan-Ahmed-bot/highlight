@@ -1,7 +1,11 @@
 import 'package:highlight/resources/basic_export.dart';
 
 class CustomTabBar {
-  static Widget detault(BuildContext context, List<String> tabs) {
+  static Widget detault(
+    BuildContext context, 
+    List<String> tabs,
+    {TabController? tabController,}
+    ) {
     return Container(
       height: 52.h,
       margin: EdgeInsets.only(
@@ -30,6 +34,7 @@ class CustomTabBar {
         ],
       ),
       child: TabBar(
+controller: tabController,
         tabs: List.generate(
           tabs.length,
           (i) => Tab(

@@ -36,7 +36,7 @@ final List<HomeFragment> businesshomeFragments = [
       label: AppStrings.home,
       icon: AppAssets.svg.home,
       activeIcon: AppAssets.svg.homeActive,
-      body: const BusinessHomeFragmentView()),
+      body: BusinessHomeFragmentView()),
   HomeFragment(
     title: AppStrings.jobsAlerts,
     label: AppStrings.jobsAlerts,

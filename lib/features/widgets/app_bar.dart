@@ -1,7 +1,7 @@
 import 'package:highlight/resources/basic_export.dart';
 
 class CustomAppBar {
-  static AppBar auth(
+  static AppBar primary(
     BuildContext context, {
     String? title,
     String? actionStr,

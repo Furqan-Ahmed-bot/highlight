@@ -1,8 +1,17 @@
 import 'package:highlight/features/business/business_job_alert_fragment/provider/job_alert_fragment_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class JobAlertFragmentView extends ConsumerWidget {
-  JobAlertFragmentView({super.key});
+class JobAlertFragmentView extends ConsumerStatefulWidget {
+  const JobAlertFragmentView({super.key});
+
+  @override
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _JobAlertFragmentViewState();
+}
+
+class _JobAlertFragmentViewState extends ConsumerState<JobAlertFragmentView>
+    with SingleTickerProviderStateMixin {
+  late TabController tabController;
 
   final List<String> tabs = [
     'All Requests',
@@ -11,7 +20,13 @@ class JobAlertFragmentView extends ConsumerWidget {
   ];
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  void initState() {
+    super.initState();
+    tabController = TabController(length: 3, vsync: this);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final initialIndex = ref.watch(jobAlerProvider);
     return DefaultTabController(
       length: tabs.length,
@@ -25,11 +40,12 @@ class JobAlertFragmentView extends ConsumerWidget {
             child: CustomTabBar.detault(
               context,
               tabs,
-              
+              tabController: tabController,
             ),
           ),
         ),
         body: TabBarView(
+          controller: tabController,
           children: List.generate(
             tabs.length,
             (i) => buildTabUi(
@@ -54,6 +70,8 @@ class JobAlertFragmentView extends ConsumerWidget {
       itemBuilder: (_, i) => CustomCard.businessJobRequest(
         context,
         statusOptions[index],
+        onWait: () => tabController.animateTo(2),
+        onAccept: () => tabController.animateTo(1),
       ),
       separatorBuilder: (_, i) => G.divider(
         context,

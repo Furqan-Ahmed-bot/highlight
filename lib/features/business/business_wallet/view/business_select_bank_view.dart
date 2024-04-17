@@ -1,25 +1,20 @@
-import 'package:highlight/features/business/payment/provider/payment_method_provider.dart';
+import 'package:highlight/features/business/business_wallet/provider/business_wallet_provider.dart';
+import 'package:highlight/model/athlete_bank_model.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class BusinessSelectPaymentView extends ConsumerWidget {
-  final PaymentFor paymentFor;
-  const BusinessSelectPaymentView({
-    super.key,
-    required this.paymentFor,
-  });
+class BusinessSelectBankView extends ConsumerWidget {
+  const BusinessSelectBankView({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final paymentMethods =
-        ref.watch(businessPaymentMethodProvider).paymentMethods;
-    final selectedMethod =
-        ref.watch(businessPaymentMethodProvider).selectedPaymentMethod;
-    final controller = ref.read(businessPaymentMethodProvider.notifier);
+    final banks = ref.watch(businessWalletPovider).banks;
+    final selectedBank = ref.watch(businessWalletPovider).withdrawBank;
+    final walletController = ref.read(businessWalletPovider.notifier);
 
     return Scaffold(
-      appBar: CustomAppBar.auth(
+      appBar: CustomAppBar.primary(
         context,
-        title: AppStrings.selectPaymentMethod,
+        title: AppStrings.selectBank,
       ),
       body: ListView(
         padding: EdgeInsets.symmetric(
@@ -28,14 +23,12 @@ class BusinessSelectPaymentView extends ConsumerWidget {
         ),
         children: [
           ...List.generate(
-            paymentMethods.length,
-            (i) => paymentMethodTile(
+            banks.length,
+            (i) => bankDetailTile(
               context,
-              paymentMethod: paymentMethods[i],
-              isSelected: selectedMethod == paymentMethods[i],
-              onTap: () => controller.selectMethod(
-                paymentMethods[i],
-              ),
+              bank: banks[i],
+              isSelected: banks[i] == selectedBank,
+              onTap: () => walletController.setWithdrawBank(banks[i]),
             ),
           ),
           4.h.verticalSpace,
@@ -51,11 +44,11 @@ class BusinessSelectPaymentView extends ConsumerWidget {
                 onTap: () {
                   Navigator.pushNamed(
                     context,
-                    RouteName.businessAddCard,
+                    RouteName.businessAddBank,
                   );
                 },
                 child: Text(
-                  AppStrings.addCard,
+                  AppStrings.addNow,
                   style: context.bodySmall?.copyWith(
                     fontWeight: FontWeight.w500,
                     decoration: TextDecoration.underline,
@@ -76,33 +69,21 @@ class BusinessSelectPaymentView extends ConsumerWidget {
         ),
         child: CustomTextButton(
           onTap: () {
-            if (paymentFor == PaymentFor.subscription) {
-              CustomDialog.successDialog(
-                context,
-                buttonText: AppStrings.goBack,
-                onTap: () {
-                  Navigator.pop(context);
-                  Navigator.pop(context);
-                  Navigator.pushNamed(
-                    context,
-                    RouteName.businessCreateProfilePersonalInfo,
-                  );
-                },
-              );
-            } else if (paymentFor == PaymentFor.fundForPostJob) {
-              CustomDialog.jobSuccessfullyPosted(context);
-            }
+            Navigator.pushNamed(
+              context,
+              RouteName.businessWithdraw,
+            );
           },
           bgColor: context.primary,
-          text: AppStrings.continueStr,
+          text: AppStrings.confirm,
         ),
       ),
     );
   }
 
-  Widget paymentMethodTile(
+  Widget bankDetailTile(
     BuildContext context, {
-    required PaymentMethodModel paymentMethod,
+    required BankModel bank,
     VoidCallback? onTap,
     bool isSelected = false,
   }) {
@@ -114,7 +95,7 @@ class BusinessSelectPaymentView extends ConsumerWidget {
           bottom: 16.h,
         ),
         padding: EdgeInsets.symmetric(
-          vertical: 20.h,
+          vertical: 11.h,
           horizontal: 20.w,
         ),
         child: Row(
@@ -122,17 +103,31 @@ class BusinessSelectPaymentView extends ConsumerWidget {
           children: [
             Row(
               children: [
-                paymentMethod.img.isNotEmpty
-                    ? SvgPicture.asset(
-                        paymentMethod.img,
+                bank.image.isNotEmpty
+                    ? SizedBox(
+                        height: 24,
+                        width: 24,
+                        child: Image.asset(
+                          bank.image,
+                          fit: BoxFit.cover,
+                        ),
                       )
                     : SvgPicture.asset(
                         AppAssets.svg.bankBlue,
                       ),
                 16.w.horizontalSpace,
-                Text(
-                  paymentMethod.paymentTitle,
-                  style: context.titleMedium,
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      bank.name,
+                      style: context.titleMedium,
+                    ),
+                    Text(
+                      bank.accountNumber,
+                      style: context.titleSmall,
+                    ),
+                  ],
                 ),
               ],
             ),

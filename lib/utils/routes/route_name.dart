@@ -31,14 +31,9 @@ class RouteName {
   static const String athleteGroupChat = 'athlete_group_chat_view';
   static const String athleteGroupMember = 'athlete_group_member_view';
 
-  //Other
-  static const String notifications = 'notifications_view';
-  static const String settings = 'settings_view';
-  static const String termsAndConditions = 'terms_and_conditions_view';
-  static const String privacyPolicy = 'privacy_policy_view';
-  static const String aboutApp = 'about_app_view';
-  static const String updatePassword = 'update_password_view';
-  static const String helpAndFeedback = 'Help_and_feedback_view';
+  // Athlete Setting
+  static const String athleteSettings = 'athlete_settings_view';
+  static const String athleteUpdatePassword = 'athlete_update_password_view';
   static const String taxDocument = 'tax_document_view';
 
   //Athlete Profile
@@ -106,19 +101,40 @@ class RouteName {
   static const String businessEditUnpostedJob =
       'business_edit_unposted_job_view';
 
-  // > Business Wallet Fragment
+  // > Business Wallet
   static const String businessAddFund = 'business_add_fund_view';
+  static const String businessWallet = 'business_wallet_view';
+  static const String businessSelectBank = 'business_select_bank_view';
+  static const String businessAddBank = 'business_add_bank_view';
+  static const String businessWithdraw = 'business_withdraw_ view';
 
   // Business Jobs
   static const String businessJobs = 'business_jobs_view';
   static const String businessJobDetail = 'business_job_detail_view';
   static const String businessJobApplicants = 'business_job_applicants_view';
   static const String businessJobEmployees = 'business_job_employees_view';
-  static const String businessEmployeeDetail = 'business_job_employees_detail_view';
+  static const String businessEmployeeDetail =
+      'business_job_employees_detail_view';
   static const String businessEditPostedJob = 'business_edit_posted_job_view';
 
   // Business My Profile
   static const String businessMyProfle = 'business_my_profile_view';
+  static const String editBusinessInfoView = 'edit_business_info_view';
+  static const String editPersonalInfoView = 'edit_personal_info_view';
+  static const String businessBuyPremiumView = 'business_buy_premium_view';
 
+  // Business Setting
+  static const String businessSettings = 'business_settings_view';
+  static const String businessUpdatePassword = 'business_update_password_view';
 
+  // Business Subscription
+  static const String businessMySubscription = 'business_my_subscription_view';
+  static const String businessSubscription = 'business_subscription_view';
+
+  //Other
+  static const String termsAndConditions = 'terms_and_conditions_view';
+  static const String privacyPolicy = 'privacy_policy_view';
+  static const String aboutApp = 'about_app_view';
+  static const String helpAndFeedback = 'Help_and_feedback_view';
+  static const String notifications = 'athlete_notifications_view';
 }

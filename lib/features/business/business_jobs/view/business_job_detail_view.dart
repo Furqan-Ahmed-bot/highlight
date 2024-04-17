@@ -10,7 +10,7 @@ class BusinessJobDetailView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar.auth(
+      appBar: CustomAppBar.primary(
         context,
         title: AppStrings.jobDetails,
         titleColor: context.primary,
@@ -61,7 +61,25 @@ class BusinessJobDetailView extends StatelessWidget {
               else
                 InkWell(
                   onTap: () {
-                    CustomBottomSheet.businessjobOptionsSheet(context);
+                    CustomBottomSheet.businessjobOptionsSheet(
+                      context,
+                      onDelete: (job != null && job!.status.isEmpty)
+                          ? () => CustomDialog.delete(
+                                context,
+                                onDelete: () {
+                                  Navigator.pop(context);
+                                  Navigator.pop(context);
+                                  Navigator.pop(context);
+                                },
+                              )
+                          : () => CustomDialog.delete(
+                                context,
+                                onDelete: () => Navigator.popUntil(
+                                  context,
+                                  (route) => route.isFirst,
+                                ),
+                              ),
+                    );
                   },
                   child: Icon(
                     Icons.more_vert,

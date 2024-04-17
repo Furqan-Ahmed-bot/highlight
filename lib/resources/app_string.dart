@@ -25,6 +25,8 @@ class AppStrings {
   static const String selectUserSubTitle = 'Select user to continue';
   static const String verfication = 'Verification';
   static const String createProfile = 'Create Profile';
+  static const String editBusinessProfile = 'Edit Business Profile';
+  static const String editPersonalProfile = 'Edit Personal Profile';
   static const String prelogin = 'Pre-Login';
   static const String enterYourOtp = 'Enter your OTP';
   static const String enterYourNewPassword = 'Enter your New Password';
@@ -229,6 +231,7 @@ class AppStrings {
   //Hints
   static const String firstName = 'First Name';
   static const String lastName = 'Last Name';
+  static const String name = 'Name';
   static const String fullName = 'Full Name';
   static const String dob = 'Date of Birth';
   static const String schoolName = 'School Name';
@@ -435,7 +438,9 @@ class AppStrings {
   static const String waitList = 'Wait List';
   static const String saveDraft = 'Save Draft';
   static const String postJob = 'Post Job';
-
+  static const String unsubscribe = 'Unsubscribe';
+  static const String subscribe = 'Subscribe';
+  
   // > Products
   static const String adapters = "Adapters";
   static const String solarCharger = "Solar Charger";
@@ -496,13 +501,7 @@ class AppStrings {
     'Others'
   ];
 
-  static List<String> athleticsCategories = [
-    'New',
-    'Popular',
-    'All',
-    'Regional Athletes',
-    'University Athletes',
-  ];
+ 
 
   static List<int> filterRating = List.generate(5, (i) => i + 1);
   static List<String> filterFollower = [

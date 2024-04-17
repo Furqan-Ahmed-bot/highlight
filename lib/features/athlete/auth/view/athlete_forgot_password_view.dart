@@ -8,7 +8,7 @@ class AthleteForgotPasswordView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final authController = ref.read(athleteAuthProvider.notifier);
     return Scaffold(
-      appBar: CustomAppBar.auth(
+      appBar: CustomAppBar.primary(
         context,
         onLeadingTap: () {
           if (Navigator.canPop(context)) {

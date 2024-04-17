@@ -1,7 +1,14 @@
 import 'package:highlight/resources/basic_export.dart';
 
 class BusinessHomeFragmentView extends StatelessWidget {
-  const BusinessHomeFragmentView({super.key});
+  BusinessHomeFragmentView({super.key});
+  static List<String> athleticsCategories = [
+    'New',
+    'Popular',
+    'All',
+    'Regional Athletes',
+    'University Athletes',
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -19,10 +26,10 @@ class BusinessHomeFragmentView extends StatelessWidget {
         ),
         Expanded(
           child: ListView.separated(
-            itemCount: AppStrings.athleticsCategories.length,
+            itemCount: athleticsCategories.length,
             itemBuilder: (_, i) => showAthletesByCategories(
               _,
-              AppStrings.athleticsCategories[i],
+              athleticsCategories[i],
             ),
             separatorBuilder: (_, i) => 10.h.verticalSpace,
           ),

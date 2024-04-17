@@ -6,7 +6,7 @@ class AthleteSingleChatView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar.auth(
+      appBar: CustomAppBar.primary(
         context,
         title: 'Business ABC',
         titleColor: context.primary,

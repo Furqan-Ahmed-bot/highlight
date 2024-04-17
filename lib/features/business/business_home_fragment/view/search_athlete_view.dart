@@ -3,12 +3,20 @@ import 'package:highlight/resources/basic_export.dart';
 class SearchAthleteView extends StatelessWidget {
   SearchAthleteView({super.key});
 
-  ValueNotifier<String?> currentTab = ValueNotifier(null);
+  ValueNotifier<String?> currentTab = ValueNotifier('All');
+
+  static List<String> athleticsCategories = [
+    'All',
+    'New',
+    'Popular',
+    'Regional Athletes',
+    'University Athletes',
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar.auth(
+      appBar: CustomAppBar.primary(
         context,
         title: AppStrings.search,
       ),
@@ -49,19 +57,18 @@ class SearchAthleteView extends StatelessWidget {
             valueListenable: currentTab,
             builder: (_, v, c) {
               return InkWell(
-                onTap: () =>
-                    currentTab.value = AppStrings.athleticsCategories[i],
+                onTap: () => currentTab.value = athleticsCategories[i],
                 child: Container(
                   padding: EdgeInsets.symmetric(
                     horizontal: 24.w,
                   ),
                   decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(7.r),
-                      color: AppStrings.athleticsCategories[i] == v
+                      color: athleticsCategories[i] == v
                           ? context.secondary
                           : context.onPrimary,
                       border: Border.all(
-                        color: AppStrings.athleticsCategories[i] == v
+                        color: athleticsCategories[i] == v
                             ? context.onInverseSurface.withOpacity(0.2)
                             : context.outline,
                       ),
@@ -74,9 +81,9 @@ class SearchAthleteView extends StatelessWidget {
                       ]),
                   child: Center(
                     child: Text(
-                      AppStrings.athleticsCategories[i],
+                      athleticsCategories[i],
                       style: context.titleMedium.copyWith(
-                        color: AppStrings.athleticsCategories[i] == v
+                        color: athleticsCategories[i] == v
                             ? context.onPrimary
                             : context.outline,
                       ),
@@ -86,7 +93,7 @@ class SearchAthleteView extends StatelessWidget {
               );
             }),
         separatorBuilder: (_, i) => 12.w.horizontalSpace,
-        itemCount: AppStrings.athleticsCategories.length,
+        itemCount: athleticsCategories.length,
       ),
     );
   }

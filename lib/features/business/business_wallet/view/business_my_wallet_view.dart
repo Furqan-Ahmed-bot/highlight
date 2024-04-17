@@ -1,0 +1,205 @@
+import 'package:highlight/resources/basic_export.dart';
+
+class BusinessMyWalletView extends ConsumerWidget {
+  const BusinessMyWalletView({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Scaffold(
+      appBar: CustomAppBar.primary(
+        context,
+        title: AppStrings.myWallet,
+      ),
+      body: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: 0.055.sw,
+          vertical: 30.h,
+        ),
+        child: Column(
+          children: [
+            buildWalletBalanceCard(
+              context,
+              balance: '\$15,658.2',
+              onTransfer: () {
+                Navigator.pushNamed(
+                  context,
+                  RouteName.businessSelectBank,
+                );
+              },
+            ),
+            buildTransctions(context),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildWalletBalanceCard(BuildContext context,
+      {required String balance, VoidCallback? onTransfer}) {
+    return Container(
+      padding: EdgeInsets.symmetric(
+        vertical: 25.h,
+        horizontal: 20.w,
+      ),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(
+          7.r,
+        ),
+        color: context.onPrimary,
+        border: Border.all(
+          color: context.onInverseSurface.withOpacity(0.2),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: context.surface.withOpacity(0.1),
+            offset: const Offset(0, 4),
+            blurRadius: 20,
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              SizedBox.square(
+                dimension: 42.h,
+                child: Image.asset(
+                  AppAssets.images.purse,
+                ),
+              ),
+              25.w.horizontalSpace,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    AppStrings.yourBalance,
+                    style: context.bodySmall,
+                    // style:  context.,
+                  ),
+                  7.h.verticalSpace,
+                  Text(
+                    balance,
+                    style: context.headlineMedium,
+                    // style:  context.,
+                  ),
+                ],
+              ),
+            ],
+          ),
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(
+                7.r,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: context.primary.withOpacity(0.35),
+                  offset: const Offset(0, 18),
+                  blurRadius: 20,
+                  spreadRadius: -12,
+                )
+              ],
+            ),
+            child: ElevatedButton(
+              onPressed: onTransfer,
+              style: ElevatedButton.styleFrom(
+                  minimumSize: Size(117.w, 50.h),
+                  maximumSize: Size(117.w, 50.h),
+                  backgroundColor: context.primary,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(
+                      7.r,
+                    ),
+                  ),
+                  side: BorderSide(
+                    color: context.onPrimary.withOpacity(0.1),
+                  )),
+              child: Text(
+                AppStrings.transfer,
+                style: context.bodySmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: context.onPrimary,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget buildTransctions(BuildContext context) {
+    return Expanded(
+      child: ListView.separated(
+        padding: EdgeInsets.symmetric(
+          vertical: 30.h,
+        ),
+        itemBuilder: (_, i) => transactionTile(context),
+        separatorBuilder: (_, i) => Divider(
+          height: 26.h,
+          thickness: 1.h,
+          color: const Color(0XFF03384C),
+        ),
+        itemCount: 6,
+      ),
+    );
+  }
+
+  Widget transactionTile(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SizedBox(
+              height: 60.h,
+              width: 60.w,
+              child: Image.asset(
+                AppAssets.images.usaBig,
+                fit: BoxFit.cover,
+              ),
+            ),
+            11.w.horizontalSpace,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  AppStrings.transfer,
+                  style: context.titleMedium.copyWith(
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                9.h.verticalSpace,
+                Text(
+                  'Aug 25, 2022 | 10:00 AM',
+                  style: context.labelSmall,
+                ),
+              ],
+            ),
+          ],
+        ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              ' \$32.00',
+              style: context.titleMedium.copyWith(
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+            9.h.verticalSpace,
+            Text(
+              'Credit',
+              style: context.labelSmall,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}

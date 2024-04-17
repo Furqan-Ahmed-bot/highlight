@@ -3,7 +3,7 @@ import 'package:highlight/resources/basic_export.dart';
 
 // ignore: must_be_immutable
 class AthleteAddBankView extends ConsumerWidget {
-   AthleteAddBankView({super.key});
+  AthleteAddBankView({super.key});
 
   final List<String> bankNames = [
     'Wells Frago',
@@ -20,7 +20,7 @@ class AthleteAddBankView extends ConsumerWidget {
     final walletController = ref.read(athleteWalletPovider.notifier);
 
     return Scaffold(
-      appBar: CustomAppBar.auth(
+      appBar: CustomAppBar.primary(
         context,
         title: AppStrings.addBank,
       ),

@@ -1,12 +1,12 @@
 import 'package:highlight/resources/basic_export.dart';
 
-class UpdatePasswordView extends ConsumerWidget {
-  const UpdatePasswordView({super.key});
+class AthleteUpdatePasswordView extends ConsumerWidget {
+  const AthleteUpdatePasswordView({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: CustomAppBar.auth(
+      appBar: CustomAppBar.primary(
         context,
         onLeadingTap: () {
           if (Navigator.canPop(context)) {

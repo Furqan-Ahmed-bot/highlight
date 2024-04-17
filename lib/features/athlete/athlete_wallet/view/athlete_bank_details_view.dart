@@ -12,7 +12,7 @@ class AthleteBankDetailsView extends ConsumerWidget {
     final walletController = ref.read(athleteWalletPovider.notifier);
 
     return Scaffold(
-      appBar: CustomAppBar.auth(
+      appBar: CustomAppBar.primary(
         context,
         title: AppStrings.bankDetails,
       ),
@@ -66,7 +66,7 @@ class AthleteBankDetailsView extends ConsumerWidget {
   }
 
   Widget bankDetailTile(BuildContext context,
-      {required AthleteBankModel bank, VoidCallback? onDelete}) {
+      {required BankModel bank, VoidCallback? onDelete}) {
     return Slidable(
       endActionPane: ActionPane(
         motion: const BehindMotion(),

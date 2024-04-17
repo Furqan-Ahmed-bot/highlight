@@ -9,7 +9,7 @@ class ReportJobView extends ConsumerWidget {
     final jobProvider = ref.watch(jobStateProvider);
     final jobController = ref.read(jobStateProvider.notifier);
     return Scaffold(
-      appBar: CustomAppBar.auth(
+      appBar: CustomAppBar.primary(
         context,
         title: AppStrings.reportReason,
         titleColor: context.primary,

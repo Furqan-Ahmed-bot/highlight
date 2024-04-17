@@ -20,7 +20,7 @@ class BusinessCreateJobFragment extends StatelessWidget {
         }
       },
       child: Scaffold(
-        appBar: CustomAppBar.auth(
+        appBar: CustomAppBar.primary(
           context,
           title: AppStrings.createJob,
           onLeadingTap: () {

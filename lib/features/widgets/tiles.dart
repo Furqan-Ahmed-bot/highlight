@@ -148,8 +148,7 @@ class CustomTiles {
   }) {
     return Padding(
       padding:
-          padding ?? EdgeInsets.symmetric(
-            horizontal: 0.055.sw, vertical: 30.h),
+          padding ?? EdgeInsets.symmetric(horizontal: 0.055.sw, vertical: 30.h),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -237,6 +236,25 @@ class CustomTiles {
             ),
           ),
           CustomTextButton(
+            onTap: () => CustomDialog.premiumSubscriptionAlert(
+              context,
+              onCancel: () => Navigator.pop(context),
+              onConfirm: () => CustomDialog.buyPremiumConfirmation(
+                context,
+                onCancel: () {
+                  Navigator.pop(context);
+                  Navigator.pop(context);
+                },
+                onConfirm: () {
+                  Navigator.pop(context);
+                  Navigator.pop(context);
+                  Navigator.pushNamed(
+                    context,
+                    RouteName.businessBuyPremiumView,
+                  );
+                },
+              ),
+            ),
             fixedSize: Size(113.w, 32.h),
             bgColor: context.primary,
             widget: Text(

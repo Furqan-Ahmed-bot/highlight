@@ -17,7 +17,7 @@ class AthleteVerificationView extends StatelessWidget {
   Widget build(BuildContext context) {
     final textStyle = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: CustomAppBar.auth(context),
+      appBar: CustomAppBar.primary(context),
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 0.055.sw),
         children: [

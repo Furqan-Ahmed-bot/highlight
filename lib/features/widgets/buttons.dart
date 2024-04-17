@@ -73,9 +73,9 @@ class CustomTextButton extends StatelessWidget {
               : bgColor ?? context.primary),
           overlayColor: MaterialStateProperty.resolveWith<Color?>((states) {
             if (states.contains(MaterialState.pressed)) {
-              return bgColor == context.secondary
-                  ? context.onSecondary.withOpacity(0.2)
-                  : context.secondary.withOpacity(0.4);
+              return bgColor == context.onPrimary
+                  ? context.primary.withOpacity(0.2)
+                  : context.onPrimary.withOpacity(0.2);
             }
             return null;
           }),

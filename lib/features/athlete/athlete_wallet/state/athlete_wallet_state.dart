@@ -2,19 +2,17 @@
 import 'package:highlight/model/athlete_bank_model.dart';
 
 class AthleteWalletState {
-  final AthleteBankModel? withdrawBank;
-  final List<AthleteBankModel> athleteBanks;
+  final BankModel? withdrawBank;
+  final List<BankModel> athleteBanks;
 
-  AthleteWalletState({
-    this.withdrawBank,
-    required this.athleteBanks}); 
+  AthleteWalletState({this.withdrawBank, required this.athleteBanks});
 
   AthleteWalletState copyWith({
-    AthleteBankModel? withdrawBank,
-    List<AthleteBankModel>? athleteBanks,
+    BankModel? withdrawBank,
+    List<BankModel>? athleteBanks,
   }) {
     return AthleteWalletState(
-      withdrawBank: withdrawBank ??  this.withdrawBank,
+      withdrawBank: withdrawBank ?? this.withdrawBank,
       athleteBanks: athleteBanks ?? this.athleteBanks,
     );
   }

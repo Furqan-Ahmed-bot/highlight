@@ -119,7 +119,8 @@ class CustomBottomSheet {
     );
   }
 
-  static dynamic businessjobOptionsSheet(BuildContext context) {
+  static dynamic businessjobOptionsSheet(BuildContext context,
+      {VoidCallback? onDelete}) {
     return showModalBottomSheet(
       context: context,
       builder: (BuildContext context) {
@@ -195,13 +196,7 @@ class CustomBottomSheet {
                     ),
                     16.h.verticalSpace,
                     InkWell(
-                      onTap: () => CustomDialog.delete(
-                        context,
-                        onDelete: () => Navigator.popUntil(
-                          context,
-                          (route) => route.isFirst,
-                        ),
-                      ),
+                      onTap: onDelete,
                       child: Row(
                         children: [
                           15.w.horizontalSpace,
@@ -578,6 +573,14 @@ class CustomBottomSheet {
 
   static dynamic filterSheetforBusiness(BuildContext context,
       {VoidCallback? onApply}) {
+    final List<String> athleticsCategories = [
+      'New',
+      'Popular',
+      'All',
+      'Regional Athletes',
+      'University Athletes',
+    ];
+
     return showModalBottomSheet(
       context: context,
       scrollControlDisabledMaxHeightRatio: 872.h,
@@ -653,7 +656,7 @@ class CustomBottomSheet {
                       ...selectableTagBox(
                         context,
                         title: AppStrings.categories,
-                        options: AppStrings.athleticsCategories,
+                        options: athleticsCategories,
                         isMultiple: false,
                         value: provider.filterCategory,
                         onTap: (val) => controller.setCategory(val),

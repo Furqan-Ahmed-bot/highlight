@@ -1,13 +1,12 @@
 import 'package:highlight/resources/basic_export.dart';
-import 'package:highlight/features/widgets/bottom_sheet.dart';
 
-class SettingsView extends StatelessWidget {
-  const SettingsView({super.key});
+class BusinessSettingsView extends StatelessWidget {
+  const BusinessSettingsView({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar.auth(
+      appBar: CustomAppBar.primary(
         context,
         title: AppStrings.settings,
       ),
@@ -26,35 +25,8 @@ class SettingsView extends StatelessWidget {
             title: AppStrings.changePassword,
             onTap: () => Navigator.pushNamed(
               context,
-              RouteName.updatePassword,
+              RouteName.businessUpdatePassword,
             ),
-          ),
-          20.h.verticalSpace,
-          settingTile(
-            context,
-            icon: AppAssets.svg.bankBlue,
-            title: AppStrings.bankDetails,
-            onTap: () => Navigator.pushNamed(
-              context,
-              RouteName.athleteBankDetail,
-            ),
-          ),
-          20.h.verticalSpace,
-          settingTile(
-            context,
-            icon: AppAssets.svg.taxDocBlue,
-            title: AppStrings.taxDocuments,
-            onTap: () => Navigator.pushNamed(
-              context,
-              RouteName.taxDocument,
-            ),
-          ),
-          20.h.verticalSpace,
-          settingTile(
-            context,
-            icon: AppAssets.svg.taxDocBlue,
-            title: AppStrings.taxVerification,
-            onTap: () => CustomBottomSheet.taxVerification(context),
           ),
           20.h.verticalSpace,
           settingTile(

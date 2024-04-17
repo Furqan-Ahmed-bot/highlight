@@ -1,11 +1,11 @@
 import 'package:equatable/equatable.dart';
 
-class AthleteBankModel extends Equatable {
+class BankModel extends Equatable {
   final String name;
   final String accountNumber;
   final String image;
 
-  const AthleteBankModel({
+  const BankModel({
     required this.name,
     required this.accountNumber,
     this.image = '',

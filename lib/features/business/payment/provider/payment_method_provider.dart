@@ -56,6 +56,19 @@ class BusinessPaymentMethodProvider
       Utils.errorSnack(context: context, message: AppStrings.addCardError);
     }
   }
+
+  void removeMethod(BuildContext context, PaymentMethodModel removeMethod) {
+    try {
+      List<PaymentMethodModel> _paymentMethods = [...state.paymentMethods];
+      _paymentMethods.remove(removeMethod);
+      state = state.copyWith(
+        paymentMethods: _paymentMethods,
+      );
+      Navigator.pop(context);
+    } on Exception {
+      Utils.errorSnack(context: context, message: AppStrings.addCardError);
+    }
+  }
 }
 
 final AutoDisposeStateNotifierProvider<BusinessPaymentMethodProvider,

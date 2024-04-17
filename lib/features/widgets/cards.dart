@@ -936,6 +936,25 @@ class CustomCard {
             Align(
               alignment: Alignment.bottomCenter,
               child: CustomTextButton(
+                onTap: () => CustomDialog.premiumSubscriptionAlert(
+                  context,
+                  onCancel: () => Navigator.pop(context),
+                  onConfirm: () => CustomDialog.buyPremiumConfirmation(
+                    context,
+                    onCancel: () {
+                      Navigator.pop(context);
+                      Navigator.pop(context);
+                    },
+                    onConfirm: () {
+                      Navigator.pop(context);
+                      Navigator.pop(context);
+                      Navigator.pushNamed(
+                        context,
+                        RouteName.businessBuyPremiumView,
+                      );
+                    },
+                  ),
+                ),
                 fixedSize: Size(113.w, 32.h),
                 widget: Text(
                   AppStrings.message,
@@ -952,7 +971,13 @@ class CustomCard {
     );
   }
 
-  static Widget businessJobRequest(BuildContext context, String status) {
+  static Widget businessJobRequest(
+    BuildContext context,
+    String status, {
+    VoidCallback? onWait,
+    VoidCallback? onAccept,
+    VoidCallback? onReject,
+  }) {
     return Container(
       decoration: G.cardDecoration1(context),
       padding: 20.0.allPad(),
@@ -978,12 +1003,18 @@ class CustomCard {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CustomImages.userAvatar(
-                context,
-                height: 65.h,
-                width: 65.h,
-                borderLinearWidth: 3,
-                borderWhiteWidth: 3,
+              InkWell(
+                onTap: () => Navigator.pushNamed(
+                  context,
+                  RouteName.athleteProfile,
+                ),
+                child: CustomImages.userAvatar(
+                  context,
+                  height: 65.h,
+                  width: 65.h,
+                  borderLinearWidth: 3,
+                  borderWhiteWidth: 3,
+                ),
               ),
               16.w.horizontalSpace,
               Expanded(
@@ -1027,7 +1058,7 @@ class CustomCard {
                         children: [
                           if (status == 'none')
                             InkWell(
-                              onTap: () {},
+                              onTap: onWait,
                               child: Text(
                                 AppStrings.waitList,
                                 style: context.titleMedium.copyWith(
@@ -1039,7 +1070,7 @@ class CustomCard {
                             ),
                           30.w.horizontalSpace,
                           InkWell(
-                            onTap: () {},
+                            onTap: onReject,
                             child: Text(
                               AppStrings.reject,
                               style: context.titleMedium.copyWith(
@@ -1052,7 +1083,7 @@ class CustomCard {
                           ),
                           30.w.horizontalSpace,
                           InkWell(
-                            onTap: () {},
+                            onTap: onAccept,
                             child: Text(
                               AppStrings.accept,
                               style: context.titleMedium.copyWith(
@@ -1275,6 +1306,4 @@ class CustomCard {
       ),
     );
   }
-
-
 }

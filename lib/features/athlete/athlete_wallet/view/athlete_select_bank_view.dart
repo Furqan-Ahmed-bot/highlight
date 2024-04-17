@@ -12,7 +12,7 @@ class AthleteSelectBankView extends ConsumerWidget {
     final walletController = ref.read(athleteWalletPovider.notifier);
 
     return Scaffold(
-      appBar: CustomAppBar.auth(
+      appBar: CustomAppBar.primary(
         context,
         title: AppStrings.selectBank,
       ),
@@ -83,7 +83,7 @@ class AthleteSelectBankView extends ConsumerWidget {
 
   Widget bankDetailTile(
     BuildContext context, {
-    required AthleteBankModel bank,
+    required BankModel bank,
     VoidCallback? onTap,
     bool isSelected = false,
   }) {

@@ -103,6 +103,7 @@ class AppSvgs {
   final String payPalLarge = "${AppConfig.assetSvgPath}paypal_large.svg";
   final String addFund = "${AppConfig.assetSvgPath}add_fund.svg";
   final String editWhite = "${AppConfig.assetSvgPath}edit_white.svg";
+  final String editOrange = "${AppConfig.assetSvgPath}edit_orange.svg";
 }
 
 class AppImages {

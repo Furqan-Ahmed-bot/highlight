@@ -6,7 +6,7 @@ class AthleteResetPasswordView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: CustomAppBar.auth(
+      appBar: CustomAppBar.primary(
         context,
         onLeadingTap: () {
           if (Navigator.canPop(context)) {

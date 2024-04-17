@@ -6,7 +6,7 @@ class AthleteProfileView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar.auth(
+      appBar: CustomAppBar.primary(
         context,
         title: AppStrings.userProfile,
         action: IconButton(
@@ -117,8 +117,29 @@ class AthleteProfileView extends StatelessWidget {
                   ),
                 ],
               ),
-              SvgPicture.asset(
-                AppAssets.svg.chatBlue,
+              InkWell(
+                onTap: () => CustomDialog.premiumSubscriptionAlert(
+                  context,
+                  onCancel: () => Navigator.pop(context),
+                  onConfirm: () => CustomDialog.buyPremiumConfirmation(
+                    context,
+                    onCancel: () {
+                      Navigator.pop(context);
+                      Navigator.pop(context);
+                    },
+                    onConfirm: () {
+                      Navigator.pop(context);
+                      Navigator.pop(context);
+                      Navigator.pushNamed(
+                        context,
+                        RouteName.businessBuyPremiumView,
+                      );
+                    },
+                  ),
+                ),
+                child: SvgPicture.asset(
+                  AppAssets.svg.chatBlue,
+                ),
               ),
             ],
           ),

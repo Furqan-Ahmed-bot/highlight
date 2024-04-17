@@ -21,7 +21,7 @@ class BusinessJobsView extends StatelessWidget {
       length: tabs.length,
       animationDuration: const Duration(milliseconds: 300),
       child: Scaffold(
-        appBar: CustomAppBar.auth(
+        appBar: CustomAppBar.primary(
           context,
           title: AppStrings.jobs,
           bottom: CustomTabBar.detault(context, tabs),

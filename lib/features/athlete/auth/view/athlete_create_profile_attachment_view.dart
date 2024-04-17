@@ -8,7 +8,7 @@ class AthleteCreateProfileAttachementView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar.auth(context,
+      appBar: CustomAppBar.primary(context,
           title: AppStrings.createProfile,
           titleColor: context.primaryContainer,
           actionStr: '3/3'),

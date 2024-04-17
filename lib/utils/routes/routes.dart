@@ -45,8 +45,19 @@ import 'package:highlight/features/business/business_jobs/view/business_job_edit
 import 'package:highlight/features/business/business_jobs/view/business_job_employees_view.dart';
 import 'package:highlight/features/business/business_jobs/view/business_jobs_view.dart';
 import 'package:highlight/features/business/business_jobs/view/employee_detail_view.dart';
+import 'package:highlight/features/business/business_my_profile/view/business_buy_premium_view.dart';
 import 'package:highlight/features/business/business_my_profile/view/business_my_profile_view.dart';
+import 'package:highlight/features/business/business_my_profile/view/edit_business_info_view.dart';
+import 'package:highlight/features/business/business_my_profile/view/edit_personal_info_view.dart';
+import 'package:highlight/features/business/business_settings/view/business_settings_view.dart';
+import 'package:highlight/features/business/business_settings/view/business_update_password_view.dart';
+import 'package:highlight/features/business/business_subscription/view/business_my_subscription_view.dart';
+import 'package:highlight/features/business/business_subscription/view/business_subscription_view.dart';
+import 'package:highlight/features/business/business_wallet/view/business_add_bank_view.dart';
 import 'package:highlight/features/business/business_wallet/view/business_add_funds_view.dart';
+import 'package:highlight/features/business/business_wallet/view/business_my_wallet_view.dart';
+import 'package:highlight/features/business/business_wallet/view/business_select_bank_view.dart';
+import 'package:highlight/features/business/business_wallet/view/business_withdraw_view.dart';
 import 'package:highlight/features/business/chat/view/business_create_group_view.dart';
 import 'package:highlight/features/business/chat/view/business_edit_group_view.dart';
 import 'package:highlight/features/business/chat/view/business_group_chat_view.dart';
@@ -56,14 +67,14 @@ import 'package:highlight/features/business/chat/view/business_single_chat_view.
 import 'package:highlight/features/business/chat/view/business_start_new_chat_view.dart';
 import 'package:highlight/features/business/home/view/business_main_home_view.dart';
 import 'package:highlight/features/business/payment/view/add_card_view.dart';
-import 'package:highlight/features/business/payment/view/select_payment_method_view.dart';
+import 'package:highlight/features/business/payment/view/business_select_payment_method_view.dart';
 import 'package:highlight/features/others/view/about_app_view.dart';
 import 'package:highlight/features/others/view/notification_view.dart';
 import 'package:highlight/features/others/view/terms_and_conditions_view.dart';
 import 'package:highlight/features/others/view/privacy_policy_view.dart';
-import 'package:highlight/features/athlete/athlete_settings/view/settings_view.dart';
+import 'package:highlight/features/athlete/athlete_settings/view/athlete_settings_view.dart';
 import 'package:highlight/features/athlete/athlete_settings/view/tax_documents_view.dart';
-import 'package:highlight/features/athlete/athlete_settings/view/update_password_view.dart';
+import 'package:highlight/features/athlete/athlete_settings/view/athlete_update_password_view.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class Routes {
@@ -119,21 +130,11 @@ class Routes {
       case RouteName.reportJob:
         return pushTo(const ReportJobView());
 
-      // Other
-      case RouteName.notifications:
-        return pushTo(const NotificationsView());
-      case RouteName.settings:
-        return pushTo(const SettingsView());
-      case RouteName.termsAndConditions:
-        return pushTo(const TermAndConditionsView());
-      case RouteName.privacyPolicy:
-        return pushTo(const PrivacyPolicyView());
-      case RouteName.aboutApp:
-        return pushTo(const AboutAppView());
-      case RouteName.updatePassword:
-        return pushTo(const UpdatePasswordView());
-      case RouteName.helpAndFeedback:
-        return pushTo(HelpAndFeedbackView());
+      //Athlete Settings
+      case RouteName.athleteSettings:
+        return pushTo(const AthleteSettingsView());
+      case RouteName.athleteUpdatePassword:
+        return pushTo(const AthleteUpdatePasswordView());
       case RouteName.taxDocument:
         return pushTo(TaxDocumentView());
 
@@ -202,7 +203,7 @@ class Routes {
         final MyArguments? args = settings.arguments as MyArguments?;
         return pushTo(
           BusinessSelectPaymentView(
-            paymentFor: args?.data ?? PaymentFor.subscription,
+            paymentFor: args?.data,
           ),
         );
       case RouteName.businessAddCard:
@@ -251,6 +252,14 @@ class Routes {
       // > Business Wallet
       case RouteName.businessAddFund:
         return pushTo(const BusinessAddFundView());
+      case RouteName.businessWallet:
+        return pushTo(const BusinessMyWalletView());
+      case RouteName.businessSelectBank:
+        return pushTo(const BusinessSelectBankView());
+      case RouteName.businessAddBank:
+        return pushTo(BusinessAddBankView());
+      case RouteName.businessWithdraw:
+        return pushTo(const BusinessWithdrawView());
 
       // > Business Jobs
       case RouteName.businessJobs:
@@ -272,6 +281,36 @@ class Routes {
       // > Business My Profile
       case RouteName.businessMyProfle:
         return pushTo(BusinessMyProfileView());
+      case RouteName.editBusinessInfoView:
+        return pushTo(EditBusinessInfoView());
+      case RouteName.editPersonalInfoView:
+        return pushTo(EditPersonalInfoView());
+      case RouteName.businessBuyPremiumView:
+        return pushTo(BusinessBuyPremiumView());
+
+      //Business Settings
+      case RouteName.businessSettings:
+        return pushTo(const BusinessSettingsView());
+      case RouteName.businessUpdatePassword:
+        return pushTo(const BusinessUpdatePasswordView());
+
+      // Business Subscription
+      case RouteName.businessMySubscription:
+        return pushTo(const BusinessMySubscriptionView());
+      case RouteName.businessSubscription:
+        return pushTo(const BusinessSubscriptionView());
+
+      // Other
+      case RouteName.notifications:
+        return pushTo(const NotificationsView());
+      case RouteName.termsAndConditions:
+        return pushTo(const TermAndConditionsView());
+      case RouteName.privacyPolicy:
+        return pushTo(const PrivacyPolicyView());
+      case RouteName.aboutApp:
+        return pushTo(const AboutAppView());
+      case RouteName.helpAndFeedback:
+        return pushTo(HelpAndFeedbackView());
 
       default:
         return pushTo(

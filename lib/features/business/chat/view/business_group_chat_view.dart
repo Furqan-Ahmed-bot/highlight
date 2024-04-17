@@ -6,7 +6,7 @@ class BusinessGroupChatView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar.auth(
+      appBar: CustomAppBar.primary(
         context,
         title: 'Business ABC Job Group',
         action: IconButton(
@@ -250,6 +250,4 @@ class BusinessGroupChatView extends StatelessWidget {
       },
     );
   }
-
-
 }

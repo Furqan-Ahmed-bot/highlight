@@ -66,7 +66,7 @@ class CustomDialog {
       ),
     );
   }
- 
+
   static dynamic jobSuccessfullyPosted(BuildContext context) {
     return showDialog(
       context: context,
@@ -584,6 +584,170 @@ class CustomDialog {
                   children: [
                     Text(
                       AppStrings.freeTrialPremiumBusiness,
+                      textAlign: TextAlign.center,
+                      style: GoogleFonts.lato(
+                          fontSize: 21.sp,
+                          color: context.primary,
+                          fontWeight: FontWeight.w400),
+                    ),
+                    30.h.verticalSpace,
+                    CustomTextButton(
+                      text: AppStrings.tryFreeTrial,
+                      bgColor: context.onPrimary,
+                      bdColor: context.primary,
+                      fixedSize: Size(262.w, 44.h),
+                      onTap: onConfirm,
+                    ),
+                    20.h.verticalSpace,
+                    CustomTextButton(
+                      text: AppStrings.tryLater,
+                      bgColor: context.primary,
+                      fixedSize: Size(262.w, 44.h),
+                      onTap: onCancel,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  static dynamic premiumSubscriptionAlert(
+    BuildContext context, {
+    VoidCallback? onCancel,
+    VoidCallback? onConfirm,
+  }) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(30),
+              margin: const EdgeInsets.symmetric(horizontal: 24),
+              decoration: BoxDecoration(
+                color: context.onPrimary,
+                borderRadius: BorderRadius.circular(30.r),
+              ),
+              child: Column(
+                children: [
+                  CircleAvatar(
+                    radius: 52.r,
+                    backgroundColor: context.outline.withOpacity(0.5),
+                    child: SvgPicture.asset(AppAssets.svg.alert),
+                  ),
+                  24.h.verticalSpace,
+                  Text(
+                    AppStrings.alert,
+                    textAlign: TextAlign.center,
+                    style: context.headlineLarge.copyWith(
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  12.h.verticalSpace,
+                  Text(
+                    'You cannot use the feature unless You\nsubscribe as a premium business user.',
+                    textAlign: TextAlign.center,
+                    style: context.titleMedium,
+                  ),
+                  30.h.verticalSpace,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      ElevatedButton(
+                        onPressed: onCancel,
+                        style: ElevatedButton.styleFrom(
+                          fixedSize: Size(141.w, 44.h),
+                          backgroundColor: context.onPrimary,
+                          padding: EdgeInsets.zero,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(7.r),
+                            side: BorderSide(
+                              color: context.primary,
+                              width: 1,
+                            ),
+                          ),
+                        ),
+                        child: Text(
+                          AppStrings.tryLater,
+                          style: context.titleMedium.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                      20.w.horizontalSpace,
+                      ElevatedButton(
+                        onPressed: onConfirm,
+                        style: ElevatedButton.styleFrom(
+                          fixedSize: Size(141.w, 44.h),
+                          padding: EdgeInsets.zero,
+                          backgroundColor: context.primary,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(7.r),
+                            side: BorderSide(
+                              color: context.onPrimary.withOpacity(0.1),
+                              width: 1,
+                            ),
+                          ),
+                        ),
+                        child: Text(
+                          AppStrings.subscribe,
+                          style: context.titleMedium.copyWith(
+                            color: context.onPrimary,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  static dynamic buyPremiumConfirmation(
+    BuildContext context, {
+    VoidCallback? onCancel,
+    VoidCallback? onConfirm,
+  }) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return Material(
+          color: Colors.transparent,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: 60.w,
+                  vertical: 50.h,
+                ),
+                margin: const EdgeInsets.symmetric(horizontal: 24),
+                decoration: BoxDecoration(
+                  color: context.onPrimary,
+                  borderRadius: BorderRadius.circular(30.r),
+                ),
+                child: Column(
+                  children: [
+                    Text(
+                      '1 month free trial as a Premium Business',
                       textAlign: TextAlign.center,
                       style: GoogleFonts.lato(
                           fontSize: 21.sp,

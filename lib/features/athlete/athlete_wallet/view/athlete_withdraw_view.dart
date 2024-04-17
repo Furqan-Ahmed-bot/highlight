@@ -12,7 +12,7 @@ class AthleteWithdrawView extends ConsumerWidget {
     final walletController = ref.read(athleteWalletPovider.notifier);
 
     return Scaffold(
-      appBar: CustomAppBar.auth(
+      appBar: CustomAppBar.primary(
         context,
         title: AppStrings.withdraw,
       ),
@@ -116,7 +116,7 @@ class AthleteWithdrawView extends ConsumerWidget {
   }
 
   Widget bankDetailTile(BuildContext context,
-      {required AthleteBankModel bank, VoidCallback? onDelete}) {
+      {required BankModel bank, VoidCallback? onDelete}) {
     return Container(
       decoration: G.tileDecoration1(context),
       margin: EdgeInsets.only(

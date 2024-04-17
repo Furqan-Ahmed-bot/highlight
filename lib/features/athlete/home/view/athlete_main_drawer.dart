@@ -151,7 +151,7 @@ class AthleteHomeDrawer extends StatelessWidget {
                 CustomDrawerButton(
                   onTap: () {
                     mainHomeKey.currentState?.closeDrawer();
-                    Navigator.pushNamed(context, RouteName.settings);
+                    Navigator.pushNamed(context, RouteName.athleteSettings);
                   },
                   title: AppStrings.settings,
                   iconSvg: AppAssets.svg.settingBlue,

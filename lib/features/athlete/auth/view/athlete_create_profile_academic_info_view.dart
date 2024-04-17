@@ -11,7 +11,7 @@ class AthleteCreateProfileAcademicInfoView extends ConsumerWidget {
     final authController = ref.read(athleteAuthProvider.notifier);
 
     return Scaffold(
-      appBar: CustomAppBar.auth(
+      appBar: CustomAppBar.primary(
         context,
         title: AppStrings.createProfile,
         titleColor: context.primaryContainer,

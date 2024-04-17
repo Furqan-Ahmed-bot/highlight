@@ -7,17 +7,17 @@ class AthleteWalletProvider extends StateNotifier<AthleteWalletState> {
       : super(
           AthleteWalletState(
             athleteBanks: [
-              AthleteBankModel(
+              BankModel(
                 name: 'Chase Bank',
                 accountNumber: '343958986467',
                 image: AppAssets.images.bank2,
               ),
-              AthleteBankModel(
+              BankModel(
                 name: 'Wells Frago',
                 accountNumber: '343958986467',
                 image: AppAssets.images.bank1,
               ),
-              AthleteBankModel(
+              BankModel(
                 name: 'Bank of America',
                 accountNumber: '343958986467',
                 image: AppAssets.images.bank3,
@@ -31,9 +31,9 @@ class AthleteWalletProvider extends StateNotifier<AthleteWalletState> {
     required String accountNumber,
   }) {
     if (name.isNotEmpty && accountNumber.isNotEmpty) {
-      List<AthleteBankModel> _currentBanks = [...state.athleteBanks];
+      List<BankModel> _currentBanks = [...state.athleteBanks];
       _currentBanks.add(
-        AthleteBankModel(
+        BankModel(
           name: name,
           image: getBankImage(name),
           accountNumber: accountNumber,
@@ -46,16 +46,16 @@ class AthleteWalletProvider extends StateNotifier<AthleteWalletState> {
   }
 
   void removeBank({
-    required AthleteBankModel bank,
+    required BankModel bank,
   }) {
-    List<AthleteBankModel> _currentBanks = [...state.athleteBanks];
+    List<BankModel> _currentBanks = [...state.athleteBanks];
     _currentBanks.remove(bank);
     state = state.copyWith(
       athleteBanks: _currentBanks,
     );
   }
 
-  void setWithdrawBank(AthleteBankModel bank) {
+  void setWithdrawBank(BankModel bank) {
     if (bank == state.withdrawBank) {
       state = AthleteWalletState(athleteBanks: state.athleteBanks);
     } else {

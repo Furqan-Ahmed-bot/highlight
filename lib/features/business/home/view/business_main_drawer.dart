@@ -125,45 +125,46 @@ class BusinessHomeDrawer extends StatelessWidget {
                     iconPadding: 2,
                     title: AppStrings.paymentMethods,
                     iconSvg: AppAssets.svg.paymentBlue,
-                    // onTap: () {
-                    //   mainHomeKey.currentState?.closeDrawer();
-                    //   Navigator.pushNamed(
-                    //     context,
-                    //     RouteName.athleteSearchBusiness,
-                    //   );
-                    // },
+                    onTap: () {
+                      mainHomeKey.currentState?.closeDrawer();
+                      Navigator.pushNamed(
+                        context,
+                        RouteName.businessSelectPayment,
+                      );
+                    },
                   ),
                   CustomDrawerButton(
                     iconPadding: 2,
                     title: AppStrings.myWallet,
                     iconSvg: AppAssets.svg.walletBlue,
-                    // onTap: () {
-                    //   mainHomeKey.currentState?.closeDrawer();
-                    //   Navigator.pushNamed(context, RouteName.athleteMyWallet);
-                    // },
+                    onTap: () {
+                      mainHomeKey.currentState?.closeDrawer();
+                      Navigator.pushNamed(context, RouteName.businessWallet);
+                    },
                   ),
                   CustomDrawerButton(
                     iconPadding: 2,
                     title: AppStrings.mySubscription,
                     iconSvg: AppAssets.svg.subscriptionBlue,
-                    // onTap: () {
-                    //   mainHomeKey.currentState?.closeDrawer();
-                    //   Navigator.pushNamed(context, RouteName.athleteMyWallet);
-                    // },
+                    onTap: () {
+                      mainHomeKey.currentState?.closeDrawer();
+                      Navigator.pushNamed(
+                          context, RouteName.businessMySubscription);
+                    },
                   ),
                   CustomDrawerButton(
                     title: AppStrings.helpNFeedback,
                     iconSvg: AppAssets.svg.reportBlue,
-                    // onTap: () {
-                    //   mainHomeKey.currentState?.closeDrawer();
-                    //   Navigator.pushNamed(context, RouteName.helpAndFeedback);
-                    // },
+                    onTap: () {
+                      mainHomeKey.currentState?.closeDrawer();
+                      Navigator.pushNamed(context, RouteName.helpAndFeedback);
+                    },
                   ),
                   CustomDrawerButton(
-                    // onTap: () {
-                    //   mainHomeKey.currentState?.closeDrawer();
-                    //   Navigator.pushNamed(context, RouteName.settings);
-                    // },
+                    onTap: () {
+                      mainHomeKey.currentState?.closeDrawer();
+                      Navigator.pushNamed(context, RouteName.businessSettings);
+                    },
                     title: AppStrings.settings,
                     iconSvg: AppAssets.svg.settingBlue,
                   ),

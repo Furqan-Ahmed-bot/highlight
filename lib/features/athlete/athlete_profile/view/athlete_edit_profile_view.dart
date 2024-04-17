@@ -21,7 +21,7 @@ class AthleteEditProfileView extends ConsumerWidget {
         }
       },
       child: Scaffold(
-        appBar: CustomAppBar.auth(
+        appBar: CustomAppBar.primary(
           context,
           title: AppStrings.editProfile,
           actionStr: AppStrings.save,

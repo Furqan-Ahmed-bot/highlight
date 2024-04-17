@@ -6,10 +6,10 @@ class NotificationsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar.auth(
+      appBar: CustomAppBar.primary(
         context,
         title: AppStrings.notifications,
-        ),
+      ),
       body: ListView.separated(
         padding: EdgeInsets.symmetric(vertical: 30.h, horizontal: 0.055.sw),
         itemBuilder: (_, i) => CustomCard.notification(context),

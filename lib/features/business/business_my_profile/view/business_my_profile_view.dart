@@ -9,10 +9,16 @@ class BusinessMyProfileView extends StatelessWidget {
   ];
   ValueNotifier<int> currentTabIndex = ValueNotifier(0);
 
+  ValueNotifier<int> aboutTabIndex = ValueNotifier(0);
+  final List<String> aboutOption = [
+    "Business Info",
+    "Personal Info",
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar.auth(
+      appBar: CustomAppBar.primary(
         context,
         title: AppStrings.myBusinessProfile,
       ),
@@ -66,7 +72,6 @@ class BusinessMyProfileView extends StatelessWidget {
     BuildContext context, {
     bool premium = true,
   }) {
-    ValueNotifier<bool> isFavorite = ValueNotifier(false);
     return Container(
       width: 382.w,
       decoration: G.cardDecoration1(context),
@@ -114,7 +119,19 @@ class BusinessMyProfileView extends StatelessWidget {
               ),
             ],
           ),
-          Image.asset(AppAssets.images.premiumBW)
+          InkWell(
+              onTap: () {
+                CustomDialog.buyPremiumConfirmation(context, onCancel: () {
+                  Navigator.pop(context);
+                }, onConfirm: () {
+                  Navigator.pop(context);
+                  Navigator.pushNamed(
+                    context,
+                    RouteName.businessBuyPremiumView,
+                  );
+                });
+              },
+              child: Image.asset(AppAssets.images.premiumBW))
         ],
       ),
     );
@@ -129,68 +146,209 @@ class BusinessMyProfileView extends StatelessWidget {
   }
 
   Widget aboutTabUI(BuildContext context) {
-    return SingleChildScrollView(
-      child: Container(
-        padding: EdgeInsets.symmetric(vertical: 30.h, horizontal: 20.w),
-        decoration: G.cardDecoration1(context),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            aboutDetailRow(
-              context,
-              label: AppStrings.organizationName,
-              value: 'School Name ABC',
-            ),
-            20.h.verticalSpace,
-            aboutDetailRow(
-              context,
-              label: AppStrings.selectIndustryType,
-              value: 'IT Services',
-            ),
-            20.h.verticalSpace,
-            aboutDetailRow(
-              context,
-              label: AppStrings.founded,
-              value: '2005',
-            ),
-            20.h.verticalSpace,
-            ...aboutDetailColumn(
-              context,
-              label: AppStrings.overview,
-              value: AppStrings.dummyContent,
-            ),
-            20.h.verticalSpace,
-            aboutDetailRow(
-              context,
-              label: AppStrings.phoneNum,
-              value: '+1 234 567890',
-            ),
-            20.h.verticalSpace,
-            aboutDetailRow(
-              context,
-              label: AppStrings.emailAddress,
-              value: AppStrings.dumEmail,
-            ),
-            20.h.verticalSpace,
-            aboutDetailRow(
-              context,
-              label: AppStrings.website,
-              value: 'www.domain.com',
-            ),
-            20.h.verticalSpace,
-            aboutDetailRow(
-              context,
-              label: AppStrings.zoomId,
-              value: '000-000-0000',
-            ),
-            20.h.verticalSpace,
-            aboutDetailRow(
-              context,
-              label: AppStrings.address,
-              value: '4451 Henry Ford Avenue New York, NY, United State',
-            ),
-          ],
-        ),
+    return ValueListenableBuilder(
+        valueListenable: aboutTabIndex,
+        builder: (_, i, c) {
+          return Column(
+            children: [
+              15.h.verticalSpace,
+              Row(
+                children: List.generate(
+                  aboutOption.length,
+                  (index) => Expanded(
+                    child: InkWell(
+                      onTap: () => aboutTabIndex.value = index,
+                      child: Column(
+                        children: [
+                          Text(
+                            aboutOption[index],
+                            style: context.titleMedium
+                                .copyWith(fontWeight: FontWeight.w700),
+                          ),
+                          Divider(
+                            color:
+                                i == index ? context.primary : context.outline,
+                            thickness: 6.h,
+                          )
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              25.h.verticalSpace,
+              Expanded(
+                child: i == 0 ? businessInfo(context) : personalInfo(context),
+              )
+            ],
+          );
+        });
+  }
+
+  Widget businessInfo(BuildContext context) {
+    return Container(
+      padding: 20.h.allPad(),
+      decoration: G.cardDecoration1(context),
+      child: ListView(
+        // crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              SvgPicture.asset(AppAssets.svg.editOrange),
+              6.w.horizontalSpace,
+              InkWell(
+                onTap: () => Navigator.pushNamed(
+                  context,
+                  RouteName.editBusinessInfoView,
+                ),
+                child: Text(
+                  "Edit Info",
+                  style: context.bodySmall.copyWith(
+                    color: context.secondary,
+                    decoration: TextDecoration.underline,
+                    decorationColor: context.secondary,
+                  ),
+                ),
+              )
+            ],
+          ),
+          28.h.verticalSpace,
+          aboutDetailRow(
+            context,
+            label: AppStrings.organizationName,
+            value: 'School Name ABC',
+          ),
+          20.h.verticalSpace,
+          aboutDetailRow(
+            context,
+            label: AppStrings.selectIndustryType,
+            value: 'IT Services',
+          ),
+          20.h.verticalSpace,
+          aboutDetailRow(
+            context,
+            label: AppStrings.founded,
+            value: '2005',
+          ),
+          20.h.verticalSpace,
+          ...aboutDetailColumn(
+            context,
+            label: AppStrings.overview,
+            value: AppStrings.dummyContent,
+          ),
+          20.h.verticalSpace,
+          aboutDetailRow(
+            context,
+            label: AppStrings.phoneNum,
+            value: '+1 234 567890',
+          ),
+          20.h.verticalSpace,
+          aboutDetailRow(
+            context,
+            label: AppStrings.emailAddress,
+            value: AppStrings.dumEmail,
+          ),
+          20.h.verticalSpace,
+          aboutDetailRow(
+            context,
+            label: AppStrings.website,
+            value: 'www.domain.com',
+          ),
+          20.h.verticalSpace,
+          aboutDetailRow(
+            context,
+            label: AppStrings.address,
+            value: '4451 Henry Ford Avenue New York, NY, United State',
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget personalInfo(BuildContext context) {
+    return Container(
+      padding: 20.0.allPad(),
+      decoration: G.cardDecoration1(context),
+      child: ListView(
+        // crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CustomImages.userAvatar(
+                context,
+                height: 105.h,
+                width: 105.w,
+                borderLinearWidth: 5,
+                borderWhiteWidth: 4,
+              ),
+              Row(
+                children: [
+                  SvgPicture.asset(AppAssets.svg.editOrange),
+                  6.w.horizontalSpace,
+                  InkWell(
+                    onTap: () => Navigator.pushNamed(
+                      context,
+                      RouteName.editPersonalInfoView,
+                    ),
+                    child: Text(
+                      "Edit Info",
+                      style: context.bodySmall.copyWith(
+                        color: context.secondary,
+                        decoration: TextDecoration.underline,
+                        decorationColor: context.secondary,
+                      ),
+                    ),
+                  )
+                ],
+              ),
+            ],
+          ),
+          28.h.verticalSpace,
+          aboutDetailRow(
+            context,
+            label: AppStrings.name,
+            value: 'William Roy',
+          ),
+          20.h.verticalSpace,
+          aboutDetailRow(
+            context,
+            label: AppStrings.age,
+            value: '41 years old',
+          ),
+          20.h.verticalSpace,
+          aboutDetailRow(
+            context,
+            label: AppStrings.gender,
+            value: 'Male',
+          ),
+          20.h.verticalSpace,
+          aboutDetailRow(
+            context,
+            label: AppStrings.phoneNum,
+            value: '+1 234 567890',
+          ),
+          20.h.verticalSpace,
+          aboutDetailRow(
+            context,
+            label: AppStrings.emailAddress,
+            value: AppStrings.dumEmail,
+          ),
+          20.h.verticalSpace,
+          aboutDetailRow(
+            context,
+            label: AppStrings.zoomId,
+            value: '000-000-0000',
+          ),
+          20.h.verticalSpace,
+          aboutDetailRow(
+            context,
+            label: AppStrings.address,
+            value: '4451 Henry Ford Avenue New York, NY, United State',
+          ),
+        ],
       ),
     );
   }
@@ -202,7 +360,7 @@ class BusinessMyProfileView extends StatelessWidget {
       children: [
         Text(
           '$label:',
-          style: context.titleMedium?.copyWith(
+          style: context.titleMedium.copyWith(
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -211,7 +369,7 @@ class BusinessMyProfileView extends StatelessWidget {
           constraints: BoxConstraints(minWidth: 39.w, maxWidth: 256.w),
           child: Text(
             value,
-            style: context.titleMedium?.copyWith(
+            style: context.titleMedium.copyWith(
               color: context.outline,
             ),
           ),
@@ -225,18 +383,17 @@ class BusinessMyProfileView extends StatelessWidget {
     return [
       Text(
         '$label:',
-        style: context.titleMedium?.copyWith(
+        style: context.titleMedium.copyWith(
           fontWeight: FontWeight.w500,
         ),
       ),
       10.h.horizontalSpace,
       Text(
         value,
-        style: context.titleMedium?.copyWith(
+        style: context.titleMedium.copyWith(
           color: context.outline,
         ),
       ),
     ];
   }
 }
- 

@@ -10,7 +10,7 @@ class BusinessSignInView extends ConsumerWidget {
     final authController = ref.read(businessAuthProvider.notifier);
     final currentTab = authProvider.signTabs[authProvider.currentTabIndex];
     return Scaffold(
-      appBar: CustomAppBar.auth(
+      appBar: CustomAppBar.primary(
         context,
         onLeadingTap: () {
           if (Navigator.canPop(context)) {

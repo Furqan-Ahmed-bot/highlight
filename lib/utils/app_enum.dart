@@ -10,6 +10,7 @@ enum PaymentMethodType { applePay, googlePay, payPal, card }
 
 enum PaymentFor {
   subscription,
+  premiumTrial,
   fundForPostJob,
   subscriptionUpgrade,
 }
@@ -19,7 +20,3 @@ enum CardType {
   mastercard,
   other,
 }
-
-
-
-

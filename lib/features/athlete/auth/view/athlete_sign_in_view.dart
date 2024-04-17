@@ -10,7 +10,7 @@ class AhtleteSignInView extends ConsumerWidget {
     final authController = ref.read(athleteAuthProvider.notifier);
     final currentTab = authProvider.signTabs[authProvider.currentTabIndex];
     return Scaffold(
-      appBar: CustomAppBar.auth(
+      appBar: CustomAppBar.primary(
         context,
         onLeadingTap: () {
           if (Navigator.canPop(context)) {
