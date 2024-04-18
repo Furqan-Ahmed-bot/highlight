@@ -1,4 +1,5 @@
 import 'package:highlight/features/business/business_job_alert_fragment/provider/job_alert_fragment_provider.dart';
+import 'package:highlight/features/business/home/provider/business_main_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class JobAlertFragmentView extends ConsumerStatefulWidget {
@@ -70,6 +71,11 @@ class _JobAlertFragmentViewState extends ConsumerState<JobAlertFragmentView>
       itemBuilder: (_, i) => CustomCard.businessJobRequest(
         context,
         statusOptions[index],
+        onMessage: () {
+          Navigator.pushNamed(context, RouteName.businessSingleChat)
+              .whenComplete(() =>
+                  ref.read(businessMainHomeProvider.notifier).setIndex(3));
+        },
         onWait: () => tabController.animateTo(2),
         onAccept: () => tabController.animateTo(1),
       ),

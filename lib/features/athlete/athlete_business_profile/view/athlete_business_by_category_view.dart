@@ -23,6 +23,7 @@ class AthleteBusinessByCategoryView extends StatelessWidget {
         scrollDirection: Axis.vertical,
         itemBuilder: (_, i) => CustomCard.businessProfileSuggestion(
           context,
+          showDetail: true,
           premium: category.toLowerCase().contains('premium') ? true : i.isEven,
         ),
         separatorBuilder: (_, i) => 16.h.verticalSpace,

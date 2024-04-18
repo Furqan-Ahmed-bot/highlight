@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'package:highlight/model/athletic_achievement_model.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class BusinessAuthState {

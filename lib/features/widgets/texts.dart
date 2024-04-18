@@ -1,5 +1,4 @@
 import 'package:highlight/resources/basic_export.dart';
-import 'package:flutter/gestures.dart';
 
 class CustomText {
   static Widget authFooter(BuildContext context,

@@ -49,8 +49,11 @@ class AthleteSearchBusinessView extends ConsumerWidget {
             3,
             (i) => Column(
               children: [
-                CustomCard.businessProfileSuggestion(context,
-                    premium: i.isEven),
+                CustomCard.businessProfileSuggestion(
+                  context,
+                  premium: i.isEven,
+                  showDetail: true,
+                ),
                 16.h.verticalSpace,
               ],
             ),
@@ -107,6 +110,7 @@ class AthleteSearchBusinessView extends ConsumerWidget {
             itemBuilder: (_, i) => CustomCard.businessProfileSuggestion(
               context,
               premium: category.toLowerCase().contains('premium'),
+              showDetail: true,
             ),
             separatorBuilder: (_, i) => 10.w.horizontalSpace,
             itemCount: 3,

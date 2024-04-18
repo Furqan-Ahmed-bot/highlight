@@ -1,4 +1,3 @@
-import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:highlight/features/athlete/athlete_wallet/provider/athlete_wallet_provider.dart';
 import 'package:highlight/model/athlete_bank_model.dart';
 import 'package:highlight/resources/basic_export.dart';

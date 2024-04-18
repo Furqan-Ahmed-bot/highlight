@@ -1,7 +1,6 @@
 import 'package:highlight/features/athlete/athlete_schedules/provider/athlete_schedules_provider.dart';
 import 'package:highlight/model/date_range_model.dart';
 import 'package:highlight/resources/basic_export.dart';
-import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class AthleteSchedulesFragmentView extends ConsumerStatefulWidget {

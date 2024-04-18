@@ -1,4 +1,3 @@
-import 'dart:math';
 
 import 'package:highlight/resources/basic_export.dart';
 

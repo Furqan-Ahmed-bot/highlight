@@ -1,6 +1,5 @@
 import 'package:highlight/features/athlete/athlete_home_fragment/services/athlete_home_sevices.dart';
 import 'package:highlight/features/athlete/athlete_home_fragment/state/athlete_home_state.dart';
-import 'package:highlight/model/job_model.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 final athleteHomeServiceProvider = Provider<AthleteHomeServices>(

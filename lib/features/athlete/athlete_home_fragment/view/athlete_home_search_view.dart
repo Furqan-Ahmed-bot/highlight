@@ -103,7 +103,10 @@ class AthleteHomeSearchView extends StatelessWidget {
             3,
             (i) => Column(
               children: [
-                CustomCard.businessProfileSuggestion(context),
+                CustomCard.businessProfileSuggestion(
+                  context,
+                  showDetail: true,
+                ),
                 16.h.verticalSpace,
               ],
             ),

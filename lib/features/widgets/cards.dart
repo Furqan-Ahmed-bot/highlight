@@ -543,10 +543,13 @@ class CustomCard {
   static Widget businessProfileSuggestion(
     BuildContext context, {
     bool premium = true,
+    bool showDetail = false,
   }) {
     ValueNotifier<bool> isFavorite = ValueNotifier(false);
     return InkWell(
-      onTap: () => Navigator.pushNamed(context, RouteName.showBusinessProfile),
+      onTap: !showDetail
+          ? () {}
+          : () => Navigator.pushNamed(context, RouteName.showBusinessProfile),
       child: Container(
         width: 382.w,
         decoration: G.cardDecoration1(context),
@@ -977,6 +980,7 @@ class CustomCard {
     VoidCallback? onWait,
     VoidCallback? onAccept,
     VoidCallback? onReject,
+    VoidCallback? onMessage,
   }) {
     return Container(
       decoration: G.cardDecoration1(context),
@@ -1040,6 +1044,7 @@ class CustomCard {
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           CustomTextButton(
+                           onTap: onMessage,
                             fixedSize: Size(113.w, 32.h),
                             bgColor: context.primary,
                             widget: Text(

@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:highlight/resources/basic_export.dart';
-import 'package:highlight/services/helper_functions.dart';
 
 class ProfilePicture extends StatelessWidget {
   final double? size;

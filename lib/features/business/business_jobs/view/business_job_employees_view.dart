@@ -53,26 +53,28 @@ class BusinessJobEmployeesView extends StatelessWidget {
                   ),
                 ),
                 12.w.horizontalSpace,
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "William Roy",
-                      style: context.labelLarge.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: context.primary,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "William Roy",
+                        style: context.labelLarge.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: context.primary,
+                        ),
                       ),
-                    ),
-                    5.h.verticalSpace,
-                    Text(
-                      subTitle,
-                      style: context.bodySmall.copyWith(
-                        color: subTitle.toLowerCase().contains('pending')
-                            ? const Color(0XFFDF2623)
-                            : const Color(0XFF00C21F),
+                      5.h.verticalSpace,
+                      Text(
+                        subTitle,
+                        style: context.bodySmall.copyWith(
+                          color: subTitle.toLowerCase().contains('pending')
+                              ? const Color(0XFFDF2623)
+                              : const Color(0XFF00C21F),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ],
             ),
