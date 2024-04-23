@@ -3,10 +3,11 @@ import 'package:highlight/resources/basic_export.dart';
 class JobDetailView extends StatelessWidget {
   final JobModel job;
 
-  const JobDetailView({
+  JobDetailView({
     super.key,
     required this.job,
   });
+  ValueNotifier<bool> isSaved = ValueNotifier(false);
 
   @override
   Widget build(BuildContext context) {
@@ -100,7 +101,9 @@ class JobDetailView extends StatelessWidget {
                         ),
                       ),
                       ElevatedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          isSaved.value = !isSaved.value;
+                        },
                         style: ElevatedButton.styleFrom(
                           padding: EdgeInsets.zero,
                           maximumSize: Size(
@@ -123,10 +126,16 @@ class JobDetailView extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            SvgPicture.asset(
-                              AppAssets.svg.savedBlue,
-                              height: 24.h,
-                              width: 24.w,
+                            ValueListenableBuilder(
+                              valueListenable: isSaved,
+                              builder: (context, value, child) =>
+                                  SvgPicture.asset(
+                                value
+                                    ? AppAssets.svg.savedBlueFilled
+                                    : AppAssets.svg.savedBlue,
+                                height: 24.h,
+                                width: 24.w,
+                              ),
                             ),
                             3.w.horizontalSpace,
                             Text(
@@ -151,6 +160,13 @@ class JobDetailView extends StatelessWidget {
             maxLines: 2,
           ),
           G.divider(context),
+          Text(
+            'Job Title',
+            style: context.labelLarge.copyWith(
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          15.h.verticalSpace,
           Wrap(
             runAlignment: WrapAlignment.start,
             crossAxisAlignment: WrapCrossAlignment.center,
@@ -176,7 +192,14 @@ class JobDetailView extends StatelessWidget {
               ),
             ],
           ),
-          20.h.verticalSpace,
+          15.h.verticalSpace,
+          Text(
+            AppStrings.jobType,
+            style: context.titleLarge.copyWith(
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          15.h.verticalSpace,
           Text(
             AppStrings.description,
             style: context.labelLarge.copyWith(
@@ -237,7 +260,25 @@ class JobDetailView extends StatelessWidget {
                 20.h.verticalSpace,
               ],
             ),
-          )
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                AppStrings.salary,
+                style: context.labelLarge.copyWith(
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              Text(
+                '\$ 20',
+                style: context.labelLarge.copyWith(
+                  fontWeight: FontWeight.w900,
+                  color: context.outline,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
       bottomNavigationBar: job.status == 'not-applied'

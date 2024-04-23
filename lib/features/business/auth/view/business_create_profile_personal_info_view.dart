@@ -58,7 +58,6 @@ class BusinessCreateProfilePersonalInfoView extends ConsumerWidget {
           AuthTextField(
             hint: AppStrings.enterAddress,
             label: AppStrings.address,
-            icon: AppAssets.svg.locationGrey,
           ),
           0.016.sh.verticalSpace,
           AuthTextField(

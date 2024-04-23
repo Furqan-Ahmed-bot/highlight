@@ -64,7 +64,11 @@ class BusinessProfileView extends StatelessWidget {
 
   Widget jobTabUI(BuildContext context) {
     return ListView.separated(
-      itemBuilder: (_, i) => CustomCard.postJob(context, id: '$i'),
+      itemBuilder: (_, i) => CustomCard.postJob(
+        context,
+        id: '$i',
+        routeToBusiness: false,
+      ),
       separatorBuilder: (_, i) => G.divider(context, h: 40.h),
       itemCount: 5,
     );

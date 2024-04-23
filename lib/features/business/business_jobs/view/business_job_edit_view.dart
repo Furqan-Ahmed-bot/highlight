@@ -36,13 +36,14 @@ class BusinessEditPostedJob extends StatelessWidget {
           ),
           16.h.verticalSpace,
           AuthTextField(
-            label: AppStrings.requiredQualification,
+            label: AppStrings.requirements,
             hint: '',
           ),
           16.h.verticalSpace,
           AuthTextField(
             label: AppStrings.salary,
             hint: '\$100',
+            readOnly: true,
           ),
           30.h.verticalSpace,
           Text(
@@ -85,23 +86,23 @@ class BusinessEditPostedJob extends StatelessWidget {
               );
             },
           ),
-          30.h.verticalSpace,
-          ValueListenableBuilder(
-            valueListenable: jobCompensation,
-            builder: (_, type, c) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: CustomBottomSheet.selectableTagBox(
-                  context,
-                  title: AppStrings.compensation,
-                  options: AppStrings.compensations,
-                  isMultiple: true,
-                  value: type,
-                  onTap: (p0) => jobCompensation.value = p0,
-                ),
-              );
-            },
-          ),
+          // 30.h.verticalSpace,
+          // ValueListenableBuilder(
+          //   valueListenable: jobCompensation,
+          //   builder: (_, type, c) {
+          //     return Column(
+          //       crossAxisAlignment: CrossAxisAlignment.start,
+          //       children: CustomBottomSheet.selectableTagBox(
+          //         context,
+          //         title: AppStrings.compensation,
+          //         options: AppStrings.compensations,
+          //         isMultiple: true,
+          //         value: type,
+          //         onTap: (p0) => jobCompensation.value = p0,
+          //       ),
+          //     );
+          //   },
+          // ),
           30.h.verticalSpace,
           ValueListenableBuilder(
             valueListenable: jobImage,

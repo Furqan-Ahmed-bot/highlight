@@ -179,8 +179,11 @@ class CustomCard {
     );
   }
 
-  static Widget postJob(BuildContext context, {JobModel? job, String? id}) {
+  static Widget postJob(BuildContext context,
+      {JobModel? job, String? id, bool routeToBusiness = true}) {
     job ??= JobModel.fromMap(G.demoJob(id: id));
+    ValueNotifier<bool> isSaved = ValueNotifier(false);
+
     return Container(
       padding: EdgeInsets.all(10.h),
       decoration: G.cardDecoration1(context),
@@ -191,8 +194,10 @@ class CustomCard {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               InkWell(
-                onTap: () =>
-                    Navigator.pushNamed(context, RouteName.showBusinessProfile),
+                onTap: !routeToBusiness
+                    ? () {}
+                    : () => Navigator.pushNamed(
+                        context, RouteName.showBusinessProfile),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
@@ -267,17 +272,28 @@ class CustomCard {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  SvgPicture.asset(
-                    AppAssets.svg.savedBlue,
-                  ),
-                  3.w.horizontalSpace,
-                  Text(
-                    AppStrings.save,
-                    style: context.bodySmall,
-                  ),
-                ],
+              InkWell(
+                onTap: () {
+                  isSaved.value = !isSaved.value;
+                },
+                child: Row(
+                  children: [
+                    ValueListenableBuilder(
+                        valueListenable: isSaved,
+                        builder: (_, v, c) {
+                          return SvgPicture.asset(
+                            v
+                                ? AppAssets.svg.savedBlueFilled
+                                : AppAssets.svg.savedBlue,
+                          );
+                        }),
+                    3.w.horizontalSpace,
+                    Text(
+                      AppStrings.save,
+                      style: context.bodySmall,
+                    ),
+                  ],
+                ),
               ),
               ElevatedButton(
                 onPressed: () {
@@ -1044,7 +1060,7 @@ class CustomCard {
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           CustomTextButton(
-                           onTap: onMessage,
+                            onTap: onMessage,
                             fixedSize: Size(113.w, 32.h),
                             bgColor: context.primary,
                             widget: Text(

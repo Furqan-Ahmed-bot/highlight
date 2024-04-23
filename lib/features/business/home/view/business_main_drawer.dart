@@ -98,6 +98,18 @@ class BusinessHomeDrawer extends StatelessWidget {
                   ),
                   CustomDrawerButton(
                     iconPadding: 2,
+                    title: AppStrings.draftJobs,
+                    iconSvg: AppAssets.svg.savedBlueFilled,
+                    onTap: () {
+                      mainHomeKey.currentState?.closeDrawer();
+                      Navigator.pushNamed(
+                        context,
+                        RouteName.businessDraftJobs,
+                      );
+                    },
+                  ),
+                  CustomDrawerButton(
+                    iconPadding: 2,
                     title: AppStrings.jobs,
                     iconSvg: AppAssets.svg.jobBlue,
                     onTap: () {

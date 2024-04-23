@@ -163,7 +163,7 @@ class CustomDrawerButton extends StatelessWidget {
       height: title != AppStrings.logout ? 24.h : null,
       margin: EdgeInsets.only(
         right: 115.w,
-        bottom: title == AppStrings.logout ? 0.h : 30.h,
+        bottom: title == AppStrings.logout ? 0.h : 24.h,
       ),
       decoration: title == AppStrings.logout
           ? BoxDecoration(

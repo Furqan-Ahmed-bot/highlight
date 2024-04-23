@@ -84,6 +84,11 @@ class EditBusinessInfoView extends ConsumerWidget {
             label: AppStrings.zoomId,
             icon: AppAssets.svg.profileGrey,
           ),
+          0.016.sh.verticalSpace,
+          AuthTextField(
+            hint: AppStrings.enterAddress,
+            label: AppStrings.address,
+          ),
         ],
       ),
     );

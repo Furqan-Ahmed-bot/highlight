@@ -208,7 +208,7 @@ class AthleteProfileView extends StatelessWidget {
           aboutDetailRow(
             context,
             label: AppStrings.years,
-            value: 'Freshman',
+            value: 'Intermediate',
           ),
           24.h.verticalSpace,
           aboutDetailRow(

@@ -23,7 +23,7 @@ class JobApplyView extends StatelessWidget {
         children: [
           Text(
             AppStrings.reviewYourProfileBeforeSubmission,
-            style: context.titleLarge?.copyWith(
+            style: context.titleLarge.copyWith(
               fontWeight: FontWeight.w400,
             ),
           ),
@@ -50,14 +50,14 @@ class JobApplyView extends StatelessWidget {
                       children: [
                         Text(
                           'Jhon Smith',
-                          style: context.labelLarge?.copyWith(
+                          style: context.labelLarge.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                         3.h.verticalSpace,
                         Text(
                           'Athletics',
-                          style: context.bodySmall?.copyWith(
+                          style: context.bodySmall.copyWith(
                             color: context.secondary,
                             fontWeight: FontWeight.w500,
                           ),
@@ -65,7 +65,7 @@ class JobApplyView extends StatelessWidget {
                         3.h.verticalSpace,
                         Text(
                           '23, Male, New York, USA',
-                          style: context.bodySmall?.copyWith(
+                          style: context.bodySmall.copyWith(
                             color: context.outline,
                             fontWeight: FontWeight.w500,
                           ),
@@ -124,14 +124,14 @@ class JobApplyView extends StatelessWidget {
               children: [
                 Text(
                   AppStrings.biography,
-                  style: context.labelLarge?.copyWith(
+                  style: context.labelLarge.copyWith(
                     fontWeight: FontWeight.w900,
                   ),
                 ),
                 15.h.verticalSpace,
                 Text(
                   job.description,
-                  style: context.bodySmall?.copyWith(
+                  style: context.bodySmall.copyWith(
                     color: context.outline,
                   ),
                 ),
@@ -193,13 +193,13 @@ class JobApplyView extends StatelessWidget {
         children: [
           TextSpan(
             text: '$label:     ',
-            style: context.titleMedium?.copyWith(
+            style: context.titleMedium.copyWith(
               fontWeight: FontWeight.bold,
             ),
           ),
           TextSpan(
             text: val,
-            style: context.titleMedium?.copyWith(
+            style: context.titleMedium.copyWith(
               color: context.outline,
             ),
           ),
@@ -216,7 +216,7 @@ class JobApplyView extends StatelessWidget {
           child: label == AppStrings.rating
               ? Text(
                   icon,
-                  style: context.headlineSmall?.copyWith(
+                  style: context.headlineSmall.copyWith(
                     fontWeight: FontWeight.w500,
                   ),
                 )
@@ -229,7 +229,7 @@ class JobApplyView extends StatelessWidget {
         7.5.h.verticalSpace,
         Text(
           label,
-          style: context.labelSmall?.copyWith(
+          style: context.labelSmall.copyWith(
             fontWeight: FontWeight.w500,
           ),
         ),

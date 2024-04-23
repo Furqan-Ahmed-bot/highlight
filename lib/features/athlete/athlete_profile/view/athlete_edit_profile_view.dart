@@ -90,7 +90,6 @@ class AthleteEditProfileView extends ConsumerWidget {
             AuthTextField(
               hint: AppStrings.enterAddress,
               label: AppStrings.address,
-              icon: AppAssets.svg.locationGrey,
             ),
             0.016.sh.verticalSpace,
             AuthTextField(
@@ -102,6 +101,12 @@ class AthleteEditProfileView extends ConsumerWidget {
             AuthTextField(
               hint: AppStrings.enterZoomID,
               label: AppStrings.zoomId,
+              icon: AppAssets.svg.profileGrey,
+            ),
+            0.016.sh.verticalSpace,
+            AuthTextField(
+              label: 'Instagram Username',
+              hint: 'Enter your instagram username',
               icon: AppAssets.svg.profileGrey,
             ),
             0.016.sh.verticalSpace,
@@ -119,11 +124,11 @@ class AthleteEditProfileView extends ConsumerWidget {
             ),
             0.016.sh.verticalSpace,
             AuthDropdown(
-              options: AppStrings.yearOptions,
-              label: AppStrings.year,
-              hint: 'Freshman',
-              selectedOption: authProvider.selectedYear,
-              onChanged: (val) => authController.setYear(val),
+              options: AppStrings.skillLevels,
+              label: 'Experience',
+              hint: 'Intermediate',
+              selectedOption: authProvider.selectedSkillLevel,
+              onChanged: (val) => authController.setSkillLevel(val),
             ),
             0.016.sh.verticalSpace,
             AuthTextField(

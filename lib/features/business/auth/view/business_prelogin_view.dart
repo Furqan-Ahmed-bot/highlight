@@ -38,8 +38,10 @@ class BusinessPreloginView extends StatelessWidget {
           0.032.sh.verticalSpace,
           CustomTextButton(
             onTap: () {
-              Navigator.pushNamedAndRemoveUntil(
-                  context, RouteName.businessMainHome, (route) => false);
+              Navigator.pushNamed(
+                  context, RouteName.businessCreateProfilePersonalInfo);
+              // Navigator.pushNamedAndRemoveUntil(
+              //     context, RouteName.businessMainHome, (route) => false);
             },
             text: AppStrings.loginWith(AppStrings.facebook),
             iconStr: AppAssets.svg.fbWhite,
@@ -51,8 +53,10 @@ class BusinessPreloginView extends StatelessWidget {
           0.032.sh.verticalSpace,
           CustomTextButton(
             onTap: () {
-              Navigator.pushNamedAndRemoveUntil(
-                  context, RouteName.businessMainHome, (route) => false);
+              Navigator.pushNamed(
+                  context, RouteName.businessCreateProfilePersonalInfo);
+              // Navigator.pushNamedAndRemoveUntil(
+              //     context, RouteName.businessMainHome, (route) => false);
             },
             text: AppStrings.loginWith(AppStrings.google),
             iconStr: AppAssets.svg.googleWhite,
@@ -64,8 +68,10 @@ class BusinessPreloginView extends StatelessWidget {
           0.032.sh.verticalSpace,
           CustomTextButton(
             onTap: () {
-              Navigator.pushNamedAndRemoveUntil(
-                  context, RouteName.businessMainHome, (route) => false);
+              Navigator.pushNamed(
+                  context, RouteName.businessCreateProfilePersonalInfo);
+              // Navigator.pushNamedAndRemoveUntil(
+              //     context, RouteName.businessMainHome, (route) => false);
             },
             text: AppStrings.loginWith(AppStrings.apple),
             iconStr: AppAssets.svg.appleWhite,

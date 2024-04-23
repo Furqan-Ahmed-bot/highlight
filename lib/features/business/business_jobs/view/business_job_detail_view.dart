@@ -58,6 +58,8 @@ class BusinessJobDetailView extends StatelessWidget {
                     color: const Color(0XFFDF2623),
                   ),
                 )
+              else if (job != null && job!.status == 'filled')
+                const SizedBox.shrink()
               else
                 InkWell(
                   onTap: () {
@@ -187,45 +189,80 @@ class BusinessJobDetailView extends StatelessWidget {
           ),
           10.h.verticalSpace,
           G.divider(context, h: 20.h),
+
           if (job != null && job!.status == 'open')
-            Align(
-              alignment: Alignment.centerLeft,
-              child: CustomTextButton(
-                onTap: () => Navigator.pushNamed(
-                  context,
-                  RouteName.businessJobApplicants,
-                ),
-                widget: Text(
-                  AppStrings.applicants,
-                  style: context.labelSmall.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: context.onPrimary,
-                  ),
-                ),
-                bgColor: context.primary,
-                fixedSize: Size(124.w, 32.h),
+            CustomTextButton(
+              text: AppStrings.viewApplicants,
+              bgColor: context.primary,
+              fixedSize: Size(262.w, 44.h),
+              onTap: () => Navigator.pushNamed(
+                context,
+                RouteName.businessJobApplicants,
               ),
             ),
+          // Align(
+          //   alignment: Alignment.centerLeft,
+          //   child: CustomTextButton(
+          //     onTap: () => Navigator.pushNamed(
+          //       context,
+          //       RouteName.businessJobApplicants,
+          //     ),
+          //     widget: Text(
+          //       AppStrings.applicants,
+          //       style: context.labelSmall.copyWith(
+          //         fontWeight: FontWeight.w700,
+          //         color: context.onPrimary,
+          //       ),
+          //     ),
+          //     bgColor: context.primary,
+          //     fixedSize: Size(124.w, 32.h),
+          //   ),
+          // ),
           if (job != null && job!.status == 'filled')
-            Align(
-              alignment: Alignment.centerLeft,
-              child: CustomTextButton(
-                onTap: () => Navigator.pushNamed(
-                  context,
-                  RouteName.businessJobEmployees,
-                ),
-                widget: Text(
-                  AppStrings.employees,
-                  style: context.labelSmall.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: context.onPrimary,
-                  ),
-                ),
-                bgColor: context.primary,
-                fixedSize: Size(124.w, 32.h),
+            CustomTextButton(
+              text: AppStrings.selectedAthletes,
+              bgColor: context.primary,
+              fixedSize: Size(262.w, 44.h),
+              onTap: () => Navigator.pushNamed(
+                context,
+                RouteName.businessJobEmployees,
               ),
             ),
-          20.h.verticalSpace,
+          // Align(
+          //   alignment: Alignment.centerLeft,
+          //   child: CustomTextButton(
+          //     onTap: () => Navigator.pushNamed(
+          //       context,
+          //       RouteName.businessJobEmployees,
+          //     ),
+          //     widget: Text(
+          //       AppStrings.employees,
+          //       style: context.labelSmall.copyWith(
+          //         fontWeight: FontWeight.w700,
+          //         color: context.onPrimary,
+          //       ),
+          //     ),
+          //     bgColor: context.primary,
+          //     fixedSize: Size(124.w, 32.h),
+          //   ),
+          // ),
+
+          15.h.verticalSpace,
+          Text(
+            'Job Title',
+            style: context.labelLarge.copyWith(
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          15.h.verticalSpace,
+
+          Text(
+            AppStrings.jobType,
+            style: context.titleLarge.copyWith(
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          15.h.verticalSpace,
           Wrap(
             runAlignment: WrapAlignment.start,
             crossAxisAlignment: WrapCrossAlignment.center,
@@ -312,7 +349,25 @@ class BusinessJobDetailView extends StatelessWidget {
                 20.h.verticalSpace,
               ],
             ),
-          )
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                AppStrings.salary,
+                style: context.labelLarge.copyWith(
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              Text(
+                '\$ 20',
+                style: context.labelLarge.copyWith(
+                  fontWeight: FontWeight.w900,
+                  color: context.outline,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

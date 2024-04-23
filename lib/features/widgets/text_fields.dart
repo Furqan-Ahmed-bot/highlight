@@ -384,7 +384,7 @@ class AuthDropdown extends StatelessWidget {
             isExpanded: true,
             hint: Text(
               hint ?? '',
-              style: context.bodySmall!.copyWith(
+              style: context.bodySmall.copyWith(
                 color: context.onBackground,
               ),
             ),

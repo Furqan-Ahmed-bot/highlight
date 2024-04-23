@@ -258,6 +258,12 @@ class BusinessMyProfileView extends StatelessWidget {
           20.h.verticalSpace,
           aboutDetailRow(
             context,
+            label: AppStrings.zoomId,
+            value: '000-000-0000',
+          ),
+          20.h.verticalSpace,
+          aboutDetailRow(
+            context,
             label: AppStrings.address,
             value: '4451 Henry Ford Avenue New York, NY, United State',
           ),
@@ -318,12 +324,12 @@ class BusinessMyProfileView extends StatelessWidget {
             label: AppStrings.age,
             value: '41 years old',
           ),
-          20.h.verticalSpace,
-          aboutDetailRow(
-            context,
-            label: AppStrings.gender,
-            value: 'Male',
-          ),
+          // 20.h.verticalSpace,
+          // aboutDetailRow(
+          //   context,
+          //   label: AppStrings.gender,
+          //   value: 'Male',
+          // ),
           20.h.verticalSpace,
           aboutDetailRow(
             context,
@@ -336,12 +342,7 @@ class BusinessMyProfileView extends StatelessWidget {
             label: AppStrings.emailAddress,
             value: AppStrings.dumEmail,
           ),
-          20.h.verticalSpace,
-          aboutDetailRow(
-            context,
-            label: AppStrings.zoomId,
-            value: '000-000-0000',
-          ),
+
           20.h.verticalSpace,
           aboutDetailRow(
             context,

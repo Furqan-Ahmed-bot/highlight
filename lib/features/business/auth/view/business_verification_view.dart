@@ -77,7 +77,7 @@ class BusinessVerificationView extends StatelessWidget {
                 } else {
                   CustomDialog.freeSubscriptionConfirmation(
                     context,
-                    onConfirm: () {
+                    onCancel: () {
                       Navigator.pop(context);
                       Navigator.pop(context);
                       Navigator.pushNamed(
@@ -85,7 +85,7 @@ class BusinessVerificationView extends StatelessWidget {
                         RouteName.businessFreeSubscriptionPlanView,
                       );
                     },
-                    onCancel: () {
+                    onConfirm: () {
                       Navigator.pop(context);
                       Navigator.pop(context);
                       Navigator.pushNamed(

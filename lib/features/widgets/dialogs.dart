@@ -747,7 +747,7 @@ class CustomDialog {
                 child: Column(
                   children: [
                     Text(
-                      '1 month free trial as a Premium Business',
+                      '2 month free trial as a Premium Business',
                       textAlign: TextAlign.center,
                       style: GoogleFonts.lato(
                           fontSize: 21.sp,

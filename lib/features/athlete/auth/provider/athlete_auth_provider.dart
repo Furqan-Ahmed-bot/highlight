@@ -38,9 +38,9 @@ class AthleteAuthProvider extends StateNotifier<AthleteAuthState> {
     }
   }
 
-  void setYear(String? selectedYear) {
-    if (selectedYear != null) {
-      state = state.copyWith(selectedYear: selectedYear);
+  void setSkillLevel(String? selectedSkillLevel) {
+    if (selectedSkillLevel != null) {
+      state = state.copyWith(selectedSkillLevel: selectedSkillLevel);
     }
   }
 

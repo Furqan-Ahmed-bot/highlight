@@ -17,7 +17,7 @@ class _JobAlertFragmentViewState extends ConsumerState<JobAlertFragmentView>
   final List<String> tabs = [
     'All Requests',
     'Accepted',
-    'Wait List',
+    'WaitList',
   ];
 
   @override

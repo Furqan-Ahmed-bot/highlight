@@ -10,7 +10,7 @@ class AthleteAuthState {
   File? coverLetter;
   final DateTime? dob;
   final String? selectedSport;
-  final String? selectedYear;
+  final String? selectedSkillLevel;
   final List<AthleticAchievment> achievements;
   final List<File?> media;
   final OTPFor otpFor;
@@ -24,7 +24,7 @@ class AthleteAuthState {
     this.isRemeber = true,
     this.dob,
     this.selectedSport,
-    this.selectedYear,
+    this.selectedSkillLevel,
     this.profilePicture,
     this.resume,
     this.coverLetter,
@@ -40,7 +40,7 @@ class AthleteAuthState {
     dynamic resume,
     dynamic coverLetter,
     String? selectedSport,
-    String? selectedYear,
+    String? selectedSkillLevel,
     DateTime? dob,
     OTPFor? otpFor,
     List<AthleticAchievment>? achievements,
@@ -52,7 +52,7 @@ class AthleteAuthState {
       profilePicture: profilePicture ?? this.profilePicture,
       dob: dob ?? this.dob,
       selectedSport: selectedSport ?? this.selectedSport,
-      selectedYear: selectedYear ?? this.selectedYear,
+      selectedSkillLevel: selectedSkillLevel ?? this.selectedSkillLevel,
       achievements: achievements ?? this.achievements,
       media: media ?? this.media,
       otpFor: otpFor ?? this.otpFor,

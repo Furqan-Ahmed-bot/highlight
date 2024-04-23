@@ -38,3 +38,4 @@ CardType detectCardType(String cardNumber) {
     return CardType.other;
   }
 }
+

@@ -17,7 +17,7 @@ class AthleteMyProfileView extends StatelessWidget {
         20.h.verticalSpace,
         Text(
           AppStrings.photosVideos,
-          style: context.labelLarge?.copyWith(
+          style: context.labelLarge.copyWith(
             fontWeight: FontWeight.w900,
           ),
         ),
@@ -76,14 +76,14 @@ class AthleteMyProfileView extends StatelessWidget {
                 children: [
                   Text(
                     'Jhon Smith',
-                    style: context.labelLarge?.copyWith(
+                    style: context.labelLarge.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   3.h.verticalSpace,
                   Text(
                     'Athletics',
-                    style: context.bodySmall?.copyWith(
+                    style: context.bodySmall.copyWith(
                       color: context.secondary,
                       fontWeight: FontWeight.w500,
                     ),
@@ -91,7 +91,7 @@ class AthleteMyProfileView extends StatelessWidget {
                   3.h.verticalSpace,
                   Text(
                     '23, Male, New York, USA',
-                    style: context.bodySmall?.copyWith(
+                    style: context.bodySmall.copyWith(
                       color: context.outline,
                       fontWeight: FontWeight.w500,
                     ),
@@ -99,7 +99,7 @@ class AthleteMyProfileView extends StatelessWidget {
                   2.h.verticalSpace,
                   Text(
                     'john.sith@domai.com',
-                    style: context.bodySmall?.copyWith(
+                    style: context.bodySmall.copyWith(
                       color: context.outline,
                       fontWeight: FontWeight.w500,
                     ),
@@ -107,7 +107,7 @@ class AthleteMyProfileView extends StatelessWidget {
                   2.h.verticalSpace,
                   Text(
                     '+1 2345 67890',
-                    style: context.bodySmall?.copyWith(
+                    style: context.bodySmall.copyWith(
                       color: context.outline,
                       fontWeight: FontWeight.w500,
                     ),
@@ -124,7 +124,8 @@ class AthleteMyProfileView extends StatelessWidget {
               detailCountBox(
                 context,
                 AppAssets.svg.footBall,
-                AppStrings.football,
+                'Soccer',
+                // AppStrings.football,
               ),
               SizedBox(
                 height: 46.h,
@@ -137,7 +138,7 @@ class AthleteMyProfileView extends StatelessWidget {
               detailCountBox(
                 context,
                 AppAssets.svg.medal,
-                AppStrings.position,
+                "Achievments",
               ),
               SizedBox(
                 height: 46.h,
@@ -180,14 +181,14 @@ class AthleteMyProfileView extends StatelessWidget {
           24.h.verticalSpace,
           aboutDetailRow(
             context,
-            label: AppStrings.years,
-            value: 'Freshman',
+            label: 'Experience',
+            value: 'Intermediate',
           ),
           24.h.verticalSpace,
           aboutDetailRow(
             context,
             label: AppStrings.sport,
-            value: 'Basketball',
+            value: 'Soccer',
           ),
           24.h.verticalSpace,
           aboutDetailRow(
@@ -199,7 +200,7 @@ class AthleteMyProfileView extends StatelessWidget {
           aboutDetailRow(
             context,
             label: AppStrings.position,
-            value: '4.5',
+            value: 'Defender/Goal Keeper',
           ),
           24.h.verticalSpace,
           socialMediaBar(context),
@@ -223,7 +224,7 @@ class AthleteMyProfileView extends StatelessWidget {
           child: label == AppStrings.rating
               ? Text(
                   icon,
-                  style: context.headlineSmall?.copyWith(
+                  style: context.headlineSmall.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
                 )
@@ -236,7 +237,7 @@ class AthleteMyProfileView extends StatelessWidget {
         7.5.h.verticalSpace,
         Text(
           label,
-          style: context.labelSmall?.copyWith(
+          style: context.labelSmall.copyWith(
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -251,25 +252,25 @@ class AthleteMyProfileView extends StatelessWidget {
       children: [
         Text(
           'Social Media Followers:',
-          style: context.titleMedium?.copyWith(
+          style: context.titleMedium.copyWith(
             fontWeight: FontWeight.w500,
           ),
         ),
-        12.w.horizontalSpace,
-        SvgPicture.asset(AppAssets.svg.facbookIcon),
-        7.w.horizontalSpace,
-        Text(
-          '2.3k',
-          style: context.titleMedium?.copyWith(
-            color: context.outline,
-          ),
-        ),
+        // 12.w.horizontalSpace,
+        // SvgPicture.asset(AppAssets.svg.facbookIcon),
+        // 7.w.horizontalSpace,
+        // Text(
+        //   '2.3k',
+        //   style: context.titleMedium?.copyWith(
+        //     color: context.outline,
+        //   ),
+        // ),
         12.w.horizontalSpace,
         SvgPicture.asset(AppAssets.svg.instagramIcon),
         7.w.horizontalSpace,
         Text(
           '2.5k',
-          style: context.titleMedium?.copyWith(
+          style: context.titleMedium.copyWith(
             color: context.outline,
           ),
         ),
@@ -284,7 +285,7 @@ class AthleteMyProfileView extends StatelessWidget {
       children: [
         Text(
           '$label:',
-          style: context.titleMedium?.copyWith(
+          style: context.titleMedium.copyWith(
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -293,7 +294,7 @@ class AthleteMyProfileView extends StatelessWidget {
           constraints: BoxConstraints(minWidth: 39.w, maxWidth: 256.w),
           child: Text(
             value,
-            style: context.titleMedium?.copyWith(
+            style: context.titleMedium.copyWith(
               color: context.outline,
             ),
           ),
@@ -307,14 +308,14 @@ class AthleteMyProfileView extends StatelessWidget {
     return [
       Text(
         '$label:',
-        style: context.titleMedium?.copyWith(
+        style: context.titleMedium.copyWith(
           fontWeight: FontWeight.w500,
         ),
       ),
       10.h.horizontalSpace,
       Text(
         value,
-        style: context.titleMedium?.copyWith(
+        style: context.titleMedium.copyWith(
           color: context.outline,
         ),
       ),

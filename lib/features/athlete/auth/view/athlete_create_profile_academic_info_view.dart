@@ -34,11 +34,11 @@ class AthleteCreateProfileAcademicInfoView extends ConsumerWidget {
           ),
           0.017.sh.verticalSpace,
           AuthDropdown(
-            options: AppStrings.yearOptions,
-            label: AppStrings.year,
-            hint: 'Freshman',
-            selectedOption: authProvider.selectedYear,
-            onChanged: (val) => authController.setYear(val),
+            options: AppStrings.skillLevels,
+            label: 'Experience',
+            hint: 'Intermediate',
+            selectedOption: authProvider.selectedSkillLevel,
+            onChanged: (val) => authController.setSkillLevel(val),
           ),
           0.017.sh.verticalSpace,
           AuthTextField(

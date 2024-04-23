@@ -8,7 +8,7 @@ class BusinessJobApplicantsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar.primary(context, title: AppStrings.applicants),
+      appBar: CustomAppBar.primary(context, title: AppStrings.viewApplicants),
       body: ListView.separated(
         padding: [20.h, 24.w].symetricPad(),
         itemBuilder: (_, i) => businessJobRequest(context),

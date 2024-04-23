@@ -400,7 +400,6 @@ class CustomBottomSheet {
           AuthTextField(
             label: AppStrings.address,
             hint: AppStrings.enterAddress,
-            icon: AppAssets.svg.locationGrey,
           ),
           20.h.verticalSpace,
           AuthTextField(

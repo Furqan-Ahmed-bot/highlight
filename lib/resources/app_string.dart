@@ -5,8 +5,10 @@ class AppStrings {
   static const String addPhotosVideos = 'Add Photos/Videos';
   static const String addPhotos = 'Add Photos';
   static const String jobDetails = 'Job Details';
-  static const String applicants = 'Applicants';
-  static const String employees = 'Employees';
+  static const String viewApplicants = 'View Applicants';
+  // static const String viewApplicants = 'View Applicants';
+  static const String viewEmployees = 'View Employees';
+  static const String selectedAthletes = 'Selected Athletes';
   static const String jobRequest = 'Job Request';
   static const String businessProfile = 'Business Profile';
   static const String myBusinessProfile = 'My Business Profile';
@@ -357,7 +359,7 @@ class AppStrings {
   static const String deleteSubTitle = 'Are your sure you want to delete?';
   static const String feedbackSubmitted = 'Your feedback has been submitted';
   static const String jobApplicationSubmitted =
-      'Your request has been submitted';
+      'Your application has been submitted';
   static const String jobReportSenttoAdmin =
       'Your reason has been sent to admin';
   static const String taxInfoSubmittedSubtitle =
@@ -435,12 +437,12 @@ class AppStrings {
   static const String tryFreeTrial = 'Try Free Trial';
   static const String tryLater = 'Try Later';
   static const String message = 'Message';
-  static const String waitList = 'Wait List';
+  static const String waitList = 'WaitList';
   static const String saveDraft = 'Save Draft';
   static const String postJob = 'Post Job';
   static const String unsubscribe = 'Unsubscribe';
   static const String subscribe = 'Subscribe';
-  
+
   // > Products
   static const String adapters = "Adapters";
   static const String solarCharger = "Solar Charger";
@@ -500,8 +502,6 @@ class AppStrings {
     'Lorem ipsum dolor sit amet consectetur adipiscing elit odio, mattis  tortor',
     'Others'
   ];
-
- 
 
   static List<int> filterRating = List.generate(5, (i) => i + 1);
   static List<String> filterFollower = [
@@ -581,6 +581,17 @@ class AppStrings {
     "2016",
     "2015",
     "2014",
+  ];
+
+  static List<String> skillLevels = [
+    'Novice/Beginner',
+    'Intermediate',
+    'Advanced',
+    'Expert',
+    'Elite',
+    'Recreational',
+    'Semi-professional',
+    'Professional'
   ];
 
   static List<String> countryNames = [
