@@ -1,4 +1,3 @@
-
 import 'package:highlight/resources/basic_export.dart';
 
 class BusinessJobsView extends StatelessWidget {
@@ -6,6 +5,7 @@ class BusinessJobsView extends StatelessWidget {
 
   final List<String> tabs = [
     'all',
+    'drafts',
     'open',
     'filled',
     'closed',
@@ -45,12 +45,15 @@ class BusinessJobsView extends StatelessWidget {
         horizontal: 24.w,
         vertical: 20.h,
       ),
-      itemBuilder: (_, i) => CustomCard.businessMyJob(
-        context,
-        id: i.toString(),
-        status:
-            status == 'all' ? tabs[HelperFuctions.getRandomInt(1, 3)] : status,
-      ),
+      itemBuilder: (_, i) => status == 'drafts'
+          ? CustomCard.draftJob(context)
+          : CustomCard.businessMyJob(
+              context,
+              id: i.toString(),
+              status: status == 'all'
+                  ? tabs[HelperFuctions.getRandomInt(1, 3)]
+                  : status,
+            ),
       separatorBuilder: (_, i) => G.divider(
         context,
         h: 32.h,

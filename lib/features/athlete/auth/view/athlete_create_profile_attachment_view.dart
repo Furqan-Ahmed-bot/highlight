@@ -28,7 +28,7 @@ class AthleteCreateProfileAttachementView extends StatelessWidget {
             children: [
               Text(
                 AppStrings.addPhotosVideos,
-                style: context.titleLarge?.copyWith(
+                style: context.titleLarge.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -37,7 +37,7 @@ class AthleteCreateProfileAttachementView extends StatelessWidget {
 
                 return Text(
                   '${media.length}/6',
-                  style: context.bodySmall?.copyWith(
+                  style: context.bodySmall.copyWith(
                     color: context.primaryContainer,
                   ),
                 );

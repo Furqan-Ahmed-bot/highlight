@@ -237,6 +237,7 @@ class AppStrings {
   static const String fullName = 'Full Name';
   static const String dob = 'Date of Birth';
   static const String schoolName = 'School Name';
+  static const String universityName = 'University Name';
   static const String school = 'School';
   static const String sport = 'Sport';
   static const String categories = 'Categories';
@@ -323,6 +324,7 @@ class AppStrings {
   static const String enterSsnAndItin = 'Enter  SSN / ITIN';
   static const String enterZoomID = 'Enter your zoom id';
   static const String typeSchoolName = 'Type school name';
+  static const String typeUniversityName = 'Type university name';
   static const String selectSport = 'Select sport';
   static const String enterYourPosition = 'Enter your position';
   static const String uploadResumeAndCoverLetter =

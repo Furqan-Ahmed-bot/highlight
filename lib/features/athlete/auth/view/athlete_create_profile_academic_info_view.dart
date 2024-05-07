@@ -25,6 +25,11 @@ class AthleteCreateProfileAcademicInfoView extends ConsumerWidget {
             hint: AppStrings.typeSchoolName,
           ),
           0.017.sh.verticalSpace,
+          AuthTextField(
+            label: AppStrings.universityName,
+            hint: AppStrings.typeUniversityName,
+          ),
+          0.017.sh.verticalSpace,
           AuthDropdown(
             options: AppStrings.sports,
             label: AppStrings.sport,
@@ -91,13 +96,13 @@ class AthleteCreateProfileAcademicInfoView extends ConsumerWidget {
               Text(
                 AppStrings.medals,
                 style:
-                    context.labelMedium?.copyWith(fontWeight: FontWeight.w700),
+                    context.labelMedium.copyWith(fontWeight: FontWeight.w700),
               ),
               0.106.sw.horizontalSpace,
               Text(
                 AppStrings.gameChampionship,
                 style:
-                    context.labelMedium?.copyWith(fontWeight: FontWeight.w700),
+                    context.labelMedium.copyWith(fontWeight: FontWeight.w700),
               ),
             ],
           ),
