@@ -413,7 +413,7 @@ class CustomCard {
                       ? ''
                       : job.status.capatiliaze(),
               style: context.titleMedium.copyWith(
-                color: AppColor.lightGreen,
+                color: job.status == 'applied' ? Colors.orange : AppColor.green,
               ),
             )
           ],

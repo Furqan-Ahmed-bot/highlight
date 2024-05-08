@@ -1,4 +1,3 @@
-
 import 'package:highlight/features/athlete/home/provider/athlete_main_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
@@ -69,7 +68,7 @@ class AthleteHomeDrawer extends StatelessWidget {
             0.016.sh.verticalSpace,
             Text(
               "John Smith",
-              style: context.labelLarge?.copyWith(
+              style: context.labelLarge.copyWith(
                 fontWeight: FontWeight.bold,
               ),
               textAlign: TextAlign.center,
@@ -77,7 +76,7 @@ class AthleteHomeDrawer extends StatelessWidget {
             0.006.sh.verticalSpace,
             Text(
               "john.smith@domain.com",
-              style: context.bodySmall?.copyWith(
+              style: context.bodySmall.copyWith(
                 color: context.surfaceVariant,
               ),
               textAlign: TextAlign.center,
@@ -120,7 +119,7 @@ class AthleteHomeDrawer extends StatelessWidget {
                 ),
                 CustomDrawerButton(
                   iconPadding: 2,
-                  title: AppStrings.business,
+                  title: AppStrings.businesses,
                   iconSvg: AppAssets.svg.jobBlue,
                   onTap: () {
                     mainHomeKey.currentState?.closeDrawer();

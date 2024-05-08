@@ -457,6 +457,7 @@ class AppStrings {
   // UserTypes
   static const String athlete = 'Athlete';
   static const String business = 'Business';
+  static const String businesses = 'Businesses';
 
   // footers
   static const String bySignInAgree = 'By signing-in, you agree to our';
