@@ -120,8 +120,10 @@ class HelperFuctions {
       // source: ImageSource.gallery
       type: FileType.image,
       allowMultiple: true,
+      
     );
     List<File?> file = [];
+    
     if (image != null && image.files.isNotEmpty) {
       for (var img in image.files) {
         file.add(File(img.path!));

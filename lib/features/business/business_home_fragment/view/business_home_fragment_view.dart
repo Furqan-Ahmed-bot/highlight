@@ -3,11 +3,11 @@ import 'package:highlight/resources/basic_export.dart';
 class BusinessHomeFragmentView extends StatelessWidget {
   BusinessHomeFragmentView({super.key});
   static List<String> athleticsCategories = [
+    'University Athletes',
     'New',
     'Popular',
     'All',
     'Regional Athletes',
-    'University Athletes',
   ];
 
   @override
