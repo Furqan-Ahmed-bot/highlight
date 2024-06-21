@@ -1,14 +1,15 @@
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:highlight/features/athlete/auth/state/athlete_auth_state.dart';
+import 'package:highlight/features/athlete/athlete_create_profile/state/athlete_create_profile_state.dart';
 import 'package:highlight/model/athletic_achievement_model.dart';
-import 'package:highlight/utils/app_enum.dart';
+import 'package:highlight/resources/app_enum.dart';
 
-class AthleteAuthProvider extends StateNotifier<AthleteAuthState> {
-  AthleteAuthProvider()
+class AthleteCreateProfileProvider
+    extends StateNotifier<AthleteCreateProfileState> {
+  AthleteCreateProfileProvider()
       : super(
-          AthleteAuthState(
+          AthleteCreateProfileState(
             achievements: [
               AthleticAchievment(
                   medals: '2', name: 'Commonwealth Games winner'),
@@ -106,7 +107,7 @@ class AthleteAuthProvider extends StateNotifier<AthleteAuthState> {
   void setOtpFor(OTPFor val) => state = state.copyWith(otpFor: val);
 }
 
-final AutoDisposeStateNotifierProvider<AthleteAuthProvider, AthleteAuthState>
-    athleteAuthProvider =
-    AutoDisposeStateNotifierProvider<AthleteAuthProvider, AthleteAuthState>(
-        (ref) => AthleteAuthProvider());
+final AutoDisposeStateNotifierProvider<AthleteCreateProfileProvider,
+        AthleteCreateProfileState> athleteCreateProfileProvider =
+    AutoDisposeStateNotifierProvider<AthleteCreateProfileProvider,
+        AthleteCreateProfileState>((ref) => AthleteCreateProfileProvider());

@@ -1,5 +1,5 @@
-import 'package:highlight/features/athlete/auth/provider/athlete_auth_provider.dart';
-import 'package:highlight/features/athlete/auth/provider/athlete_count_down_controller.dart';
+import 'package:highlight/features/athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
+import 'package:highlight/features/athlete/athlete_create_profile/provider/athlete_count_down_controller.dart';
 import 'package:highlight/resources/basic_export.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:circular_countdown_timer/circular_countdown_timer.dart';
@@ -69,7 +69,8 @@ class AthleteVerificationView extends StatelessWidget {
           Consumer(builder: (_, ref, c) {
             return CustomTextButton(
               onTap: () {
-                if (ref.watch(athleteAuthProvider).otpFor == OTPFor.forgot) {
+                if (ref.watch(athleteCreateProfileProvider).otpFor ==
+                    OTPFor.forgot) {
                   Navigator.popAndPushNamed(
                     context,
                     RouteName.athleteResetPassword,

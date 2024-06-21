@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:highlight/features/business/auth/state/business_auth_state.dart';
-import 'package:highlight/utils/app_enum.dart';
+import 'package:highlight/resources/app_enum.dart';
 
 class BusinessAuthProvider extends StateNotifier<BusinessAuthState> {
   BusinessAuthProvider() : super(BusinessAuthState());

@@ -24,7 +24,7 @@ class SelectUserView extends ConsumerWidget {
             bgColor: context.secondary,
             onTap: () {
               ref.read(splashProvider.notifier).setUserType(UserType.athlete);
-              Navigator.pushNamed(context, RouteName.athletePreLogin);
+              Navigator.pushNamed(context, RouteName.preLogin);
             },
           ),
           0.032.sh.verticalSpace,
@@ -33,7 +33,7 @@ class SelectUserView extends ConsumerWidget {
             bgColor: context.secondary,
             onTap: () {
               ref.read(splashProvider.notifier).setUserType(UserType.business);
-              Navigator.pushNamed(context, RouteName.businessPreLogin);
+              Navigator.pushNamed(context, RouteName.preLogin);
             },
           ),
         ],

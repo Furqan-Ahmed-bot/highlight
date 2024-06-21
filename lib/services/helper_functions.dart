@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class HelperFuctions {
+
   static int getRandomInt(int from, to) {
     var random = Random();
     int lowerBound = 1;
@@ -170,4 +171,6 @@ class HelperFuctions {
     String formattedPrice = formatter.format(price);
     return formattedPrice;
   }
+
+
 }

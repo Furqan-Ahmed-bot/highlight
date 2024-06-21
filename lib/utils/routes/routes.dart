@@ -8,19 +8,19 @@ import 'package:highlight/features/athlete/athlete_wallet/view/athlete_bank_deta
 import 'package:highlight/features/athlete/athlete_wallet/view/athlete_my_wallet_view.dart';
 import 'package:highlight/features/athlete/athlete_wallet/view/athlete_select_bank_view.dart';
 import 'package:highlight/features/athlete/athlete_wallet/view/athlete_withdraw_view.dart';
-import 'package:highlight/features/athlete/auth/view/athlete_sign_in_view.dart';
-import 'package:highlight/features/athlete/auth/view/athlete_reset_password_view.dart';
-import 'package:highlight/features/athlete/auth/view/athlete_create_profile_academic_info_view.dart';
-import 'package:highlight/features/athlete/auth/view/athlete_create_profile_attachment_view.dart';
-import 'package:highlight/features/athlete/auth/view/athlete_create_profile_personal_info_view.dart';
-import 'package:highlight/features/athlete/auth/view/athlete_forgot_password_view.dart';
-import 'package:highlight/features/athlete/auth/view/athlete_prelogin_view.dart';
+import 'package:highlight/features/auth/view/sign_in_view.dart';
+import 'package:highlight/features/athlete/athlete_create_profile/view/athlete_reset_password_view.dart';
+import 'package:highlight/features/athlete/athlete_create_profile/view/athlete_create_profile_academic_info_view.dart';
+import 'package:highlight/features/athlete/athlete_create_profile/view/athlete_create_profile_attachment_view.dart';
+import 'package:highlight/features/athlete/athlete_create_profile/view/athlete_create_profile_personal_info_view.dart';
+import 'package:highlight/features/athlete/athlete_create_profile/view/athlete_forgot_password_view.dart';
+import 'package:highlight/features/auth/view/prelogin_view.dart';
 import 'package:highlight/features/business/auth/view/business_create_profile_business_info_view.dart';
 import 'package:highlight/features/business/auth/view/business_create_profile_personal_info_view.dart';
 import 'package:highlight/features/business/auth/view/business_forgot_password_view.dart';
 import 'package:highlight/features/business/auth/view/business_reset_password_view.dart';
 import 'package:highlight/features/business/auth/view/business_signin_view.dart';
-import 'package:highlight/features/athlete/auth/view/athlete_verification_view.dart';
+import 'package:highlight/features/athlete/athlete_create_profile/view/athlete_verification_view.dart';
 import 'package:highlight/features/athlete/athlete_business_profile/view/business_profile_view.dart';
 import 'package:highlight/features/athlete/chat/view/athlete_group_chat_view.dart';
 import 'package:highlight/features/athlete/chat/view/athlete_group_members_view.dart';
@@ -86,11 +86,11 @@ class Routes {
       case RouteName.selectUser:
         return pushTo(const SelectUserView());
 
-      // Athlete Auth
-      case RouteName.athletePreLogin:
-        return pushTo(const AthletePreloginView());
-      case RouteName.athleteSignIn:
-        return pushTo(const AhtleteSignInView());
+      // Auth
+      case RouteName.preLogin:
+        return pushTo(const PreloginView());
+      case RouteName.signIn:
+        return pushTo(const SignInView());
       case RouteName.athleteVerification:
         return pushTo(AthleteVerificationView());
       case RouteName.athleteCreateProfilePersonalInfo:

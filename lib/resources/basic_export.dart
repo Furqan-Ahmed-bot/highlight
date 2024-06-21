@@ -9,6 +9,7 @@ export 'package:flutter_svg/flutter_svg.dart';
 export 'package:intl_phone_field/intl_phone_field.dart';
 export 'package:dotted_border/dotted_border.dart';
 export 'package:syncfusion_flutter_sliders/sliders.dart';
+export 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 //  Theme
 export 'package:highlight/resources/theme/theme.dart';
@@ -23,6 +24,9 @@ export 'package:highlight/utils/routes/routes.dart';
 // Resources
 export 'package:highlight/resources/app_assets.dart';
 export 'package:highlight/resources/app_string.dart';
+export 'package:highlight/resources/app_config.dart';
+export 'package:highlight/resources/app_enum.dart';
+export 'package:highlight/resources/app_url.dart';
 export 'package:highlight/resources/global.dart';
 
 // Helper Functions
@@ -49,8 +53,8 @@ export 'package:highlight/features/widgets/switch.dart';
 export 'package:highlight/features/widgets/bottom_sheet.dart';
 
 // Utils
-export 'package:highlight/utils/app_config.dart';
-export 'package:highlight/utils/app_enum.dart';
+export 'package:highlight/utils/utils.dart';
+
 
 // extension
 export 'package:highlight/resources/extensions/string_extensions.dart';
@@ -64,3 +68,13 @@ export 'package:highlight/resources/extensions/file_extension.dart';
 export 'package:highlight/model/job_model.dart';
 export 'package:highlight/model/card_detail_model.dart';
 export 'package:highlight/model/payment_method_model.dart';
+export 'package:highlight/model/user_model.dart';
+
+// Service
+export 'package:highlight/services/local_storage.dart';
+
+//data
+
+export 'package:highlight/data/exception/app_exception.dart';
+export 'package:highlight/data/network/base_api_services.dart';
+export 'package:highlight/data/network/network_api_services.dart';

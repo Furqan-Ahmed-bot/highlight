@@ -1,4 +1,4 @@
-import 'package:highlight/features/athlete/auth/provider/athlete_auth_provider.dart';
+import 'package:highlight/features/athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class AthleteCreateProfileAttachementView extends StatelessWidget {
@@ -33,7 +33,7 @@ class AthleteCreateProfileAttachementView extends StatelessWidget {
                 ),
               ),
               Consumer(builder: (_, ref, c) {
-                final media = ref.watch(athleteAuthProvider).media;
+                final media = ref.watch(athleteCreateProfileProvider).media;
 
                 return Text(
                   '${media.length}/6',
@@ -49,8 +49,9 @@ class AthleteCreateProfileAttachementView extends StatelessWidget {
             height: 0.3.sh,
             width: 1.sw,
             child: Consumer(builder: (_, ref, c) {
-              final media = ref.watch(athleteAuthProvider).media;
-              final authController = ref.read(athleteAuthProvider.notifier);
+              final media = ref.watch(athleteCreateProfileProvider).media;
+              final authController =
+                  ref.read(athleteCreateProfileProvider.notifier);
               return GridView.builder(
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 3,

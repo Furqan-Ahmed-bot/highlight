@@ -1,4 +1,4 @@
-enum UserType { athlete, business }
+enum UserType { athlete , business }
 
 enum Gender { male, female }
 
@@ -15,6 +15,7 @@ enum PaymentFor {
   subscriptionUpgrade,
 }
 
+enum Status { LOADING, ERROR, COMPLETED }
 enum CardType {
   visa,
   mastercard,

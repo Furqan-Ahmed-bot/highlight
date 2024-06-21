@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:highlight/utils/app_config.dart';
-import 'package:highlight/utils/app_enum.dart';
+import 'package:highlight/resources/app_config.dart';
+import 'package:highlight/resources/app_enum.dart';
 
 class SplashProvider extends StateNotifier<UserType> {
   SplashProvider() : super(AppConfig.userType);

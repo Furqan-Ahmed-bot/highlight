@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:highlight/model/athletic_achievement_model.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class AthleteAuthState {
+class AthleteCreateProfileState {
   final int currentTabIndex;
   final bool isRemeber;
   File? profilePicture;
@@ -19,7 +19,7 @@ class AthleteAuthState {
     AppStrings.signUp,
   ];
 
-  AthleteAuthState({
+  AthleteCreateProfileState({
     this.currentTabIndex = 0,
     this.isRemeber = true,
     this.dob,
@@ -33,7 +33,7 @@ class AthleteAuthState {
     this.achievements = const [],
   });
 
-  AthleteAuthState copyWith({
+  AthleteCreateProfileState copyWith({
     int? currentTabIndex,
     bool? isRemeber,
     File? profilePicture,
@@ -46,7 +46,7 @@ class AthleteAuthState {
     List<AthleticAchievment>? achievements,
     List<File?>? media,
   }) {
-    return AthleteAuthState(
+    return AthleteCreateProfileState(
       currentTabIndex: currentTabIndex ?? this.currentTabIndex,
       isRemeber: isRemeber ?? this.isRemeber,
       profilePicture: profilePicture ?? this.profilePicture,

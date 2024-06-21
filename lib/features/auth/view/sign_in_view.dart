@@ -1,14 +1,17 @@
 import 'package:highlight/resources/basic_export.dart';
-import 'package:highlight/features/athlete/auth/provider/athlete_auth_provider.dart';
+import 'package:highlight/features/auth/provider/auth_provider.dart';
 
-class AhtleteSignInView extends ConsumerWidget {
-  const AhtleteSignInView({super.key});
+class SignInView extends ConsumerWidget {
+  const SignInView({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final authProvider = ref.watch(athleteAuthProvider);
-    final authController = ref.read(athleteAuthProvider.notifier);
+    final authProvider = ref.watch(authStateProvider);
+    final authController = ref.read(authStateProvider.notifier);
     final currentTab = authProvider.signTabs[authProvider.currentTabIndex];
+    G.Log(authProvider.currentTabIndex);
+    G.Log(currentTab);
+
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,

@@ -1,12 +1,12 @@
 import 'package:highlight/resources/basic_export.dart';
-import 'package:highlight/features/athlete/auth/provider/athlete_auth_provider.dart';
+import 'package:highlight/features/athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
 
 class AthleteForgotPasswordView extends ConsumerWidget {
   const AthleteForgotPasswordView({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final authController = ref.read(athleteAuthProvider.notifier);
+    final authController = ref.read(athleteCreateProfileProvider.notifier);
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,

@@ -1,8 +1,8 @@
-import 'package:highlight/features/athlete/auth/provider/athlete_auth_provider.dart';
+import 'package:highlight/features/auth/provider/auth_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class AthletePreloginView extends StatelessWidget {
-  const AthletePreloginView({super.key});
+class PreloginView extends StatelessWidget {
+  const PreloginView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -23,23 +23,30 @@ class AthletePreloginView extends StatelessWidget {
           0.035.sh.verticalSpace,
           G.logoImageBox(),
           107.h.verticalSpace,
-          CustomTextButton(
-            onTap: () => Navigator.pushNamed(
-              context,
-              RouteName.athleteSignIn,
-            ),
-            text: AppStrings.loginWith('Username'),
-            iconStr: AppAssets.svg.mailWhite,
-            iconH: 13.h,
-            iconW: 16.h,
-            bgGradient: AppColor.orangeLinear,
-            shadowColor: const Color(0x59F98733),
-          ),
+          Consumer(builder: (_, ref, v) {
+            return CustomTextButton(
+              onTap: () {
+                ref.read(authStateProvider.notifier).setCurrentTab(0);
+                Navigator.pushNamed(
+                  context,
+                  RouteName.signIn,
+                );
+              },
+              text: AppStrings.loginWith('Username'),
+              iconStr: AppAssets.svg.mailWhite,
+              iconH: 13.h,
+              iconW: 16.h,
+              bgGradient: AppColor.orangeLinear,
+              shadowColor: const Color(0x59F98733),
+            );
+          }),
           0.032.sh.verticalSpace,
           CustomTextButton(
             onTap: () {
-              Navigator.pushNamed(
-                  context, RouteName.athleteCreateProfilePersonalInfo);
+              // Navigator.pushNamed(
+              //   context,
+              //   RouteName.athleteCreateProfilePersonalInfo,
+              // );
               // Navigator.pushNamedAndRemoveUntil(
               //     context, RouteName.athleteMainHome, (route) => false);
             },
@@ -53,8 +60,10 @@ class AthletePreloginView extends StatelessWidget {
           0.032.sh.verticalSpace,
           CustomTextButton(
             onTap: () {
-              Navigator.pushNamed(
-                  context, RouteName.athleteCreateProfilePersonalInfo);
+              // Navigator.pushNamed(
+              //   context,
+              //   RouteName.athleteCreateProfilePersonalInfo,
+              // );
               // Navigator.pushNamedAndRemoveUntil(
               //     context, RouteName.athleteMainHome, (route) => false);
             },
@@ -68,8 +77,10 @@ class AthletePreloginView extends StatelessWidget {
           0.032.sh.verticalSpace,
           CustomTextButton(
             onTap: () {
-              Navigator.pushNamed(
-                  context, RouteName.athleteCreateProfilePersonalInfo);
+              // Navigator.pushNamed(
+              //   context,
+              //   RouteName.athleteCreateProfilePersonalInfo,
+              // );
               // Navigator.pushNamedAndRemoveUntil(
               //     context, RouteName.athleteMainHome, (route) => false);
             },
@@ -85,8 +96,8 @@ class AthletePreloginView extends StatelessWidget {
             return CustomText.authFooter(
                 context, AppStrings.dontHaveAnAccount, AppStrings.signUpHere,
                 () {
-              ref.read(athleteAuthProvider.notifier).setCurrentTab(1);
-              Navigator.pushNamed(context, RouteName.athleteSignIn);
+              ref.read(authStateProvider.notifier).setCurrentTab(1);
+              Navigator.pushNamed(context, RouteName.signIn);
             });
           }),
         ],

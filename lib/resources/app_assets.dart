@@ -1,4 +1,4 @@
-import 'package:highlight/utils/app_config.dart';
+import 'package:highlight/resources/app_config.dart';
 
 class AppAssets {
   static AppSvgs svg = AppSvgs();

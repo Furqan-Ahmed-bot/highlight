@@ -1,4 +1,4 @@
-import 'package:highlight/features/athlete/auth/provider/athlete_auth_provider.dart';
+import 'package:highlight/features/athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class AthleteCreateProfilePersonalInfoView extends ConsumerWidget {
@@ -7,8 +7,8 @@ class AthleteCreateProfilePersonalInfoView extends ConsumerWidget {
   final TextEditingController dobController = TextEditingController();
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final authProvider = ref.watch(athleteAuthProvider);
-    final authController = ref.read(athleteAuthProvider.notifier);
+    final authProvider = ref.watch(athleteCreateProfileProvider);
+    final authController = ref.read(athleteCreateProfileProvider.notifier);
 
     return Scaffold(
       appBar: CustomAppBar.primary(context,

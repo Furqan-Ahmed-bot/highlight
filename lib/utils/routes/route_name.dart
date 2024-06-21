@@ -2,11 +2,11 @@ class RouteName {
   // splash
   static const String splash = 'splash_view';
   static const String selectUser = 'select_user_view';
-
+  static const String preLogin = 'prelogin_view';
   //Athlete
   //>Auth
   static const String athletePreLogin = 'athlete_prelogin_view';
-  static const String athleteSignIn = 'athlete_sign_in_view';
+  static const String signIn = 'athlete_sign_in_view';
   static const String athleteVerification = 'athlete_verification_view';
   static const String athleteForgotPassword = 'athlete_forgot_password_view';
   static const String athleteResetPassword = 'athlete_reset_password_view';

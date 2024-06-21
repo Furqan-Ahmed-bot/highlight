@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
       builder: (_, c) {
         return MaterialApp(
           theme: AppTheme.themeData,
-          title: 'Highlight',
+          title: 'Highlight', 
           onGenerateRoute: (settings) => Routes.onGenerateRoute(settings),
           debugShowCheckedModeBanner: false,
           initialRoute: RouteName.splash,
