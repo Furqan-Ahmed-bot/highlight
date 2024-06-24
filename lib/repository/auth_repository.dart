@@ -5,10 +5,34 @@ class AuthRepository {
 
   Future<dynamic> register(dynamic data) async {
     try {
-      final response = await apiServices.getPatchApiResponse(
+      final response = await apiServices.getPostApiResponse(
         AppUrl.register,
         data,
-        withHeader: true,
+      );
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+
+  Future<dynamic> resendOtp(dynamic data) async {
+    try {
+      final response = await apiServices.getPostApiResponse(
+        AppUrl.resendOtp,
+        data,
+      );
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+  Future<dynamic> verifyOtp(dynamic data) async {
+    try {
+      final response = await apiServices.getPostApiResponse(
+        AppUrl.verifyOtp,
+        data,
       );
       return response;
     } on Exception catch (e) {
@@ -64,7 +88,6 @@ class AuthRepository {
   //     rethrow;
   //   }
   // }
-
 
   // Future<dynamic> getMyProfile() async {
   //   try {

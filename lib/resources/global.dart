@@ -5,6 +5,7 @@ import 'package:highlight/resources/basic_export.dart';
 class G {
   static Log(v) => log(v.toString());
 
+
   static Widget divider(BuildContext context,
       {double? h, Color? color, double? thickness}) {
     return Divider(

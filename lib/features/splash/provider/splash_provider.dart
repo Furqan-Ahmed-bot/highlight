@@ -6,11 +6,10 @@ class SplashProvider extends StateNotifier<UserType> {
   SplashProvider() : super(AppConfig.userType);
 
   void setUserType(UserType type) {
-    state = type;
+    AppConfig.userType = type;
   }
 }
 
 final AutoDisposeStateNotifierProvider<SplashProvider, UserType>
-    splashProvider =
-    AutoDisposeStateNotifierProvider<SplashProvider, UserType>(
+    splashProvider = AutoDisposeStateNotifierProvider<SplashProvider, UserType>(
         (ref) => SplashProvider());

@@ -1,7 +1,7 @@
 import 'package:highlight/resources/basic_export.dart';
 
-class AthleteResetPasswordView extends ConsumerWidget {
-  const AthleteResetPasswordView({super.key});
+class ResetPasswordView extends ConsumerWidget {
+  const ResetPasswordView({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

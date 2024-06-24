@@ -8,6 +8,8 @@ extension StringExtensions on String {
     return emailRegex.hasMatch(this);
   }
 
+  bool isValidPassword() => length >= 6;
+
   String capitalizeEachWord() {
     List<String> words = this.split(' ');
     for (int i = 0; i < words.length; i++) {

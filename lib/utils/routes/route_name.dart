@@ -7,9 +7,9 @@ class RouteName {
   //>Auth
   static const String athletePreLogin = 'athlete_prelogin_view';
   static const String signIn = 'athlete_sign_in_view';
-  static const String athleteVerification = 'athlete_verification_view';
-  static const String athleteForgotPassword = 'athlete_forgot_password_view';
-  static const String athleteResetPassword = 'athlete_reset_password_view';
+  static const String otpVerification = 'otp_verification_view';
+  static const String forgotPassword = 'forgot_password_view';
+  static const String resetPassword = 'reset_password_view';
   static const String athleteCreateProfilePersonalInfo =
       'create_profile_personal_info_view';
   static const String athleteCreateProfileAcademicInfo =

@@ -486,6 +486,17 @@ class AppStrings {
     AppStrings.female,
   ];
 
+  // Success Strings
+  static const String subscriptionPurchasedSuccess =
+      'Subscription successfully purchased.';
+  static const String otpSentSuccess =
+      'Otp sent successfully.';
+  static const String otpverifiedSuccess =
+      'Otp verified successfully.';
+  static const String profileUpdated = 'Profile Updated successfully';
+  static const String bookingSubmitted =
+      'Your booking request has been submitted.\n Our customer support team will be in touch shortly';
+
   // Error Strings
   static const String addCardError = 'Error occured while adding a new card';
   static const String enterCardNumber = "Please enter card number";
@@ -495,6 +506,62 @@ class AppStrings {
   static const String enterExpiry = "Please select card expiry";
   static const String enterValidCvc = "Please enter valid card cvc";
   static const String somethingWentWrong = "'Something went wrong'";
+  static const String pleaseUploadProfilePicture =
+      "Please upload your profile picture";
+  static const String pleaseEnterEmail = "Please enter your email";
+  static String pleaseEnter(label) => "Please enter $label";
+  static const String pleaseEnterFullName = "Please enter your full name";
+  static const String pleaseCompanyName = "Please enter company name";
+  static const String enterfirstName = "Please enter first name";
+  static const String enterLastName = "Please enter last name";
+  static const String selectDob = "Please select date of birth";
+  static const String pleaseSelectGender = "Please select your gender";
+  static const String selectMinute = "Select minute";
+  static const String selectHour = "Select hour";
+  static const String selectNumber = "Select number";
+  static const String selectNumberofCars = "Please  Select number of cars";
+  static const String selectDuration = "Please select duration";
+  static const String selectAverageChargeLevel =
+      "Please select average charge level";
+  static const String selectTypeOfVehicle = "Please select type of vehicle";
+  static const String enterAbout = "Please enter your bio...";
+  static const String enterSubject = "Please enter subject";
+  static const String pleaseTypeYourMessage = "Please type your message";
+  static const String enterNumberofFloor = "Please enter number of floors";
+  static const String enterSqFt = "Please enter sq ft";
+  static const String enterDescribeSituation = "Please describe situation";
+  static const String enterListOfItemsNameNeededPower =
+      "Please enter name Of items needed power";
+
+  static const String selectCountry = "Please select your country";
+  static const String enterCity = "Please enter your city";
+  static const String enterState = "Please enter your state";
+  static const String enterVehicle = "Please enter your vehicle details";
+  static const String enterEmailError = "Please enter your email address";
+  static const String enterValidEmailError = "Please enter valid email address";
+  static const String passwordLengthError =
+      "Password must contains 6 characters";
+  static const String confirmPasswordLengthError =
+      "Confirm Password must contains 6 characters";
+  static const String passwordMustBeSame =
+      "Password and Confirm Password must be same";
+  static const String enterValidPhoneNumber = "Please enter valid phone number";
+  static const String productNotFoundSearch =
+      "Products not found by provided name";
+  static const String productNotFound = "Products not found";
+  static const String noPackageFound = "No Package Found";
+  static const String pleaseSelectMake = "Please select make";
+  static const String pleaseSelectModel = "Please select model";
+  static const String pleaseSelectYear = "Please select year";
+  static const String pleaseSelectColor = "Please select color";
+  static const String pleaseSelectNoOfOccupants =
+      "Please select number of occupants";
+  static const String pleaseSelectNoOfMiles = "Please select number of miles";
+  static const String pleaseEnterAboutCar = "Please enter about car.";
+  static const String pleaseEnterParkingLotInfo =
+      "Please enter parking lot info.";
+  static const String pleaseSelectPackage =
+      "Please select package before continue.";
 
   static List<String> listOfNumbers(int? length) => List.generate(
       length ?? 60, (i) => i.toString().length == 1 ? "0$i" : i.toString());

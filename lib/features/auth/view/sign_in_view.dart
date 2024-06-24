@@ -2,15 +2,18 @@ import 'package:highlight/resources/basic_export.dart';
 import 'package:highlight/features/auth/provider/auth_provider.dart';
 
 class SignInView extends ConsumerWidget {
-  const SignInView({super.key});
+  SignInView({super.key});
+
+  final GlobalKey<FormState> _signInFormKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> _signUpFormKey = GlobalKey<FormState>();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final authProvider = ref.watch(authStateProvider);
     final authController = ref.read(authStateProvider.notifier);
     final currentTab = authProvider.signTabs[authProvider.currentTabIndex];
-    G.Log(authProvider.currentTabIndex);
-    G.Log(currentTab);
 
     return Scaffold(
       appBar: CustomAppBar.primary(
@@ -34,81 +37,180 @@ class SignInView extends ConsumerWidget {
             onChanged: (i) => authController.setCurrentTab(i),
           ),
           0.054.sh.verticalSpace,
+          if (currentTab == AppStrings.signIn) signInTab(context, ref),
+          if (currentTab == AppStrings.signUp) signUpTab(context, ref),
+        ],
+      ),
+    );
+  }
+
+  Widget signInTab(BuildContext context, WidgetRef ref) {
+    final authProvider = ref.watch(authStateProvider);
+    final authController = ref.read(authStateProvider.notifier);
+
+    return Form(
+      key: _signInFormKey,
+      child: Column(
+        children: [
           AuthTextField(
             label: AppStrings.emaiID,
             hint: AppStrings.enterEmail,
             icon: AppAssets.svg.email,
+            validation: (v) {
+              if (v == null || v.isEmpty) {
+                return AppStrings.pleaseEnterEmail;
+              } else if (!v.isValidEmail()) {
+                return AppStrings.enterValidEmailError;
+              }
+
+              return null;
+            },
           ),
           0.017.sh.verticalSpace,
           AuthTextField(
             label: AppStrings.password,
             hint: AppStrings.enterPassword,
             icon: AppAssets.svg.lockGrey,
+            validation: (v) {
+              if (v == null || v.isEmpty) {
+                return AppStrings.pleaseEnter(AppStrings.password);
+              } else if (!v.isValidPassword()) {
+                return AppStrings.passwordLengthError;
+              }
+              return null;
+            },
           ),
-          if (currentTab == AppStrings.signUp) ...[
-            0.017.sh.verticalSpace,
-            AuthTextField(
-              label: AppStrings.confirmPassword,
-              hint: AppStrings.enterPassword,
-              icon: AppAssets.svg.lockGrey,
-            ),
-          ],
-          if (currentTab == AppStrings.signIn) ...[
-            0.021.sh.verticalSpace,
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    CustomSwitch.green(
-                      context,
-                      value: authProvider.isRemeber,
-                      onTap: () => authController.toggleIsRemeber(),
-                    ),
-                    10.w.horizontalSpace,
-                    Text(
-                      AppStrings.rememberMe,
-                      style: context.bodySmall,
-                    ),
-                  ],
-                ),
-                InkWell(
-                  onTap: () => Navigator.pushNamed(
+          0.021.sh.verticalSpace,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  CustomSwitch.green(
                     context,
-                    RouteName.athleteForgotPassword,
+                    value: authProvider.isRemeber,
+                    onTap: () => authController.toggleIsRemeber(),
                   ),
-                  child: Text(
-                    AppStrings.forgotPassword,
+                  10.w.horizontalSpace,
+                  Text(
+                    AppStrings.rememberMe,
                     style: context.bodySmall,
                   ),
+                ],
+              ),
+              InkWell(
+                onTap: () => Navigator.pushNamed(
+                  context,
+                  RouteName.forgotPassword,
                 ),
-              ],
-            ),
-          ],
+                child: Text(
+                  AppStrings.forgotPassword,
+                  style: context.bodySmall,
+                ),
+              ),
+            ],
+          ),
           0.043.sh.verticalSpace,
           CustomTextButton(
             onTap: () {
-              if (currentTab == AppStrings.signIn) {
-                Navigator.pushNamedAndRemoveUntil(
-                    context, RouteName.athleteMainHome, (route) => false);
-              } else {
-                authController.setOtpFor(OTPFor.signUp);
-                Navigator.pushNamed(context, RouteName.athleteVerification);
-              }
-              // Navigator.pushNamed(context, RouteName.createProfile);
+              G.Log(_signInFormKey.currentState?.validate());
+              // Navigator.pushNamedAndRemoveUntil(
+              //     context, RouteName.athleteMainHome, (route) => false);
             },
-            text: currentTab,
+            text: AppStrings.signIn,
             shadowColor: const Color(0x59060606),
           ),
-          if (currentTab == AppStrings.signIn) ...[
-            160.h.verticalSpace,
-            CustomText.authFooter(context, AppStrings.dontHaveAnAccount,
-                AppStrings.signUpHere, () => authController.setCurrentTab(1))
-          ] else ...[
-            98.h.verticalSpace,
-            CustomText.authFooter(context, AppStrings.alreadyHaveAnAccount,
-                AppStrings.signInHere, () => authController.setCurrentTab(0))
-          ]
+          160.h.verticalSpace,
+          CustomText.authFooter(
+            context,
+            AppStrings.dontHaveAnAccount,
+            AppStrings.signUpHere,
+            () => authController.setCurrentTab(1),
+          ),
+          0.032.sh.verticalSpace,
+        ],
+      ),
+    );
+  }
+
+  Widget signUpTab(BuildContext context, WidgetRef ref) {
+    final authController = ref.read(authStateProvider.notifier);
+
+    return Form(
+      key: _signUpFormKey,
+      child: Column(
+        children: [
+          AuthTextField(
+            label: AppStrings.emaiID,
+            hint: AppStrings.enterEmail,
+            icon: AppAssets.svg.email,
+            controller: emailController,
+            validation: (v) {
+              if (v == null || v.isEmpty) {
+                return AppStrings.pleaseEnterEmail;
+              } else if (!v.isValidEmail()) {
+                return AppStrings.enterValidEmailError;
+              }
+
+              return null;
+            },
+          ),
+          0.017.sh.verticalSpace,
+          AuthTextField(
+            label: AppStrings.password,
+            hint: AppStrings.enterPassword,
+            icon: AppAssets.svg.lockGrey,
+            controller: passwordController,
+            validation: (v) {
+              if (v == null || v.isEmpty) {
+                return AppStrings.pleaseEnter(AppStrings.password);
+              } else if (!v.isValidPassword()) {
+                return AppStrings.passwordLengthError;
+              }
+              return null;
+            },
+          ),
+          0.017.sh.verticalSpace,
+          AuthTextField(
+            label: AppStrings.confirmPassword,
+            hint: AppStrings.enterPassword,
+            icon: AppAssets.svg.lockGrey,
+            validation: (v) {
+              if (v == null || v.isEmpty) {
+                return AppStrings.pleaseEnter(AppStrings.confirmPassword);
+              } else if (!v.isValidPassword()) {
+                return AppStrings.confirmPasswordLengthError;
+              } else if (passwordController.text.trim() != v) {
+                return AppStrings.passwordMustBeSame;
+              }
+              return null;
+            },
+          ),
+          0.043.sh.verticalSpace,
+          CustomTextButton(
+            onTap: () {
+               G.Log(_signUpFormKey.currentState?.validate());
+              if (_signUpFormKey.currentState?.validate() ?? false) {
+                authController.register(
+                  context,
+                  email: emailController.text.trim(),
+                  password: passwordController.text.trim(),
+                );
+              }
+              // Navigator.pushNamed(context, RouteName.otpVerification);
+              // Navigator.pushNamed(context, RouteName.createProfile);
+            },
+            text: AppStrings.signUp,
+            shadowColor: const Color(0x59060606),
+          ),
+          98.h.verticalSpace,
+          CustomText.authFooter(
+            context,
+            AppStrings.alreadyHaveAnAccount,
+            AppStrings.signInHere,
+            () => authController.setCurrentTab(0),
+          ),
+          0.032.sh.verticalSpace,
         ],
       ),
     );

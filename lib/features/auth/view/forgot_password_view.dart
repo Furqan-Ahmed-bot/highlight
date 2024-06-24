@@ -1,8 +1,8 @@
 import 'package:highlight/resources/basic_export.dart';
 import 'package:highlight/features/athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
 
-class AthleteForgotPasswordView extends ConsumerWidget {
-  const AthleteForgotPasswordView({super.key});
+class ForgotPasswordView extends ConsumerWidget {
+  const ForgotPasswordView({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -33,7 +33,7 @@ class AthleteForgotPasswordView extends ConsumerWidget {
           CustomTextButton(
             onTap: () {
               authController.setOtpFor(OTPFor.forgot);
-              Navigator.pushNamed(context, RouteName.athleteVerification);
+              Navigator.pushNamed(context, RouteName.otpVerification);
             },
             text: AppStrings.continueStr,
             shadowColor: const Color(0x59060606),

@@ -83,7 +83,8 @@ class AuthTextField extends StatelessWidget {
                   keyboardType: type,
                   controller: controller,
                   readOnly: readOnly,
-
+                  validator: validation,
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
                   onTap: onTap,
                   autofocus: false,
                   // initialValue: initialValue,
