@@ -1,10 +1,13 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:highlight/features/auth/state/auth_state.dart';
+import 'package:highlight/model/remeber_model.dart';
 import 'package:highlight/repository/auth_repository.dart';
 import 'package:highlight/resources/app_enum.dart';
 import 'package:highlight/resources/basic_export.dart';
+import 'package:highlight/resources/extensions/login_type_extension.dart';
 import 'package:highlight/resources/extensions/user_type_extension.dart';
 
 class AuthStateProvider extends StateNotifier<AuthState> {
@@ -29,6 +32,19 @@ class AuthStateProvider extends StateNotifier<AuthState> {
 
   void setOtpAndEmail({String? email, String? otp}) {
     state = state.copyWith(email: email, otp: otp);
+  }
+
+  Future<void> saveToken(data) async {
+    try {
+      await Future.wait([
+        UserAuth(map: data).save(),
+        UserAuth().init(),
+      ]);
+      return;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
   }
 
   // Api Callings
@@ -58,6 +74,68 @@ class AuthStateProvider extends StateNotifier<AuthState> {
       Utils.successBar(
         context: context,
         message: res['message'] ?? AppStrings.otpSentSuccess,
+      );
+    }).onError((error, stackTrace) {
+      G.Log(error);
+      Navigator.pop(context);
+      Utils.errorSnack(
+        context: context,
+        message: error.toString(),
+      );
+    });
+  }
+
+  Future<void> forgotPassword(
+    BuildContext context, {
+    required String email,
+  }) async {
+    final data = {
+      "email": email,
+    };
+
+    G.Log(data);
+    Utils.loader(context);
+    await repo.forgotPassword(data).then((res) {
+      G.Log(res);
+      setOtpFor(OTPFor.forgot);
+      setOtpAndEmail(
+        email: email,
+        otp: res['data']['otp'],
+      );
+      Navigator.pop(context);
+      Navigator.popAndPushNamed(context, RouteName.otpVerification);
+      Utils.successBar(
+        context: context,
+        message: res['message'] ?? AppStrings.otpSentSuccess,
+      );
+    }).onError((error, stackTrace) {
+      G.Log(error);
+      Navigator.pop(context);
+      Utils.errorSnack(
+        context: context,
+        message: error.toString(),
+      );
+    });
+  }
+
+  Future<void> resetPassword(
+    BuildContext context, {
+    String? newPassword,
+  }) async {
+    Utils.loader(context);
+    final data = {
+      "newPassword": newPassword,
+    };
+    G.Log(data);
+    await repo.resetPassword(data).then((res) {
+      G.Log(res);
+      Navigator.pop(context);
+      checkAndRouteUser(
+        context,
+        () => Utils.successBar(
+          context: context,
+          message: res['message'] ?? AppStrings.passwordResetSuccess,
+        ),
       );
     }).onError((error, stackTrace) {
       G.Log(error);
@@ -107,33 +185,225 @@ class AuthStateProvider extends StateNotifier<AuthState> {
 
     G.Log(data);
     Utils.loader(context);
-    await repo.verifyOtp(data).then((res) {
+    await repo.verifyOtp(data).then((res) async {
       G.Log(res);
       Navigator.pop(context);
-
-      if (state.otpFor == OTPFor.forgot) {
-        Navigator.popAndPushNamed(
-          context,
-          RouteName.resetPassword,
-        );
-      } else {
-        state = AuthState();
-        if (AppConfig.userType == UserType.athlete) {
+      await saveToken(res['data']).then((value) {
+        if (state.otpFor == OTPFor.forgot) {
           Navigator.popAndPushNamed(
             context,
-            RouteName.athleteCreateProfilePersonalInfo,
+            RouteName.resetPassword,
+          );
+          Utils.successBar(
+            context: context,
+            message: res['message'] ?? AppStrings.otpverifiedSuccess,
           );
         } else {
-          Navigator.popAndPushNamed(
-            context,
-            RouteName.businessCreateProfilePersonalInfo,
-          );
+          state = AuthState();
+          if (AppConfig.userType == UserType.athlete) {
+            Navigator.popAndPushNamed(
+              context,
+              RouteName.athleteCreateProfilePersonalInfo,
+            );
+          } else {
+            Navigator.popAndPushNamed(
+              context,
+              RouteName.businessCreateProfilePersonalInfo,
+            );
+          }
         }
-      }
-      Utils.successBar(
+        Utils.successBar(
+          context: context,
+          message: res['message'] ?? AppStrings.otpverifiedSuccess,
+        );
+      }).onError((error, stackTrace) {
+        throw Exception(error);
+      });
+    }).onError((error, stackTrace) {
+      G.Log(error);
+      Navigator.pop(context);
+      Utils.errorSnack(
         context: context,
-        message: res['message'] ?? AppStrings.otpverifiedSuccess,
+        message: error.toString(),
       );
+    });
+  }
+
+  Future<void> login(
+    BuildContext context, {
+    required LoginType type,
+    required String email,
+    required String password,
+  }) async {
+    final data = {
+      "role": AppConfig.userType.toStringApiFormat(),
+      "email": email,
+      "password": password,
+      "loginMethod": type.toStringApiFormat(),
+    };
+
+    G.Log(data);
+    Utils.loader(context);
+    await repo.login(data).then((res) async {
+      G.Log(res);
+
+      await saveToken(res['data']).then((v) async {
+        G.Log('login success');
+        await repo.getProfile().then((userRes) {
+          Navigator.pop(context);
+
+          AppConfig.userType = (userRes['data']['role'] as String).toUserType();
+
+          if (AppConfig.userType == UserType.athlete) {
+            if (!userRes['data']['isProfileComplete']) {
+              Navigator.popAndPushNamed(
+                  context, RouteName.athleteCreateProfilePersonalInfo);
+            } else if (!userRes['data']['hasUpdatedAthleteInfo']) {
+              Navigator.popAndPushNamed(
+                  context, RouteName.athleteCreateProfileAcademicInfo);
+            } else {
+              Navigator.pushNamedAndRemoveUntil(
+                  context, RouteName.athleteMainHome, (route) => false);
+            }
+          } else if (AppConfig.userType == UserType.business) {
+            if (!userRes['data']['isProfileComplete']) {
+              Navigator.popAndPushNamed(
+                  context, RouteName.businessCreateProfilePersonalInfo);
+            } else if (!userRes['data']['hasUpdatedBusinessInfo']) {
+              Navigator.popAndPushNamed(
+                  context, RouteName.businessCreateProfileBusinessInfo);
+            } else {
+              Navigator.pushNamedAndRemoveUntil(
+                  context, RouteName.businessMainHome, (route) => false);
+            }
+          } else {
+            throw Exception();
+          }
+          Utils.successBar(
+            context: context,
+            message: res['message'] ?? AppStrings.loginSuccess,
+          );
+        }).onError((error, stackTrace) {
+          throw Exception(error);
+        });
+      }).onError((error, stackTrace) {
+        throw Exception(error);
+      });
+
+      if (state.isRemeber) {
+        await RememberMe(map: {'email': email}).save();
+      } else {
+        await RememberMe().clear();
+      }
+    }).onError((error, stackTrace) {
+      G.Log(error);
+      Navigator.pop(context);
+      Utils.errorSnack(
+        context: context,
+        message: error.toString(),
+      );
+    });
+  }
+
+  Future<void> autoLogin(BuildContext context) async {
+    if (Platform.isIOS) {
+      await LocalStorage.deletePreviousStorage();
+    }
+    await UserAuth().init();
+    try {
+      if (UserAuth.token.isNotEmpty) {
+        await repo.getProfile().then((userRes) {
+          AppConfig.userType = (userRes['data']['role'] as String).toUserType();
+
+          if (AppConfig.userType == UserType.athlete) {
+            if (!userRes['data']['isProfileComplete']) {
+              Navigator.popAndPushNamed(
+                  context, RouteName.athleteCreateProfilePersonalInfo);
+            } else if (!userRes['data']['hasUpdatedAthleteInfo']) {
+              Navigator.popAndPushNamed(
+                  context, RouteName.athleteCreateProfileAcademicInfo);
+            } else {
+              Navigator.pushNamedAndRemoveUntil(
+                  context, RouteName.athleteMainHome, (route) => false);
+            }
+          } else if (AppConfig.userType == UserType.business) {
+            if (!userRes['data']['isProfileComplete']) {
+              Navigator.popAndPushNamed(
+                  context, RouteName.businessCreateProfilePersonalInfo);
+            } else if (!userRes['data']['hasUpdatedBusinessInfo']) {
+              Navigator.popAndPushNamed(
+                  context, RouteName.businessCreateProfileBusinessInfo);
+            } else {
+              Navigator.pushNamedAndRemoveUntil(
+                  context, RouteName.businessMainHome, (route) => false);
+            }
+          } else {
+            throw Exception();
+          }
+        }).onError((error, stackTrace) {
+          throw Exception(error);
+        });
+      } else {
+        throw Exception();
+      }
+    } on Exception catch (e) {
+      G.Log(e);
+      await UserAuth().clear();
+      await Future.delayed(const Duration(seconds: 1));
+      Navigator.popAndPushNamed(context, RouteName.selectUser);
+    }
+  }
+
+  Future<void> checkAndRouteUser(
+    BuildContext context, [
+    VoidCallback? onSuccess,
+  ]) async {
+    Utils.loader(context);
+    await repo.getProfile().then((userRes) {
+      Navigator.pop(context);
+      AppConfig.userType = (userRes['data']['role'] as String).toUserType();
+      if (AppConfig.userType == UserType.athlete) {
+        if (!userRes['data']['isProfileComplete']) {
+          Navigator.popAndPushNamed(
+              context, RouteName.athleteCreateProfilePersonalInfo);
+          Utils.errorSnack(
+              context: context,
+              message: "Please complete your profile to continue");
+        } else if (!userRes['data']['hasUpdatedAthleteInfo']) {
+          Navigator.popAndPushNamed(
+              context, RouteName.athleteCreateProfileAcademicInfo);
+
+          Utils.errorSnack(
+              context: context,
+              message: "Please complete your profile to continue");
+        } else {
+          Navigator.pushNamedAndRemoveUntil(
+              context, RouteName.athleteMainHome, (route) => false);
+        }
+      } else if (AppConfig.userType == UserType.business) {
+        if (!userRes['data']['isProfileComplete']) {
+          Navigator.popAndPushNamed(
+              context, RouteName.businessCreateProfilePersonalInfo);
+
+          Utils.errorSnack(
+              context: context,
+              message: "Please complete your profile to continue");
+        } else if (!userRes['data']['hasUpdatedBusinessInfo']) {
+          Navigator.popAndPushNamed(
+              context, RouteName.businessCreateProfileBusinessInfo);
+
+          Utils.errorSnack(
+              context: context,
+              message: "Please complete your profile to continue");
+        } else {
+          Navigator.pushNamedAndRemoveUntil(
+              context, RouteName.businessMainHome, (route) => false);
+        }
+      } else {
+        throw Exception();
+      }
+
+      onSuccess?.call();
     }).onError((error, stackTrace) {
       G.Log(error);
       Navigator.pop(context);

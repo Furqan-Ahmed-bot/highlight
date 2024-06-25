@@ -1,16 +1,44 @@
+import 'package:highlight/model/remeber_model.dart';
 import 'package:highlight/resources/basic_export.dart';
 import 'package:highlight/features/auth/provider/auth_provider.dart';
 
-class SignInView extends ConsumerWidget {
-  SignInView({super.key});
-
-  final GlobalKey<FormState> _signInFormKey = GlobalKey<FormState>();
-  final GlobalKey<FormState> _signUpFormKey = GlobalKey<FormState>();
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
+class SignInView extends ConsumerStatefulWidget {
+  const SignInView({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SignInView> createState() => _SignInViewState();
+}
+
+class _SignInViewState extends ConsumerState<SignInView> {
+  final GlobalKey<FormState> _signInFormKey = GlobalKey<FormState>();
+
+  final GlobalKey<FormState> _signUpFormKey = GlobalKey<FormState>();
+
+  final TextEditingController signUpEmailController = TextEditingController();
+
+  final TextEditingController signInEmailController = TextEditingController();
+
+  final TextEditingController signUpPasswordController =
+      TextEditingController();
+
+  final TextEditingController signInPasswordController =
+      TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() => getRememberEmail());
+  }
+
+  getRememberEmail() async {
+    await RememberMe().init();
+    if (RememberMe.email != null) {
+      signInEmailController.text = RememberMe.email ?? '';
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final authProvider = ref.watch(authStateProvider);
     final authController = ref.read(authStateProvider.notifier);
     final currentTab = authProvider.signTabs[authProvider.currentTabIndex];
@@ -56,6 +84,7 @@ class SignInView extends ConsumerWidget {
             label: AppStrings.emaiID,
             hint: AppStrings.enterEmail,
             icon: AppAssets.svg.email,
+            controller: signInEmailController,
             validation: (v) {
               if (v == null || v.isEmpty) {
                 return AppStrings.pleaseEnterEmail;
@@ -71,6 +100,7 @@ class SignInView extends ConsumerWidget {
             label: AppStrings.password,
             hint: AppStrings.enterPassword,
             icon: AppAssets.svg.lockGrey,
+            controller: signInPasswordController,
             validation: (v) {
               if (v == null || v.isEmpty) {
                 return AppStrings.pleaseEnter(AppStrings.password);
@@ -114,6 +144,14 @@ class SignInView extends ConsumerWidget {
           CustomTextButton(
             onTap: () {
               G.Log(_signInFormKey.currentState?.validate());
+              if (_signInFormKey.currentState?.validate() ?? false) {
+                authController.login(
+                  context,
+                  type: LoginType.email,
+                  email: signInEmailController.text.trim(),
+                  password: signInPasswordController.text.trim(),
+                );
+              }
               // Navigator.pushNamedAndRemoveUntil(
               //     context, RouteName.athleteMainHome, (route) => false);
             },
@@ -144,7 +182,7 @@ class SignInView extends ConsumerWidget {
             label: AppStrings.emaiID,
             hint: AppStrings.enterEmail,
             icon: AppAssets.svg.email,
-            controller: emailController,
+            controller: signUpEmailController,
             validation: (v) {
               if (v == null || v.isEmpty) {
                 return AppStrings.pleaseEnterEmail;
@@ -160,7 +198,7 @@ class SignInView extends ConsumerWidget {
             label: AppStrings.password,
             hint: AppStrings.enterPassword,
             icon: AppAssets.svg.lockGrey,
-            controller: passwordController,
+            controller: signUpPasswordController,
             validation: (v) {
               if (v == null || v.isEmpty) {
                 return AppStrings.pleaseEnter(AppStrings.password);
@@ -180,7 +218,7 @@ class SignInView extends ConsumerWidget {
                 return AppStrings.pleaseEnter(AppStrings.confirmPassword);
               } else if (!v.isValidPassword()) {
                 return AppStrings.confirmPasswordLengthError;
-              } else if (passwordController.text.trim() != v) {
+              } else if (signUpPasswordController.text.trim() != v) {
                 return AppStrings.passwordMustBeSame;
               }
               return null;
@@ -189,12 +227,12 @@ class SignInView extends ConsumerWidget {
           0.043.sh.verticalSpace,
           CustomTextButton(
             onTap: () {
-               G.Log(_signUpFormKey.currentState?.validate());
+              G.Log(_signUpFormKey.currentState?.validate());
               if (_signUpFormKey.currentState?.validate() ?? false) {
                 authController.register(
                   context,
-                  email: emailController.text.trim(),
-                  password: passwordController.text.trim(),
+                  email: signUpEmailController.text.trim(),
+                  password: signUpPasswordController.text.trim(),
                 );
               }
               // Navigator.pushNamed(context, RouteName.otpVerification);

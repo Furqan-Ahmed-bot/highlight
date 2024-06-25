@@ -100,9 +100,9 @@ class Routes {
       case RouteName.athleteCreateProfileAttachment:
         return pushTo(AthleteCreateProfileAttachementView());
       case RouteName.forgotPassword:
-        return pushTo(const ForgotPasswordView());
+        return pushTo(ForgotPasswordView());
       case RouteName.resetPassword:
-        return pushTo(const ResetPasswordView());
+        return pushTo(ResetPasswordView());
 
       // Athlete Main Home
       case RouteName.athleteMainHome:

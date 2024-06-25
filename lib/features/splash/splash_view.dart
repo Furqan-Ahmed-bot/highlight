@@ -1,13 +1,14 @@
+import 'package:highlight/features/auth/provider/auth_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class SplashView extends StatefulWidget {
+class SplashView extends ConsumerStatefulWidget {
   const SplashView({super.key});
 
   @override
-  State<SplashView> createState() => _SplashViewState();
+  ConsumerState<SplashView> createState() => _SplashViewState();
 }
 
-class _SplashViewState extends State<SplashView> {
+class _SplashViewState extends ConsumerState<SplashView> {
   @override
   void initState() {
     super.initState();
@@ -15,8 +16,11 @@ class _SplashViewState extends State<SplashView> {
   }
 
   void onSplashInit() async {
-    await Future.delayed(const Duration(seconds: 1),
-        () => Navigator.popAndPushNamed(context, RouteName.selectUser));
+    // await Future.delayed(
+    //   const Duration(seconds: 1),
+    //   () => Navigator.popAndPushNamed(context, RouteName.selectUser),
+    // );
+    ref.read(authStateProvider.notifier).autoLogin(context);
   }
 
   @override

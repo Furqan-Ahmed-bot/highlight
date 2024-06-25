@@ -1,99 +1,195 @@
 import 'package:highlight/features/athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
+import 'package:highlight/features/auth/provider/auth_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class AthleteCreateProfilePersonalInfoView extends ConsumerWidget {
   AthleteCreateProfilePersonalInfoView({super.key});
 
   final TextEditingController dobController = TextEditingController();
+  final TextEditingController fullnameController = TextEditingController();
+  final TextEditingController addressController = TextEditingController();
+  final TextEditingController phoneNumberController = TextEditingController();
+  final TextEditingController zoomIdController = TextEditingController();
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final authProvider = ref.watch(athleteCreateProfileProvider);
-    final authController = ref.read(athleteCreateProfileProvider.notifier);
+    final athleteProfileProvider = ref.watch(athleteCreateProfileProvider);
+    final athleteProfileController =
+        ref.read(athleteCreateProfileProvider.notifier);
 
     return Scaffold(
-      appBar: CustomAppBar.primary(context,
-          title: AppStrings.createProfile,
-          titleColor: context.primaryContainer,
-          actionStr: '1/3'),
-      body: ListView(
-        padding: EdgeInsets.symmetric(horizontal: 0.055.sw, vertical: 34.h),
-        children: [
-          Center(
-              child: ProfilePicture(
-            file: authProvider.profilePicture,
-            onTap: () async {
-              await HelperFuctions.pickImage().then((value) {
-                if (value != null) {
-                  authController.setProfilePicture(value);
+      appBar: CustomAppBar.primary(
+        context,
+        title: AppStrings.createProfile,
+        titleColor: context.primaryContainer,
+        actionStr: '1/3',
+        onLeadingTap: () async {
+          if (!Navigator.canPop(context)) {
+            Navigator.pushReplacementNamed(
+              context,
+              RouteName.selectUser,
+            );
+          } else {
+            Navigator.pop(context);
+          }
+          await UserAuth().clear();
+        },
+      ),
+      body: Form(
+        key: formKey,
+        child: ListView(
+          padding: EdgeInsets.symmetric(horizontal: 0.055.sw, vertical: 34.h),
+          children: [
+            Center(
+                child: ProfilePicture(
+              file: athleteProfileProvider.profilePicture,
+              onTap: () async {
+                await HelperFuctions.pickImage().then((value) {
+                  if (value != null) {
+                    athleteProfileController.setProfilePicture(value);
+                  }
+                });
+              },
+            )),
+            50.h.verticalSpace,
+            AuthTextField(
+              hint: AppStrings.enterFullName,
+              label: AppStrings.fullName,
+              icon: AppAssets.svg.profileGrey,
+              controller: fullnameController,
+              validation: (v) {
+                if (v == null || v.isEmpty) {
+                  return AppStrings.pleaseEnterFullName;
                 }
-              });
-            },
-          )),
-          50.h.verticalSpace,
-          AuthTextField(
-            hint: AppStrings.enterFullName,
-            label: AppStrings.fullName,
-            icon: AppAssets.svg.profileGrey,
-          ),
-          0.016.sh.verticalSpace,
-          AuthTextField(
-            hint: AppStrings.enterDOB,
-            label: AppStrings.dobLabel,
-            controller: dobController,
-            icon: AppAssets.svg.calendarGrey,
-            readOnly: true,
-            initialValue: HelperFuctions.getFormattedDate(
-                authProvider.dob ?? DateTime.now()),
-            onTap: () async {
-              await HelperFuctions.selectDate(context).then((value) {
-                if (value != null) {
-                  G.Log(value);
-                  authController.setDob(value);
-                  dobController.text = HelperFuctions.getFormattedDate(value);
-                  G.Log('select Dob  ${authProvider.dob}');
+                return null;
+              },
+            ),
+            0.016.sh.verticalSpace,
+            AuthTextField(
+              hint: AppStrings.enterDOB,
+              label: AppStrings.dobLabel,
+              controller: dobController,
+              icon: AppAssets.svg.calendarGrey,
+              readOnly: true,
+              initialValue: HelperFuctions.getFormattedDate(
+                  athleteProfileProvider.dob ?? DateTime.now()),
+              onTap: () async {
+                await HelperFuctions.selectDate(
+                  context,
+                ).then((value) {
+                  if (value != null) {
+                    G.Log(value);
+                    athleteProfileController.setDob(value);
+                    dobController.text = HelperFuctions.getFormattedDate(value);
+                    G.Log('select Dob  ${athleteProfileProvider.dob}');
+                  }
+                });
+              },
+              validation: (v) {
+                if (v == null || v.isEmpty) {
+                  return AppStrings.pleaseSelectDob;
                 }
-              });
-            },
-          ),
-          0.016.sh.verticalSpace,
-          AuthTextField(
-            hint: AppStrings.selectGender,
-            label: AppStrings.gender,
-            icon: AppAssets.images.genderGrey,
-            iconH: 20.h,
-            iconW: 20.w,
-          ),
-          0.016.sh.verticalSpace,
-          AuthTextField(
-            hint: AppStrings.enterAddress,
-            label: AppStrings.address,
-          ),
-          0.016.sh.verticalSpace,
-          AuthTextField(
-            hint: AppStrings.enterPhone,
-            label: AppStrings.phoneNum,
-            icon: AppAssets.svg.phoneGrey,
-          ),
-          0.016.sh.verticalSpace,
-          AuthTextField(
-            hint: AppStrings.enterZoomID,
-            label: AppStrings.zoomId,
-            icon: AppAssets.svg.profileGrey,
-          ),
-          0.016.sh.verticalSpace,
-          AuthTextField(
-            label: 'Instagram Username',
-            hint: 'Enter your instagram username',
-            icon: AppAssets.svg.profileGrey,
-          ),
-          0.014.sh.verticalSpace,
-          CustomTextButton(
-            onTap: () => Navigator.pushNamed(
-                context, RouteName.athleteCreateProfileAcademicInfo),
-            text: AppStrings.continueStr,
-          ),
-          //  0.014.sh.verticalSpace,
-        ],
+                return null;
+              },
+            ),
+            0.016.sh.verticalSpace,
+            // AuthTextField(
+            //   hint: AppStrings.selectGender,
+            //   label: AppStrings.gender,
+            //   icon: AppAssets.images.genderGrey,
+            //   iconH: 20.h,
+            //   iconW: 20.w,
+            // ),
+            AuthDropdown(
+              options: AppStrings.genders,
+              label: AppStrings.gender,
+              onChanged: (gender) => athleteProfileController.setGender(gender),
+              hint: AppStrings.selectGender,
+              icon: AppAssets.images.genderGrey,
+              iconH: 20.h,
+              iconW: 20.w,
+              validation: (v) {
+                if (v == null || v.isEmpty) {
+                  return AppStrings.pleaseSelectGender;
+                }
+                return null;
+              },
+            ),
+            0.016.sh.verticalSpace,
+            AuthTextField(
+              hint: AppStrings.enterAddress,
+              label: AppStrings.address,
+              controller: addressController,
+              validation: (v) {
+                if (v == null || v.isEmpty) {
+                  return AppStrings.pleaseEnterYourAddress;
+                }
+                return null;
+              },
+            ),
+            0.016.sh.verticalSpace,
+            AuthTextField(
+              hint: AppStrings.enterPhone,
+              label: AppStrings.phoneNum,
+              icon: AppAssets.svg.phoneGrey,
+              controller: phoneNumberController,
+              validation: (v) {
+                if (v == null || v.isEmpty) {
+                  return AppStrings.pleaseEnterYourPhoneNumber;
+                }
+                return null;
+              },
+            ),
+            0.016.sh.verticalSpace,
+            AuthTextField(
+              hint: AppStrings.enterZoomID,
+              label: AppStrings.zoomId,
+              icon: AppAssets.svg.profileGrey,
+              controller: zoomIdController,
+              validation: (v) {
+                if (v == null || v.isEmpty) {
+                  return AppStrings.pleaseEnterYourPhoneNumber;
+                }
+                return null;
+              },
+            ),
+            0.016.sh.verticalSpace,
+            // AuthTextField(
+            //   label: 'Instagram Username',
+            //   hint: 'Enter your instagram username',
+            //   icon: AppAssets.svg.profileGrey,
+            // ),
+            0.014.sh.verticalSpace,
+            CustomTextButton(
+              onTap: () {
+                // if (athleteProfileProvider.profilePicture == null) {
+                //   Utils.warningSnack(
+                //     context: context,
+                //     message: AppStrings.pleaseSelectProfilePicture,
+                //   );
+                //   return;
+                // }
+                if (formKey.currentState?.validate() ?? false) {
+                  final data = {
+                    "fullName": fullnameController.text.trim(),
+                    "dateOfBirth":
+                        athleteProfileProvider.dob!.toUtc().toIso8601String(),
+                    "gender": athleteProfileProvider.gender!.toUpperCase(),
+                    "address": addressController.text.trim(),
+                    "phoneNumber": phoneNumberController.text.trim(),
+                    "zoomId": zoomIdController.text.trim()
+                  };
+
+                  athleteProfileController.createProfile(context, data);
+                }
+                // Navigator.pushNamed(
+                //     context, RouteName.athleteCreateProfileAcademicInfo);
+              },
+              text: AppStrings.continueStr,
+            ),
+            //  0.014.sh.verticalSpace,
+          ],
+        ),
       ),
     );
   }

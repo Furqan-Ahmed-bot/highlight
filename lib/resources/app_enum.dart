@@ -1,8 +1,9 @@
-enum UserType { athlete , business }
+enum UserType { athlete, business }
 
 enum Gender { male, female }
 
-enum AuthAction { signIn, signUp }
+// 'EMAIL', 'GOOGLE', 'FACEBOOK', 'APPLE'
+enum LoginType { email, google, facebook, apple }
 
 enum OTPFor { forgot, signUp }
 
@@ -16,6 +17,7 @@ enum PaymentFor {
 }
 
 enum Status { LOADING, ERROR, COMPLETED }
+
 enum CardType {
   visa,
   mastercard,

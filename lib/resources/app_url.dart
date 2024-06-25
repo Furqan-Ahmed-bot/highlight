@@ -6,6 +6,14 @@ class AppUrl {
 
   // Auth URL's
   static const String register = '${AppConfig.baseUrl}users/auth/register';
+  static const String forgotPassword =
+      '${AppConfig.baseUrl}users/auth/forgot-password';
+  static const String resetPassword =
+      '${AppConfig.baseUrl}users/auth/reset-password';
   static const String resendOtp = '${AppConfig.baseUrl}users/auth/resend-otp';
   static const String verifyOtp = '${AppConfig.baseUrl}users/auth/verify-otp';
+  static const String login = '${AppConfig.baseUrl}users/auth/login';
+
+  //Profile
+  static const String myProfile = '${AppConfig.baseUrl}users/me';
 }

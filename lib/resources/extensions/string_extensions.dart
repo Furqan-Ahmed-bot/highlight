@@ -8,7 +8,7 @@ extension StringExtensions on String {
     return emailRegex.hasMatch(this);
   }
 
-  bool isValidPassword() => length >= 6;
+  bool isValidPassword() => length >= 8;
 
   String capitalizeEachWord() {
     List<String> words = this.split(' ');
@@ -31,6 +31,21 @@ extension StringExtensions on String {
         return UserType.business;
       default:
         return UserType.athlete;
+    }
+  }
+
+  LoginType toLoginType() {
+    switch (this) {
+      case 'EMAIL':
+        return LoginType.email;
+      case 'GOOGLE':
+        return LoginType.google;
+      case 'FACEBOOK':
+        return LoginType.facebook;
+      case 'APPLE':
+        return LoginType.apple;
+      default:
+        return LoginType.email;
     }
   }
 

@@ -55,7 +55,6 @@ export 'package:highlight/features/widgets/bottom_sheet.dart';
 // Utils
 export 'package:highlight/utils/utils.dart';
 
-
 // extension
 export 'package:highlight/resources/extensions/string_extensions.dart';
 export 'package:highlight/resources/extensions/padding_extensions.dart';
@@ -69,6 +68,7 @@ export 'package:highlight/model/job_model.dart';
 export 'package:highlight/model/card_detail_model.dart';
 export 'package:highlight/model/payment_method_model.dart';
 export 'package:highlight/model/user_model.dart';
+export 'package:highlight/model/user_auth_model.dart';
 
 // Service
 export 'package:highlight/services/local_storage.dart';

@@ -67,19 +67,24 @@ class OtpVerificationView extends ConsumerWidget {
             ),
           ),
           0.010.sh.verticalSpace,
-          Text(
-            authProvider.otp.toString(),
-            textAlign: TextAlign.center,
-          ),
+          if (authProvider.otp != null)
+            Text(
+              authProvider.otp.toString(),
+              textAlign: TextAlign.center,
+            ),
           0.010.sh.verticalSpace,
           CustomTextButton(
             onTap: () {
+              // if (authProvider.otpFor == OTPFor.signUp) {
               if (otpController.text.trim().length < 6) {
                 Utils.errorSnack(
                     context: context, message: "Please enter 6 digit OTP");
                 return;
               }
               authController.verifyOtp(context, otp: otpController.text.trim());
+              // } else {
+              //   Navigator.pushNamed(context, RouteName.resetPassword);
+              // }
             },
             text: AppStrings.continueStr,
             bgColor: context.primary,

@@ -160,4 +160,6 @@ class AthleteSettingsView extends StatelessWidget {
       ),
     );
   }
+
+
 }

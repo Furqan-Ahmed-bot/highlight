@@ -344,6 +344,10 @@ class AuthDropdown extends StatelessWidget {
   final String? selectedOption;
   final String? hint;
   final String? label;
+  final String? icon;
+  final double? iconH;
+  final double? iconW;
+  final String? Function(String?)? validation;
   final List<String> options;
   final void Function(String?)? onChanged;
 
@@ -351,6 +355,10 @@ class AuthDropdown extends StatelessWidget {
     super.key,
     this.hint,
     this.label,
+    this.icon,
+    this.iconH,
+    this.iconW,
+    this.validation,
     this.selectedOption,
     required this.options,
     this.onChanged,
@@ -397,9 +405,31 @@ class AuthDropdown extends StatelessWidget {
             }).toList(),
             onChanged: onChanged,
             icon: SvgPicture.asset(AppAssets.svg.arrowDropDown),
+            validator: validation,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
             decoration: InputDecoration(
               fillColor: context.onPrimary,
               filled: true,
+              prefixIcon: icon == null
+                  ? null
+                  : Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 0.046.sw,
+                      ),
+                      // padding: const EdgeInsets.all(8.0),
+                      child: icon.toString().contains('svg')
+                          ? SvgPicture.asset(
+                              icon ?? '',
+                            )
+                          : SizedBox(
+                              height: iconH,
+                              width: iconW,
+                              child: Image.asset(
+                                icon ?? '',
+                                fit: BoxFit.fitWidth,
+                              ),
+                            ),
+                    ),
               contentPadding: EdgeInsets.symmetric(
                   horizontal: 0.051.sw, vertical: 0.016.sh),
               border: OutlineInputBorder(

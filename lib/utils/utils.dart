@@ -57,4 +57,23 @@ class Utils {
       ),
     );
   }
+
+  static dynamic warningSnack(
+      {required BuildContext context, required String message}) {
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        duration: const Duration(seconds: 2),
+        margin: const EdgeInsets.all(20),
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: context.secondary,
+        content: Text(
+          message,
+          style: context.bodySmall.copyWith(
+            color: context.onPrimary,
+          ),
+        ),
+      ),
+    );
+  }
 }

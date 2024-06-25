@@ -16,6 +16,17 @@ class AthleteCreateProfileAcademicInfoView extends ConsumerWidget {
         title: AppStrings.createProfile,
         titleColor: context.primaryContainer,
         actionStr: '2/3',
+        onLeadingTap: () async {
+          if (!Navigator.canPop(context)) {
+            Navigator.pushReplacementNamed(
+              context,
+              RouteName.selectUser,
+            );
+          } else {
+            Navigator.pop(context);
+          }
+          await UserAuth().clear();
+        },
       ),
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 0.055.sw, vertical: 34.h),

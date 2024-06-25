@@ -1,11 +1,11 @@
 import 'package:highlight/features/splash/provider/splash_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class SelectUserView extends ConsumerWidget {
+class SelectUserView extends StatelessWidget {
   const SelectUserView({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Scaffold(
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 0.055.sw),
@@ -23,7 +23,8 @@ class SelectUserView extends ConsumerWidget {
             text: AppStrings.signInAsAthlete,
             bgColor: context.secondary,
             onTap: () {
-              ref.read(splashProvider.notifier).setUserType(UserType.athlete);
+              AppConfig.userType = UserType.athlete;
+              // ref.read(splashProvider.notifier).setUserType(UserType.athlete);
               Navigator.pushNamed(context, RouteName.preLogin);
             },
           ),
@@ -32,7 +33,8 @@ class SelectUserView extends ConsumerWidget {
             text: AppStrings.signInAsBusiness,
             bgColor: context.secondary,
             onTap: () {
-              ref.read(splashProvider.notifier).setUserType(UserType.business);
+              AppConfig.userType = UserType.business;
+              // ref.read(splashProvider.notifier).setUserType(UserType.business);
               Navigator.pushNamed(context, RouteName.preLogin);
             },
           ),

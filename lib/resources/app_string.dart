@@ -489,10 +489,11 @@ class AppStrings {
   // Success Strings
   static const String subscriptionPurchasedSuccess =
       'Subscription successfully purchased.';
-  static const String otpSentSuccess =
-      'Otp sent successfully.';
-  static const String otpverifiedSuccess =
-      'Otp verified successfully.';
+  static const String otpSentSuccess = 'Otp sent successfully.';
+  static const String passwordResetSuccess = 'Password Reset successfully.';
+  static const String loginSuccess = 'Login successfully.';
+  static const String profileUpdatedSuccess = 'Profile Updated successfully.';
+  static const String otpverifiedSuccess = 'Otp verified successfully.';
   static const String profileUpdated = 'Profile Updated successfully';
   static const String bookingSubmitted =
       'Your booking request has been submitted.\n Our customer support team will be in touch shortly';
@@ -540,9 +541,9 @@ class AppStrings {
   static const String enterEmailError = "Please enter your email address";
   static const String enterValidEmailError = "Please enter valid email address";
   static const String passwordLengthError =
-      "Password must contains 6 characters";
+      "Password must contains 8 characters";
   static const String confirmPasswordLengthError =
-      "Confirm Password must contains 6 characters";
+      "Confirm Password must contains 8 characters";
   static const String passwordMustBeSame =
       "Password and Confirm Password must be same";
   static const String enterValidPhoneNumber = "Please enter valid phone number";
@@ -550,16 +551,16 @@ class AppStrings {
       "Products not found by provided name";
   static const String productNotFound = "Products not found";
   static const String noPackageFound = "No Package Found";
-  static const String pleaseSelectMake = "Please select make";
+  static const String pleaseSelectProfilePicture =
+      "Please select profile picture";
   static const String pleaseSelectModel = "Please select model";
   static const String pleaseSelectYear = "Please select year";
-  static const String pleaseSelectColor = "Please select color";
-  static const String pleaseSelectNoOfOccupants =
-      "Please select number of occupants";
+  static const String pleaseSelectDob = "Please select Date of Birth";
+  static const String pleaseEnterYourZoomId = "Please enter your zoom Id";
   static const String pleaseSelectNoOfMiles = "Please select number of miles";
-  static const String pleaseEnterAboutCar = "Please enter about car.";
-  static const String pleaseEnterParkingLotInfo =
-      "Please enter parking lot info.";
+  static const String pleaseEnterYourAddress = "Please enter your address";
+  static const String pleaseEnterYourPhoneNumber =
+      "Please enter your phone number";
   static const String pleaseSelectPackage =
       "Please select package before continue.";
 

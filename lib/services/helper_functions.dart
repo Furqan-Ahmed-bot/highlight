@@ -5,7 +5,6 @@ import 'package:intl/intl.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class HelperFuctions {
-
   static int getRandomInt(int from, to) {
     var random = Random();
     int lowerBound = 1;
@@ -76,6 +75,7 @@ class HelperFuctions {
     BuildContext context, {
     int? startYear,
     int? initialYear,
+    DateTime? lastDate,
   }) async {
     DateTime? selectedDate;
     final DateTime? picked = await showDatePicker(
@@ -84,7 +84,7 @@ class HelperFuctions {
       initialDate: DateTime(initialYear ?? DateTime.now().year),
       // initialDate: DateTime(DateTime.now().year + 10),
       firstDate: DateTime(startYear ?? 1900),
-      lastDate: DateTime(DateTime.now().year + 200),
+      lastDate: lastDate ?? DateTime.now(),
     );
     if (picked != null) {
       selectedDate = picked;
@@ -121,10 +121,9 @@ class HelperFuctions {
       // source: ImageSource.gallery
       type: FileType.image,
       allowMultiple: true,
-      
     );
     List<File?> file = [];
-    
+
     if (image != null && image.files.isNotEmpty) {
       for (var img in image.files) {
         file.add(File(img.path!));
@@ -171,6 +170,4 @@ class HelperFuctions {
     String formattedPrice = formatter.format(price);
     return formattedPrice;
   }
-
-
 }

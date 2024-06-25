@@ -1,36 +1,29 @@
 import 'dart:io';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:highlight/features/athlete/athlete_create_profile/state/athlete_create_profile_state.dart';
 import 'package:highlight/model/athletic_achievement_model.dart';
-import 'package:highlight/resources/app_enum.dart';
+import 'package:highlight/repository/athlete_profile_repository.dart';
+import 'package:highlight/resources/basic_export.dart';
 
 class AthleteCreateProfileProvider
     extends StateNotifier<AthleteCreateProfileState> {
-  AthleteCreateProfileProvider()
-      : super(
-          AthleteCreateProfileState(
-            achievements: [
-              AthleticAchievment(
-                  medals: '2', name: 'Commonwealth Games winner'),
-            ],
-          ),
-        );
+  final AthleteProfileRepository repo;
+  AthleteCreateProfileProvider({required this.repo})
+      : super(AthleteCreateProfileState());
 
   void setProfilePicture(File image) {
     state = state.copyWith(profilePicture: image);
   }
 
-  void setCurrentTab(int currentTabIndex) {
-    state = state.copyWith(currentTabIndex: currentTabIndex);
-  }
-
-  void toggleIsRemeber() {
-    state = state.copyWith(isRemeber: !state.isRemeber);
-  }
-
   void setDob(DateTime dob) {
     state = state.copyWith(dob: dob);
+  }
+
+  void setGender(String? gender) {
+    if (gender != null && gender != state.gender) {
+      state = state.copyWith(gender: gender);
+      // G.Log(state.gender);
+    }
   }
 
   void setSport(String? selectedSport) {
@@ -104,10 +97,58 @@ class AthleteCreateProfileProvider
     }
   }
 
-  void setOtpFor(OTPFor val) => state = state.copyWith(otpFor: val);
+  // Api Calling Functions
+
+  Future<void> createProfile(BuildContext context, data) async {
+    Utils.loader(context);
+    List<Future<void>> futures = [repo.uploadProfileInfo(data)];
+    if (state.profilePicture != null) {
+      futures.add(repo.uploadProfilePicture(state.profilePicture!));
+    }
+
+    await Future.wait(futures).then((value) {
+      G.Log(value);
+      Navigator.pop(context);
+      // Navigator.popAndPushNamed(
+      //     context, RouteName.athleteCreateProfileAcademicInfo);
+      Utils.successBar(
+        context: context,
+        message: AppStrings.profileUpdatedSuccess,
+      );
+    }).onError((error, stackTrace) {
+      G.Log(error);
+      Navigator.pop(context);
+      Utils.errorSnack(
+        context: context,
+        message: error.toString(),
+      );
+    });
+
+    // await repo.uploadProfileInfo(data).then((res) {
+    //    G.Log(res);
+    //   Navigator.pop(context);
+    //   Navigator.popAndPushNamed(
+    //       context, RouteName.athleteCreateProfileAcademicInfo);
+    //   Utils.successBar(
+    //     context: context,
+    //     message: AppStrings.profileUpdatedSuccess,
+    //   );
+    // }).onError((error, stackTrace) {
+    //   G.Log(error);
+    //   Navigator.pop(context);
+    //   Utils.errorSnack(
+    //     context: context,
+    //     message: error.toString(),
+    //   );
+    // });
+  }
 }
 
 final AutoDisposeStateNotifierProvider<AthleteCreateProfileProvider,
         AthleteCreateProfileState> athleteCreateProfileProvider =
     AutoDisposeStateNotifierProvider<AthleteCreateProfileProvider,
-        AthleteCreateProfileState>((ref) => AthleteCreateProfileProvider());
+        AthleteCreateProfileState>(
+  (ref) => AthleteCreateProfileProvider(
+    repo: AthleteProfileRepository(),
+  ),
+);

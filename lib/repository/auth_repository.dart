@@ -16,6 +16,33 @@ class AuthRepository {
     }
   }
 
+  Future<dynamic> forgotPassword(dynamic data) async {
+    try {
+      final response = await apiServices.getPostApiResponse(
+        AppUrl.forgotPassword,
+        data,
+      );
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+
+  Future<dynamic> resetPassword(dynamic data) async {
+    try {
+      final response = await apiServices.getPostApiResponse(
+        AppUrl.resetPassword,
+        data,
+        withHeader: true,
+      );
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+
   Future<dynamic> resendOtp(dynamic data) async {
     try {
       final response = await apiServices.getPostApiResponse(
@@ -28,6 +55,7 @@ class AuthRepository {
       rethrow;
     }
   }
+
   Future<dynamic> verifyOtp(dynamic data) async {
     try {
       final response = await apiServices.getPostApiResponse(
@@ -41,64 +69,30 @@ class AuthRepository {
     }
   }
 
-  // Future<dynamic> loginWithEmail(dynamic data) async {
-  //   try {
-  //     final response =
-  //         await apiServices.getPostApiResponse(AppUrl.loginByEmail, data);
-  //     return response;
-  //   } on Exception catch (e) {
-  //     G.Log(e);
-  //     rethrow;
-  //   }
-  // }
+  Future<dynamic> login(dynamic data) async {
+    try {
+      final response = await apiServices.getPostApiResponse(
+        AppUrl.login,
+        data,
+      );
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
 
-  // Future<dynamic> resendOtpApi(dynamic data) async {
-  //   try {
-  //     final response =
-  //         await apiServices.getPostApiResponse(AppUrl.resendOtp, data);
-  //     return response;
-  //   } on Exception catch (e) {
-  //     G.Log(e);
-  //     rethrow;
-  //   }
-  // }
+  Future<dynamic> getProfile() async {
+    try {
+      final response = await apiServices.getGetApiResponse(
+        AppUrl.myProfile,
+        withToken: true,
+      );
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
 
-  // Future<dynamic> verifyOtpApi(dynamic data) async {
-  //   try {
-  //     final response =
-  //         await apiServices.getPostApiResponse(AppUrl.verifyOtp, data);
-  //     return response;
-  //   } on Exception catch (e) {
-  //     G.Log(e);
-  //     rethrow;
-  //   }
-  // }
-
-  // Future<dynamic> uploadProfilePicture(File file) async {
-  //   try {
-  //     final response = await apiServices.getPostMulitpartApiResponse(
-  //       AppUrl.uploadProfilePicture,
-  //       {},
-  //       files: [file],
-  //       withHeader: true,
-  //     );
-  //     return response;
-  //   } on Exception catch (e) {
-  //     G.Log(e);
-  //     rethrow;
-  //   }
-  // }
-
-  // Future<dynamic> getMyProfile() async {
-  //   try {
-  //     final response = await apiServices.getGetApiResponse(
-  //       AppUrl.getMyProfile,
-  //       withToken: true,
-  //     );
-  //     return response;
-  //   } on Exception catch (e) {
-  //     G.Log(e);
-  //     rethrow;
-  //   }
-  // }
 }
