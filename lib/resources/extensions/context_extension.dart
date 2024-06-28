@@ -28,7 +28,7 @@ extension ThemeExtensions on BuildContext {
   Color get background => Theme.of(this).colorScheme.background;
   Color get onBackground => Theme.of(this).colorScheme.onBackground;
   Color get surface => Theme.of(this).colorScheme.surface;
-  Color get onSurface => Theme.of(this).colorScheme.onSurface;
+  Color get onSurface => const Color(0xFF2D2D2D);
   Color get primaryContainer => Theme.of(this).colorScheme.primaryContainer;
   Color get tertiary => Theme.of(this).colorScheme.tertiary;
   Color get outline => Theme.of(this).colorScheme.outline;

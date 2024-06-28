@@ -1,3 +1,4 @@
+import 'package:highlight/features/widgets/input_formatters.dart';
 import 'package:highlight/resources/basic_export.dart';
 import 'package:flutter/services.dart';
 
@@ -9,10 +10,12 @@ class AuthTextField extends StatelessWidget {
   final double? iconH;
   final String? initialValue;
   final double? iconW;
+  final int? maxLength;
   final TextInputType? type;
   final FocusNode? focus;
   final FocusNode? nextFocus;
   final bool readOnly;
+  final bool showCounter;
   final TextEditingController? controller;
   final String? Function(String?)? validation;
   final VoidCallback? onTap;
@@ -35,7 +38,9 @@ class AuthTextField extends StatelessWidget {
     this.hintColor,
     this.iconH,
     this.iconW,
+    this.maxLength,
     this.readOnly = false,
+    this.showCounter = false,
     this.controller,
     this.onTap,
     this.initialValue,
@@ -84,7 +89,19 @@ class AuthTextField extends StatelessWidget {
                   controller: controller,
                   readOnly: readOnly,
                   validator: validation,
+                  maxLength: maxLength,
                   autovalidateMode: AutovalidateMode.onUserInteraction,
+                  inputFormatters: (label ?? '').contains(AppStrings.phoneNum)
+                      ? [
+                          FilteringTextInputFormatter.digitsOnly,
+                          USPhoneNumberInputFormatter(),
+                        ]
+                      : (label ?? '').contains(AppStrings.zoomId)
+                          ? [
+                              FilteringTextInputFormatter.digitsOnly,
+                              ZoomIDTextInputFormatter(),
+                            ]
+                          : null,
                   onTap: onTap,
                   autofocus: false,
                   // initialValue: initialValue,
@@ -95,6 +112,13 @@ class AuthTextField extends StatelessWidget {
                       ? 1
                       : maxLine,
                   obscureText: _isObsecure,
+                  buildCounter: showCounter
+                      ? null
+                      : (context,
+                              {int? currentLength,
+                              bool? isFocused,
+                              maxLength}) =>
+                          null,
                   // focusNode: _focus,
                   onTapOutside: (event) => FocusScope.of(context).unfocus(),
                   decoration: InputDecoration(

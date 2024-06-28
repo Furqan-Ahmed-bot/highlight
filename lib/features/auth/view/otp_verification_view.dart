@@ -1,8 +1,5 @@
-import 'package:highlight/features/athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
 import 'package:highlight/features/auth/provider/auth_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
-import 'package:pin_code_fields/pin_code_fields.dart';
-import 'package:circular_countdown_timer/circular_countdown_timer.dart';
 
 class OtpVerificationView extends ConsumerWidget {
   OtpVerificationView({super.key});

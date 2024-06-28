@@ -327,6 +327,10 @@ class AppStrings {
   static const String typeUniversityName = 'Type university name';
   static const String selectSport = 'Select sport';
   static const String enterYourPosition = 'Enter your position';
+  static const String instgramUserName = 'Instagram Username';
+  static const String enterYourInstgramUserName =
+      'Enter your instagram username';
+
   static const String uploadResumeAndCoverLetter =
       'Upload Resume and Cover Letter';
   static const String uploadImage = 'Upload Image';
@@ -510,7 +514,7 @@ class AppStrings {
   static const String pleaseUploadProfilePicture =
       "Please upload your profile picture";
   static const String pleaseEnterEmail = "Please enter your email";
-  static String pleaseEnter(label) => "Please enter $label";
+  static String pleaseEnter(label) => "Please enter ${label.toLowerCase()}";
   static const String pleaseEnterFullName = "Please enter your full name";
   static const String pleaseCompanyName = "Please enter company name";
   static const String enterfirstName = "Please enter first name";
@@ -553,11 +557,12 @@ class AppStrings {
   static const String noPackageFound = "No Package Found";
   static const String pleaseSelectProfilePicture =
       "Please select profile picture";
-  static const String pleaseSelectModel = "Please select model";
-  static const String pleaseSelectYear = "Please select year";
+  static const String pleaseSelectSport = "Please select sport";
+  static const String pleaseSelectExperience = "Please select experience";
   static const String pleaseSelectDob = "Please select Date of Birth";
   static const String pleaseEnterYourZoomId = "Please enter your zoom Id";
-  static const String pleaseSelectNoOfMiles = "Please select number of miles";
+  static const String pleaseEnterValidZoomId = "Please enter valid zoom Id";
+  static const String pleaseSelectNoOfMiles = "Please select resume";
   static const String pleaseEnterYourAddress = "Please enter your address";
   static const String pleaseEnterYourPhoneNumber =
       "Please enter your phone number";
@@ -626,9 +631,10 @@ class AppStrings {
     'Basketball',
     'Bowling',
     'Cross Country',
-    'Diving, Fencing',
+    'Diving',
+    'Fencing',
     'Football',
-    'Field Hockey',
+    'Football',
     'Golf',
     'Gymnastics',
     'Lacrosse',

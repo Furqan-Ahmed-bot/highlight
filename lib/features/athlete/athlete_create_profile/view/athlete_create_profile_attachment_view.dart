@@ -8,10 +8,23 @@ class AthleteCreateProfileAttachementView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar.primary(context,
-          title: AppStrings.createProfile,
-          titleColor: context.primaryContainer,
-          actionStr: '3/3'),
+      appBar: CustomAppBar.primary(
+        context,
+        title: AppStrings.createProfile,
+        titleColor: context.primaryContainer,
+        actionStr: '3/3',
+        onLeadingTap: () async {
+          if (!Navigator.canPop(context)) {
+            Navigator.pushReplacementNamed(
+              context,
+              RouteName.selectUser,
+            );
+          } else {
+            Navigator.pop(context);
+          }
+          await UserAuth().clear();
+        },
+      ),
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 0.055.sw, vertical: 34.h),
         children: [

@@ -14,7 +14,7 @@ class AppColor {
     background: Color(0XFFFAFAFA),
     onBackground: Color(0XFFCCCCCC),
     surface: Color(0xff141414),
-    onSurface: Color(0xFF2D2D2D),
+    onSurface: Color(0xFFFFFFFF),
     primaryContainer: Color(0xff1E1E1E),
     tertiary: Colors.black,
     outline: Color(0XFFB9B9B9),

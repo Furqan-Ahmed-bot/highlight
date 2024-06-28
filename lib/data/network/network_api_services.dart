@@ -22,11 +22,17 @@ class NetworkApiService extends BaseApiServices {
     G.Log("api Url $url");
     G.Log("headers $headers");
     try {
-      http.Response response = await http.get(Uri.parse(url), headers: headers);
+      http.Response response =
+          await http.get(Uri.parse(url), headers: headers).timeout(
+        const Duration(seconds: 10),
+        onTimeout: () {
+          throw FetchDataException("Bad Internet Connection Timeout");
+        },
+      );
       G.Log("response status code${response.statusCode}");
       responseJson = returnResponse(response);
     } on SocketException {
-      throw FetchDataException(" No Internet Connection");
+      throw FetchDataException("No Internet Connection");
     }
 
     return responseJson;

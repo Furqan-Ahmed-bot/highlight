@@ -37,7 +37,7 @@ class ResetPasswordView extends ConsumerWidget {
               validation: (v) {
                 if (v == null || v.isEmpty) {
                   return AppStrings.pleaseEnter(AppStrings.password);
-                } else if (!v.isValidPassword()) {
+                } else if (!v.trim().isValidPassword()) {
                   return AppStrings.passwordLengthError;
                 }
                 return null;
@@ -51,7 +51,7 @@ class ResetPasswordView extends ConsumerWidget {
               validation: (v) {
                 if (v == null || v.isEmpty) {
                   return AppStrings.pleaseEnter(AppStrings.confirmPassword);
-                } else if (!v.isValidPassword()) {
+                } else if (!v.trim().isValidPassword()) {
                   return AppStrings.confirmPasswordLengthError;
                 } else if (passwordController.text.trim() != v) {
                   return AppStrings.passwordMustBeSame;

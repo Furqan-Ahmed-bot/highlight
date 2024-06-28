@@ -222,8 +222,13 @@ class CustomDialog {
                       ),
                       20.w.horizontalSpace,
                       ElevatedButton(
-                        onPressed: () => Navigator.pushNamedAndRemoveUntil(
-                            context, RouteName.selectUser, (route) => false),
+                        onPressed: () async {
+                          Navigator.pushNamedAndRemoveUntil(
+                              context, RouteName.selectUser, (route) => false);
+                          await UserAuth().clear();
+                        },
+                        // onPressed: () => Navigator.pushNamedAndRemoveUntil(
+                        //     context, RouteName.selectUser, (route) => false),
                         style: ElevatedButton.styleFrom(
                           fixedSize: Size(125.w, 44.h),
                           padding: EdgeInsets.zero,

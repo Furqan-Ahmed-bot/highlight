@@ -19,10 +19,38 @@ class AthleteProfileRepository {
     }
   }
 
+  Future<dynamic> uploadAcademicsInfo(dynamic data) async {
+    try {
+      final response = await apiServices.getPatchApiResponse(
+        AppUrl.uploadAcademicsInfo,
+        data,
+        withHeader: true,
+      );
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+
   Future<dynamic> uploadProfilePicture(File file) async {
     try {
       final response = await apiServices.getPostMulitpartApiResponse(
-        AppUrl.myProfile,
+        AppUrl.uploadProfilePicture,
+        {},
+        files: [file],
+        withHeader: true,
+      );
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+  Future<dynamic> uploadAttachment(File file) async {
+    try {
+      final response = await apiServices.getPostMulitpartApiResponse(
+        AppUrl.uploadAttachment,
         {},
         files: [file],
         withHeader: true,

@@ -25,11 +25,17 @@ class _SplashViewState extends ConsumerState<SplashView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      body: Image.asset(
-        AppAssets.images.splash,
-        fit: BoxFit.cover,
+    return Container(
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          fit: BoxFit.cover,
+          image: AssetImage(
+            AppAssets.images.splash,
+          ),
+        ),
+      ),
+      child: const Scaffold(
+        backgroundColor: Colors.transparent,
       ),
     );
   }

@@ -132,6 +132,8 @@ class AthleteCreateProfilePersonalInfoView extends ConsumerWidget {
               hint: AppStrings.enterPhone,
               label: AppStrings.phoneNum,
               icon: AppAssets.svg.phoneGrey,
+              type: TextInputType.number,
+              maxLength: 12,
               controller: phoneNumberController,
               validation: (v) {
                 if (v == null || v.isEmpty) {
@@ -144,11 +146,15 @@ class AthleteCreateProfilePersonalInfoView extends ConsumerWidget {
             AuthTextField(
               hint: AppStrings.enterZoomID,
               label: AppStrings.zoomId,
+              type: TextInputType.number,
               icon: AppAssets.svg.profileGrey,
+              maxLength: 12,
               controller: zoomIdController,
               validation: (v) {
                 if (v == null || v.isEmpty) {
-                  return AppStrings.pleaseEnterYourPhoneNumber;
+                  return AppStrings.pleaseEnterYourZoomId;
+                } else if (v.trim().length < 9) {
+                  return AppStrings.pleaseEnterValidZoomId;
                 }
                 return null;
               },
@@ -176,7 +182,7 @@ class AthleteCreateProfilePersonalInfoView extends ConsumerWidget {
                         athleteProfileProvider.dob!.toUtc().toIso8601String(),
                     "gender": athleteProfileProvider.gender!.toUpperCase(),
                     "address": addressController.text.trim(),
-                    "phoneNumber": phoneNumberController.text.trim(),
+                    "phoneNumber": "+1 ${phoneNumberController.text.trim()}",
                     "zoomId": zoomIdController.text.trim()
                   };
 

@@ -109,8 +109,8 @@ class AthleteCreateProfileProvider
     await Future.wait(futures).then((value) {
       G.Log(value);
       Navigator.pop(context);
-      // Navigator.popAndPushNamed(
-      //     context, RouteName.athleteCreateProfileAcademicInfo);
+      Navigator.popAndPushNamed(
+          context, RouteName.athleteCreateProfileAcademicInfo);
       Utils.successBar(
         context: context,
         message: AppStrings.profileUpdatedSuccess,
@@ -123,25 +123,54 @@ class AthleteCreateProfileProvider
         message: error.toString(),
       );
     });
-
-    // await repo.uploadProfileInfo(data).then((res) {
-    //    G.Log(res);
-    //   Navigator.pop(context);
-    //   Navigator.popAndPushNamed(
-    //       context, RouteName.athleteCreateProfileAcademicInfo);
-    //   Utils.successBar(
-    //     context: context,
-    //     message: AppStrings.profileUpdatedSuccess,
-    //   );
-    // }).onError((error, stackTrace) {
-    //   G.Log(error);
-    //   Navigator.pop(context);
-    //   Utils.errorSnack(
-    //     context: context,
-    //     message: error.toString(),
-    //   );
-    // });
   }
+
+  Future<void> uploadAcademicsInfo(BuildContext context, data) async {
+    Utils.loader(context);
+    if (state.achievements.isNotEmpty) {
+      List<Map<String, dynamic>> achievements = [];
+      for (var achievement in state.achievements) {
+        achievements.add({
+          "gameName": achievement.name,
+          "medalCount": int.tryParse(achievement.medals)
+        });
+      }
+      data['athleticAchievements'] = achievements;
+    }
+
+    List<Future<void>> uploadFilesfuture = [];
+    if (state.coverLetter != null) {
+      uploadFilesfuture.add(repo.uploadProfilePicture(state.coverLetter!));
+    }
+    if (state.resume != null) {
+      uploadFilesfuture.add(repo.uploadProfilePicture(state.resume!));
+    }
+
+    await Future.wait(uploadFilesfuture).then((attachementsRes) async {
+      G.Log(attachementsRes);
+      G.Log(data);
+      await repo.uploadAcademicsInfo(data).then((res) {
+        G.Log(res);
+        Navigator.pop(context);
+        Navigator.popAndPushNamed(
+            context, RouteName.athleteCreateProfileAttachment);
+        Utils.successBar(
+          context: context,
+          message: AppStrings.profileUpdatedSuccess,
+        );
+      }).onError((error, stackTrace) => throw Exception(error));
+    }).onError((error, stackTrace) {
+      G.Log(error);
+      Navigator.pop(context);
+      Utils.errorSnack(
+        context: context,
+        message: error.toString(),
+      );
+    });
+  }
+
+  
+
 }
 
 final AutoDisposeStateNotifierProvider<AthleteCreateProfileProvider,

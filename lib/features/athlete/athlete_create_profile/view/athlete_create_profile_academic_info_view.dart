@@ -5,10 +5,18 @@ class AthleteCreateProfileAcademicInfoView extends ConsumerWidget {
   AthleteCreateProfileAcademicInfoView({super.key});
 
   final TextEditingController dobController = TextEditingController();
+  final TextEditingController schoolNameController = TextEditingController();
+  final TextEditingController uniNameController = TextEditingController();
+  final TextEditingController instgramUserNameController =
+      TextEditingController();
+  final TextEditingController positionController = TextEditingController();
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final authProvider = ref.watch(athleteCreateProfileProvider);
-    final authController = ref.read(athleteCreateProfileProvider.notifier);
+    final athleteProfileProvider = ref.watch(athleteCreateProfileProvider);
+    final athleteProfileController =
+        ref.read(athleteCreateProfileProvider.notifier);
 
     return Scaffold(
       appBar: CustomAppBar.primary(
@@ -28,126 +36,201 @@ class AthleteCreateProfileAcademicInfoView extends ConsumerWidget {
           await UserAuth().clear();
         },
       ),
-      body: ListView(
-        padding: EdgeInsets.symmetric(horizontal: 0.055.sw, vertical: 34.h),
-        children: [
-          AuthTextField(
-            label: AppStrings.schoolName,
-            hint: AppStrings.typeSchoolName,
-          ),
-          0.017.sh.verticalSpace,
-          AuthTextField(
-            label: AppStrings.universityName,
-            hint: AppStrings.typeUniversityName,
-          ),
-          0.017.sh.verticalSpace,
-          AuthDropdown(
-            options: AppStrings.sports,
-            label: AppStrings.sport,
-            hint: AppStrings.selectSport,
-            selectedOption: authProvider.selectedSport,
-            onChanged: (val) => authController.setSport(val),
-          ),
-          0.017.sh.verticalSpace,
-          AuthDropdown(
-            options: AppStrings.skillLevels,
-            label: 'Experience',
-            hint: 'Intermediate',
-            selectedOption: authProvider.selectedSkillLevel,
-            onChanged: (val) => authController.setSkillLevel(val),
-          ),
-          0.017.sh.verticalSpace,
-          AuthTextField(
-            hint: AppStrings.enterYourPosition,
-            label: AppStrings.position,
-          ),
-          0.017.sh.verticalSpace,
-
-          Text(
-            AppStrings.attachment,
-            style: context.labelMedium,
-          ),
-          0.006.sh.verticalSpace,
-          CustomCard.uploadFileWithDottedBorder(
-            context,
-            title: AppStrings.uploadCoverLetter,
-            file: authProvider.coverLetter,
-            onTap: () {
-              HelperFuctions.pickFile().then((file) {
-                if (file != null) {
-                  authController.addCoverLetter(file);
+      body: Form(
+        key: formKey,
+        child: ListView(
+          padding: EdgeInsets.symmetric(horizontal: 0.055.sw, vertical: 34.h),
+          children: [
+            AuthTextField(
+              label: AppStrings.instgramUserName,
+              hint: AppStrings.enterYourInstgramUserName,
+              icon: AppAssets.svg.profileGrey,
+              controller: instgramUserNameController,
+              validation: (v) {
+                if (v == null || v.isEmpty) {
+                  return AppStrings.pleaseEnter(AppStrings.instgramUserName);
                 }
-              });
-            },
-            onDelete: () => authController.removeCoverLetter(),
-          ),
-          0.017.sh.verticalSpace,
+                return null;
+              },
+            ),
+            0.017.sh.verticalSpace,
+            AuthTextField(
+              label: AppStrings.schoolName,
+              hint: AppStrings.typeSchoolName,
+              controller: schoolNameController,
+              // validation: (v) {
+              //   if (v == null || v.isEmpty) {
+              //     return AppStrings.pleaseEnter(AppStrings.schoolName);
+              //   }
+              //   return null;
+              // },
+            ),
+            0.017.sh.verticalSpace,
+            AuthTextField(
+              label: AppStrings.universityName,
+              hint: AppStrings.typeUniversityName,
+              controller: uniNameController,
+              // validation: (v) {
+              //   if (v == null || v.isEmpty) {
+              //     return AppStrings.pleaseEnter(AppStrings.universityName);
+              //   }
+              //   return null;
+              // },
+            ),
+            0.017.sh.verticalSpace,
 
-          CustomCard.uploadFileWithDottedBorder(
-            context,
-            title: AppStrings.uploadResume,
-            file: authProvider.resume,
-            onTap: () {
-              HelperFuctions.pickFile().then((file) {
-                if (file != null) {
-                  authController.addResume(file);
+            AuthDropdown(
+              options: AppStrings.sports,
+              label: AppStrings.sport,
+              hint: AppStrings.selectSport,
+              selectedOption: athleteProfileProvider.selectedSport,
+              onChanged: (val) => athleteProfileController.setSport(val),
+              validation: (v) {
+                if (v == null || v.isEmpty) {
+                  return AppStrings.pleaseSelectSport;
                 }
-              });
-            },
-            onDelete: () => authController.removeResume(),
-          ),
-          0.017.sh.verticalSpace,
-          Text(
-            AppStrings.athleticAchievements,
-            style: context.labelLarge,
-          ),
-          0.015.sh.verticalSpace,
-          Row(
-            children: [
-              Text(
-                AppStrings.medals,
-                style:
-                    context.labelMedium.copyWith(fontWeight: FontWeight.w700),
-              ),
-              0.106.sw.horizontalSpace,
-              Text(
-                AppStrings.gameChampionship,
-                style:
-                    context.labelMedium.copyWith(fontWeight: FontWeight.w700),
-              ),
-            ],
-          ),
-          0.017.sh.verticalSpace,
-          ...List.generate(
-            authProvider.achievements.length,
-            (i) => Column(
+                return null;
+              },
+            ),
+            0.017.sh.verticalSpace,
+            AuthDropdown(
+              options: AppStrings.skillLevels,
+              label: 'Experience',
+              hint: 'Intermediate',
+              selectedOption: athleteProfileProvider.selectedSkillLevel,
+              onChanged: (val) => athleteProfileController.setSkillLevel(val),
+              validation: (v) {
+                if (v == null || v.isEmpty) {
+                  return AppStrings.pleaseSelectExperience;
+                }
+                return null;
+              },
+            ),
+            0.017.sh.verticalSpace,
+            AuthTextField(
+              hint: AppStrings.enterYourPosition,
+              label: AppStrings.position,
+              controller: positionController,
+              validation: (v) {
+                if (v == null || v.isEmpty) {
+                  return AppStrings.pleaseEnter(AppStrings.position);
+                }
+                return null;
+              },
+            ),
+            0.017.sh.verticalSpace,
+
+            Text(
+              AppStrings.attachment,
+              style: context.labelMedium,
+            ),
+            0.006.sh.verticalSpace,
+            CustomCard.uploadFileWithDottedBorder(
+              context,
+              title: AppStrings.uploadCoverLetter,
+              file: athleteProfileProvider.coverLetter,
+              onTap: () {
+                HelperFuctions.pickFile().then((file) {
+                  if (file != null) {
+                    athleteProfileController.addCoverLetter(file);
+                  }
+                });
+              },
+              onDelete: () => athleteProfileController.removeCoverLetter(),
+            ),
+            0.017.sh.verticalSpace,
+            CustomCard.uploadFileWithDottedBorder(
+              context,
+              title: AppStrings.uploadResume,
+              file: athleteProfileProvider.resume,
+              onTap: () {
+                HelperFuctions.pickFile().then((file) {
+                  if (file != null) {
+                    athleteProfileController.addResume(file);
+                  }
+                });
+              },
+              onDelete: () => athleteProfileController.removeResume(),
+            ),
+            0.017.sh.verticalSpace,
+            Text(
+              AppStrings.athleticAchievements,
+              style: context.labelLarge,
+            ),
+            0.015.sh.verticalSpace,
+            Row(
               children: [
-                0.017.sh.verticalSpace,
-                CustomTiles.achievementTile(
-                  context,
-                  achievement: authProvider.achievements[i],
-                  onDelete: () => authController.removeAchievement(i),
+                Text(
+                  AppStrings.medals,
+                  style:
+                      context.labelMedium.copyWith(fontWeight: FontWeight.w700),
+                ),
+                0.106.sw.horizontalSpace,
+                Text(
+                  AppStrings.gameChampionship,
+                  style:
+                      context.labelMedium.copyWith(fontWeight: FontWeight.w700),
                 ),
               ],
             ),
-          ),
-          0.017.sh.verticalSpace,
-          CustomTiles.addAchievementTile(
-            context,
-            onTap: () {
-              addAchievment(context);
-            },
-          ),
+            0.017.sh.verticalSpace,
+            ...List.generate(
+              athleteProfileProvider.achievements.length,
+              (i) => Column(
+                children: [
+                  0.017.sh.verticalSpace,
+                  CustomTiles.achievementTile(
+                    context,
+                    achievement: athleteProfileProvider.achievements[i],
+                    onDelete: () =>
+                        athleteProfileController.removeAchievement(i),
+                  ),
+                ],
+              ),
+            ),
+            0.017.sh.verticalSpace,
+            CustomTiles.addAchievementTile(
+              context,
+              onTap: () {
+                addAchievment(context);
+              },
+            ),
 
-          0.017.sh.verticalSpace,
+            0.017.sh.verticalSpace,
 
-          CustomTextButton(
-            onTap: () => Navigator.pushNamed(
-                context, RouteName.athleteCreateProfileAttachment),
-            text: AppStrings.continueStr,
-          ),
-          //  0.014.sh.verticalSpace,
-        ],
+            CustomTextButton(
+              onTap: () {
+                // if (athleteProfileProvider.resume == null) {
+                //   Utils.warningSnack(
+                //     context: context,
+                //     message: AppStrings.pleaseSelectNoOfMiles,
+                //   );
+                //   return;
+                // }
+                if (formKey.currentState?.validate() ?? false) {
+                  final data = {
+                    "instagramUsername": instgramUserNameController.text.trim(),
+                    "sportId": 1,
+                    "position": positionController.text.trim(),
+                  };
+                  if (schoolNameController.text.trim().isNotEmpty) {
+                    data["schoolName"] = schoolNameController.text.trim();
+                  }
+                  if (uniNameController.text.trim().isNotEmpty) {
+                    data["universityName"] = uniNameController.text.trim();
+                  }
+                  G.Log(data);
+                  athleteProfileController.uploadAcademicsInfo(context, data);
+                }
+
+                // Navigator.pushNamed(
+                //     context, RouteName.athleteCreateProfileAttachment);
+              },
+              text: AppStrings.continueStr,
+            ),
+            //  0.014.sh.verticalSpace,
+          ],
+        ),
       ),
     );
   }

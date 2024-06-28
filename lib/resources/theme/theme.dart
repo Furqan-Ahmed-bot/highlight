@@ -56,29 +56,29 @@ class AppTheme {
       ),
     ),
     datePickerTheme: DatePickerThemeData(
-        backgroundColor: AppColor.lightScheme.background,
-        // cancelButtonStyle: ElevatedButton.styleFrom(
+      backgroundColor: AppColor.lightScheme.primary,
+      cancelButtonStyle: ButtonStyle(
+          foregroundColor:
+              MaterialStatePropertyAll(AppColor.lightScheme.onPrimary)),
+      confirmButtonStyle: ButtonStyle(
+          foregroundColor:
+              MaterialStatePropertyAll(AppColor.lightScheme.onPrimary)),
+      weekdayStyle: AppText.theme.titleMedium?.copyWith(
+        color: AppColor.lightScheme.onPrimary,
+        fontWeight: FontWeight.bold,
+      ),
+      dayBackgroundColor: MaterialStateProperty.resolveWith<Color?>((states) {
+        if (states.contains(MaterialState.selected)) {
+          return AppColor.lightScheme.secondary;
+        }
 
-        //     foregroundColor: AppColor.lightScheme.onSecondary,
-        //     padding: EdgeInsets.symmetric(horizontal: 40.w, vertical: 10),
-        //     textStyle: AppText.theme.titleMedium?.copyWith(color: AppColor.lightScheme.primary),
-        //     backgroundColor: AppColor.lightScheme.background),
-        // confirmButtonStyle: ElevatedButton.styleFrom(
-        //     padding: EdgeInsets.symmetric(horizontal: 40.w, vertical: 10),
-        //     textStyle: AppText.theme.titleMedium?.copyWith(color: AppColor.lightScheme.primary),
-        //     foregroundColor: AppColor.lightScheme.onSecondary,
-        //     backgroundColor: AppColor.lightScheme.secondary),
-        // dayBackgroundColor: MaterialStateProperty.resolveWith<Color?>((states) {
-        //   if (states.contains(MaterialState.selected)) {
-        //     return AppColor.lightScheme.secondary;
-        //   }
-
-        //   return null;
-        // }),
-        // yearForegroundColor:
-        //     MaterialStatePropertyAll(AppColor.lightScheme.onSecondary),
-        // dayForegroundColor:
-        //     MaterialStatePropertyAll(AppColor.lightScheme.onSecondary),
-        headerForegroundColor: AppColor.lightScheme.primary),
+        return null;
+      }),
+      yearForegroundColor:
+          MaterialStatePropertyAll(AppColor.lightScheme.onPrimary),
+      dayForegroundColor:
+          MaterialStatePropertyAll(AppColor.lightScheme.onPrimary),
+      headerForegroundColor: AppColor.lightScheme.onPrimary,
+    ),
   );
 }

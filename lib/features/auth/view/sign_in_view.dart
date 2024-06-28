@@ -88,7 +88,7 @@ class _SignInViewState extends ConsumerState<SignInView> {
             validation: (v) {
               if (v == null || v.isEmpty) {
                 return AppStrings.pleaseEnterEmail;
-              } else if (!v.isValidEmail()) {
+              } else if (!v.trim().isValidEmail()) {
                 return AppStrings.enterValidEmailError;
               }
 
@@ -104,7 +104,7 @@ class _SignInViewState extends ConsumerState<SignInView> {
             validation: (v) {
               if (v == null || v.isEmpty) {
                 return AppStrings.pleaseEnter(AppStrings.password);
-              } else if (!v.isValidPassword()) {
+              } else if (!v.trim().isValidPassword()) {
                 return AppStrings.passwordLengthError;
               }
               return null;
@@ -186,7 +186,7 @@ class _SignInViewState extends ConsumerState<SignInView> {
             validation: (v) {
               if (v == null || v.isEmpty) {
                 return AppStrings.pleaseEnterEmail;
-              } else if (!v.isValidEmail()) {
+              } else if (!v.trim().isValidEmail()) {
                 return AppStrings.enterValidEmailError;
               }
 
@@ -202,7 +202,7 @@ class _SignInViewState extends ConsumerState<SignInView> {
             validation: (v) {
               if (v == null || v.isEmpty) {
                 return AppStrings.pleaseEnter(AppStrings.password);
-              } else if (!v.isValidPassword()) {
+              } else if (!v.trim().isValidPassword()) {
                 return AppStrings.passwordLengthError;
               }
               return null;
@@ -216,9 +216,9 @@ class _SignInViewState extends ConsumerState<SignInView> {
             validation: (v) {
               if (v == null || v.isEmpty) {
                 return AppStrings.pleaseEnter(AppStrings.confirmPassword);
-              } else if (!v.isValidPassword()) {
+              } else if (!v.trim().isValidPassword()) {
                 return AppStrings.confirmPasswordLengthError;
-              } else if (signUpPasswordController.text.trim() != v) {
+              } else if (signUpPasswordController.text.trim() != v.trim()) {
                 return AppStrings.passwordMustBeSame;
               }
               return null;

@@ -36,7 +36,7 @@ class ForgotPasswordView extends ConsumerWidget {
               validation: (v) {
                 if (v == null || v.isEmpty) {
                   return AppStrings.pleaseEnterEmail;
-                } else if (!v.isValidEmail()) {
+                } else if (!v.trim().isValidEmail()) {
                   return AppStrings.enterValidEmailError;
                 }
 

@@ -313,6 +313,7 @@ class AuthStateProvider extends StateNotifier<AuthState> {
     try {
       if (UserAuth.token.isNotEmpty) {
         await repo.getProfile().then((userRes) {
+          G.Log(userRes);
           AppConfig.userType = (userRes['data']['role'] as String).toUserType();
 
           if (AppConfig.userType == UserType.athlete) {
