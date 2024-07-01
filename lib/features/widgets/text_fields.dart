@@ -91,17 +91,17 @@ class AuthTextField extends StatelessWidget {
                   validator: validation,
                   maxLength: maxLength,
                   autovalidateMode: AutovalidateMode.onUserInteraction,
-                  inputFormatters: (label ?? '').contains(AppStrings.phoneNum)
-                      ? [
-                          FilteringTextInputFormatter.digitsOnly,
-                          USPhoneNumberInputFormatter(),
-                        ]
-                      : (label ?? '').contains(AppStrings.zoomId)
-                          ? [
-                              FilteringTextInputFormatter.digitsOnly,
-                              ZoomIDTextInputFormatter(),
-                            ]
-                          : null,
+                  // inputFormatters: (label ?? '').contains(AppStrings.phoneNum)
+                  //     ? [
+                  //         FilteringTextInputFormatter.digitsOnly,
+                  //         USPhoneNumberInputFormatter(),
+                  //       ]
+                  //     : (label ?? '').contains(AppStrings.zoomId)
+                  //         ? [
+                  //             FilteringTextInputFormatter.digitsOnly,
+                  //             ZoomIDTextInputFormatter(),
+                  //           ]
+                  //         : null,
                   onTap: onTap,
                   autofocus: false,
                   // initialValue: initialValue,
@@ -424,7 +424,7 @@ class AuthDropdown extends StatelessWidget {
             items: options.map((String option) {
               return DropdownMenuItem(
                 value: option,
-                child: Text(option),
+                child: Text(option.capitalizeEachWord()),
               );
             }).toList(),
             onChanged: onChanged,

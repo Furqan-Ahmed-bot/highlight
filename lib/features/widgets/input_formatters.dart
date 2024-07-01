@@ -21,7 +21,7 @@ class ZoomIDTextInputFormatter extends TextInputFormatter {
       cleaned = cleaned
           .replaceRange(3, 3, ' ')
           .replaceRange(7, 7, ' ')
-          .replaceRange(12, 12, '');
+          .replaceRange(12, 12, ' ');
     }
 
     return TextEditingValue(

@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:highlight/features/athlete/athlete_create_profile/state/athlete_create_profile_state.dart';
 import 'package:highlight/model/athletic_achievement_model.dart';
 import 'package:highlight/repository/athlete_profile_repository.dart';
@@ -102,9 +101,9 @@ class AthleteCreateProfileProvider
   Future<void> createProfile(BuildContext context, data) async {
     Utils.loader(context);
     List<Future<void>> futures = [repo.uploadProfileInfo(data)];
-    if (state.profilePicture != null) {
-      futures.add(repo.uploadProfilePicture(state.profilePicture!));
-    }
+    // if (state.profilePicture != null) {
+    //   futures.add(repo.uploadProfilePicture(state.profilePicture!));
+    // }
 
     await Future.wait(futures).then((value) {
       G.Log(value);
@@ -139,12 +138,12 @@ class AthleteCreateProfileProvider
     }
 
     List<Future<void>> uploadFilesfuture = [];
-    if (state.coverLetter != null) {
-      uploadFilesfuture.add(repo.uploadProfilePicture(state.coverLetter!));
-    }
-    if (state.resume != null) {
-      uploadFilesfuture.add(repo.uploadProfilePicture(state.resume!));
-    }
+    // if (state.coverLetter != null) {
+    //   uploadFilesfuture.add(repo.uploadProfilePicture(state.coverLetter!));
+    // }
+    // if (state.resume != null) {
+    //   uploadFilesfuture.add(repo.uploadProfilePicture(state.resume!));
+    // }
 
     await Future.wait(uploadFilesfuture).then((attachementsRes) async {
       G.Log(attachementsRes);
@@ -168,9 +167,6 @@ class AthleteCreateProfileProvider
       );
     });
   }
-
-  
-
 }
 
 final AutoDisposeStateNotifierProvider<AthleteCreateProfileProvider,

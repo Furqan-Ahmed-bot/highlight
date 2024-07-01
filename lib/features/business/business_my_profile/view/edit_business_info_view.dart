@@ -1,4 +1,4 @@
-import 'package:highlight/features/business/auth/provider/business_auth_provider.dart';
+import 'package:highlight/features/business/business_create_profile/provider/business_create_profile_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class EditBusinessInfoView extends ConsumerWidget {
@@ -8,8 +8,8 @@ class EditBusinessInfoView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final authProvider = ref.watch(businessAuthProvider);
-    final authController = ref.read(businessAuthProvider.notifier);
+    final authProvider = ref.watch(businessCreateProfileProvider);
+    final authController = ref.read(businessCreateProfileProvider.notifier);
 
     return Scaffold(
       appBar: CustomAppBar.primary(

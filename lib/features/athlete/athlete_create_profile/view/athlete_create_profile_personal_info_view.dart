@@ -133,11 +133,14 @@ class AthleteCreateProfilePersonalInfoView extends ConsumerWidget {
               label: AppStrings.phoneNum,
               icon: AppAssets.svg.phoneGrey,
               type: TextInputType.number,
-              maxLength: 12,
+              maxLength: 10,
               controller: phoneNumberController,
               validation: (v) {
                 if (v == null || v.isEmpty) {
                   return AppStrings.pleaseEnterYourPhoneNumber;
+                }
+                if (v.length < 10) {
+                  return AppStrings.enterValidPhoneNumber;
                 }
                 return null;
               },
@@ -148,12 +151,12 @@ class AthleteCreateProfilePersonalInfoView extends ConsumerWidget {
               label: AppStrings.zoomId,
               type: TextInputType.number,
               icon: AppAssets.svg.profileGrey,
-              maxLength: 12,
+              maxLength: 11,
               controller: zoomIdController,
               validation: (v) {
                 if (v == null || v.isEmpty) {
                   return AppStrings.pleaseEnterYourZoomId;
-                } else if (v.trim().length < 9) {
+                } else if (v.trim().length < 10) {
                   return AppStrings.pleaseEnterValidZoomId;
                 }
                 return null;

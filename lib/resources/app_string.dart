@@ -562,7 +562,8 @@ class AppStrings {
   static const String pleaseSelectDob = "Please select Date of Birth";
   static const String pleaseEnterYourZoomId = "Please enter your zoom Id";
   static const String pleaseEnterValidZoomId = "Please enter valid zoom Id";
-  static const String pleaseSelectNoOfMiles = "Please select resume";
+  static const String pleaseSelectResume = "Please select resume";
+  static const String pleaseSelectIndustry = "Please select industry type";
   static const String pleaseEnterYourAddress = "Please enter your address";
   static const String pleaseEnterYourPhoneNumber =
       "Please enter your phone number";
@@ -661,14 +662,14 @@ class AppStrings {
   ];
 
   static List<String> skillLevels = [
-    'Novice/Beginner',
-    'Intermediate',
-    'Advanced',
-    'Expert',
-    'Elite',
-    'Recreational',
-    'Semi-professional',
-    'Professional'
+    'BEGINNER',
+    'INTERMEDIATE',
+    'ADVANCED',
+    'EXPERT',
+    'ELITE',
+    'RECREATIONAL',
+    'SEMI_PROFESSIONAL',
+    'PROFESSIONAL'
   ];
 
   static List<String> countryNames = [

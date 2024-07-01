@@ -16,7 +16,12 @@ class AppUrl {
 
   //Profile
   static const String myProfile = '${AppConfig.baseUrl}users/me';
-  static const String uploadProfilePicture = '${AppConfig.baseUrl}users/me/upload-profile-picture';
-  static const String uploadAttachment = '${AppConfig.baseUrl}users/me/upload-attachment';
-  static const String uploadAcademicsInfo = '${AppConfig.baseUrl}users/me/athlete-info';
+  static const String uploadProfilePicture =
+      '${AppConfig.baseUrl}users/me/upload-profile-picture';
+  static const String uploadAttachment =
+      '${AppConfig.baseUrl}users/me/upload-attachment';
+  static const String uploadAcademicsInfo =
+      '${AppConfig.baseUrl}users/me/athlete-info';
+  static const String uploadBusinessInfo =
+      '${AppConfig.baseUrl}users/me/business-info';
 }

@@ -96,7 +96,7 @@ class AthleteCreateProfileAcademicInfoView extends ConsumerWidget {
             AuthDropdown(
               options: AppStrings.skillLevels,
               label: 'Experience',
-              hint: 'Intermediate',
+              hint: 'Please select experience',
               selectedOption: athleteProfileProvider.selectedSkillLevel,
               onChanged: (val) => athleteProfileController.setSkillLevel(val),
               validation: (v) {
@@ -212,6 +212,7 @@ class AthleteCreateProfileAcademicInfoView extends ConsumerWidget {
                     "instagramUsername": instgramUserNameController.text.trim(),
                     "sportId": 1,
                     "position": positionController.text.trim(),
+                    "experience": athleteProfileProvider.selectedSkillLevel!,
                   };
                   if (schoolNameController.text.trim().isNotEmpty) {
                     data["schoolName"] = schoolNameController.text.trim();

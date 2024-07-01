@@ -11,9 +11,11 @@ extension StringExtensions on String {
   bool isValidPassword() => length >= 8;
 
   String capitalizeEachWord() {
-    List<String> words = this.split(' ');
+    String modifiedString = replaceAll('_', ' ');
+    List<String> words = modifiedString.split(' ');
     for (int i = 0; i < words.length; i++) {
-      words[i] = words[i][0].toUpperCase() + words[i].substring(1);
+      words[i] =
+          words[i][0].toUpperCase() + words[i].substring(1).toLowerCase();
     }
     return words.join(' ');
   }
