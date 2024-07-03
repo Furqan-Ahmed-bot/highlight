@@ -6,7 +6,7 @@ class PreloginView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    G.Log(AppConfig.userType);
+    // G.Log(AppConfig.userType);
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
