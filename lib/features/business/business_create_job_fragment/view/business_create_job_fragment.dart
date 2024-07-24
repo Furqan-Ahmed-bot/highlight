@@ -1,17 +1,40 @@
+// ignore_for_file: unused_local_variable
+
 import 'dart:io';
 
+import 'package:highlight/features/business/business_create_job_fragment/provider/business_job_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class BusinessCreateJobFragment extends StatelessWidget {
-  BusinessCreateJobFragment({super.key});
+import '../provider/get_allsports_provider.dart';
 
-  final ValueNotifier<String?> jobSport = ValueNotifier(null);
-  final ValueNotifier<String?> jobType = ValueNotifier(null);
-  final ValueNotifier<String?> jobCompensation = ValueNotifier(null);
-  final ValueNotifier<File?> jobImage = ValueNotifier(null);
+class BusinessCreateJobFragment extends ConsumerStatefulWidget {
+  const BusinessCreateJobFragment({super.key});
+
+  @override
+  ConsumerState<BusinessCreateJobFragment> createState() =>
+      _BusinessCreateJobFragmentState();
+}
+
+class _BusinessCreateJobFragmentState
+    extends ConsumerState<BusinessCreateJobFragment> {
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() {
+      ref.read(businessJobProvider.notifier).initCreateState();
+      ref.read(getAllSportsProvider.notifier).getAllsports();
+    });
+  }
+
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
+    final createJobProvider = ref.watch(businessJobProvider).createJobState;
+    final controller = ref.read(businessJobProvider.notifier);
+    final getAllJobController = ref.read(getAllSportsProvider.notifier);
+    final getAllJobs = ref.watch(getAllSportsProvider);
+
     return PopScope(
       canPop: false,
       onPopInvoked: (didPop) {
@@ -35,105 +58,109 @@ class BusinessCreateJobFragment extends StatelessWidget {
             ),
           ),
         ),
-        body: ListView(
-          padding: 24.0.horizontalPad(),
-          children: [
-            30.h.verticalSpace,
-            AuthTextField(
-              label: AppStrings.jobTitle,
-              hint: AppStrings.enterJobTitle,
-            ),
-            16.h.verticalSpace,
-            AuthTextField(
-              label: AppStrings.description,
-              hint: AppStrings.writeDescription,
-              minLine: 5,
-              maxLine: 5,
-            ),
-            16.h.verticalSpace,
-            AuthTextField(
-              label: AppStrings.requiredQualification,
-              hint: '',
-            ),
-            16.h.verticalSpace,
-            AuthTextField(
-              label: AppStrings.salary,
-              hint: '\$100',
-            ),
-            30.h.verticalSpace,
-            Text(
-              AppStrings.requiredTags,
-              style: context.labelLarge.copyWith(
-                fontWeight: FontWeight.w900,
+        body: Form(
+          key: formKey,
+          child: ListView(
+            padding: 24.0.horizontalPad(),
+            children: [
+              30.h.verticalSpace,
+              AuthTextField(
+                controller: createJobProvider?.titleController,
+                label: AppStrings.jobTitle,
+                hint: AppStrings.enterJobTitle,
+                validation: (val) {
+                  if (val == null || val.isEmpty) {
+                    return AppStrings.pleaseEnter(AppStrings.jobTitle);
+                  }
+                  return null;
+                },
               ),
-            ),
-            18.h.verticalSpace,
-            ValueListenableBuilder(
-              valueListenable: jobSport,
-              builder: (_, sport, c) {
-                return Column(
+              16.h.verticalSpace,
+              AuthTextField(
+                controller: createJobProvider?.descriptionController,
+                label: AppStrings.description,
+                hint: AppStrings.writeDescription,
+                minLine: 5,
+                maxLine: 5,
+                validation: (val) {
+                  if (val == null || val.isEmpty) {
+                    return AppStrings.pleaseEnter(AppStrings.description);
+                  }
+                  return null;
+                },
+              ),
+              16.h.verticalSpace,
+              AuthTextField(
+                controller: createJobProvider?.qualificationController,
+                label: AppStrings.requiredQualification,
+                hint: '',
+              ),
+              16.h.verticalSpace,
+              AuthTextField(
+                controller: createJobProvider?.salaryController,
+                label: AppStrings.salary,
+                hint: '\$100',
+                validation: (val) {
+                  if (val == null || val.isEmpty) {
+                    return AppStrings.pleaseEnter(AppStrings.salary);
+                  }
+                  return null;
+                },
+              ),
+              30.h.verticalSpace,
+              Text(
+                AppStrings.requiredTags,
+                style: context.labelLarge.copyWith(
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              18.h.verticalSpace,
+              if (getAllJobs.loading) ...[
+                Center(
+                  child: Utils.spinkit,
+                )
+              ] else ...[
+                Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: CustomBottomSheet.selectableTagBox(
-                    context,
-                    title: AppStrings.sport,
-                    options: AppStrings.sports,
-                    isMultiple: true,
-                    value: sport,
-                    onTap: (p0) => jobSport.value = p0,
-                  ),
-                );
-              },
-            ),
-            30.h.verticalSpace,
-            ValueListenableBuilder(
-              valueListenable: jobType,
-              builder: (_, type, c) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: CustomBottomSheet.selectableTagBox(
-                    context,
-                    title: AppStrings.jobType,
-                    options: AppStrings.jobTypes,
-                    isMultiple: true,
-                    value: type,
-                    onTap: (p0) => jobType.value = p0,
-                  ),
-                );
-              },
-            ),
-            // 30.h.verticalSpace,
-            // ValueListenableBuilder(
-            //   valueListenable: jobCompensation,
-            //   builder: (_, type, c) {
-            //     return Column(
-            //       crossAxisAlignment: CrossAxisAlignment.start,
-            //       children: CustomBottomSheet.selectableTagBox(
-            //         context,
-            //         title: AppStrings.compensation,
-            //         options: AppStrings.compensations,
-            //         isMultiple: true,
-            //         value: type,
-            //         onTap: (p0) => jobCompensation.value = p0,
-            //       ),
-            //     );
-            //   },
-            // ),
-            30.h.verticalSpace,
-            ValueListenableBuilder(
-              valueListenable: jobImage,
-              builder: (_, image, c) {
-                return CustomCard.uploadFileWithDottedBorder(
+                  children: CustomBottomSheet.selectableTagBox(context,
+                      title: AppStrings.sport,
+                      options: getAllJobs.allSport,
+                      isMultiple: true,
+                      value: createJobProvider?.sportTag, onTap: (p0) {
+                    controller.updateSportTag(p0['name'], p0['id'].toString());
+                    // for (var i = 0; i < getAllJobs.allSport.length; i++) {
+                    //   if (p0['name'] == getAllJobs.allSport[i]['name']) {
+                    //     createJobProvider!.sportTagId =
+                    //         getAllJobs.allSport[i]['id'].toString();
+                    //   }
+                    // }
+                  }),
+                )
+              ],
+              30.h.verticalSpace,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: CustomBottomSheet.selectableTagBox(
                   context,
-                  file: image,
-                  title: AppStrings.uploadImage,
-                  onTap: () => HelperFuctions.pickImage().then(
-                    (value) => jobImage.value = value,
-                  ),
-                  onDelete: () => jobImage.value = null,
-                );
-              },
-            ),
-          ],
+                  title: AppStrings.jobType,
+                  options: AppStrings.jobTypes,
+                  isMultiple: true,
+                  value: createJobProvider?.jobTypeTag,
+                  onTap: (p0) => controller.updateJobTypeTag(p0['name']),
+                ),
+              ),
+              30.h.verticalSpace,
+              CustomCard.uploadFileWithDottedBorder(
+                context,
+                file: createJobProvider?.image,
+                title: AppStrings.uploadImage,
+                onTap: () => HelperFuctions.pickImage().then(
+                  // (value) => G.Log(value),
+                  (value) => controller.updateImage(value),
+                ),
+              )
+            ],
+          ),
         ),
         bottomNavigationBar: Padding(
           padding: EdgeInsets.only(
@@ -157,14 +184,20 @@ class BusinessCreateJobFragment extends StatelessWidget {
                 shadowColor: context.surface.withOpacity(0.1),
               ),
               CustomTextButton(
-                onTap: () => CustomDialog.businessFundsAlert(
-                  context,
-                  onCancel: () => Navigator.pop(context),
-                  onConfirm: () => Navigator.popAndPushNamed(
+                onTap: () {
+                  // if (formKey.currentState?.validate() ?? false) {
+                  //   controller.createJob(context);
+                  // }
+
+                  CustomDialog.businessFundsAlert(
                     context,
-                    RouteName.businessAddFund,
-                  ),
-                ),
+                    onCancel: () => Navigator.pop(context),
+                    onConfirm: () => Navigator.popAndPushNamed(
+                      context,
+                      RouteName.businessAddFund,
+                    ),
+                  );
+                },
                 fixedSize: Size(
                   182.w,
                   52.h,

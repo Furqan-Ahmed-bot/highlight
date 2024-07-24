@@ -11,5 +11,5 @@ class AppConfig {
   static const String apiVersion = 'v1';
   // API Url
   static const String baseUrl =
-      'https://xrwtph4c-4400.inc1.devtunnels.ms/api/$apiVersion/';
+      'https://gqtpw5tc-4400.inc1.devtunnels.ms/api/$apiVersion/';
 }

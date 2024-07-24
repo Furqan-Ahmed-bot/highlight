@@ -15,8 +15,8 @@ import 'package:highlight/features/athlete/athlete_create_profile/view/athlete_c
 import 'package:highlight/features/athlete/athlete_create_profile/view/athlete_create_profile_personal_info_view.dart';
 import 'package:highlight/features/auth/view/forgot_password_view.dart';
 import 'package:highlight/features/auth/view/prelogin_view.dart';
-import 'package:highlight/features/business/business_create_profile/view/business_create_profile_business_info_view.dart';
-import 'package:highlight/features/business/business_create_profile/view/business_create_profile_personal_info_view.dart';
+import 'package:highlight/features/business/business_profile/view/business_create_profile_business_info_view.dart';
+import 'package:highlight/features/business/business_profile/view/business_create_profile_personal_info_view.dart';
 import 'package:highlight/features/auth/view/otp_verification_view.dart';
 import 'package:highlight/features/athlete/athlete_business_profile/view/business_profile_view.dart';
 import 'package:highlight/features/athlete/chat/view/athlete_group_chat_view.dart';
@@ -27,7 +27,7 @@ import 'package:highlight/features/athlete/home/view/athlete_main_home_view.dart
 import 'package:highlight/features/athlete/job/view/job_apply_view.dart';
 import 'package:highlight/features/athlete/job/view/job_detail_view.dart';
 import 'package:highlight/features/athlete/job/view/report_job_view.dart';
-import 'package:highlight/features/business/business_create_profile/view/business_free_subscription_plan_view.dart';
+import 'package:highlight/features/business/business_profile/view/business_free_subscription_plan_view.dart';
 import 'package:highlight/features/business/business_create_job_fragment/view/business_create_job_fragment.dart';
 import 'package:highlight/features/business/business_create_job_fragment/view/business_draft_jobs_view.dart';
 import 'package:highlight/features/business/business_create_job_fragment/view/business_edit_job_view.dart';
@@ -208,7 +208,10 @@ class Routes {
         return pushTo(SearchAthleteView());
 
       case RouteName.athleteProfile:
-        return pushTo(const AthleteProfileView());
+        final MyArguments? args = settings.arguments as MyArguments?;
+        return pushTo(AthleteProfileView(
+          athleteid: args?.athleteid,
+        ));
 
       // > Chat Fragment
       case RouteName.businessSingleChat:

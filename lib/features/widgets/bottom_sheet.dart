@@ -1,6 +1,10 @@
+// ignore_for_file: prefer_const_constructors
+
 import 'package:highlight/features/athlete/athlete_home_fragment/provider/athlete_home_provider.dart';
 import 'package:highlight/features/business/business_home_fragment/provder/business_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
+
+import '../business/business_create_job_fragment/provider/get_allsports_provider.dart';
 
 class CustomBottomSheet {
   static dynamic athletejobOptionsSheet(BuildContext context) {
@@ -515,7 +519,7 @@ class CustomBottomSheet {
                       ...selectableTagBox(
                         context,
                         title: AppStrings.sport,
-                        options: AppStrings.sports,
+                        options: AppStrings.dummySports,
                         value: athleteHomeProvider.filterSports,
                         onTap: (val) => controller.setSportFilter(sport: val),
                       ),
@@ -572,12 +576,19 @@ class CustomBottomSheet {
 
   static dynamic filterSheetforBusiness(BuildContext context,
       {VoidCallback? onApply}) {
-    final List<String> athleticsCategories = [
-      'New',
-      'Popular',
-      'All',
-      'Regional Athletes',
-      'University Athletes',
+    final List athleticsCategories = [
+      {
+        'name': 'New',
+      },
+      {
+        'name': 'Popular',
+      },
+      {
+        'name': 'Regional',
+      },
+      {
+        'name': 'University Athletes',
+      }
     ];
 
     return showModalBottomSheet(
@@ -587,6 +598,7 @@ class CustomBottomSheet {
         return Consumer(builder: (_, ref, c) {
           final provider = ref.watch(businessHomeProvider);
           final controller = ref.read(businessHomeProvider.notifier);
+          final getAllJobs = ref.watch(getAllSportsProvider);
 
           return Container(
             width: 1.sw,
@@ -658,24 +670,43 @@ class CustomBottomSheet {
                         options: athleticsCategories,
                         isMultiple: false,
                         value: provider.filterCategory,
-                        onTap: (val) => controller.setCategory(val),
+                        onTap: (val) => controller.setCategory(val['name']),
                       ),
                       30.h.verticalSpace,
-                      ...selectableTagBox(
-                        context,
-                        title: AppStrings.sport,
-                        options: AppStrings.sports,
-                        value: provider.filterSports,
-                        onTap: (val) => controller.setSportFilter(sport: val),
-                      ),
+                      if (getAllJobs.loading) ...[
+                        Center(
+                          child: Utils.spinkit,
+                        )
+                      ] else ...[
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: CustomBottomSheet.selectableTagBox(context,
+                              title: AppStrings.sport,
+                              options: getAllJobs.allSport,
+                              value: provider.filterSports, onTap: (p0) {
+                            controller.updateSportTag(
+                              p0['name'],
+                              p0['id'].toString(),
+                            );
+                          }),
+                        )
+                      ],
+                      // ...selectableTagBox(
+                      //   context,
+                      //   title: AppStrings.sport,
+                      //   options: AppStrings.dummySports,
+                      //   value: provider.filterSports,
+                      //   onTap: (val) =>
+                      //       controller.setSportFilter(sport: val['name']),
+                      // ),
                       30.h.verticalSpace,
                       ...selectableTagBox(
                         context,
                         title: AppStrings.rating,
-                        options: AppStrings.filterRating,
+                        options: AppStrings.dummyRatings,
                         value: provider.filterRating,
                         isMultiple: false,
-                        onTap: (val) => controller.setRating(val),
+                        onTap: (val) => controller.setRating(val['name']),
                       ),
                       30.h.verticalSpace,
                       ...selectableTagBox(
@@ -684,7 +715,8 @@ class CustomBottomSheet {
                         options: AppStrings.filterFollower,
                         value: provider.filterFollowers,
                         isMultiple: false,
-                        onTap: (val) => controller.setFollowers(val),
+                        onTap: (val) =>
+                            controller.setFollowers(val['name'], val['value']),
                       ),
                       30.h.verticalSpace,
                       Text(
@@ -739,7 +771,10 @@ class CustomBottomSheet {
                   padding: EdgeInsets.only(
                       top: 18.h, bottom: 34.h, left: 0.055.sw, right: 0.055.sw),
                   child: CustomTextButton(
-                    onTap: onApply ?? () => Navigator.pop(context),
+                    onTap: () {
+                      controller.validation(context);
+                    },
+                    //onApply ?? () => Navigator.pop(context),
                     text: AppStrings.apply,
                     bgColor: context.primary,
                   ),
@@ -775,10 +810,16 @@ class CustomBottomSheet {
           final bool isSelected = value == null
               ? false
               : !isMultiple
-                  ? value == options[i]
-                  : value.contains(options[i]);
+                  ? value == options[i]['name']
+                  : value.contains(options[i]['name']);
           return InkWell(
-            onTap: () => onTap(options[i]),
+            onTap: () {
+              onTap(options[i]);
+
+              if (isMultiple) {
+                // value.add(options[i]['name']);
+              }
+            },
             child: Container(
               padding: EdgeInsets.symmetric(
                 vertical: 10.h,
@@ -792,10 +833,69 @@ class CustomBottomSheet {
                 borderRadius: BorderRadius.circular(7.r),
               ),
               child: Text(
-                options[i].toString(),
+                options[i]['name'].toString(),
                 style: context.bodySmall.copyWith(
                   color: isSelected ? context.onSecondary : context.secondary,
                 ),
+              ),
+            ),
+          );
+        }),
+      ),
+    ];
+  }
+
+  static List<Widget> multipleselectableTagBox(
+    BuildContext context, {
+    required String title,
+    required List<dynamic> options,
+    required List<dynamic> value,
+    required void Function(dynamic) onTap,
+    bool isMultiple = true,
+  }) {
+    return [
+      Text(
+        title,
+        style: Theme.of(context).textTheme.headline6!.copyWith(
+              fontWeight: FontWeight.w900,
+            ),
+      ),
+      SizedBox(height: 16),
+      Wrap(
+        spacing: 16,
+        runSpacing: 16,
+        children: List.generate(options.length, (i) {
+          final bool isSelected = value.contains(options[i]['name']);
+          return InkWell(
+            onTap: () {
+              if (isSelected) {
+                value.remove(options[i]['name']);
+              } else {
+                value.add(options[i]['name']);
+              }
+              onTap(value); // Notify the change
+            },
+            child: Container(
+              padding: EdgeInsets.symmetric(
+                vertical: 10,
+                horizontal: 12,
+              ),
+              decoration: BoxDecoration(
+                color: isSelected
+                    ? Theme.of(context).colorScheme.secondary
+                    : Theme.of(context).colorScheme.onSecondary,
+                border: Border.all(
+                  color: Theme.of(context).colorScheme.secondary,
+                ),
+                borderRadius: BorderRadius.circular(7),
+              ),
+              child: Text(
+                options[i]['name'].toString(),
+                style: Theme.of(context).textTheme.bodyText2!.copyWith(
+                      color: isSelected
+                          ? Theme.of(context).colorScheme.onSecondary
+                          : Theme.of(context).colorScheme.secondary,
+                    ),
               ),
             ),
           );

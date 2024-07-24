@@ -39,6 +39,23 @@ class Utils {
     )..show(context);
   }
 
+  static Flushbar<dynamic> warningBar(
+      {required BuildContext context, required String message}) {
+    return Flushbar(
+      margin: EdgeInsets.symmetric(horizontal: 0.048.sw, vertical: 0.021.sh),
+      flushbarPosition: FlushbarPosition.TOP,
+      duration: const Duration(seconds: 2),
+      borderRadius: BorderRadius.circular(15.r),
+      message: message,
+      messageColor: AppColor.lightScheme.onSecondary,
+      backgroundColor: AppColor.lightScheme.secondary,
+      icon: Icon(
+        Icons.check_circle,
+        color: AppColor.lightScheme.onPrimary,
+      ),
+    )..show(context);
+  }
+
   static dynamic errorSnack(
       {required BuildContext context, required String message}) {
     if (!context.mounted) return;

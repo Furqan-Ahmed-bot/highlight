@@ -1,14 +1,24 @@
 import 'package:highlight/features/business/home/provider/business_main_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class BusinessHomeAppBar extends ConsumerWidget {
+class BusinessHomeAppBar extends ConsumerStatefulWidget {
   final GlobalKey<ScaffoldState> mainHomeKey;
   const BusinessHomeAppBar({super.key, required this.mainHomeKey});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<BusinessHomeAppBar> createState() => _BusinessHomeAppBarState();
+}
+
+class _BusinessHomeAppBarState extends ConsumerState<BusinessHomeAppBar> {
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final currentIndex = ref.watch(businessMainHomeProvider);
-    
+
     return AppBar(
       // toolbarHeight: 78.h,
       automaticallyImplyLeading: false,
@@ -28,7 +38,7 @@ class BusinessHomeAppBar extends ConsumerWidget {
         ),
         child: IconButton(
             onPressed: () {
-              mainHomeKey.currentState?.openDrawer();
+              widget.mainHomeKey.currentState?.openDrawer();
             },
             style: IconButton.styleFrom(
                 fixedSize: Size(38.w, 38.h),

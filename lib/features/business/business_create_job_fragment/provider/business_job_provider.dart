@@ -1,0 +1,106 @@
+// ignore_for_file: equal_keys_in_map, unnecessary_brace_in_string_interps
+
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:highlight/features/business/business_create_job_fragment/state/business_job_state.dart';
+import 'package:highlight/features/business/business_create_job_fragment/state/create_job_state.dart';
+import 'package:highlight/repository/business/business_job_repository.dart';
+import 'package:highlight/resources/basic_export.dart';
+
+class BusinessJobProvider extends StateNotifier<BusinessJobState> {
+  final BuisnessJobRepository repo;
+  BusinessJobProvider({
+    required this.repo,
+  }) : super(BusinessJobState());
+
+  initCreateState() {
+    state = state.copyWith(
+      createJobState: CreateJobState(
+        titleController: TextEditingController(),
+        descriptionController: TextEditingController(),
+        qualificationController: TextEditingController(),
+        salaryController: TextEditingController(),
+      ),
+    );
+  }
+
+  disposeCreateState() {
+    state = BusinessJobState();
+  }
+
+  updateSportTag(String? sportTag, [String? sportTagId]) {
+    state = state.copyWith(
+      createJobState: state.createJobState?.copyWith(
+        sportTag: sportTag,
+        sportTagId: sportTagId,
+      ),
+    );
+  }
+
+  updateJobTypeTag(String? jobTypeTag) {
+    state = state.copyWith(
+      createJobState: state.createJobState?.copyWith(
+        jobTypeTag: jobTypeTag,
+      ),
+    );
+  }
+
+  updateImage(File? image) {
+    state = state.copyWith(
+      createJobState: state.createJobState?.copyWith(
+        image: image,
+      ),
+    );
+  }
+
+  /// Api Functions
+  Future<void> createJob(BuildContext context) async {
+    Utils.loader(context);
+
+    final data = {
+      "title": state.createJobState!.titleController.text.trim(),
+      "description": state.createJobState!.descriptionController.text.trim(),
+      "salary": state.createJobState!.salaryController.text.trim(),
+      "sportId": state.createJobState!.sportTagId.toString(),
+      "type": state.createJobState!.jobTypeTag.toString(),
+      'requiredQualification': json.encode([
+        state.createJobState!.qualificationController.text.trim(),
+        state.createJobState!.qualificationController.text.trim(),
+      ])
+    };
+    await repo.createjob(data, state.createJobState!.image!).then((res) {
+      G.Log(res);
+      Navigator.pop(context);
+    }).onError((error, stackTrace) {
+      G.Log(error);
+      Navigator.pop(context);
+      Utils.errorSnack(
+        context: context,
+        message: AppStrings.somethingWentWrong,
+      );
+    });
+  }
+
+  Future<dynamic> getAllJobs() async => await repo.getAllJobs().then((res) {
+        G.Log(res);
+        // Navigator.pop(context);
+        final data = res["data"] as Map<String, dynamic>;
+        G.Log(data);
+        return data;
+      }).onError((error, stackTrace) {
+        G.Log(error);
+        throw error ?? Exception(AppStrings.somethingWentWrong);
+      });
+}
+
+final StateNotifierProvider<BusinessJobProvider, BusinessJobState>
+    businessJobProvider =
+    StateNotifierProvider<BusinessJobProvider, BusinessJobState>(
+        (ref) => BusinessJobProvider(
+              repo: BuisnessJobRepository(),
+            ));
+
+final AutoDisposeFutureProvider<dynamic> jobsFutureProvider =
+    AutoDisposeFutureProvider<dynamic>(
+        (ref) => ref.read(businessJobProvider.notifier).getAllJobs());

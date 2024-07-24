@@ -1,10 +1,15 @@
 import 'package:highlight/resources/basic_export.dart';
 
-class BusinessAddFundView extends StatelessWidget {
+import '../provider/add_funds_provider.dart';
+
+class BusinessAddFundView extends ConsumerWidget {
   const BusinessAddFundView({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final addfunds = ref.watch(addFundProvider);
+    final addfund = ref.read(addFundProvider.notifier);
+
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -21,6 +26,7 @@ class BusinessAddFundView extends StatelessWidget {
           ),
           50.h.verticalSpace,
           AuthTextField(
+            controller: addfunds.amountController,
             hint: '\$0.00',
             textStyle: context.displayMedium,
             type: TextInputType.number,
@@ -32,13 +38,9 @@ class BusinessAddFundView extends StatelessWidget {
           ),
           30.h.verticalSpace,
           CustomTextButton(
-            onTap: () => Navigator.pushNamed(
-              context,
-              RouteName.businessSelectPayment,
-              arguments: const MyArguments(
-                data: PaymentFor.fundForPostJob,
-              ),
-            ),
+            onTap: () {
+              addfund.addFunds(context);
+            },
             text: AppStrings.continueStr,
             bgColor: context.primary,
           ),

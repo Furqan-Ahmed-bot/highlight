@@ -1,3 +1,4 @@
+import 'package:highlight/features/business/business_profile/provider/business_profile_provider.dart';
 import 'package:highlight/features/business/home/provider/business_main_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
@@ -51,32 +52,38 @@ class BusinessHomeDrawer extends StatelessWidget {
             0.021.sh.verticalSpace,
             Consumer(
               builder: (_, ref, v) {
-                return Center(
-                  child: CustomImages.userAvatar(
-                    context,
-                    height: 100.h,
-                    width: 100.w,
-                    borderLinearWidth: 5,
-                    borderWhiteWidth: 3,
-                  ),
+                final user = ref.watch(businessProfileProvider).user;
+                return Column(
+                  children: [
+                    Center(
+                      child: CustomImages.userAvatar(
+                        context,
+                        height: 100.h,
+                        width: 100.w,
+                        borderLinearWidth: 5,
+                        borderWhiteWidth: 3,
+                      ),
+                    ),
+                    0.016.sh.verticalSpace,
+                    Text(
+                      user?.fullName ?? '',
+                      // "John Smith",
+                      style: context.labelLarge.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    0.006.sh.verticalSpace,
+                    Text(
+                      user?.email ?? '',
+                      style: context.bodySmall.copyWith(
+                        color: context.surfaceVariant,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
                 );
               },
-            ),
-            0.016.sh.verticalSpace,
-            Text(
-              "John Smith",
-              style: context.labelLarge?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            0.006.sh.verticalSpace,
-            Text(
-              "business.profile@domain.com",
-              style: context.bodySmall?.copyWith(
-                color: context.surfaceVariant,
-              ),
-              textAlign: TextAlign.center,
             ),
             60.h.verticalSpace,
             Expanded(

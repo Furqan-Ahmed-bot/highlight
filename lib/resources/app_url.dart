@@ -24,4 +24,19 @@ class AppUrl {
       '${AppConfig.baseUrl}users/me/athlete-info';
   static const String uploadBusinessInfo =
       '${AppConfig.baseUrl}users/me/business-info';
+
+  //busines
+
+  static const String businessJob = '${AppConfig.baseUrl}jobs';
+  static const String geAllJobs = '${AppConfig.baseUrl}businesses/jobs';
+  static const String geAllSports = '${AppConfig.baseUrl}sports';
+  static const String geAllAthletes = '${AppConfig.baseUrl}athletes?take=3';
+  static const String getNewAthletes =
+      '${AppConfig.baseUrl}athletes?type=New&take=3';
+  static const String getPopularAthletes =
+      '${AppConfig.baseUrl}athletes?type=Popular&take=3';
+  static const String getRegionalAthletes =
+      '${AppConfig.baseUrl}athletes?type=Regional&take=3';
+
+  static const String geSingleAthlete = '${AppConfig.baseUrl}athletes/${27}}';
 }

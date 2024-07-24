@@ -1,15 +1,41 @@
 import 'package:highlight/resources/basic_export.dart';
 
-class AthleteCategoryView extends StatelessWidget {
+import '../provder/business_home_provider.dart';
+
+class AthleteCategoryView extends ConsumerStatefulWidget {
   final String category;
   const AthleteCategoryView({super.key, required this.category});
 
   @override
+  ConsumerState<AthleteCategoryView> createState() =>
+      _AthleteCategoryViewState();
+}
+
+class _AthleteCategoryViewState extends ConsumerState<AthleteCategoryView> {
+  @override
+  void initState() {
+    Future.microtask(() {
+      if (widget.category == 'All') {
+        ref.read(businessHomeProvider.notifier).getAllAthleteData();
+      } else if (widget.category == 'New') {
+        ref.read(businessHomeProvider.notifier).getNewAthleteData();
+      } else if (widget.category == 'Popular') {
+        ref.read(businessHomeProvider.notifier).getPopularAthleteData();
+      } else if (widget.category == 'Regional') {
+        ref.read(businessHomeProvider.notifier).getRegionalAthleteData();
+      }
+    });
+
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final getAllAthletes = ref.watch(businessHomeProvider);
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
-        title: category,
+        title: widget.category,
       ),
       body: Column(
         children: [
@@ -19,17 +45,20 @@ class AthleteCategoryView extends StatelessWidget {
               context,
             ),
           ),
-          Expanded(
-            child: ListView.separated(
-              padding: 24.w.horizontalPad(),
-              itemCount: 5,
-              itemBuilder: (_, i) => CustomTiles.athleteSuggestion(context),
-              separatorBuilder: (_, i) => G.divider(
-                context,
-                h: 32.h,
-              ),
-            ),
-          ),
+          getAllAthletes.loading
+              ? Utils.spinkit
+              : Expanded(
+                  child: ListView.separated(
+                    padding: 24.w.horizontalPad(),
+                    itemCount: getAllAthletes.allAthelete.length,
+                    itemBuilder: (_, i) => CustomTiles.athleteSuggestion(
+                        context, getAllAthletes.allAthelete[i]),
+                    separatorBuilder: (_, i) => G.divider(
+                      context,
+                      h: 32.h,
+                    ),
+                  ),
+                ),
         ],
       ),
     );

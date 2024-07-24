@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:highlight/features/athlete/athlete_create_profile/state/athlete_create_profile_state.dart';
 import 'package:highlight/model/athletic_achievement_model.dart';
-import 'package:highlight/repository/athlete_profile_repository.dart';
+import 'package:highlight/repository/athlete/athlete_profile_repository.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class AthleteCreateProfileProvider

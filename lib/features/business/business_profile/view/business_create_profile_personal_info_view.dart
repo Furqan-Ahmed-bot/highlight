@@ -1,4 +1,4 @@
-import 'package:highlight/features/business/business_create_profile/provider/business_create_profile_provider.dart';
+import 'package:highlight/features/business/business_profile/provider/business_profile_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class BusinessCreateProfilePersonalInfoView extends ConsumerWidget {
@@ -11,8 +11,8 @@ class BusinessCreateProfilePersonalInfoView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final provider = ref.watch(businessCreateProfileProvider);
-    final controller = ref.read(businessCreateProfileProvider.notifier);
+    final provider = ref.watch(businessProfileProvider);
+    final controller = ref.read(businessProfileProvider.notifier);
 
     return Scaffold(
       appBar: CustomAppBar.primary(

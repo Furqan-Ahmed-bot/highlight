@@ -1,9 +1,11 @@
+// ignore_for_file: must_be_immutable, prefer_const_constructors, prefer_const_constructors_in_immutables
+
 import 'package:highlight/resources/basic_export.dart';
 
-class SearchAthleteView extends StatelessWidget {
-  SearchAthleteView({super.key});
+import '../provder/business_home_provider.dart';
 
-  ValueNotifier<String?> currentTab = ValueNotifier('All');
+class SearchAthleteView extends ConsumerStatefulWidget {
+  SearchAthleteView({super.key});
 
   static List<String> athleticsCategories = [
     'All',
@@ -14,7 +16,15 @@ class SearchAthleteView extends StatelessWidget {
   ];
 
   @override
+  ConsumerState<SearchAthleteView> createState() => _SearchAthleteViewState();
+}
+
+class _SearchAthleteViewState extends ConsumerState<SearchAthleteView> {
+  ValueNotifier<String?> currentTab = ValueNotifier('All');
+
+  @override
   Widget build(BuildContext context) {
+    final getFilteredAthletes = ref.watch(businessHomeProvider);
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -23,24 +33,25 @@ class SearchAthleteView extends StatelessWidget {
       body: Column(
         children: [
           30.h.verticalSpace,
-          CustomTiles.searchTile(
-            context,
-            padding: 24.w.horizontalPad(),
-            onFilterTap: () => CustomBottomSheet.filterSheetforBusiness(
-              context,
-            ),
+          CustomTiles.searchTile(context,
+              padding: 24.w.horizontalPad(), onFilterTap: () {}),
+          // tabBar(context),
+          SizedBox(
+            height: 20,
           ),
-          tabBar(context),
           Expanded(
-            child: ListView.separated(
-              padding: 24.w.horizontalPad(),
-              itemCount: 5,
-              itemBuilder: (_, i) => CustomTiles.athleteSuggestion(context),
-              separatorBuilder: (_, i) => G.divider(
-                context,
-                h: 32.h,
-              ),
-            ),
+            child: getFilteredAthletes.loading
+                ? Center(child: Utils.spinkit)
+                : ListView.separated(
+                    padding: 24.w.horizontalPad(),
+                    itemCount: getFilteredAthletes.allAthelete.length,
+                    itemBuilder: (_, i) => CustomTiles.athleteSuggestion(
+                        context, getFilteredAthletes.allAthelete[i]),
+                    separatorBuilder: (_, i) => G.divider(
+                      context,
+                      h: 32.h,
+                    ),
+                  ),
           ),
         ],
       ),
@@ -57,18 +68,19 @@ class SearchAthleteView extends StatelessWidget {
             valueListenable: currentTab,
             builder: (_, v, c) {
               return InkWell(
-                onTap: () => currentTab.value = athleticsCategories[i],
+                onTap: () =>
+                    currentTab.value = SearchAthleteView.athleticsCategories[i],
                 child: Container(
                   padding: EdgeInsets.symmetric(
                     horizontal: 24.w,
                   ),
                   decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(7.r),
-                      color: athleticsCategories[i] == v
+                      color: SearchAthleteView.athleticsCategories[i] == v
                           ? context.secondary
                           : context.onPrimary,
                       border: Border.all(
-                        color: athleticsCategories[i] == v
+                        color: SearchAthleteView.athleticsCategories[i] == v
                             ? context.onInverseSurface.withOpacity(0.2)
                             : context.outline,
                       ),
@@ -81,9 +93,9 @@ class SearchAthleteView extends StatelessWidget {
                       ]),
                   child: Center(
                     child: Text(
-                      athleticsCategories[i],
+                      SearchAthleteView.athleticsCategories[i],
                       style: context.titleMedium.copyWith(
-                        color: athleticsCategories[i] == v
+                        color: SearchAthleteView.athleticsCategories[i] == v
                             ? context.onPrimary
                             : context.outline,
                       ),
@@ -93,7 +105,7 @@ class SearchAthleteView extends StatelessWidget {
               );
             }),
         separatorBuilder: (_, i) => 12.w.horizontalSpace,
-        itemCount: athleticsCategories.length,
+        itemCount: SearchAthleteView.athleticsCategories.length,
       ),
     );
   }

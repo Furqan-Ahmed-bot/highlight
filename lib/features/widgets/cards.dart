@@ -1,3 +1,5 @@
+// ignore_for_file: sized_box_for_whitespace
+
 import 'dart:io';
 import 'package:highlight/resources/basic_export.dart';
 import 'package:highlight/features/widgets/bottom_sheet.dart';
@@ -900,9 +902,15 @@ class CustomCard {
     );
   }
 
-  static Widget athleteSuggestion(BuildContext context) {
+  static Widget athleteSuggestion(BuildContext context, data) {
     return InkWell(
-      onTap: () => Navigator.pushNamed(context, RouteName.athleteProfile),
+      onTap: () => Navigator.pushNamed(
+        context,
+        RouteName.athleteProfile,
+        arguments: MyArguments(
+          athleteid: data['id'],
+        ),
+      ),
       child: SizedBox(
         height: 200.h,
         width: 153.w,
@@ -920,9 +928,11 @@ class CustomCard {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     52.h.verticalSpace,
-                    Text(
-                      'William Roy',
-                      style: context.labelLarge,
+                    Container(
+                      width: 100,
+                      child: Text('${data['fullName']}',
+                          style: context.labelLarge,
+                          overflow: TextOverflow.ellipsis),
                     ),
                     7.h.verticalSpace,
                     Text(
@@ -932,10 +942,13 @@ class CustomCard {
                       ),
                     ),
                     7.h.verticalSpace,
-                    Text(
-                      '23, Male, New York',
-                      style: context.bodySmall.copyWith(
-                        color: context.outline,
+                    Container(
+                      width: 80,
+                      child: Text(
+                        '${data['address']}',
+                        style: context.bodySmall.copyWith(
+                            color: context.outline,
+                            overflow: TextOverflow.ellipsis),
                       ),
                     ),
                   ],
@@ -1248,13 +1261,10 @@ class CustomCard {
     );
   }
 
-  static Widget businessMyJob(
-    BuildContext context, {
-    JobModel? job,
-    String? id,
-    String? status,
-  }) {
+  static Widget businessMyJob(BuildContext context,
+      {JobModel? job, String? id, String? status, dynamic data}) {
     job ??= JobModel.fromMap(G.demoJob(id: id, status: status));
+    //job ??= JobModel.fromMap(data);
     return InkWell(
       onTap: () {
         Navigator.pushNamed(
@@ -1284,7 +1294,7 @@ class CustomCard {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          job.name,
+                          data['title'],
                           style: context.titleMedium.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
@@ -1307,8 +1317,8 @@ class CustomCard {
               height: 163.h,
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(7.r),
-                child: Image.asset(
-                    job.image.isNotEmpty ? job.image : AppAssets.images.athlete1
+                child: Image.network(data['bannerImage']
+                    // job.image.isNotEmpty ? job.image : AppAssets.images.athlete1
                     // job?.image ?? AppAssets.images.athlete1
 
                     ),
@@ -1316,7 +1326,7 @@ class CustomCard {
             ),
             12.h.verticalSpace,
             Text(
-              job.imageCaption,
+              data['description'],
               style: context.bodySmall.copyWith(
                 color: context.outline,
               ),

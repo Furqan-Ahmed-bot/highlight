@@ -2,6 +2,8 @@ import 'package:highlight/resources/basic_export.dart';
 
 void main() async {
   await ScreenUtil.ensureScreenSize();
+  // WidgetsFlutterBinding.ensureInitialized();
+
   runApp(const ProviderScope(child: MyApp()));
 }
 
@@ -15,7 +17,7 @@ class MyApp extends StatelessWidget {
       builder: (_, c) {
         return MaterialApp(
           theme: AppTheme.themeData,
-          title: 'Highlight', 
+          title: 'Highlight',
           onGenerateRoute: (settings) => Routes.onGenerateRoute(settings),
           debugShowCheckedModeBanner: false,
           initialRoute: RouteName.splash,

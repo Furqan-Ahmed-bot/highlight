@@ -1,13 +1,11 @@
 import 'dart:io';
-import 'package:highlight/features/business/business_create_profile/state/business_create_profile_state.dart';
-import 'package:highlight/repository/business_profile_repository.dart';
+import 'package:highlight/features/business/business_profile/state/business_profile_state.dart';
+import 'package:highlight/repository/business/business_profile_repository.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class BusinessCreateProfileProvider
-    extends StateNotifier<BusinessCreateProfileState> {
+class BusinessProfileProvider extends StateNotifier<BusinessProfileState> {
   final BuisnessProfileRepository repo;
-  BusinessCreateProfileProvider({required this.repo})
-      : super(BusinessCreateProfileState());
+  BusinessProfileProvider({required this.repo}) : super(BusinessProfileState());
 
   void setDob(DateTime dob) {
     state = state.copyWith(dob: dob);
@@ -19,6 +17,10 @@ class BusinessCreateProfileProvider
 
   void setIndustry(String industry) {
     state = state.copyWith(selectedIndustry: industry);
+  }
+
+  void addUser(Map<String, dynamic> userData) {
+    state = state.copyWith(user: UserModel.fromMap(userData));
   }
 
   Future<void> createProfile(BuildContext context, data) async {
@@ -74,11 +76,10 @@ class BusinessCreateProfileProvider
   }
 }
 
-final AutoDisposeStateNotifierProvider<BusinessCreateProfileProvider,
-        BusinessCreateProfileState> businessCreateProfileProvider =
-    AutoDisposeStateNotifierProvider<BusinessCreateProfileProvider,
-        BusinessCreateProfileState>(
-  (ref) => BusinessCreateProfileProvider(
+final StateNotifierProvider<BusinessProfileProvider, BusinessProfileState>
+    businessProfileProvider =
+    StateNotifierProvider<BusinessProfileProvider, BusinessProfileState>(
+  (ref) => BusinessProfileProvider(
     repo: BuisnessProfileRepository(),
   ),
 );

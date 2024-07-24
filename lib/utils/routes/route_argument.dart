@@ -1,4 +1,5 @@
 class MyArguments {
-  final dynamic data;
-  const MyArguments({required this.data});
+  final data;
+  final athleteid;
+  const MyArguments({this.data, this.athleteid});
 }

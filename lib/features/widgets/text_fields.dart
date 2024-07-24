@@ -1,3 +1,5 @@
+// ignore_for_file: must_be_immutable
+
 import 'package:highlight/features/widgets/input_formatters.dart';
 import 'package:highlight/resources/basic_export.dart';
 import 'package:flutter/services.dart';

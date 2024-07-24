@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:io';
-import 'package:highlight/model/user_model.dart';
 import 'package:http/http.dart' as http;
 import 'package:highlight/resources/basic_export.dart';
 

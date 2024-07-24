@@ -1,18 +1,19 @@
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:highlight/features/auth/state/auth_state.dart';
+import 'package:highlight/features/business/business_profile/provider/business_profile_provider.dart';
 import 'package:highlight/model/remeber_model.dart';
 import 'package:highlight/repository/auth_repository.dart';
-import 'package:highlight/resources/app_enum.dart';
 import 'package:highlight/resources/basic_export.dart';
 import 'package:highlight/resources/extensions/login_type_extension.dart';
 import 'package:highlight/resources/extensions/user_type_extension.dart';
 
 class AuthStateProvider extends StateNotifier<AuthState> {
+  final StateNotifierProviderRef<AuthStateProvider, AuthState> ref;
   final AuthRepository repo;
   AuthStateProvider({
+    required this.ref,
     required this.repo,
   }) : super(AuthState());
 
@@ -251,9 +252,7 @@ class AuthStateProvider extends StateNotifier<AuthState> {
         G.Log('login success');
         await repo.getProfile().then((userRes) {
           Navigator.pop(context);
-
           AppConfig.userType = (userRes['data']['role'] as String).toUserType();
-
           if (AppConfig.userType == UserType.athlete) {
             if (!userRes['data']['isProfileComplete']) {
               Navigator.popAndPushNamed(
@@ -273,6 +272,9 @@ class AuthStateProvider extends StateNotifier<AuthState> {
               Navigator.popAndPushNamed(
                   context, RouteName.businessCreateProfileBusinessInfo);
             } else {
+              ref
+                  .read(businessProfileProvider.notifier)
+                  .addUser(userRes['data']);
               Navigator.pushNamedAndRemoveUntil(
                   context, RouteName.businessMainHome, (route) => false);
             }
@@ -335,6 +337,9 @@ class AuthStateProvider extends StateNotifier<AuthState> {
               Navigator.popAndPushNamed(
                   context, RouteName.businessCreateProfileBusinessInfo);
             } else {
+              ref
+                  .read(businessProfileProvider.notifier)
+                  .addUser(userRes['data']);
               Navigator.pushNamedAndRemoveUntil(
                   context, RouteName.businessMainHome, (route) => false);
             }
@@ -397,6 +402,7 @@ class AuthStateProvider extends StateNotifier<AuthState> {
               context: context,
               message: "Please complete your profile to continue");
         } else {
+          ref.read(businessProfileProvider.notifier).addUser(userRes['data']);
           Navigator.pushNamedAndRemoveUntil(
               context, RouteName.businessMainHome, (route) => false);
         }
@@ -419,5 +425,6 @@ class AuthStateProvider extends StateNotifier<AuthState> {
 final StateNotifierProvider<AuthStateProvider, AuthState> authStateProvider =
     StateNotifierProvider<AuthStateProvider, AuthState>(
         (ref) => AuthStateProvider(
+              ref: ref,
               repo: AuthRepository(),
             ));

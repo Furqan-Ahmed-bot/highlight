@@ -1,10 +1,13 @@
 import 'package:highlight/resources/basic_export.dart';
 
+import '../../business_profile/provider/business_profile_provider.dart';
+
 class BusinessMyWalletView extends ConsumerWidget {
   const BusinessMyWalletView({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final user = ref.watch(businessProfileProvider).user;
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -17,16 +20,23 @@ class BusinessMyWalletView extends ConsumerWidget {
         ),
         child: Column(
           children: [
-            buildWalletBalanceCard(
-              context,
-              balance: '\$15,658.2',
-              onTransfer: () {
+            buildWalletBalanceCard(context, balance: '\$15,658.2',
+                onTransfer: () {
+              if (user?.role == 'BUSINESS') {
+                Navigator.pushNamed(
+                  context,
+                  RouteName.businessAddFund,
+                );
+              } else {
                 Navigator.pushNamed(
                   context,
                   RouteName.businessSelectBank,
                 );
-              },
-            ),
+              }
+            },
+                buttonTitle: user?.role == 'BUSINESS'
+                    ? AppStrings.add
+                    : AppStrings.transfer),
             buildTransctions(context),
           ],
         ),
@@ -35,7 +45,9 @@ class BusinessMyWalletView extends ConsumerWidget {
   }
 
   Widget buildWalletBalanceCard(BuildContext context,
-      {required String balance, VoidCallback? onTransfer}) {
+      {required String balance,
+      VoidCallback? onTransfer,
+      required String buttonTitle}) {
     return Container(
       padding: EdgeInsets.symmetric(
         vertical: 25.h,
@@ -117,7 +129,7 @@ class BusinessMyWalletView extends ConsumerWidget {
                     color: context.onPrimary.withOpacity(0.1),
                   )),
               child: Text(
-                AppStrings.transfer,
+                buttonTitle,
                 style: context.bodySmall?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: context.onPrimary,

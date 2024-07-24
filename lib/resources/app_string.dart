@@ -581,14 +581,33 @@ class AppStrings {
   ];
 
   static List<int> filterRating = List.generate(5, (i) => i + 1);
-  static List<String> filterFollower = [
-    '10',
-    '100',
-    '1k',
-    '2k',
-    '3k',
-    '4k',
-    'Other',
+  static List dummyRatings = [
+    {
+      'name': 1,
+    },
+    {
+      'name': 2,
+    },
+    {
+      'name': 3,
+    },
+    {
+      'name': 4,
+    },
+    {
+      'name': 5,
+    },
+  ];
+  static List filterFollower = [
+    {'name': '10', 'value': '10'},
+    {'name': '100', 'value': '100'},
+    {'name': '1k', 'value': '1000'},
+    {'name': '2k', 'value': '2000'},
+    {'name': '3k', 'value': '3000'},
+    {'name': '4k', 'value': '4000'},
+    {
+      'name': 'Other',
+    }
   ];
 
   static List<String> industryTypes = [
@@ -598,26 +617,54 @@ class AppStrings {
     'Industry 4',
   ];
 
-  static List<String> jobTypes = [
-    'Social Media',
-    'Meet & Greet',
-    'Autographs',
-    'Photoshoots',
-    'Others',
+  static List jobTypes = [
+    {
+      'name': 'SOCIAL_MEDIA',
+    },
+    {
+      'name': 'MEET_AND_GREET',
+    },
+    {
+      'name': 'Autographs',
+    },
+    {
+      'name': 'Photoshoots',
+    },
+    {
+      'name': 'Others',
+    },
   ];
 
-  static List<String> datePosteds = [
-    'Any Time',
-    'Past 24 hours',
-    'Past Week',
-    'Past Month',
+  static List datePosteds = [
+    {
+      'name': 'Any Time',
+    },
+    {
+      'name': 'Past 24 hours',
+    },
+    {
+      'name': 'Past Week',
+    },
+    {
+      'name': 'Past Month',
+    }
   ];
-  static List<String> minimumCompensations = [
-    'None',
-    '\$50',
-    '\$100',
-    '\$200',
-    '\$400',
+  static List minimumCompensations = [
+    {
+      'name': 'None',
+    },
+    {
+      'name': '\$50',
+    },
+    {
+      'name': '\$100',
+    },
+    {
+      'name': '\$200',
+    },
+    {
+      'name': '\$400',
+    }
   ];
   static List<String> compensations = [
     'ther',
@@ -646,6 +693,15 @@ class AppStrings {
     'Volleyball',
     'Water Polo',
     'Wrestling',
+  ];
+
+  static List dummySports = [
+    {
+      'name': 'Baseball',
+    },
+    {
+      'name': 'Bowling',
+    }
   ];
   static List<String> yearOptions = [
     "2024",

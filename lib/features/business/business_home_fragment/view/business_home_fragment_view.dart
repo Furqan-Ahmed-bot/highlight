@@ -1,6 +1,11 @@
+// ignore_for_file: prefer_const_constructors_in_immutables, unused_local_variable, prefer_const_constructors
+
+import 'package:highlight/features/business/business_create_job_fragment/provider/get_allsports_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class BusinessHomeFragmentView extends StatelessWidget {
+import '../provder/business_home_provider.dart';
+
+class BusinessHomeFragmentView extends ConsumerStatefulWidget {
   BusinessHomeFragmentView({super.key});
   static List<String> athleticsCategories = [
     'University Athletes',
@@ -11,61 +16,217 @@ class BusinessHomeFragmentView extends StatelessWidget {
   ];
 
   @override
+  ConsumerState<BusinessHomeFragmentView> createState() =>
+      _BusinessHomeFragmentViewState();
+}
+
+class _BusinessHomeFragmentViewState
+    extends ConsumerState<BusinessHomeFragmentView> {
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() {
+      ref.read(businessHomeProvider.notifier).getAllAthletes();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        CustomTiles.searchTile(
-          context,
-          onFilterTap: () => CustomBottomSheet.filterSheetforBusiness(
+    final getAllAthletes = ref.watch(businessHomeProvider);
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CustomTiles.searchTile(
             context,
-            onApply: () => Navigator.popAndPushNamed(
-              context,
-              RouteName.searchAthlete,
-            ),
+            onFilterTap: () {
+              ref.read(businessHomeProvider.notifier).initSearchFilter();
+              ref.read(getAllSportsProvider.notifier).getAllsports();
+              CustomBottomSheet.filterSheetforBusiness(
+                context,
+                onApply: () => Navigator.popAndPushNamed(
+                  context,
+                  RouteName.searchAthlete,
+                ),
+              );
+            },
           ),
-        ),
-        Expanded(
-          child: ListView.separated(
-            itemCount: athleticsCategories.length,
-            itemBuilder: (_, i) => showAthletesByCategories(
-              _,
-              athleticsCategories[i],
-            ),
-            separatorBuilder: (_, i) => 10.h.verticalSpace,
-          ),
-        ),
-      ],
+
+          if (getAllAthletes.loading) ...[
+            Center(child: Utils.spinkit)
+          ] else ...[
+            getAllAthletes.allAthelete.isEmpty
+                ? Container()
+                : Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(left: 20, right: 20),
+                        child: G.viewAllBar(
+                          context,
+                          label: 'All',
+                          onTap: () => Navigator.pushNamed(
+                            context,
+                            RouteName.athleteCategory,
+                            arguments: MyArguments(
+                              data: 'All',
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        height: 250.h,
+                        child: ListView.separated(
+                          padding: [20.h, 24.w].symetricPad(),
+                          scrollDirection: Axis.horizontal,
+                          itemBuilder: (_, i) => CustomCard.athleteSuggestion(
+                              context, getAllAthletes.allAthelete[i]),
+                          separatorBuilder: (_, i) => 12.w.horizontalSpace,
+                          itemCount: getAllAthletes.allAthelete.length,
+                        ),
+                      ),
+                    ],
+                  ),
+            getAllAthletes.newAthelete.isEmpty
+                ? Container()
+                : Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(left: 20, right: 20),
+                        child: G.viewAllBar(
+                          context,
+                          label: 'New',
+                          onTap: () => Navigator.pushNamed(
+                            context,
+                            RouteName.athleteCategory,
+                            arguments: MyArguments(
+                              data: 'New',
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        height: 250.h,
+                        child: ListView.separated(
+                          padding: [20.h, 24.w].symetricPad(),
+                          scrollDirection: Axis.horizontal,
+                          itemBuilder: (_, i) => CustomCard.athleteSuggestion(
+                              context, getAllAthletes.newAthelete[i]),
+                          separatorBuilder: (_, i) => 12.w.horizontalSpace,
+                          itemCount: getAllAthletes.newAthelete.length,
+                        ),
+                      ),
+                    ],
+                  ),
+            getAllAthletes.popularAthelete.isEmpty
+                ? Container()
+                : Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(left: 20, right: 20),
+                        child: G.viewAllBar(
+                          context,
+                          label: 'Popular',
+                          onTap: () => Navigator.pushNamed(
+                            context,
+                            RouteName.athleteCategory,
+                            arguments: MyArguments(
+                              data: 'Popular',
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        height: 250.h,
+                        child: ListView.separated(
+                          padding: [20.h, 24.w].symetricPad(),
+                          scrollDirection: Axis.horizontal,
+                          itemBuilder: (_, i) => CustomCard.athleteSuggestion(
+                              context, getAllAthletes.popularAthelete[i]),
+                          separatorBuilder: (_, i) => 12.w.horizontalSpace,
+                          itemCount: 5,
+                        ),
+                      ),
+                    ],
+                  ),
+            getAllAthletes.regionalAthelete.isEmpty
+                ? Container()
+                : Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(left: 20, right: 20),
+                        child: G.viewAllBar(
+                          context,
+                          label: 'Regional',
+                          onTap: () => Navigator.pushNamed(
+                            context,
+                            RouteName.athleteCategory,
+                            arguments: MyArguments(
+                              data: 'Regional',
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        height: 250.h,
+                        child: ListView.separated(
+                          padding: [20.h, 24.w].symetricPad(),
+                          scrollDirection: Axis.horizontal,
+                          itemBuilder: (_, i) => CustomCard.athleteSuggestion(
+                              context, getAllAthletes.regionalAthelete[i]),
+                          separatorBuilder: (_, i) => 12.w.horizontalSpace,
+                          itemCount: getAllAthletes.regionalAthelete.length,
+                        ),
+                      ),
+                    ],
+                  ),
+          ]
+
+          // Expanded(
+          //   child: getAllAthletes.loading
+          //       ? Utils.spinkit
+          //       : ListView.separated(
+          //           itemCount:
+          //               BusinessHomeFragmentView.athleticsCategories.length,
+          //           itemBuilder: (_, i) => showAthletesByCategories(
+          //             _,
+          //             BusinessHomeFragmentView.athleticsCategories[i],
+          //           ),
+          //           separatorBuilder: (_, i) => 10.h.verticalSpace,
+          //         ),
+          // ),
+        ],
+      ),
     );
   }
 
-  Widget showAthletesByCategories(BuildContext context, String category) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        G
-            .viewAllBar(
-              context,
-              label: category,
-              onTap: () => Navigator.pushNamed(
-                context,
-                RouteName.athleteCategory,
-                arguments: MyArguments(
-                  data: category,
-                ),
-              ),
-            )
-            .horizontalPad(24.w),
-        SizedBox(
-          height: 250.h,
-          child: ListView.separated(
-            padding: [20.h, 24.w].symetricPad(),
-            scrollDirection: Axis.horizontal,
-            itemBuilder: (_, i) => CustomCard.athleteSuggestion(context),
-            separatorBuilder: (_, i) => 12.w.horizontalSpace,
-            itemCount: 5,
-          ),
-        ),
-      ],
-    );
-  }
+  // Widget showAthletesByCategories(BuildContext context, String category) {
+  //   return Column(
+  //     crossAxisAlignment: CrossAxisAlignment.start,
+  //     children: [
+  //       G
+  //           .viewAllBar(
+  //             context,
+  //             label: category,
+  //             onTap: () => Navigator.pushNamed(
+  //               context,
+  //               RouteName.athleteCategory,
+  //               arguments: MyArguments(
+  //                 data: category,
+  //               ),
+  //             ),
+  //           )
+  //           .horizontalPad(24.w),
+  //       SizedBox(
+  //         height: 250.h,
+  //         child: ListView.separated(
+  //           padding: [20.h, 24.w].symetricPad(),
+  //           scrollDirection: Axis.horizontal,
+  //           itemBuilder: (_, i) => CustomCard.athleteSuggestion(context),
+  //           separatorBuilder: (_, i) => 12.w.horizontalSpace,
+  //           itemCount: 5,
+  //         ),
+  //       ),
+  //     ],
+  //   );
+  // }
 }

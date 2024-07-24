@@ -1,6 +1,8 @@
 // import 'package:highlight/features/cart/state/cart_state.dart';
 // import 'package:highlight/model/job_model.dart';
 // import 'package:highlight/model/payment_method_model.dart';
+// ignore_for_file: sized_box_for_whitespace, prefer_const_constructors
+
 import 'package:highlight/model/athletic_achievement_model.dart';
 import 'package:highlight/resources/basic_export.dart';
 
@@ -155,7 +157,12 @@ class CustomTiles {
           SizedBox(
             height: 44.h,
             width: 328.w,
-            child: SearchFilterField(hint: AppStrings.searchHint),
+            child: SearchFilterField(
+              hint: AppStrings.searchHint,
+              // readOnly: true,
+              // onTap: () =>
+              //     Navigator.pushNamed(context, RouteName.searchAthlete),
+            ),
           ),
           InkWell(
             onTap: onFilterTap,
@@ -187,7 +194,7 @@ class CustomTiles {
     );
   }
 
-  static Widget athleteSuggestion(BuildContext context) {
+  static Widget athleteSuggestion(BuildContext context, data) {
     return Container(
       decoration: G.cardDecoration1(context),
       padding: [20.h, 20.w].symetricPad(),
@@ -198,6 +205,9 @@ class CustomTiles {
             onTap: () => Navigator.pushNamed(
               context,
               RouteName.athleteProfile,
+              arguments: MyArguments(
+                athleteid: data['id'],
+              ),
             ),
             child: Row(
               children: [
@@ -212,9 +222,13 @@ class CustomTiles {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'William Roy',
-                      style: context.labelLarge,
+                    Container(
+                      width: 120,
+                      child: Text(
+                        '${data['fullName']}',
+                        style: context.labelLarge,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                     7.h.verticalSpace,
                     Text(
@@ -224,10 +238,14 @@ class CustomTiles {
                       ),
                     ),
                     7.h.verticalSpace,
-                    Text(
-                      '23, Male, New York',
-                      style: context.bodySmall.copyWith(
-                        color: context.outline,
+                    Container(
+                      width: 120,
+                      child: Text(
+                        '${data['address']}',
+                        style: context.bodySmall.copyWith(
+                          color: context.outline,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ),
                   ],

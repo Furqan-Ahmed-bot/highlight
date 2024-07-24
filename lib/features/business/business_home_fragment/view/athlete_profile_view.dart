@@ -1,10 +1,32 @@
+// ignore_for_file: unused_local_variable, prefer_if_null_operators
+
 import 'package:highlight/resources/basic_export.dart';
 
-class AthleteProfileView extends StatelessWidget {
-  const AthleteProfileView({super.key});
+import '../provder/business_home_provider.dart';
+
+class AthleteProfileView extends ConsumerStatefulWidget {
+  final athleteid;
+  const AthleteProfileView({super.key, this.athleteid});
+
+  @override
+  ConsumerState<AthleteProfileView> createState() => _AthleteProfileViewState();
+}
+
+class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
+  @override
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() {
+      ref
+          .read(businessHomeProvider.notifier)
+          .getSingleAthleteData(widget.athleteid);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    final getSingleAthleteData = ref.watch(businessHomeProvider);
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -17,56 +39,60 @@ class AthleteProfileView extends StatelessWidget {
           ),
         ),
       ),
-      body: ListView(
-        padding: EdgeInsets.symmetric(
-          horizontal: 0.055.sw,
-          vertical: 30.h,
-        ),
-        children: [
-          mainDetailBox(context),
-          20.h.verticalSpace,
-          secondaryDetailBox(context),
-          20.h.verticalSpace,
-          Text(
-            AppStrings.photosVideos,
-            style: context.labelLarge.copyWith(
-              fontWeight: FontWeight.w900,
-            ),
-          ),
-          16.h.verticalSpace,
-          SizedBox(
-            height: 0.3.sh,
-            width: 1.sw,
-            child: GridView.builder(
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  crossAxisSpacing: 15,
-                  mainAxisSpacing: 15,
-                  mainAxisExtent: 117),
-              itemCount: 6,
-              itemBuilder: (_, i) {
-                return Container(
-                  height: 117.h,
-                  width: 117.w,
-                  decoration: BoxDecoration(
-                    color: context.primary,
-                    borderRadius: BorderRadius.circular(7.r),
-                    image: DecorationImage(
-                      image: AssetImage(AppAssets.images.athlete1),
-                      fit: BoxFit.cover,
-                    ),
+      body: getSingleAthleteData.loading
+          ? Utils.spinkit
+          : ListView(
+              padding: EdgeInsets.symmetric(
+                horizontal: 0.055.sw,
+                vertical: 30.h,
+              ),
+              children: [
+                mainDetailBox(context, getSingleAthleteData.singleAthelete),
+                20.h.verticalSpace,
+                secondaryDetailBox(
+                    context, getSingleAthleteData.singleAthelete),
+                20.h.verticalSpace,
+                Text(
+                  AppStrings.photosVideos,
+                  style: context.labelLarge.copyWith(
+                    fontWeight: FontWeight.w900,
                   ),
-                );
-              },
+                ),
+                16.h.verticalSpace,
+                SizedBox(
+                  height: 0.3.sh,
+                  width: 1.sw,
+                  child: GridView.builder(
+                    physics: const NeverScrollableScrollPhysics(),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 3,
+                            crossAxisSpacing: 15,
+                            mainAxisSpacing: 15,
+                            mainAxisExtent: 117),
+                    itemCount: 6,
+                    itemBuilder: (_, i) {
+                      return Container(
+                        height: 117.h,
+                        width: 117.w,
+                        decoration: BoxDecoration(
+                          color: context.primary,
+                          borderRadius: BorderRadius.circular(7.r),
+                          image: DecorationImage(
+                            image: AssetImage(AppAssets.images.athlete1),
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
             ),
-          ),
-        ],
-      ),
     );
   }
 
-  Widget mainDetailBox(BuildContext context) {
+  Widget mainDetailBox(BuildContext context, data) {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: G.cardDecoration1(context),
@@ -92,7 +118,7 @@ class AthleteProfileView extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        'Jhon Smith',
+                        '${data['fullName']}',
                         style: context.labelLarge?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -107,7 +133,7 @@ class AthleteProfileView extends StatelessWidget {
                       ),
                       7.h.verticalSpace,
                       Text(
-                        '23, Male, New York, USA',
+                        '${data['address']}',
                         style: context.bodySmall?.copyWith(
                           color: context.outline,
                           fontWeight: FontWeight.w500,
@@ -176,7 +202,7 @@ class AthleteProfileView extends StatelessWidget {
               ),
               detailCountBox(
                 context,
-                '4.5',
+                '${data['averageReceivedRating'] == null ? 0 : data['averageReceivedRating']}',
                 AppStrings.rating,
               ),
             ],
@@ -186,7 +212,7 @@ class AthleteProfileView extends StatelessWidget {
     );
   }
 
-  Widget secondaryDetailBox(BuildContext context) {
+  Widget secondaryDetailBox(BuildContext context, data) {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 20.w),
       decoration: G.cardDecoration1(context),
@@ -196,19 +222,21 @@ class AthleteProfileView extends StatelessWidget {
           aboutDetailRow(
             context,
             label: AppStrings.school,
-            value: 'School Name ABC',
+            value:
+                '${data.isNotEmpty ? data['AthleteInfo']['schoolName'] : ''}',
           ),
           24.h.verticalSpace,
           aboutDetailRow(
             context,
             label: AppStrings.age,
-            value: '20 years old',
+            value: '${data['age']}',
           ),
           24.h.verticalSpace,
           aboutDetailRow(
             context,
-            label: AppStrings.years,
-            value: 'Intermediate',
+            label: 'Experience',
+            value:
+                '${data.isNotEmpty ? data['AthleteInfo']['experience'] : ''}',
           ),
           24.h.verticalSpace,
           aboutDetailRow(
@@ -220,13 +248,13 @@ class AthleteProfileView extends StatelessWidget {
           aboutDetailRow(
             context,
             label: AppStrings.zoomId,
-            value: '000-000-0000',
+            value: '${data['zoomId']}',
           ),
           24.h.verticalSpace,
           aboutDetailRow(
             context,
             label: AppStrings.position,
-            value: '4.5',
+            value: '${data.isNotEmpty ? data['AthleteInfo']['position'] : ''}',
           ),
           24.h.verticalSpace,
           socialMediaBar(context),
@@ -282,15 +310,15 @@ class AthleteProfileView extends StatelessWidget {
             fontWeight: FontWeight.w500,
           ),
         ),
-        12.w.horizontalSpace,
-        SvgPicture.asset(AppAssets.svg.facbookIcon),
-        7.w.horizontalSpace,
-        Text(
-          '2.3k',
-          style: context.titleMedium?.copyWith(
-            color: context.outline,
-          ),
-        ),
+        // 12.w.horizontalSpace,
+        // SvgPicture.asset(AppAssets.svg.facbookIcon),
+        // 7.w.horizontalSpace,
+        // Text(
+        //   '2.3k',
+        //   style: context.titleMedium?.copyWith(
+        //     color: context.outline,
+        //   ),
+        // ),
         12.w.horizontalSpace,
         SvgPicture.asset(AppAssets.svg.instagramIcon),
         7.w.horizontalSpace,

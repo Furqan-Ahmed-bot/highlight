@@ -1,108 +1,155 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:convert';
 import 'package:equatable/equatable.dart';
-import 'package:highlight/resources/basic_export.dart';
 
 class UserModel extends Equatable {
   final int id;
-  final String firstName;
-  final String lastName;
-  final String profilePicture;
+  final String fullName;
+  final String? profilePicture;
   final String dateOfBirth;
-  final String bio;
-  final String vehicleDetails;
-  final String gender;
+  final String? gender;
+  final String address;
+  final String phoneNumber;
+  final String? instagramUsername;
+  final int? instagramFollowersCount;
+  final String? zoomId;
   final String role;
   final String loginMethod;
+  final String? socialToken;
   final String email;
-  final String phoneNumber;
-  final String fcmToken;
-  final UserAddress address;
+  final String stripeCustomerId;
+  final String? stripeAccountId;
+  final bool isEmailVerified;
+  final bool isStripeVerified;
+  final bool isProfileComplete;
+  final bool hasUpdatedAthleteInfo;
+  final bool hasUpdatedBusinessInfo;
+  final String? fcmToken;
   final String createdAt;
   final String updatedAt;
+  final UserBusinessInfo? businessInfo;
+  final int age;
 
   const UserModel({
     required this.id,
-    this.firstName = '',
-    this.lastName = '',
-    this.profilePicture = '',
-    this.dateOfBirth = '',
-    this.bio = '',
-    this.vehicleDetails = '',
-    this.gender = '',
-    this.role = '',
-    this.loginMethod = '',
-    this.email = '',
-    this.phoneNumber = '',
-    this.fcmToken = '',
-    this.createdAt = '',
-    this.updatedAt = '',
-    this.address = const UserAddress(),
+    required this.fullName,
+    this.profilePicture,
+    required this.dateOfBirth,
+    this.gender,
+    required this.address,
+    required this.phoneNumber,
+    this.instagramUsername,
+    this.instagramFollowersCount,
+    this.zoomId,
+    required this.role,
+    required this.loginMethod,
+    this.socialToken,
+    required this.email,
+    required this.stripeCustomerId,
+    this.stripeAccountId,
+    required this.isEmailVerified,
+    required this.isStripeVerified,
+    required this.isProfileComplete,
+    required this.hasUpdatedAthleteInfo,
+    required this.hasUpdatedBusinessInfo,
+    this.fcmToken,
+    required this.createdAt,
+    required this.updatedAt,
+    this.businessInfo,
+    required this.age,
   });
-
-  String get fullName => '$firstName $lastName';
-  String get age => dateOfBirth.getAgeFromDob();
 
   @override
   List<Object?> get props => [
         id,
-        firstName,
-        lastName,
+        fullName,
         profilePicture,
         dateOfBirth,
-        bio,
-        vehicleDetails,
         gender,
+        address,
+        phoneNumber,
+        instagramUsername,
+        instagramFollowersCount,
+        zoomId,
         role,
         loginMethod,
+        socialToken,
         email,
-        phoneNumber,
+        stripeCustomerId,
+        stripeAccountId,
+        isEmailVerified,
+        isStripeVerified,
+        isProfileComplete,
+        hasUpdatedAthleteInfo,
+        hasUpdatedBusinessInfo,
         fcmToken,
         createdAt,
         updatedAt,
-        address,
+        businessInfo,
+        age,
       ];
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
+    return {
       'id': id,
-      'firstName': firstName,
-      'lastName': lastName,
+      'fullName': fullName,
       'profilePicture': profilePicture,
       'dateOfBirth': dateOfBirth,
-      'bio': bio,
-      'vehicleDetails': vehicleDetails,
       'gender': gender,
+      'address': address,
+      'phoneNumber': phoneNumber,
+      'instagramUsername': instagramUsername,
+      'instagramFollowersCount': instagramFollowersCount,
+      'zoomId': zoomId,
       'role': role,
       'loginMethod': loginMethod,
+      'socialToken': socialToken,
       'email': email,
-      'phoneNumber': phoneNumber,
+      'stripeCustomerId': stripeCustomerId,
+      'stripeAccountId': stripeAccountId,
+      'isEmailVerified': isEmailVerified,
+      'isStripeVerified': isStripeVerified,
+      'isProfileComplete': isProfileComplete,
+      'hasUpdatedAthleteInfo': hasUpdatedAthleteInfo,
+      'hasUpdatedBusinessInfo': hasUpdatedBusinessInfo,
       'fcmToken': fcmToken,
       'createdAt': createdAt,
       'updatedAt': updatedAt,
-      'UserAddress': address,
+      'BusinessInfo': businessInfo?.toMap(),
+      'age': age,
     };
   }
 
   factory UserModel.fromMap(Map<String, dynamic> map) {
     return UserModel(
       id: map['id'] as int,
-      firstName: map['firstName'] as String? ?? '',
-      lastName: map['lastName'] as String? ?? '',
-      profilePicture: map['profilePicture'] as String? ?? '',
-      dateOfBirth: map['dateOfBirth'] as String? ?? '',
-      bio: map['bio'] as String? ?? '',
-      vehicleDetails: map['vehicleDetails'] as String? ?? '',
-      gender: map['gender'] as String? ?? '',
-      role: map['role'] as String? ?? '',
-      loginMethod: map['loginMethod'] as String? ?? '',
-      email: map['email'] as String? ?? '',
-      phoneNumber: map['phoneNumber'] as String? ?? '',
-      fcmToken: map['fcmToken'] as String? ?? '',
-      createdAt: map['createdAt'] as String? ?? '',
-      updatedAt: map['updatedAt'] as String? ?? '',
-      address: UserAddress.fromMap(
-          map['UserAddress'] as Map<String, dynamic>? ?? {}),
+      fullName: map['fullName'] as String,
+      profilePicture: map['profilePicture'] as String?,
+      dateOfBirth: map['dateOfBirth'] as String,
+      gender: map['gender'] as String?,
+      address: map['address'] as String,
+      phoneNumber: map['phoneNumber'] as String,
+      instagramUsername: map['instagramUsername'] as String?,
+      instagramFollowersCount: map['instagramFollowersCount'] as int?,
+      zoomId: map['zoomId'] as String?,
+      role: map['role'] as String,
+      loginMethod: map['loginMethod'] as String,
+      socialToken: map['socialToken'] as String?,
+      email: map['email'] as String,
+      stripeCustomerId: map['stripeCustomerId'] as String,
+      stripeAccountId: map['stripeAccountId'] as String?,
+      isEmailVerified: map['isEmailVerified'] as bool,
+      isStripeVerified: map['isStripeVerified'] as bool,
+      isProfileComplete: map['isProfileComplete'] as bool,
+      hasUpdatedAthleteInfo: map['hasUpdatedAthleteInfo'] as bool,
+      hasUpdatedBusinessInfo: map['hasUpdatedBusinessInfo'] as bool,
+      fcmToken: map['fcmToken'] as String?,
+      createdAt: map['createdAt'] as String,
+      updatedAt: map['updatedAt'] as String,
+      businessInfo: map['BusinessInfo'] != null
+          ? UserBusinessInfo.fromMap(
+              map['BusinessInfo'] as Map<String, dynamic>)
+          : null,
+      age: map['age'] as int,
     );
   }
 
@@ -112,58 +159,97 @@ class UserModel extends Equatable {
       UserModel.fromMap(json.decode(source) as Map<String, dynamic>);
 }
 
-class UserAddress extends Equatable {
-  final String? country;
-  final String state;
-  final String city;
-  final String streetAddress;
+class UserBusinessInfo extends Equatable {
+  final int id;
+  final int userId;
+  final String organizationName;
+  final String industryType;
+  final String founded;
+  final String overview;
+  final String phoneNumber;
+  final String email;
+  final String website;
+  final String? address;
+  final String? zoomId;
+  final bool isPremium;
   final String createdAt;
   final String updatedAt;
 
-  const UserAddress({
-    this.country,
-    this.state = '',
-    this.city = '',
-    this.streetAddress = '',
-    this.createdAt = '',
-    this.updatedAt = '',
+  const UserBusinessInfo({
+    required this.id,
+    required this.userId,
+    required this.organizationName,
+    required this.industryType,
+    required this.founded,
+    required this.overview,
+    required this.phoneNumber,
+    required this.email,
+    required this.website,
+    this.address,
+    this.zoomId,
+    required this.isPremium,
+    required this.createdAt,
+    required this.updatedAt,
   });
 
   @override
   List<Object?> get props => [
-        country,
-        state,
-        city,
-        streetAddress,
+        id,
+        userId,
+        organizationName,
+        industryType,
+        founded,
+        overview,
+        phoneNumber,
+        email,
+        website,
+        address,
+        zoomId,
+        isPremium,
         createdAt,
         updatedAt,
       ];
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'country': country,
-      'state': state,
-      'city': city,
-      'streetAddress': streetAddress,
+    return {
+      'id': id,
+      'userId': userId,
+      'organizationName': organizationName,
+      'industryType': industryType,
+      'founded': founded,
+      'overview': overview,
+      'phoneNumber': phoneNumber,
+      'email': email,
+      'website': website,
+      'address': address,
+      'zoomId': zoomId,
+      'isPremium': isPremium,
       'createdAt': createdAt,
       'updatedAt': updatedAt,
     };
   }
 
-  factory UserAddress.fromMap(Map<String, dynamic> map) {
-    return UserAddress(
-      country: map['country'] as String? ?? '',
-      state: map['state'] as String? ?? '',
-      city: map['city'] as String? ?? '',
-      streetAddress: map['streetAddress'] as String? ?? '',
-      createdAt: map['createdAt'] as String? ?? '',
-      updatedAt: map['updatedAt'] as String? ?? '',
+  factory UserBusinessInfo.fromMap(Map<String, dynamic> map) {
+    return UserBusinessInfo(
+      id: map['id'] as int,
+      userId: map['userId'] as int,
+      organizationName: map['organizationName'] as String,
+      industryType: map['industryType'] as String,
+      founded: map['founded'] as String,
+      overview: map['overview'] as String,
+      phoneNumber: map['phoneNumber'] as String,
+      email: map['email'] as String,
+      website: map['website'] as String,
+      address: map['address'] as String?,
+      zoomId: map['zoomId'] as String?,
+      isPremium: map['isPremium'] as bool,
+      createdAt: map['createdAt'] as String,
+      updatedAt: map['updatedAt'] as String,
     );
   }
 
   String toJson() => json.encode(toMap());
 
-  factory UserAddress.fromJson(String source) =>
-      UserAddress.fromMap(json.decode(source) as Map<String, dynamic>);
+  factory UserBusinessInfo.fromJson(String source) =>
+      UserBusinessInfo.fromMap(json.decode(source) as Map<String, dynamic>);
 }
-

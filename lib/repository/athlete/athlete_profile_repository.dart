@@ -47,6 +47,7 @@ class AthleteProfileRepository {
       rethrow;
     }
   }
+
   Future<dynamic> uploadAttachment(File file) async {
     try {
       final response = await apiServices.getPostMulitpartApiResponse(
