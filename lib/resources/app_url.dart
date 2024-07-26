@@ -38,5 +38,7 @@ class AppUrl {
   static const String getRegionalAthletes =
       '${AppConfig.baseUrl}athletes?type=Regional&take=3';
 
-  static const String geSingleAthlete = '${AppConfig.baseUrl}athletes/${27}}';
+  // static const String geSingleAthlete = '${AppConfig.baseUrl}athletes/${27}}';
+  static const String addFunds = '${AppConfig.baseUrl}users/wallet/deposit';
+  static const String getFunds = '${AppConfig.baseUrl}users/wallet';
 }

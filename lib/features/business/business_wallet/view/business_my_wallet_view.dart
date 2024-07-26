@@ -1,6 +1,7 @@
 import 'package:highlight/resources/basic_export.dart';
 
 import '../../business_profile/provider/business_profile_provider.dart';
+import '../provider/add_funds_provider.dart';
 
 class BusinessMyWalletView extends ConsumerWidget {
   const BusinessMyWalletView({super.key});
@@ -8,39 +9,52 @@ class BusinessMyWalletView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(businessProfileProvider).user;
+    final fundProvider = ref.watch(fundsFutureProvider);
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
         title: AppStrings.myWallet,
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: 0.055.sw,
-          vertical: 30.h,
-        ),
-        child: Column(
-          children: [
-            buildWalletBalanceCard(context, balance: '\$15,658.2',
-                onTransfer: () {
-              if (user?.role == 'BUSINESS') {
-                Navigator.pushNamed(
-                  context,
-                  RouteName.businessAddFund,
-                );
-              } else {
-                Navigator.pushNamed(
-                  context,
-                  RouteName.businessSelectBank,
-                );
-              }
-            },
-                buttonTitle: user?.role == 'BUSINESS'
-                    ? AppStrings.add
-                    : AppStrings.transfer),
-            buildTransctions(context),
-          ],
-        ),
-      ),
+          padding: EdgeInsets.symmetric(
+            horizontal: 0.055.sw,
+            vertical: 30.h,
+          ),
+          child: fundProvider.when(
+            data: (data) => Column(
+              children: [
+                buildWalletBalanceCard(context,
+                    balance: '\$${data['walletBalance']}', onTransfer: () {
+                  if (user?.role == 'BUSINESS') {
+                    ref.read(addFundProvider.notifier).initSearchFilter();
+                    Navigator.pushNamed(
+                      context,
+                      RouteName.businessAddFund,
+                    );
+                  } else {
+                    Navigator.pushNamed(
+                      context,
+                      RouteName.businessSelectBank,
+                    );
+                  }
+                },
+                    buttonTitle: user?.role == 'BUSINESS'
+                        ? AppStrings.add
+                        : AppStrings.transfer),
+                buildTransctions(context, data['transactions']),
+              ],
+            ),
+            error: (error, stackTrace) => Center(
+              child: Text(
+                error.toString(),
+              ),
+            ),
+            loading: () => Center(
+              child: Utils.spinkitCircle(
+                size: 50,
+              ),
+            ),
+          )),
     );
   }
 
@@ -142,24 +156,24 @@ class BusinessMyWalletView extends ConsumerWidget {
     );
   }
 
-  Widget buildTransctions(BuildContext context) {
+  Widget buildTransctions(BuildContext context, data) {
     return Expanded(
       child: ListView.separated(
         padding: EdgeInsets.symmetric(
           vertical: 30.h,
         ),
-        itemBuilder: (_, i) => transactionTile(context),
+        itemBuilder: (_, i) => transactionTile(context, data[i]),
         separatorBuilder: (_, i) => Divider(
           height: 26.h,
           thickness: 1.h,
           color: const Color(0XFF03384C),
         ),
-        itemCount: 6,
+        itemCount: data.length,
       ),
     );
   }
 
-  Widget transactionTile(BuildContext context) {
+  Widget transactionTile(BuildContext context, data) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -181,7 +195,7 @@ class BusinessMyWalletView extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  AppStrings.transfer,
+                  '${data['transactionType']}',
                   style: context.titleMedium.copyWith(
                     fontWeight: FontWeight.w500,
                   ),
@@ -199,14 +213,14 @@ class BusinessMyWalletView extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              ' \$32.00',
+              '\$ ${data['amount']}',
               style: context.titleMedium.copyWith(
                 fontWeight: FontWeight.w500,
               ),
             ),
             9.h.verticalSpace,
             Text(
-              'Credit',
+              '${data['transactionType']}',
               style: context.labelSmall,
             ),
           ],

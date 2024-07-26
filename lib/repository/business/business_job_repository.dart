@@ -5,10 +5,12 @@ import 'package:highlight/resources/basic_export.dart';
 class BuisnessJobRepository {
   BaseApiServices apiServices = NetworkApiService();
 
-  Future<dynamic> createjob(dynamic data, File file) async {
+  Future<dynamic> createjob(dynamic data, File file, {is_draft}) async {
     try {
       final response = await apiServices.getPostMulitpartApiResponse(
-        AppUrl.businessJob,
+        is_draft == null
+            ? AppUrl.businessJob
+            : ('${AppUrl.businessJob}?is_draft=true'),
         data,
         files: [file],
         key: "banner",

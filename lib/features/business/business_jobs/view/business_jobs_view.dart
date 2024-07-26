@@ -1,3 +1,5 @@
+// ignore_for_file: must_be_immutable
+
 import 'package:highlight/features/business/business_create_job_fragment/provider/business_job_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 

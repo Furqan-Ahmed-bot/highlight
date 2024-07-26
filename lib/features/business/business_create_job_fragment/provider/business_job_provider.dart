@@ -1,4 +1,4 @@
-// ignore_for_file: equal_keys_in_map, unnecessary_brace_in_string_interps
+// ignore_for_file: equal_keys_in_map, unnecessary_brace_in_string_interps, non_constant_identifier_names
 
 import 'dart:convert';
 import 'dart:io';
@@ -54,8 +54,20 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
     );
   }
 
+  validation(context, {is_draft}) {
+    if (state.createJobState!.sportTag == null) {
+      Utils.errorSnack(context: context, message: 'Please Select Sport');
+    } else if (state.createJobState!.jobTypeTag == null) {
+      Utils.errorSnack(context: context, message: 'Please Select JobType');
+    } else if (state.createJobState!.image == null) {
+      Utils.errorSnack(context: context, message: 'Please Upload Image');
+    } else {
+      createJob(context, is_draft: is_draft);
+    }
+  }
+
   /// Api Functions
-  Future<void> createJob(BuildContext context) async {
+  Future<void> createJob(BuildContext context, {is_draft}) async {
     Utils.loader(context);
 
     final data = {
@@ -69,8 +81,11 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
         state.createJobState!.qualificationController.text.trim(),
       ])
     };
-    await repo.createjob(data, state.createJobState!.image!).then((res) {
+    await repo
+        .createjob(data, state.createJobState!.image!, is_draft: is_draft)
+        .then((res) {
       G.Log(res);
+      Navigator.pop(context);
       Navigator.pop(context);
     }).onError((error, stackTrace) {
       G.Log(error);

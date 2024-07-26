@@ -94,6 +94,13 @@ class _BusinessCreateJobFragmentState
                 controller: createJobProvider?.qualificationController,
                 label: AppStrings.requiredQualification,
                 hint: '',
+                validation: (val) {
+                  if (val == null || val.isEmpty) {
+                    return AppStrings.pleaseEnter(
+                        AppStrings.requiredQualification);
+                  }
+                  return null;
+                },
               ),
               16.h.verticalSpace,
               AuthTextField(
@@ -173,7 +180,12 @@ class _BusinessCreateJobFragmentState
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               CustomTextButton(
-                onTap: () => Navigator.pop(context),
+                onTap: () {
+                  if (formKey.currentState?.validate() ?? false) {
+                    // controller.createJob(context);
+                    controller.validation(context, is_draft: true);
+                  }
+                },
                 fixedSize: Size(
                   182.w,
                   52.h,
@@ -185,18 +197,19 @@ class _BusinessCreateJobFragmentState
               ),
               CustomTextButton(
                 onTap: () {
-                  // if (formKey.currentState?.validate() ?? false) {
-                  //   controller.createJob(context);
-                  // }
+                  if (formKey.currentState?.validate() ?? false) {
+                    // controller.createJob(context);
+                    controller.validation(context);
+                  }
 
-                  CustomDialog.businessFundsAlert(
-                    context,
-                    onCancel: () => Navigator.pop(context),
-                    onConfirm: () => Navigator.popAndPushNamed(
-                      context,
-                      RouteName.businessAddFund,
-                    ),
-                  );
+                  // CustomDialog.businessFundsAlert(
+                  //   context,
+                  //   onCancel: () => Navigator.pop(context),
+                  //   onConfirm: () => Navigator.popAndPushNamed(
+                  //     context,
+                  //     RouteName.businessAddFund,
+                  //   ),
+                  // );
                 },
                 fixedSize: Size(
                   182.w,

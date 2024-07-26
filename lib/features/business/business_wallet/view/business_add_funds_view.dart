@@ -41,7 +41,7 @@ class BusinessAddFundView extends ConsumerWidget {
             onTap: () {
               addfund.addFunds(context);
             },
-            text: AppStrings.continueStr,
+            text: addfunds.loading ? 'Processing' : AppStrings.continueStr,
             bgColor: context.primary,
           ),
         ],
