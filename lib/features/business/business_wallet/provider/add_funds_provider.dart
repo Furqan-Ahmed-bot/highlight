@@ -2,11 +2,16 @@ import 'package:highlight/features/business/business_wallet/view/payment_intent.
 import 'package:highlight/resources/basic_export.dart';
 import '../../../../repository/addfunds/add_funds_repository.dart';
 import '../state/add_funds_state.dart';
+import '../view/business_my_wallet_view.dart';
 
 class AddFundProvider extends StateNotifier<AddFundState> {
   final AddFundsRepository repo;
-  AddFundProvider({required this.repo})
-      : super(AddFundState(amountController: TextEditingController()));
+  final StateNotifierProviderRef<AddFundProvider, AddFundState> ref;
+
+  AddFundProvider({
+    required this.repo,
+    required this.ref,
+  }) : super(AddFundState(amountController: TextEditingController()));
 
   void setLoading(bool _) {
     state = state.copyWith(loading: _);
@@ -34,8 +39,11 @@ class AddFundProvider extends StateNotifier<AddFundState> {
           .makePayment(clientSecret)
           .then((value) => clientSecret = null)
           .then((value) {
-        getfunds();
         Navigator.pop(context);
+
+        ref.refresh(fundsFutureProvider);
+
+        //  Navigator.pushReplacement(context, MaterialPageRoute(builder: (BuildContext context) => BusinessMyWalletView()));
       });
 
       setLoading(false);
@@ -59,6 +67,7 @@ class AddFundProvider extends StateNotifier<AddFundState> {
         G.Log(res);
         // Navigator.pop(context);
         final data = res["data"];
+         G.widthdrawbalance = res["data"]['walletBalance'];
         G.Log(data);
         return data;
       }).onError((error, stackTrace) {
@@ -70,6 +79,7 @@ class AddFundProvider extends StateNotifier<AddFundState> {
 final StateNotifierProvider<AddFundProvider, AddFundState> addFundProvider =
     StateNotifierProvider<AddFundProvider, AddFundState>(
   (ref) => AddFundProvider(
+    ref: ref,
     repo: AddFundsRepository(),
   ),
 );

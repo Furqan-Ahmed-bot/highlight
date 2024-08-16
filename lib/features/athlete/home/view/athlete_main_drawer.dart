@@ -1,12 +1,19 @@
+// ignore_for_file: unused_local_variable, unnecessary_string_interpolations
+
 import 'package:highlight/features/athlete/home/provider/athlete_main_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class AthleteHomeDrawer extends StatelessWidget {
+import '../../../auth/provider/auth_provider.dart';
+import '../../athlete_create_profile/provider/athlete_create_profile_provider.dart';
+
+class AthleteHomeDrawer extends ConsumerWidget {
   final GlobalKey<ScaffoldState> mainHomeKey;
   const AthleteHomeDrawer({super.key, required this.mainHomeKey});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context , WidgetRef ref) {
+    final authController  = ref.read(authStateProvider.notifier);
+    final user = ref.watch(athleteCreateProfileProvider).atheletedata;
     return SafeArea(
       child: Drawer(
         backgroundColor: context.onPrimary,
@@ -67,7 +74,7 @@ class AthleteHomeDrawer extends StatelessWidget {
             }),
             0.016.sh.verticalSpace,
             Text(
-              "John Smith",
+              "${user!.fullName}",
               style: context.labelLarge.copyWith(
                 fontWeight: FontWeight.bold,
               ),
@@ -75,7 +82,7 @@ class AthleteHomeDrawer extends StatelessWidget {
             ),
             0.006.sh.verticalSpace,
             Text(
-              "john.smith@domain.com",
+              "${user.email}",
               style: context.bodySmall.copyWith(
                 color: context.surfaceVariant,
               ),
@@ -134,6 +141,8 @@ class AthleteHomeDrawer extends StatelessWidget {
                   title: AppStrings.myWallet,
                   iconSvg: AppAssets.svg.walletBlue,
                   onTap: () {
+                    authController.getUserProfile();
+                    print('stripe verified ${user.isStripeVerified}');
                     mainHomeKey.currentState?.closeDrawer();
                     Navigator.pushNamed(context, RouteName.athleteMyWallet);
                   },

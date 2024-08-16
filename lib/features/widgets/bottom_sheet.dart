@@ -4,14 +4,23 @@ import 'package:highlight/features/athlete/athlete_home_fragment/provider/athlet
 import 'package:highlight/features/business/business_home_fragment/provder/business_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
+import '../athlete/athlete_business_profile/view/athlete_search_business_view.dart';
+import '../athlete/athlete_home_fragment/view/search_job_view.dart';
 import '../business/business_create_job_fragment/provider/get_allsports_provider.dart';
 
 class CustomBottomSheet {
-  static dynamic athletejobOptionsSheet(BuildContext context) {
-    return showModalBottomSheet(
+  static dynamic athletejobOptionsSheet(BuildContext context , {jobid}) {
+    return 
+
+    
+    showModalBottomSheet(
       context: context,
       builder: (BuildContext context) {
-        return Container(
+        return
+              Consumer(builder: (context, WidgetRef ref, child) {
+     final JobProvider = ref.read(athleteHomeProviderNotifier.notifier);
+        return
+         Container(
           width: 1.sw,
           height: 270.h,
           decoration: BoxDecoration(
@@ -58,18 +67,24 @@ class CustomBottomSheet {
                 child: Column(
                   children: [
                     19.h.verticalSpace,
-                    Row(
-                      children: [
-                        15.w.horizontalSpace,
-                        SvgPicture.asset(AppAssets.svg.eyeOff),
-                        28.w.horizontalSpace,
-                        Text(
-                          AppStrings.hideJob,
-                          style: context.titleLarge.copyWith(
-                            fontWeight: FontWeight.w400,
+                    InkWell(
+                      onTap: (){
+                        JobProvider.HideJob(context , jobid);
+                        
+                      },
+                      child: Row(
+                        children: [
+                          15.w.horizontalSpace,
+                          SvgPicture.asset(AppAssets.svg.eyeOff),
+                          28.w.horizontalSpace,
+                          Text(
+                            AppStrings.hideJob,
+                            style: context.titleLarge.copyWith(
+                              fontWeight: FontWeight.w400,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                     19.h.verticalSpace,
                     const Divider(
@@ -80,6 +95,9 @@ class CustomBottomSheet {
                       onTap: () => Navigator.pushNamed(
                         context,
                         RouteName.reportJob,
+                        arguments: MyArguments(
+                    data: jobid,
+                  ),
                       ),
                       child: Row(
                         children: [
@@ -95,30 +113,30 @@ class CustomBottomSheet {
                         ],
                       ),
                     ),
-                    19.h.verticalSpace,
-                    const Divider(
-                      color: Color(0XFF9BA8BB),
-                    ),
-                    16.h.verticalSpace,
-                    Row(
-                      children: [
-                        15.w.horizontalSpace,
-                        SvgPicture.asset(AppAssets.svg.copy),
-                        28.w.horizontalSpace,
-                        Text(
-                          AppStrings.copyLink,
-                          style: context.titleLarge.copyWith(
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                      ],
-                    ),
+                    // 19.h.verticalSpace,
+                    // const Divider(
+                    //   color: Color(0XFF9BA8BB),
+                    // ),
+                    // 16.h.verticalSpace,
+                    // Row(
+                    //   children: [
+                    //     15.w.horizontalSpace,
+                    //     SvgPicture.asset(AppAssets.svg.copy),
+                    //     28.w.horizontalSpace,
+                    //     Text(
+                    //       AppStrings.copyLink,
+                    //       style: context.titleLarge.copyWith(
+                    //         fontWeight: FontWeight.w400,
+                    //       ),
+                    //     ),
+                    //   ],
+                    // ),
                   ],
                 ),
               )
             ],
           ),
-        );
+        );});
       },
     );
   }
@@ -436,6 +454,7 @@ class CustomBottomSheet {
             ),
             text: AppStrings.submit,
             bgColor: context.primary,
+            
           ),
           200.h.verticalSpace,
         ],
@@ -521,16 +540,16 @@ class CustomBottomSheet {
                         title: AppStrings.sport,
                         options: AppStrings.dummySports,
                         value: athleteHomeProvider.filterSports,
-                        onTap: (val) => controller.setSportFilter(sport: val),
+                        onTap: (val) => controller.setSportFilter(sport: val['name']),
                       ),
                       30.h.verticalSpace,
                       ...selectableTagBox(
                         context,
                         title: AppStrings.jobType,
                         options: AppStrings.jobTypes,
-                        value: athleteHomeProvider.filterJobTypes,
+                        value: athleteHomeProvider.filterJobType,
                         onTap: (val) =>
-                            controller.setJobTypeFilter(jobType: val),
+                            controller.setJobTypeFilter(jobType: val['name']),
                       ),
                       30.h.verticalSpace,
                       ...selectableTagBox(
@@ -540,7 +559,7 @@ class CustomBottomSheet {
                         value: athleteHomeProvider.filterDuration,
                         isMultiple: false,
                         onTap: (val) =>
-                            controller.setDurationFilter(duration: val),
+                            controller.setDurationFilter(duration: val['name'] , value: val['value']),
                       ),
                       30.h.verticalSpace,
                       ...selectableTagBox(
@@ -550,7 +569,7 @@ class CustomBottomSheet {
                         value: athleteHomeProvider.filterCompensation,
                         isMultiple: false,
                         onTap: (val) =>
-                            controller.setCompensationFilter(compensation: val),
+                            controller.setCompensationFilter(compensation: val['name']),
                       ),
                     ],
                   ),
@@ -561,7 +580,12 @@ class CustomBottomSheet {
                   padding: EdgeInsets.only(
                       top: 18.h, bottom: 34.h, left: 0.055.sw, right: 0.055.sw),
                   child: CustomTextButton(
-                    onTap: () => Navigator.pop(context),
+                    onTap: (){
+                     
+                      
+                      //  Navigator.pop(context);
+                       controller.validation(context);
+                    } ,
                     text: AppStrings.apply,
                     bgColor: context.primary,
                   ),
@@ -845,62 +869,62 @@ class CustomBottomSheet {
     ];
   }
 
-  static List<Widget> multipleselectableTagBox(
-    BuildContext context, {
-    required String title,
-    required List<dynamic> options,
-    required List<dynamic> value,
-    required void Function(dynamic) onTap,
-    bool isMultiple = true,
-  }) {
-    return [
-      Text(
-        title,
-        style: Theme.of(context).textTheme.headline6!.copyWith(
-              fontWeight: FontWeight.w900,
-            ),
-      ),
-      SizedBox(height: 16),
-      Wrap(
-        spacing: 16,
-        runSpacing: 16,
-        children: List.generate(options.length, (i) {
-          final bool isSelected = value.contains(options[i]['name']);
-          return InkWell(
-            onTap: () {
-              if (isSelected) {
-                value.remove(options[i]['name']);
-              } else {
-                value.add(options[i]['name']);
-              }
-              onTap(value); // Notify the change
-            },
-            child: Container(
-              padding: EdgeInsets.symmetric(
-                vertical: 10,
-                horizontal: 12,
-              ),
-              decoration: BoxDecoration(
-                color: isSelected
-                    ? Theme.of(context).colorScheme.secondary
-                    : Theme.of(context).colorScheme.onSecondary,
-                border: Border.all(
-                  color: Theme.of(context).colorScheme.secondary,
-                ),
-                borderRadius: BorderRadius.circular(7),
-              ),
-              child: Text(
-                options[i]['name'].toString(),
-                style: Theme.of(context).textTheme.bodyText2!.copyWith(
-                      color: isSelected
-                          ? Theme.of(context).colorScheme.onSecondary
-                          : Theme.of(context).colorScheme.secondary,
-                    ),
-              ),
-            ),
-          );
-        }),
-      ),
-    ];
-  }
+  // static List<Widget> multipleselectableTagBox(
+  //   BuildContext context, {
+  //   required String title,
+  //   required List<dynamic> options,
+  //   required List<dynamic> value,
+  //   required void Function(dynamic) onTap,
+  //   bool isMultiple = true,
+  // }) {
+  //   return [
+  //     Text(
+  //       title,
+  //       style: Theme.of(context).textTheme.headline6!.copyWith(
+  //             fontWeight: FontWeight.w900,
+  //           ),
+  //     ),
+  //     SizedBox(height: 16),
+  //     Wrap(
+  //       spacing: 16,
+  //       runSpacing: 16,
+  //       children: List.generate(options.length, (i) {
+  //         final bool isSelected = value.contains(options[i]['name']);
+  //         return InkWell(
+  //           onTap: () {
+  //             if (isSelected) {
+  //               value.remove(options[i]['name']);
+  //             } else {
+  //               value.add(options[i]['name']);
+  //             }
+  //             onTap(value); // Notify the change
+  //           },
+  //           child: Container(
+  //             padding: EdgeInsets.symmetric(
+  //               vertical: 10,
+  //               horizontal: 12,
+  //             ),
+  //             decoration: BoxDecoration(
+  //               color: isSelected
+  //                   ? Theme.of(context).colorScheme.secondary
+  //                   : Theme.of(context).colorScheme.onSecondary,
+  //               border: Border.all(
+  //                 color: Theme.of(context).colorScheme.secondary,
+  //               ),
+  //               borderRadius: BorderRadius.circular(7),
+  //             ),
+  //             child: Text(
+  //               options[i]['name'].toString(),
+  //               style: Theme.of(context).textTheme.bodyText2!.copyWith(
+  //                     color: isSelected
+  //                         ? Theme.of(context).colorScheme.onSecondary
+  //                         : Theme.of(context).colorScheme.secondary,
+  //                   ),
+  //             ),
+  //           ),
+  //         );
+  //       }),
+  //     ),
+  //   ];
+  // }
 }

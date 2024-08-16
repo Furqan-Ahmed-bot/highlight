@@ -37,8 +37,41 @@ class AppUrl {
       '${AppConfig.baseUrl}athletes?type=Popular&take=3';
   static const String getRegionalAthletes =
       '${AppConfig.baseUrl}athletes?type=Regional&take=3';
+   static const String getAllBusinesses = '${AppConfig.baseUrl}businesses';
+   static const String getFavoriteBusinesses = '${AppConfig.baseUrl}businesses?favorite=true';
+   static const String getPremiumBusinesses = '${AppConfig.baseUrl}businesses?isPremium=true';
+  static const String getSpecificBussinesJob = '${AppConfig.baseUrl}jobs?businessId';
+
+
+
+   static const String uploadFeedBackImages = '${AppConfig.baseUrl}feedbacks/upload-picture';
+   static const String createfeedback = '${AppConfig.baseUrl}feedbacks';
 
   // static const String geSingleAthlete = '${AppConfig.baseUrl}athletes/${27}}';
   static const String addFunds = '${AppConfig.baseUrl}users/wallet/deposit';
   static const String getFunds = '${AppConfig.baseUrl}users/wallet';
+  static const String getJobs = '${AppConfig.baseUrl}jobs';
+  static const String saveJob = '${AppConfig.baseUrl}athletes/saved-jobs';
+  static const String reportJob = '${AppConfig.baseUrl}jobs/report';
+
+  static const String applyJob = '${AppConfig.baseUrl}athletes/applications';
+  static const String hideJob = '${AppConfig.baseUrl}athletes/hidden-jobs';
+  static const String getsavedJobs = '${AppConfig.baseUrl}athletes/saved-jobs';
+  static const String getappliedJobs = '${AppConfig.baseUrl}athletes/applications';
+  static const String getongoing = '${AppConfig.baseUrl}athletes/ongoing-jobs';
+  static const String getclosedJobs = '${AppConfig.baseUrl}athletes/closed-jobs';
+  static const String addBussinessToFavorite = '${AppConfig.baseUrl}athletes/favorite-business';
+  static const String getJobsAlert = '${AppConfig.baseUrl}businesses/applications';
+  static const String changeApplicationStatus = '${AppConfig.baseUrl}businesses/applications';
+
+
+  //Stripe And Bank
+   
+    static const String stripeConnect = '${AppConfig.baseUrl}users/me/stripe/onboard';
+    static const String addBank = '${AppConfig.baseUrl}users/banks';
+    static const String getAllBanks = '${AppConfig.baseUrl}users/banks';
+    static const String withdrawAmount = '${AppConfig.baseUrl}users/wallet/withdraw';
+
+   
+  
 }

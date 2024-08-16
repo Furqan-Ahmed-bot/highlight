@@ -638,15 +638,19 @@ class AppStrings {
   static List datePosteds = [
     {
       'name': 'Any Time',
+      'value': 'ANY_TIME',
     },
     {
       'name': 'Past 24 hours',
+       'value' : 'PAST_24_HOURS'
     },
     {
       'name': 'Past Week',
+      'value' : 'PAST_WEEK'
     },
     {
       'name': 'Past Month',
+      'value' : 'PAST_MONTH'
     }
   ];
   static List minimumCompensations = [

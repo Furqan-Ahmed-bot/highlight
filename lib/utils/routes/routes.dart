@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_const_constructors
+
 import 'package:highlight/features/athlete/athlete_home_fragment/view/athlete_home_search_view.dart';
 import 'package:highlight/features/athlete/athlete_jobs/view/athlete_jobs_view.dart';
 import 'package:highlight/features/athlete/athlete_profile/view/athlete_edit_profile_view.dart';
@@ -112,7 +114,7 @@ class Routes {
         final MyArguments? args = settings.arguments as MyArguments?;
         return pushTo(
           JobDetailView(
-            job: args?.data,
+           
           ),
         );
       case RouteName.jobApply:
@@ -123,7 +125,10 @@ class Routes {
           ),
         );
       case RouteName.reportJob:
-        return pushTo(const ReportJobView());
+         final MyArguments? args = settings.arguments as MyArguments?;
+        return pushTo( ReportJobView(
+          jobId: args?.data,
+        ));
 
       //Athlete Settings
       case RouteName.athleteSettings:
@@ -163,8 +168,12 @@ class Routes {
         return pushTo(AthleteEditProfileView());
 
       // Business Profile
+      
       case RouteName.showBusinessProfile:
-        return pushTo(BusinessProfileView());
+      final MyArguments? args = settings.arguments as MyArguments?;
+        return pushTo(BusinessProfileView(
+          bussinessinfo: args?.data ?? '',
+        ));
 
       // Chat
       case RouteName.athleteSingleChat:

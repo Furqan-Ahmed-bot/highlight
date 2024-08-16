@@ -1,36 +1,89 @@
+// ignore_for_file: library_private_types_in_public_api, prefer_const_constructors
+
 import 'package:highlight/features/athlete/athlete_wallet/provider/athlete_wallet_provider.dart';
 import 'package:highlight/model/athlete_bank_model.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class AthleteSelectBankView extends ConsumerWidget {
+
+class AthleteSelectBankView extends ConsumerStatefulWidget {
   const AthleteSelectBankView({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final banks = ref.watch(athleteWalletPovider).athleteBanks;
-    final selectedBank = ref.watch(athleteWalletPovider).withdrawBank;
-    final walletController = ref.read(athleteWalletPovider.notifier);
+  ConsumerState<AthleteSelectBankView> createState() => _AthleteSelectBankViewState();
+}
 
+class _AthleteSelectBankViewState extends ConsumerState<AthleteSelectBankView> {
+
+    late List<BankModel> banks;
+  late BankModel? selectedBank;
+  late AthleteWalletProvider walletController;
+
+   @override
+  void initState() {
+    Future.microtask((){
+          ref.read(athleteWalletPovider.notifier).getAllBanks();
+    });
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final walletProvider = ref.read(athleteWalletPovider);
+    final walletCntrl = ref.watch(athleteWalletPovider);
+    final walletController = ref.read(athleteWalletPovider.notifier);
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
         title: AppStrings.selectBank,
       ),
-      body: ListView(
+      body:
+            walletCntrl.loading?
+        Utils.spinkit :
+       ListView(
         padding: EdgeInsets.symmetric(
           horizontal: 0.055.sw,
           vertical: 30.h,
         ),
         children: [
-          ...List.generate(
-            banks.length,
+   
+                 Column(
+            children: [
+                 ...List.generate(
+            walletCntrl.allBanks.length,
             (i) => bankDetailTile(
               context,
-              bank: banks[i],
-              isSelected: banks[i] == selectedBank,
-              onTap: () => walletController.setWithdrawBank(banks[i]),
+              // bank: banks[i],
+              isSelected: walletCntrl.allBanks[i]['id'] == walletProvider.bankId,
+              bankData: walletCntrl.allBanks[i],
+              onTap: (){
+                 walletController.setSelectedBank(walletCntrl.allBanks[i]['bank_name'] , walletCntrl.allBanks[i]['id']);
+              }
             ),
           ),
+            ],
+          ),
+      //   future.when(data: (data)=>
+      //        Column(
+      //       children: [
+      //            ...List.generate(
+      //       data.length,
+      //       (i) => bankDetailTile(
+      //         context,
+      //         // bank: banks[i],
+      //         isSelected: data[i]['id'] == walletProvider.bankId,
+      //         bankData: data[i],
+      //         onTap: (){
+      //            walletController.setSelectedBank(data[i]['bank_name'] , data[i]['id']);
+      //         }
+      //       ),
+      //     ),
+      //       ],
+      //     )
+      //   ,error: (error, stackTrace) => G.errorWidget(context),
+      // loading: () => G.loadingWidget(context),
+        
+      //   ),
+
           4.h.verticalSpace,
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
@@ -69,10 +122,21 @@ class AthleteSelectBankView extends ConsumerWidget {
         ),
         child: CustomTextButton(
           onTap: () {
+
+
+             if(walletCntrl.bankName.isEmpty){
+                 Utils.warningBar(context: context, message: "Please Select Bank");
+             }
+             else{
+                walletProvider.withdrawAmountController.clear();
             Navigator.pushNamed(
               context,
               RouteName.athleteWithdraw,
             );
+               
+             }
+
+          
           },
           bgColor: context.primary,
           text: AppStrings.confirm,
@@ -81,11 +145,13 @@ class AthleteSelectBankView extends ConsumerWidget {
     );
   }
 
-  Widget bankDetailTile(
+
+    Widget bankDetailTile(
     BuildContext context, {
-    required BankModel bank,
+    // required BankModel bank,
     VoidCallback? onTap,
-    bool isSelected = false,
+     bool isSelected = false,
+    final bankData
   }) {
     return InkWell(
       onTap: onTap,
@@ -103,16 +169,8 @@ class AthleteSelectBankView extends ConsumerWidget {
           children: [
             Row(
               children: [
-                bank.image.isNotEmpty
-                    ? SizedBox(
-                        height: 24,
-                        width: 24,
-                        child: Image.asset(
-                          bank.image,
-                          fit: BoxFit.cover,
-                        ),
-                      )
-                    : SvgPicture.asset(
+  
+             SvgPicture.asset(
                         AppAssets.svg.bankBlue,
                       ),
                 16.w.horizontalSpace,
@@ -120,11 +178,12 @@ class AthleteSelectBankView extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      bank.name,
+                      // bank.name,
+                      '${bankData['bank_name']}',
                       style: context.titleMedium,
                     ),
                     Text(
-                      bank.accountNumber,
+                       '${bankData['routing_number']}',
                       style: context.titleSmall,
                     ),
                   ],

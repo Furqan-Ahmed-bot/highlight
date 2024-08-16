@@ -1,4 +1,4 @@
-// ignore_for_file: unnecessary_brace_in_string_interps, unused_local_variable
+// ignore_for_file: unnecessary_brace_in_string_interps, unused_local_variable, avoid_print
 
 import 'dart:io';
 

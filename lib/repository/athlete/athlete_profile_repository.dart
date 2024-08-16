@@ -62,4 +62,17 @@ class AthleteProfileRepository {
       rethrow;
     }
   }
+
+    Future<dynamic> getProfile() async {
+    try {
+      final response = await apiServices.getGetApiResponse(
+        AppUrl.myProfile,
+        withToken: true,
+      );
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
 }

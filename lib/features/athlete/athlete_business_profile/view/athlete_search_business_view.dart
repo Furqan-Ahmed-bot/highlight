@@ -1,17 +1,46 @@
+// ignore_for_file: unused_local_variable, non_constant_identifier_names
+
 import 'package:highlight/resources/basic_export.dart';
 
-class AthleteSearchBusinessView extends ConsumerWidget {
+import '../provider/athlete_search_business_provider.dart';
+
+
+
+
+ class AthleteSearchBusinessView extends ConsumerStatefulWidget {
   const AthleteSearchBusinessView({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<AthleteSearchBusinessView> createState() => _AthleteSearchBusinessViewState();
+}
+
+class _AthleteSearchBusinessViewState extends ConsumerState<AthleteSearchBusinessView> {
+    
+
+    @override
+  void initState() {
+      Future.microtask(() {
+      ref.read(athleteSearchBusinessProvider.notifier).getAllBusinesses();
+    });
+    super.initState();
+  }
+  
+  
+  @override
+  
+  Widget build(BuildContext context) {
+        final getAllBusiness = ref.watch(athleteSearchBusinessProvider);
+
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
         title: AppStrings.search,
         titleColor: context.primary,
       ),
-      body: Column(
+      body: 
+       getAllBusiness.loading?
+          Center(child: Utils.spinkit):
+      Column(
         children: [
           30.h.verticalSpace,
           Padding(
@@ -20,19 +49,24 @@ class AthleteSearchBusinessView extends ConsumerWidget {
               ),
               child: SearchFilterField(hint: AppStrings.searchHint)),
           30.h.verticalSpace,
-          searchResultUi(context),
+           searchResultUi(context , getAllBusiness.allBusinesses , getAllBusiness.favoriteBusinesses, getAllBusiness.premiumBusinesses),
         ],
       ),
     );
   }
+}
 
-  Widget searchResultUi(BuildContext context) {
+  Widget searchResultUi(BuildContext context , AllBussinessData , FavoriteBussinessData, PremiumBusinessData) {
     return Expanded(
       child: ListView(
         children: [
-          resultByCategory(context, AppStrings.premiumBusinesses),
+          PremiumBusinessData.isEmpty?
+          Container():
+          resultByCategory(context, AppStrings.premiumBusinesses , PremiumBusinessData),
           16.h.verticalSpace,
-          resultByCategory(context, AppStrings.myfavorites),
+          FavoriteBussinessData.isEmpty?
+          Container():
+          resultByCategory(context, AppStrings.myfavorites , FavoriteBussinessData),
           Padding(
             padding: EdgeInsets.symmetric(
               horizontal: 24.w,
@@ -40,30 +74,39 @@ class AthleteSearchBusinessView extends ConsumerWidget {
             ),
             child: Text(
               AppStrings.all,
-              style: context.labelLarge?.copyWith(
+              style: context.labelLarge.copyWith(
                 fontWeight: FontWeight.bold,
               ),
             ),
           ),
-          ...List.generate(
-            3,
+ 
+        if(AllBussinessData.isEmpty) ...[
+            Container()
+        ]
+        else ...[
+            ...List.generate(
+            AllBussinessData.length,
             (i) => Column(
               children: [
                 CustomCard.businessProfileSuggestion(
                   context,
                   premium: i.isEven,
                   showDetail: true,
+                  bussinessinfo: AllBussinessData[i]
+                 
                 ),
                 16.h.verticalSpace,
               ],
             ),
           ),
         ],
+       
+        ],
       ),
     );
   }
 
-  Widget resultByCategory(BuildContext context, String category) {
+  Widget resultByCategory(BuildContext context, String category , data) {
     return Column(
       children: [
         Padding(
@@ -75,7 +118,7 @@ class AthleteSearchBusinessView extends ConsumerWidget {
             children: [
               Text(
                 category,
-                style: context.labelLarge?.copyWith(
+                style: context.labelLarge.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -89,7 +132,7 @@ class AthleteSearchBusinessView extends ConsumerWidget {
                 ),
                 child: Text(
                   AppStrings.viewAll,
-                  style: context.bodySmall?.copyWith(
+                  style: context.bodySmall.copyWith(
                     fontWeight: FontWeight.bold,
                     decoration: TextDecoration.underline,
                     decorationColor: context.primary,
@@ -108,15 +151,17 @@ class AthleteSearchBusinessView extends ConsumerWidget {
             ),
             scrollDirection: Axis.horizontal,
             itemBuilder: (_, i) => CustomCard.businessProfileSuggestion(
+           
               context,
               premium: category.toLowerCase().contains('premium'),
               showDetail: true,
+              bussinessinfo: data[i]
             ),
             separatorBuilder: (_, i) => 10.w.horizontalSpace,
-            itemCount: 3,
+            itemCount: data.length,
           ),
         )
       ],
     );
   }
-}
+

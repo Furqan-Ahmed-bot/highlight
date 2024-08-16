@@ -30,6 +30,7 @@ class AthleteHomeAppBar extends ConsumerWidget {
         ),
         child: IconButton(
             onPressed: () {
+              
               mainHomeKey.currentState?.openDrawer();
             },
             style: IconButton.styleFrom(
@@ -51,29 +52,29 @@ class AthleteHomeAppBar extends ConsumerWidget {
             )
           : Text(
               athletehomeFragments[currentIndex].title,
-              style: context.titleMedium?.copyWith(
+              style: context.titleMedium.copyWith(
                 color: context.primary,
                 fontWeight: FontWeight.w600,
               ),
             ),
       actions: [
         if (currentIndex == 0)
-          SizedBox.fromSize(
-            size: Size(28.w, 28.h),
-            child: IconButton(
-              onPressed: () => Navigator.pushNamed(
-                context,
-                RouteName.athleteHomeSearch,
-              ),
-              style: IconButton.styleFrom(
-                fixedSize: Size(24.w, 24.h),
-                padding: EdgeInsets.zero,
-              ),
-              icon: SvgPicture.asset(
-                AppAssets.svg.search,
-              ),
-            ),
-          ),
+          // SizedBox.fromSize(
+          //   size: Size(28.w, 28.h),
+          //   child: IconButton(
+          //     onPressed: () => Navigator.pushNamed(
+          //       context,
+          //       RouteName.athleteHomeSearch,
+          //     ),
+          //     style: IconButton.styleFrom(
+          //       fixedSize: Size(24.w, 24.h),
+          //       padding: EdgeInsets.zero,
+          //     ),
+          //     icon: SvgPicture.asset(
+          //       AppAssets.svg.search,
+          //     ),
+          //   ),
+          // ),
         if (currentIndex == 4)
           SizedBox.fromSize(
             size: Size(28.w, 28.h),

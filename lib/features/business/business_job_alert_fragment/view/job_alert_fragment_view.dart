@@ -1,3 +1,5 @@
+// ignore_for_file: unused_local_variable
+
 import 'package:highlight/features/business/business_job_alert_fragment/provider/job_alert_fragment_provider.dart';
 import 'package:highlight/features/business/home/provider/business_main_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
@@ -24,11 +26,16 @@ class _JobAlertFragmentViewState extends ConsumerState<JobAlertFragmentView>
   void initState() {
     super.initState();
     tabController = TabController(length: 3, vsync: this);
+    Future.microtask(() {
+      ref.read(businessJobProvider.notifier).getJobsAlert('APPLIED');
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final initialIndex = ref.watch(jobAlerProvider);
+    final jobsalertProvider = ref.watch(businessJobProvider);
+    final jobsalertController = ref.read(businessJobProvider.notifier);
     return DefaultTabController(
       length: tabs.length,
       initialIndex: initialIndex,
@@ -39,6 +46,19 @@ class _JobAlertFragmentViewState extends ConsumerState<JobAlertFragmentView>
           child: Padding(
             padding: 35.h.topPad(),
             child: CustomTabBar.detault(
+              onTap: (index) {
+                if (index == 0) {
+                  jobsalertProvider.allJobAlerts.clear();
+                  jobsalertController.getJobsAlert('APPLIED');
+                } else if (index == 1) {
+                  jobsalertProvider.allJobAlerts.clear();
+     
+                  jobsalertController.getJobsAlert('HIRED');
+                } else if (index == 2) {
+                  jobsalertProvider.allJobAlerts.clear();
+                  jobsalertController.getJobsAlert('WAIT_LISTED');
+                }
+              },
               context,
               tabs,
               tabController: tabController,
@@ -49,41 +69,68 @@ class _JobAlertFragmentViewState extends ConsumerState<JobAlertFragmentView>
           controller: tabController,
           children: List.generate(
             tabs.length,
-            (i) => buildTabUi(
-              context,
-              i,
-            ),
+            (i) => jobsalertProvider.loading
+                ? G.loadingWidget(context)
+                : buildTabUi(context, i, jobsalertProvider.allJobAlerts),
           ),
         ),
       ),
     );
   }
 
-  Widget buildTabUi(BuildContext context, int index) {
+  Widget buildTabUi(BuildContext context, int index, jobsAlertData) {
     final statusOptions = [
       'none',
       'accepted',
       'waiting',
     ];
 
-    return ListView.separated(
-      padding: [20.h, 24.w].symetricPad(),
-      itemBuilder: (_, i) => CustomCard.businessJobRequest(
-        context,
-        statusOptions[index],
-        onMessage: () {
-          Navigator.pushNamed(context, RouteName.businessSingleChat)
-              .whenComplete(() =>
-                  ref.read(businessMainHomeProvider.notifier).setIndex(3));
-        },
-        onWait: () => tabController.animateTo(2),
-        onAccept: () => tabController.animateTo(1),
-      ),
-      separatorBuilder: (_, i) => G.divider(
-        context,
-        h: 32.h,
-      ),
-      itemCount: 3,
-    );
+    return
+      Consumer(builder: (context, WidgetRef ref, child) {
+     final jobsalertController = ref.read(businessJobProvider.notifier);
+     return
+    
+     ListView.separated(
+        padding: [20.h, 24.w].symetricPad(),
+        itemBuilder: (_, i) =>
+           
+           jobsAlertData.isEmpty?
+           Container():
+
+            CustomCard.businessJobRequest(context, statusOptions[index],
+                onMessage: () {
+                  Navigator.pushNamed(context, RouteName.businessSingleChat)
+                      .whenComplete(() => ref
+                          .read(businessMainHomeProvider.notifier)
+                          .setIndex(3));
+                },
+                onWait: (){
+                  var data = {
+                     'status' : 'WAIT_LISTED'
+                  };
+
+                   jobsalertController.changeApplicationStatus(data, jobsAlertData[i]['jobId']).then((value){
+                    tabController.animateTo(2);
+                     jobsalertController.getJobsAlert('WAIT_LISTED');
+                   });
+
+                } ,
+                onAccept: (){
+                  var data = {
+                     'status' : 'HIRED'
+                  };
+                   jobsalertController.changeApplicationStatus(data, jobsAlertData[i]['jobId']).then((value){
+                    tabController.animateTo(1);
+                      jobsalertController.getJobsAlert('HIRED');
+
+                   });
+                },
+                
+                jobAlertData:  jobsAlertData[i]),
+        separatorBuilder: (_, i) => G.divider(
+              context,
+              h: 32.h,
+            ),
+        itemCount: jobsAlertData.length);});
   }
 }

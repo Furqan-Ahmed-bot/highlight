@@ -1,21 +1,40 @@
 import 'package:highlight/resources/basic_export.dart';
 
+import '../../athlete_create_profile/provider/athlete_create_profile_provider.dart';
+import '../../athlete_home_fragment/provider/athlete_home_provider.dart';
+
 class JobApplyView extends StatelessWidget {
-  final JobModel job;
+
+
+  final  job;
 
   const JobApplyView({
     super.key,
-    required this.job,
+     this.job,
   });
+
+
+ 
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return 
+    
+      Consumer(builder: (context, WidgetRef ref, child) {
+      
+     final getAllJobs = ref.watch(athleteHomeProviderNotifier.notifier);
+       final loading = ref.watch(athleteHomeProviderNotifier);
+       final user = ref.watch(athleteCreateProfileProvider).atheletedata;
+
+     return
+
+    Scaffold(
       appBar: CustomAppBar.primary(
         context,
         title: AppStrings.apply,
       ),
-      body: ListView(
+      body: 
+      ListView(
         padding: EdgeInsets.symmetric(
           horizontal: 0.055.sw,
           vertical: 0.032.sh,
@@ -49,7 +68,7 @@ class JobApplyView extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'Jhon Smith',
+                          '${user!.fullName}',
                           style: context.labelLarge.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
@@ -64,7 +83,7 @@ class JobApplyView extends StatelessWidget {
                         ),
                         3.h.verticalSpace,
                         Text(
-                          '23, Male, New York, USA',
+                          '${user.address}',
                           style: context.bodySmall.copyWith(
                             color: context.outline,
                             fontWeight: FontWeight.w500,
@@ -130,7 +149,7 @@ class JobApplyView extends StatelessWidget {
                 ),
                 15.h.verticalSpace,
                 Text(
-                  job.description,
+                  "job.description",
                   style: context.bodySmall.copyWith(
                     color: context.outline,
                   ),
@@ -144,7 +163,7 @@ class JobApplyView extends StatelessWidget {
                 detailRow(
                   context,
                   AppStrings.school,
-                  'Lorem ipsum dolor',
+                  '${user.athleteInfo.schoolName}',
                 ),
                 18.h.verticalSpace,
                 detailRow(
@@ -171,20 +190,18 @@ class JobApplyView extends StatelessWidget {
           top: 0.016.sh,
         ),
         child: CustomTextButton(
+          loader:
+           loading.loading?
+           true : false,
           onTap: () {
-            CustomDialog.successDialog(
-              context,
-              onTap: () {
-                Navigator.popUntil(context, (route) => route.isFirst);
-              },
-              buttonText: AppStrings.goBack,
-              subTitle: AppStrings.jobApplicationSubmitted,
-            );
+              getAllJobs.ApplyForJob(context, job);
+            
+         
           },
           text: AppStrings.submit,
         ),
       ),
-    );
+    );});
   }
 
   Widget detailRow(BuildContext context, String label, val) {

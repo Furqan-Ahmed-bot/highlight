@@ -1,5 +1,8 @@
+// ignore_for_file: no_leading_underscores_for_local_identifiers
+
 import 'dart:io';
 import 'package:highlight/features/athlete/athlete_create_profile/state/athlete_create_profile_state.dart';
+import 'package:highlight/model/athelete_model.dart';
 import 'package:highlight/model/athletic_achievement_model.dart';
 import 'package:highlight/repository/athlete/athlete_profile_repository.dart';
 import 'package:highlight/resources/basic_export.dart';
@@ -16,6 +19,11 @@ class AthleteCreateProfileProvider
 
   void setDob(DateTime dob) {
     state = state.copyWith(dob: dob);
+  }
+
+
+   void addAtheleteData(Map<String, dynamic> userData) {
+    state = state.copyWith(atheletedata: AthleteModel.fromJson(userData));
   }
 
   void setGender(String? gender) {
@@ -167,11 +175,27 @@ class AthleteCreateProfileProvider
       );
     });
   }
+
+
+   Future<void> getUserProfile() async{
+     await repo.getProfile().then((res) {
+        final data = res["data"];
+
+        
+        addAtheleteData(data);
+        G.Log(data);
+       
+      }).onError((error, stackTrace) {
+        G.Log(error);
+        throw error ?? Exception(AppStrings.somethingWentWrong);
+      });
+  } 
+
 }
 
-final AutoDisposeStateNotifierProvider<AthleteCreateProfileProvider,
+final StateNotifierProvider<AthleteCreateProfileProvider,
         AthleteCreateProfileState> athleteCreateProfileProvider =
-    AutoDisposeStateNotifierProvider<AthleteCreateProfileProvider,
+    StateNotifierProvider<AthleteCreateProfileProvider,
         AthleteCreateProfileState>(
   (ref) => AthleteCreateProfileProvider(
     repo: AthleteProfileRepository(),

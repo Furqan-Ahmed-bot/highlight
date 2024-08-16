@@ -1,28 +1,59 @@
+// ignore_for_file: prefer_const_constructors_in_immutables
+
 import 'package:highlight/resources/basic_export.dart';
 
-class JobDetailView extends StatelessWidget {
-  final JobModel job;
+import '../../athlete_home_fragment/provider/athlete_home_provider.dart';
+
+class JobDetailView extends ConsumerStatefulWidget {
+  final jobId;
 
   JobDetailView({
     super.key,
-    required this.job,
+     this.jobId,
   });
+
+  @override
+  ConsumerState<JobDetailView> createState() => _JobDetailViewState();
+}
+
+class _JobDetailViewState extends ConsumerState<JobDetailView> {
+
+
+   
+   @override
+  void initState() {
+
+    
+        Future.microtask(() {
+      ref.read(athleteHomeProviderNotifier.notifier).getSingleJob(widget.jobId);
+    });
+    super.initState();
+  }
   ValueNotifier<bool> isSaved = ValueNotifier(false);
+
+ 
 
   @override
   Widget build(BuildContext context) {
+     final getSingleJob = ref.watch(athleteHomeProviderNotifier);
+      final jobProvider = ref.watch(athleteHomeProviderNotifier.notifier);
+       final jobProviderState = ref.watch(athleteHomeProviderNotifier);
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
         title: AppStrings.jobDetails,
         titleColor: context.primary,
       ),
-      body: ListView(
-        padding: EdgeInsets.symmetric(
+      body:
+       getSingleJob.loading?
+       Center(child: Utils.spinkit):
+       ListView(
+        padding: EdgeInsets.symmetric( 
+
           horizontal: 0.055.sw,
           vertical: 0.032.sh,
         ),
-        children: [
+        children: [ 
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -37,14 +68,16 @@ class JobDetailView extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        job.name,
+                        '${getSingleJob.singleJob['title']}',
                         style: context.titleMedium.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       3.h.verticalSpace,
                       Text(
-                        job.timeStamp.capatiliaze(),
+                        getSingleJob.singleJob['createdAt'] !=null?
+
+                         getSingleJob.singleJob['createdAt'].toString().formatTimestamp(): '',
                         style: context.bodySmall.copyWith(
                           color: context.outline,
                         ),
@@ -78,9 +111,7 @@ class JobDetailView extends StatelessWidget {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(7.r),
                     child: Image.asset(
-                      job.image.isNotEmpty
-                          ? job.image
-                          : AppAssets.images.athlete1
+                      AppAssets.images.athlete1
                       // job?.image ?? AppAssets.images.athlete1
                       ,
                       fit: BoxFit.cover,
@@ -94,6 +125,7 @@ class JobDetailView extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
+  
                       Text(
                         AppStrings.sponsorship,
                         style: context.labelSmall.copyWith(
@@ -102,7 +134,11 @@ class JobDetailView extends StatelessWidget {
                       ),
                       ElevatedButton(
                         onPressed: () {
-                          isSaved.value = !isSaved.value;
+                          // isSaved.value = !isSaved.value;
+                            jobProvider.saveJob(context, getSingleJob.singleJob['id']);
+                    //isSaved.value = !isSaved.value;
+                    jobProvider.addToSaveList(getSingleJob.singleJob['id'] , '');
+      
                         },
                         style: ElevatedButton.styleFrom(
                           padding: EdgeInsets.zero,
@@ -126,17 +162,25 @@ class JobDetailView extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            ValueListenableBuilder(
-                              valueListenable: isSaved,
-                              builder: (context, value, child) =>
-                                  SvgPicture.asset(
-                                value
-                                    ? AppAssets.svg.savedBlueFilled
-                                    : AppAssets.svg.savedBlue,
-                                height: 24.h,
-                                width: 24.w,
-                              ),
+
+                                 SvgPicture.asset(
+                              jobProviderState.savedJobsForUi.contains(getSingleJob.singleJob['id'])?
+                                   AppAssets.svg.savedBlueFilled
+                                   : AppAssets.svg.savedBlue,
                             ),
+
+                            // ValueListenableBuilder(
+                            //   valueListenable: 
+                            //   isSaved,
+                            //   builder: (context, value, child) =>
+                            //       SvgPicture.asset(
+                            //     value
+                            //         ? AppAssets.svg.savedBlueFilled
+                            //         : AppAssets.svg.savedBlue,
+                            //     height: 24.h,
+                            //     width: 24.w,
+                            //   ),
+                            // ),
                             3.w.horizontalSpace,
                             Text(
                               AppStrings.save,
@@ -151,17 +195,17 @@ class JobDetailView extends StatelessWidget {
               ],
             ),
           ),
-          12.h.verticalSpace,
-          Text(
-            job.imageCaption,
-            style: context.bodySmall.copyWith(
-              color: context.outline,
-            ),
-            maxLines: 2,
-          ),
+          // 12.h.verticalSpace,
+          // Text(
+          //   'job.imageCaption',
+          //   style: context.bodySmall.copyWith(
+          //     color: context.outline,
+          //   ),
+          //   maxLines: 2,
+          // ),
           G.divider(context),
           Text(
-            'Job Title',
+             '${getSingleJob.singleJob['title']}',
             style: context.labelLarge.copyWith(
               fontWeight: FontWeight.w900,
             ),
@@ -179,11 +223,11 @@ class JobDetailView extends StatelessWidget {
               ),
               12.w.horizontalSpace,
               ...List.generate(
-                job.tags.length,
+                 getSingleJob.singleJob['JobRequiredQualifications'] == null? 0 : getSingleJob.singleJob['JobRequiredQualifications'].length,
                 (index) => Padding(
                   padding: EdgeInsets.only(right: 18.w),
                   child: Text(
-                    job.tags[index],
+                    'Test',
                     style: context.bodySmall.copyWith(
                       decoration: TextDecoration.underline,
                     ),
@@ -193,13 +237,13 @@ class JobDetailView extends StatelessWidget {
             ],
           ),
           15.h.verticalSpace,
-          Text(
-            AppStrings.jobType,
-            style: context.titleLarge.copyWith(
-              fontWeight: FontWeight.w900,
-            ),
-          ),
-          15.h.verticalSpace,
+          // Text(
+          //   AppStrings.jobType,
+          //   style: context.titleLarge.copyWith(
+          //     fontWeight: FontWeight.w900,
+          //   ),
+          // ),
+          // 15.h.verticalSpace,
           Text(
             AppStrings.description,
             style: context.labelLarge.copyWith(
@@ -208,7 +252,7 @@ class JobDetailView extends StatelessWidget {
           ),
           15.h.verticalSpace,
           Text(
-            job.description,
+            '${getSingleJob.singleJob['description']}',
             style: context.bodySmall.copyWith(
               color: context.outline,
             ),
@@ -222,7 +266,7 @@ class JobDetailView extends StatelessWidget {
           ),
           15.h.verticalSpace,
           ...List.generate(
-            job.requirements.length,
+              getSingleJob.singleJob['JobRequiredQualifications'] == null? 0 :  getSingleJob.singleJob['JobRequiredQualifications'].length,
             (i) => Column(
               children: [
                 Container(
@@ -248,7 +292,7 @@ class JobDetailView extends StatelessWidget {
                       SizedBox(
                         width: 361.w,
                         child: Text(
-                          job.requirements[i],
+                         getSingleJob.singleJob['JobRequiredQualifications'][i]['description'],
                           style: context.bodySmall.copyWith(
                             color: context.outline,
                           ),
@@ -271,7 +315,7 @@ class JobDetailView extends StatelessWidget {
                 ),
               ),
               Text(
-                '\$ 20',
+                '\$ ${getSingleJob.singleJob['salary']}',
                 style: context.labelLarge.copyWith(
                   fontWeight: FontWeight.w900,
                   color: context.outline,
@@ -281,8 +325,9 @@ class JobDetailView extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: job.status == 'not-applied'
-          ? Padding(
+      bottomNavigationBar:
+       getSingleJob.singleJob['UserSavedJobs'] !=null?
+        Padding(
               padding: EdgeInsets.only(
                 left: 0.055.sw,
                 right: 0.055.sw,
@@ -290,37 +335,23 @@ class JobDetailView extends StatelessWidget {
                 top: 0.016.sh,
               ),
               child: CustomTextButton(
-                onTap: () => Navigator.pushNamed(
+                onTap: () => 
+                 getSingleJob.singleJob['UserSavedJobs'].isEmpty
+          ?
+                Navigator.pushNamed(
                   context,
                   RouteName.jobApply,
-                  arguments: MyArguments(data: job),
-                ),
+                 arguments: MyArguments(data: getSingleJob.singleJob['id']),
+                ):
+                (),
                 bgColor: context.primary,
-                text: AppStrings.applyNow,
+                text: getSingleJob.singleJob['UserSavedJobs'].isEmpty
+          ? AppStrings.applyNow : 'Applied',
               ),
-            )
-          : job.status == 'open'
-              ? Padding(
-                  padding: EdgeInsets.only(
-                    left: 0.055.sw,
-                    right: 0.055.sw,
-                    bottom: 0.035.sh,
-                    top: 0.016.sh,
-                  ),
-                  child: CustomTextButton(
-                    onTap: () => CustomDialog.successDialog(
-                      context,
-                      buttonText: AppStrings.goBack,
-                      onTap: () {
-                        Navigator.pop(context);
-                        Navigator.pop(context);
-                      },
-                    ),
-                    bgColor: context.primary,
-                    text: AppStrings.markAsCompleted,
-                  ),
-                )
-              : null,
+            ):
+            null
+      
+            
     );
   }
 }

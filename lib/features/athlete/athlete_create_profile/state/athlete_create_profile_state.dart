@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:highlight/model/athelete_model.dart';
 import 'package:highlight/model/athletic_achievement_model.dart';
 import 'package:highlight/resources/basic_export.dart';
 
@@ -12,6 +13,7 @@ class AthleteCreateProfileState {
   final String? selectedSkillLevel;
   final List<AthleticAchievment> achievements;
   final List<File?> media;
+  AthleteModel? atheletedata;
 
   AthleteCreateProfileState({
     this.dob,
@@ -23,6 +25,7 @@ class AthleteCreateProfileState {
     this.coverLetter,
     this.media = const [],
     this.achievements = const [],
+    this.atheletedata
   });
 
   AthleteCreateProfileState copyWith({
@@ -35,6 +38,7 @@ class AthleteCreateProfileState {
     DateTime? dob,
     List<AthleticAchievment>? achievements,
     List<File?>? media,
+     AthleteModel? atheletedata,
   }) {
     return AthleteCreateProfileState(
       profilePicture: profilePicture ?? this.profilePicture,
@@ -47,6 +51,7 @@ class AthleteCreateProfileState {
       resume: resume == 'null' ? null : resume ?? this.resume,
       coverLetter:
           coverLetter == 'null' ? null : coverLetter ?? this.coverLetter,
+          atheletedata: atheletedata ?? this.atheletedata
     );
   }
 }

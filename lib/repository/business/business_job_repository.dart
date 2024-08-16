@@ -1,3 +1,5 @@
+// ignore_for_file: non_constant_identifier_names
+
 import 'dart:io';
 
 import 'package:highlight/resources/basic_export.dart';
@@ -33,7 +35,6 @@ class BuisnessJobRepository {
       rethrow;
     }
   }
-
   Future<dynamic> getAllSports() async {
     try {
       final response = await apiServices.getGetApiResponse(AppUrl.geAllSports,
@@ -44,10 +45,12 @@ class BuisnessJobRepository {
       rethrow;
     }
   }
-
-  Future<dynamic> getAllAthletes() async {
+   Future<dynamic> getAllJobAlerts(params) async {
     try {
-      final response = await apiServices.getGetApiResponse(AppUrl.geAllAthletes,
+      final response = await apiServices.getGetApiResponse(
+         params.isNotEmpty?
+        '${AppUrl.getJobsAlert}?status=${params}':
+        AppUrl.getJobsAlert,
           withToken: true);
       return response;
     } on Exception catch (e) {
@@ -56,10 +59,14 @@ class BuisnessJobRepository {
     }
   }
 
-  Future<dynamic> getPopularAthletes() async {
+  Future<dynamic> changeJobApplicationStatus(data , id) async {
     try {
-      final response = await apiServices
-          .getGetApiResponse(AppUrl.getPopularAthletes, withToken: true);
+      final response = await apiServices.getPatchApiResponse(
+      
+        "${AppUrl.changeApplicationStatus}/${id}",
+        data,
+        withHeader: true,
+         );
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -67,14 +74,4 @@ class BuisnessJobRepository {
     }
   }
 
-  Future<dynamic> getNewAthletes() async {
-    try {
-      final response = await apiServices
-          .getGetApiResponse(AppUrl.getNewAthletes, withToken: true);
-      return response;
-    } on Exception catch (e) {
-      G.Log(e);
-      rethrow;
-    }
-  }
 }

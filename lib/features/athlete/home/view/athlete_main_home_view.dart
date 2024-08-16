@@ -10,6 +10,8 @@ class AthleteMainHomeView extends ConsumerWidget {
 
   final GlobalKey<ScaffoldState> mainHomeKey = GlobalKey<ScaffoldState>();
 
+  
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final currentIndex = ref.watch(athleteMainHomeProvider);

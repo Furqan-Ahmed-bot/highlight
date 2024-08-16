@@ -1,6 +1,8 @@
 import 'package:highlight/resources/basic_export.dart';
 
-class AthleteBusinessByCategoryView extends StatelessWidget {
+import '../provider/athlete_search_business_provider.dart';
+
+class AthleteBusinessByCategoryView extends ConsumerStatefulWidget {
   final String category;
   const AthleteBusinessByCategoryView({
     super.key,
@@ -8,14 +10,34 @@ class AthleteBusinessByCategoryView extends StatelessWidget {
   });
 
   @override
+  ConsumerState<AthleteBusinessByCategoryView> createState() => _AthleteBusinessByCategoryViewState();
+}
+
+class _AthleteBusinessByCategoryViewState extends ConsumerState<AthleteBusinessByCategoryView> {
+
+  
+    @override
+  void initState() {
+      Future.microtask(() {
+      ref.read(athleteSearchBusinessProvider.notifier).getFavoriteBusiness();
+    });
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
+      final getAllBusiness = ref.watch(athleteSearchBusinessProvider);
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
-        title: category,
+        title: widget.category,
         titleColor: context.primary,
       ),
-      body: ListView.separated(
+      body:
+      
+       getAllBusiness.loading?
+        Center(child: Utils.spinkit):
+       ListView.separated(
         padding: EdgeInsets.symmetric(
           horizontal: 24.w,
           vertical: 30.h,
@@ -24,10 +46,11 @@ class AthleteBusinessByCategoryView extends StatelessWidget {
         itemBuilder: (_, i) => CustomCard.businessProfileSuggestion(
           context,
           showDetail: true,
-          premium: category.toLowerCase().contains('premium') ? true : i.isEven,
+          premium: widget.category.toLowerCase().contains('premium') ? true : i.isEven,
+          bussinessinfo: getAllBusiness.favoriteBusinesses[i]
         ),
         separatorBuilder: (_, i) => 16.h.verticalSpace,
-        itemCount: 10,
+        itemCount: getAllBusiness.favoriteBusinesses.length,
       ),
     );
   }

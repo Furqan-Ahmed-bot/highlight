@@ -1,3 +1,5 @@
+// ignore_for_file: unused_local_variable
+
 import 'package:highlight/features/athlete/athlete_wallet/provider/athlete_wallet_provider.dart';
 import 'package:highlight/model/athlete_bank_model.dart';
 import 'package:highlight/resources/basic_export.dart';
@@ -9,11 +11,14 @@ class AthleteWithdrawView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final bank = ref.watch(athleteWalletPovider).withdrawBank;
     final walletController = ref.read(athleteWalletPovider.notifier);
+    final walletProvider = ref.read(athleteWalletPovider);
 
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
         title: AppStrings.withdraw,
+    
+
       ),
       body: ListView(
         padding: EdgeInsets.symmetric(
@@ -23,13 +28,15 @@ class AthleteWithdrawView extends ConsumerWidget {
         children: [
           buildWalletBalanceCard(context, balance: '\$15,658.2'),
           20.h.verticalSpace,
-          if (bank != null)
+          if (walletProvider.bankName.isNotEmpty)
             bankDetailTile(
               context,
-              bank: bank,
+              bankname: walletProvider.bankName,
+              accno: '1100'
             ),
           20.h.verticalSpace,
           AuthTextField(
+            controller: walletProvider.withdrawAmountController,
             hint: '\$0.00',
             textStyle: context.displayMedium,
             type: TextInputType.number,
@@ -43,16 +50,28 @@ class AthleteWithdrawView extends ConsumerWidget {
           CustomTextButton(
             bgColor: context.primary,
             text: AppStrings.confirm,
+            loader: walletProvider.loading? true : false,
             onTap: () {
-              CustomDialog.successDialog(
-                context,
-                onTap: () {
-                  Navigator.popUntil(context, (route) => route.isFirst);
-                },
-                buttonText: AppStrings.goBack,
-                subTitle:
-                    'You have successfully transferred\n\$325.00 in your account',
-              );
+
+              if(walletProvider.withdrawAmountController.text.isEmpty){
+                             Utils.warningBar(context: context, message: "Please Enter Withdraw Amount");
+
+              }
+              else{
+                walletController.WithdrawAmount(context);
+                 
+              }
+
+              
+              // CustomDialog.successDialog(
+              //   context,
+              //   onTap: () {
+              //     Navigator.popUntil(context, (route) => route.isFirst);
+              //   },
+              //   buttonText: AppStrings.goBack,
+              //   subTitle:
+              //       'You have successfully transferred\n\$325.00 in your account',
+              // );
             },
           )
         ],
@@ -115,7 +134,7 @@ class AthleteWithdrawView extends ConsumerWidget {
   }
 
   Widget bankDetailTile(BuildContext context,
-      {required BankModel bank, VoidCallback? onDelete}) {
+      { VoidCallback? onDelete , final bankname , final accno}) {
     return Container(
       decoration: G.tileDecoration1(context),
       margin: EdgeInsets.only(
@@ -127,16 +146,7 @@ class AthleteWithdrawView extends ConsumerWidget {
       ),
       child: Row(
         children: [
-          bank.image.isNotEmpty
-              ? SizedBox(
-                  height: 24,
-                  width: 24,
-                  child: Image.asset(
-                    bank.image,
-                    fit: BoxFit.cover,
-                  ),
-                )
-              : SvgPicture.asset(
+       SvgPicture.asset(
                   AppAssets.svg.bankBlue,
                 ),
           16.w.horizontalSpace,
@@ -144,11 +154,11 @@ class AthleteWithdrawView extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                bank.name,
+                bankname,
                 style: context.titleMedium,
               ),
               Text(
-                bank.accountNumber,
+              accno,
                 style: context.titleSmall,
               ),
             ],

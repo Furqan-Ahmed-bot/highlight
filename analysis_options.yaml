@@ -7,6 +7,13 @@
 
 # The following line activates a set of recommended lints for Flutter apps,
 # packages, and plugins designed to encourage good coding practices.
+analyzer:
+  errors:
+    must_be_immutable: ignore ignore ignore
+    no_leading_underscores_for_local_identifiers: ignore ignore
+    prefer_typing_uninitialized_variables: ignore
+    unused_import: ignore
+    unused_result: ignore
 include: package:flutter_lints/flutter.yaml
 
 linter:

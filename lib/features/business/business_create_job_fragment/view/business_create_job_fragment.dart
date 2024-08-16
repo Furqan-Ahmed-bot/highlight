@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:highlight/features/business/business_create_job_fragment/provider/business_job_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
+import '../../business_wallet/provider/add_funds_provider.dart';
 import '../provider/get_allsports_provider.dart';
 
 class BusinessCreateJobFragment extends ConsumerStatefulWidget {
@@ -23,6 +24,7 @@ class _BusinessCreateJobFragmentState
     Future.microtask(() {
       ref.read(businessJobProvider.notifier).initCreateState();
       ref.read(getAllSportsProvider.notifier).getAllsports();
+        ref.read(addFundProvider.notifier).getfunds();
     });
   }
 
@@ -34,12 +36,13 @@ class _BusinessCreateJobFragmentState
     final controller = ref.read(businessJobProvider.notifier);
     final getAllJobController = ref.read(getAllSportsProvider.notifier);
     final getAllJobs = ref.watch(getAllSportsProvider);
-
+    
     return PopScope(
       canPop: false,
       onPopInvoked: (didPop) {
         if (!didPop) {
-          CustomDialog.backWithoutSaveDialog(context);
+          // CustomDialog.backWithoutSaveDialog(context);
+              Navigator.pop(context);
         }
       },
       child: Scaffold(
@@ -47,7 +50,8 @@ class _BusinessCreateJobFragmentState
           context,
           title: AppStrings.createJob,
           onLeadingTap: () {
-            CustomDialog.backWithoutSaveDialog(context);
+            // CustomDialog.backWithoutSaveDialog(context);
+             Navigator.pop(context);
           },
           action: IconButton(
             onPressed: () {
@@ -181,10 +185,26 @@ class _BusinessCreateJobFragmentState
             children: [
               CustomTextButton(
                 onTap: () {
-                  if (formKey.currentState?.validate() ?? false) {
+                  
+                  if(G.widthdrawbalance < createJobProvider!.salaryController.text){
+                          CustomDialog.businessFundsAlert(
+                    context,
+                    onCancel: () => Navigator.pop(context),
+                    onConfirm: () => Navigator.popAndPushNamed(
+                      context,
+                      RouteName.businessAddFund,
+                    ),
+                  );
+
+                  }
+                  else{
+                         if (formKey.currentState?.validate() ?? false) {
                     // controller.createJob(context);
                     controller.validation(context, is_draft: true);
                   }
+                    
+                  }
+             
                 },
                 fixedSize: Size(
                   182.w,
@@ -197,19 +217,30 @@ class _BusinessCreateJobFragmentState
               ),
               CustomTextButton(
                 onTap: () {
+
+                  if(G.widthdrawbalance <  int.parse(createJobProvider!.salaryController.text) ){
+                          CustomDialog.businessFundsAlert(
+                    context,
+                    onCancel: () => Navigator.pop(context),
+                    onConfirm: () => Navigator.popAndPushNamed( 
+                      context,
+                      RouteName.businessAddFund,
+                    ),
+                  );
+
+                  }
+                  else{
+                    
+
                   if (formKey.currentState?.validate() ?? false) {
                     // controller.createJob(context);
                     controller.validation(context);
                   }
 
-                  // CustomDialog.businessFundsAlert(
-                  //   context,
-                  //   onCancel: () => Navigator.pop(context),
-                  //   onConfirm: () => Navigator.popAndPushNamed(
-                  //     context,
-                  //     RouteName.businessAddFund,
-                  //   ),
-                  // );
+                  }
+
+
+            
                 },
                 fixedSize: Size(
                   182.w,

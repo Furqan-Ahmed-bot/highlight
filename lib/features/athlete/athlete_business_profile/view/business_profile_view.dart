@@ -1,16 +1,42 @@
+// ignore_for_file: must_be_immutable, prefer_const_constructors_in_immutables
+
 import 'package:highlight/resources/basic_export.dart';
 
-class BusinessProfileView extends StatelessWidget {
-  BusinessProfileView({super.key});
+import '../provider/athlete_search_business_provider.dart';
+
+class BusinessProfileView extends ConsumerStatefulWidget {
+  final  bussinessinfo;
+  BusinessProfileView({super.key , this.bussinessinfo});
+
+  @override
+  ConsumerState<BusinessProfileView> createState() => _BusinessProfileViewState();
+}
+
+class _BusinessProfileViewState extends ConsumerState<BusinessProfileView> {
+
+  
+   @override
+  void initState() {
+    print('Business Info ${widget.bussinessinfo}');
+          Future.microtask(() {
+       ref.read(athleteSearchBusinessProvider.notifier).getSpecificBusinessJobs(widget.bussinessinfo['id']);
+    });
+    
+    super.initState();
+  }
+
 
   final List<String> tabs = [
     "Jobs",
     "About",
   ];
+
   ValueNotifier<int> currentTabIndex = ValueNotifier(0);
 
   @override
   Widget build(BuildContext context) {
+    final getAllBusinessJob = ref.watch(athleteSearchBusinessProvider);
+
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -24,7 +50,7 @@ class BusinessProfileView extends StatelessWidget {
               vertical: 10.h,
               horizontal: 0.055.sw,
             ),
-            child: CustomCard.businessProfileSuggestion(context),
+            child: CustomCard.businessProfileSuggestion(context , bussinessinfo: widget.bussinessinfo),
           ),
           Padding(
             padding: EdgeInsets.symmetric(
@@ -43,6 +69,12 @@ class BusinessProfileView extends StatelessWidget {
               },
             ),
           ),
+          // Padding(
+          //   padding: const EdgeInsets.only(top: 150),
+          //   child: CircularProgressIndicator(),
+          // )
+          getAllBusinessJob.loading?
+            Center(child: Utils.spinkit):
           Expanded(
             child: Padding(
               padding: EdgeInsets.symmetric(
@@ -52,7 +84,7 @@ class BusinessProfileView extends StatelessWidget {
               child: ValueListenableBuilder(
                 valueListenable: currentTabIndex,
                 builder: (_, v, c) {
-                  return v == 0 ? jobTabUI(context) : aboutTabUI(context);
+                  return v == 0 ? jobTabUI(context , getAllBusinessJob.specificBusinessJobs) : aboutTabUI(context , );
                 },
               ),
             ),
@@ -62,19 +94,20 @@ class BusinessProfileView extends StatelessWidget {
     );
   }
 
-  Widget jobTabUI(BuildContext context) {
+  Widget jobTabUI(BuildContext context , jobData) {
     return ListView.separated(
       itemBuilder: (_, i) => CustomCard.postJob(
         context,
         id: '$i',
         routeToBusiness: false,
+        jobData: jobData[i]
       ),
       separatorBuilder: (_, i) => G.divider(context, h: 40.h),
-      itemCount: 5,
+      itemCount: jobData.length,
     );
   }
 
-  Widget aboutTabUI(BuildContext context) {
+  Widget aboutTabUI(BuildContext context , ) {
     return SingleChildScrollView(
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 30.h, horizontal: 20.w),
@@ -109,13 +142,13 @@ class BusinessProfileView extends StatelessWidget {
             aboutDetailRow(
               context,
               label: AppStrings.phoneNum,
-              value: '+1 234 567890',
+              value: '${widget.bussinessinfo['phoneNumber']}',
             ),
             20.h.verticalSpace,
             aboutDetailRow(
               context,
               label: AppStrings.emailAddress,
-              value: AppStrings.dumEmail,
+              value: '${widget.bussinessinfo['email']}',
             ),
             20.h.verticalSpace,
             aboutDetailRow(
@@ -133,7 +166,7 @@ class BusinessProfileView extends StatelessWidget {
             aboutDetailRow(
               context,
               label: AppStrings.address,
-              value: '4451 Henry Ford Avenue New York, NY, United State',
+              value: '${widget.bussinessinfo['address']}',
             ),
           ],
         ),
@@ -148,7 +181,7 @@ class BusinessProfileView extends StatelessWidget {
       children: [
         Text(
           '$label:',
-          style: context.titleMedium?.copyWith(
+          style: context.titleMedium.copyWith(
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -157,7 +190,7 @@ class BusinessProfileView extends StatelessWidget {
           constraints: BoxConstraints(minWidth: 39.w, maxWidth: 256.w),
           child: Text(
             value,
-            style: context.titleMedium?.copyWith(
+            style: context.titleMedium.copyWith(
               color: context.outline,
             ),
           ),
@@ -171,14 +204,14 @@ class BusinessProfileView extends StatelessWidget {
     return [
       Text(
         '$label:',
-        style: context.titleMedium?.copyWith(
+        style: context.titleMedium.copyWith(
           fontWeight: FontWeight.w500,
         ),
       ),
       10.h.horizontalSpace,
       Text(
         value,
-        style: context.titleMedium?.copyWith(
+        style: context.titleMedium.copyWith(
           color: context.outline,
         ),
       ),

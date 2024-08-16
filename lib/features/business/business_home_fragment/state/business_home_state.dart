@@ -5,7 +5,6 @@ class BusinessHomeState {
   final int? filterRating;
   final String? filterFollowers;
   final String? filterFollowersValue;
-
   final double? filterDistance;
   List<dynamic> allAthelete;
   List<dynamic> newAthelete;
@@ -15,7 +14,6 @@ class BusinessHomeState {
   String? sportTag;
   String? sportTagId;
   List<dynamic> sportTagIds;
-
   bool loading;
 
   BusinessHomeState({

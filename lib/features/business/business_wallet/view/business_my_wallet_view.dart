@@ -89,11 +89,22 @@ class BusinessMyWalletView extends ConsumerWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              SizedBox.square(
-                dimension: 42.h,
-                child: Image.asset(
-                  AppAssets.images.purse,
-                ),
+              Consumer(
+                builder: (_,ref,c) {
+                  return InkWell(
+                    onTap: () {
+                      G.Log("button Tapped");
+                      // fundsFutureProvider = AutoDisposeFutureProvider<dynamic>(
+                      //     (ref) => ref.read(addFundProvider.notifier).getfunds());
+                    },
+                    child: SizedBox.square(
+                      dimension: 42.h,
+                      child: Image.asset(
+                        AppAssets.images.purse,
+                      ),
+                    ),
+                  );
+                }
               ),
               25.w.horizontalSpace,
               Column(

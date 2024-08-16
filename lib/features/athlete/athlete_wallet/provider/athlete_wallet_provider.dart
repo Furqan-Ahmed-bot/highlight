@@ -1,10 +1,17 @@
+// ignore_for_file: prefer_const_constructors, avoid_print, use_key_in_widget_constructors, prefer_const_constructors_in_immutables, no_leading_underscores_for_local_identifiers, non_constant_identifier_names, unnecessary_brace_in_string_interps
+
 import 'package:highlight/features/athlete/athlete_wallet/state/athlete_wallet_state.dart';
 import 'package:highlight/model/athlete_bank_model.dart';
 import 'package:highlight/resources/basic_export.dart';
+import 'package:webview_flutter/webview_flutter.dart';
+import '../../../../repository/addfunds/add_funds_repository.dart';
 
 class AthleteWalletProvider extends StateNotifier<AthleteWalletState> {
-  AthleteWalletProvider()
-      : super(
+  final AddFundsRepository repo;
+
+  AthleteWalletProvider({
+    required this.repo,
+  }) : super(
           AthleteWalletState(
             athleteBanks: [
               BankModel(
@@ -75,9 +82,177 @@ class AthleteWalletProvider extends StateNotifier<AthleteWalletState> {
         return '';
     }
   }
+
+   Future<dynamic> getfunds() async => await repo.getfunds().then((res) {
+        G.Log(res);
+        // Navigator.pop(context);
+        final data = res["data"];
+        //  G.widthdrawbalance = res["data"]['walletBalance'];
+        G.Log(data);
+        return data;
+      }).onError((error, stackTrace) {
+        G.Log(error);
+        throw error ?? Exception(AppStrings.somethingWentWrong);
+      });
+
+  Future<dynamic> connectStripe(context) async {
+    await repo.stripeConnect().then((res) {
+      G.Log(res);
+
+      final data = res["data"];
+      final url = data['onboardingUrl'];
+      print('Url is  ${url}');
+      Navigator.pop(context);
+      Navigator.push(context,
+          MaterialPageRoute(builder: (context) => PaymentWebView(url: url)));
+      G.Log(data);
+      return data;
+    }).onError((error, stackTrace) {
+      G.Log(error);
+      throw error ?? Exception(AppStrings.somethingWentWrong);
+    });
+  }
+
+  Future<void> AddBank(BuildContext context, data) async {
+    state = state.copyWith(loading: true);
+    // Utils.loader(context);
+
+    var dataa = {"accountNumber": "000999999991", "routingNumber": "110000000"};
+
+    await repo.addBank(dataa).then((res) {
+      if (res['status']['success'] == true) {
+        state = state.copyWith(loading: false);
+        var data =  res['data'];
+
+              List updatedBanks = List.from(state.allBanks)..add(data);
+
+        state = state.copyWith(
+           allBanks: updatedBanks
+        );
+        // state.allBanks.add(value)
+        Navigator.pop(context);
+      } else {
+        state = state.copyWith(loading: false);
+      }
+      G.Log(res);
+    }).onError((error, stackTrace) {
+      state = state.copyWith(loading: false);
+      G.Log(error);
+      Navigator.pop(context);
+      Utils.errorSnack(
+        context: context,
+        message: AppStrings.somethingWentWrong,
+      );
+    });
+  }
+
+
+    Future<void> WithdrawAmount(BuildContext context,) async {
+    state = state.copyWith(loading: true);
+    // Utils.loader(context);
+
+    var data = {"bankAccountId": state.bankId, "withdrawAmount":  int.parse(state.withdrawAmountController.text)  };
+
+    await repo.withdrawAmount(data).then((res) {
+      if (res['status']['success'] == true) {
+        state = state.copyWith(loading: false);
+        // state.allBanks.add(value)
+        Navigator.pop(context);
+      } else {
+        state = state.copyWith(loading: false);
+      }
+      G.Log(res);
+    }).onError((error, stackTrace) {
+      state = state.copyWith(loading: false);
+      G.Log(error);
+      Navigator.pop(context);
+      Utils.errorSnack(
+        context: context,
+        message: error.toString(),
+      );
+    });
+  }
+
+
+
+  getAllBanks()async{
+      state = state.copyWith(loading: true);
+     await repo.getAllBanks().then((res) {
+       state = state.copyWith(loading: true);
+        G.Log(res);
+
+        final data = res["data"]['data'];
+
+        state = state.copyWith(
+           allBanks: data,
+           loading: false
+        );
+        G.Log(data);
+        return data;
+      }).onError((error, stackTrace) {
+    
+        G.Log(error);
+        throw error ?? Exception(AppStrings.somethingWentWrong);
+      });
+     
+  } 
+
+
+  setSelectedBank(bankname , bankid){
+       state = state.copyWith(
+      bankName: bankname,
+      bankId: bankid
+    );
+
+    if(bankid == state.selectedbankId){
+       state.copyWith(isSelected: true);
+    }
+    print('bank name ${bankid}');
+   }
+
+
+
 }
 
 final StateNotifierProvider<AthleteWalletProvider, AthleteWalletState>
     athleteWalletPovider = StateNotifierProvider(
-  (ref) => AthleteWalletProvider(),
+  (ref) => AthleteWalletProvider(repo: AddFundsRepository()),
 );
+
+AutoDisposeFutureProvider<dynamic> getAllBanksProvider =
+    AutoDisposeFutureProvider<dynamic>(
+        (ref) => ref.read(athleteWalletPovider.notifier).getAllBanks());
+        AutoDisposeFutureProvider<dynamic> getAllBalance =
+    AutoDisposeFutureProvider<dynamic>(
+        (ref) => ref.read(athleteWalletPovider.notifier).getfunds());
+
+class PaymentWebView extends StatelessWidget {
+  final String url;
+
+  PaymentWebView({required this.url});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Payment')),
+      body: WebView(
+        initialUrl: url,
+        onPageFinished: (String url) {
+        // Navigator.pop(context);
+        },
+        gestureNavigationEnabled: true,
+        javascriptMode: JavascriptMode.unrestricted,
+        userAgent:
+            'Mozilla/5.0 (iPhone; CPU iPhone OS 9_3 like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Version/9.0 Mobile/13E233 Safari/601.1',
+        navigationDelegate: (NavigationRequest request) {
+          if (request.url.contains('payment_success')) {
+            // Payment successful
+          } else if (request.url.contains('payment_failure')) {
+            // Payment failed
+          }
+          return NavigationDecision.navigate;
+        },
+      ),
+    );
+  }
+}

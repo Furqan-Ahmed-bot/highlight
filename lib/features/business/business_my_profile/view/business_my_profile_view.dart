@@ -1,4 +1,4 @@
-// ignore_for_file: unnecessary_string_interpolations
+// ignore_for_file: unnecessary_string_interpolations, must_be_immutable, unused_local_variable
 
 import 'package:highlight/resources/basic_export.dart';
 
@@ -23,6 +23,9 @@ class BusinessMyProfileView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.read(businessJobProvider.notifier);
+    //final jobsProvider = ref.watch(businessJobProvider);
+      // final jobsalertProvider = ref.watch(businessJobProvider);
+       final jobsProvider = ref.watch(jobsFutureProvider);
 
     return Scaffold(
       appBar: CustomAppBar.primary(
@@ -65,7 +68,22 @@ class BusinessMyProfileView extends ConsumerWidget {
               child: ValueListenableBuilder(
                 valueListenable: currentTabIndex,
                 builder: (_, v, c) {
-                  return v == 0 ? jobTabUI(context) : aboutTabUI(context);
+                  return
+                  v == 0
+                   ? 
+                   jobsProvider.when(data: (data)=>jobTabUI(context , data),        error: (error, stackTrace) => Center(
+            child: Text(
+              error.toString(),
+            ),
+          ),
+          loading: () => Center(
+            child: Utils.spinkitCircle(
+              size: 50,
+            ),
+          ),):
+              
+                  
+                   aboutTabUI(context);
                 },
               ),
             ),
@@ -147,11 +165,11 @@ class BusinessMyProfileView extends ConsumerWidget {
     });
   }
 
-  Widget jobTabUI(BuildContext context) {
+  Widget jobTabUI(BuildContext context , data) {
     return ListView.separated(
-      itemBuilder: (_, i) => CustomCard.businessMyJob(context, id: '$i'),
+      itemBuilder: (_, i) => CustomCard.businessMyJob(context, id: '$i' , data: data['All'][0]),
       separatorBuilder: (_, i) => G.divider(context, h: 40.h),
-      itemCount: 5,
+      itemCount:  data['All'].length,
     );
   }
 
@@ -363,7 +381,8 @@ class BusinessMyProfileView extends ConsumerWidget {
           ],
         ),
       );
-    });
+    }
+    );
   }
 
   Widget aboutDetailRow(BuildContext context, {required String label, value}) {

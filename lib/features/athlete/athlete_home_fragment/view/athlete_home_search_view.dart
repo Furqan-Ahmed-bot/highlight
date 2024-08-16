@@ -1,3 +1,5 @@
+// ignore_for_file: must_be_immutable
+
 import 'package:highlight/resources/basic_export.dart';
 
 class AthleteHomeSearchView extends StatelessWidget {

@@ -1,4 +1,8 @@
+// ignore_for_file: unnecessary_string_interpolations
+
 import 'package:highlight/resources/basic_export.dart';
+
+import '../../athlete_create_profile/provider/athlete_create_profile_provider.dart';
 
 class AthleteMyProfileView extends StatelessWidget {
   const AthleteMyProfileView({super.key});
@@ -54,7 +58,12 @@ class AthleteMyProfileView extends StatelessWidget {
   }
 
   Widget mainDetailBox(BuildContext context) {
-    return Container(
+    return
+      Consumer(builder: (context, WidgetRef ref, child) {
+      final user = ref.watch(athleteCreateProfileProvider).atheletedata;
+      return
+
+     Container(
       padding: const EdgeInsets.all(20),
       decoration: G.cardDecoration1(context),
       child: Column(
@@ -75,7 +84,7 @@ class AthleteMyProfileView extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'Jhon Smith',
+                    '${user!.fullName}',
                     style: context.labelLarge.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -90,7 +99,7 @@ class AthleteMyProfileView extends StatelessWidget {
                   ),
                   3.h.verticalSpace,
                   Text(
-                    '23, Male, New York, USA',
+                    '${user!.age}, ${user.address}',
                     style: context.bodySmall.copyWith(
                       color: context.outline,
                       fontWeight: FontWeight.w500,
@@ -98,7 +107,7 @@ class AthleteMyProfileView extends StatelessWidget {
                   ),
                   2.h.verticalSpace,
                   Text(
-                    'john.sith@domai.com',
+                    '${user!.email}',
                     style: context.bodySmall.copyWith(
                       color: context.outline,
                       fontWeight: FontWeight.w500,
@@ -106,7 +115,7 @@ class AthleteMyProfileView extends StatelessWidget {
                   ),
                   2.h.verticalSpace,
                   Text(
-                    '+1 2345 67890',
+                    '${user!.phoneNumber}',
                     style: context.bodySmall.copyWith(
                       color: context.outline,
                       fontWeight: FontWeight.w500,
@@ -157,11 +166,17 @@ class AthleteMyProfileView extends StatelessWidget {
           )
         ],
       ),
-    );
+    );});
   }
 
   Widget secondaryDetailBox(BuildContext context) {
-    return Container(
+    return 
+    
+     Consumer(builder: (context, WidgetRef ref, child) {
+      final user = ref.watch(athleteCreateProfileProvider).atheletedata;
+      return
+     
+    Container(
       padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 20.w),
       decoration: G.cardDecoration1(context),
       child: Column(
@@ -170,19 +185,19 @@ class AthleteMyProfileView extends StatelessWidget {
           aboutDetailRow(
             context,
             label: AppStrings.school,
-            value: 'School Name ABC',
+            value: '${user!.athleteInfo.schoolName}',
           ),
           24.h.verticalSpace,
           aboutDetailRow(
             context,
             label: AppStrings.age,
-            value: '20 years old',
+            value: '${user!.age} Years Old',
           ),
           24.h.verticalSpace,
           aboutDetailRow(
             context,
             label: 'Experience',
-            value: 'Intermediate',
+            value: '${user.athleteInfo.experience}',
           ),
           24.h.verticalSpace,
           aboutDetailRow(
@@ -194,13 +209,13 @@ class AthleteMyProfileView extends StatelessWidget {
           aboutDetailRow(
             context,
             label: AppStrings.zoomId,
-            value: '000-000-0000',
+            value: '${user.zoomId}',
           ),
           24.h.verticalSpace,
           aboutDetailRow(
             context,
             label: AppStrings.position,
-            value: 'Defender/Goal Keeper',
+            value: '${user.athleteInfo.position}',
           ),
           24.h.verticalSpace,
           socialMediaBar(context),
@@ -213,7 +228,7 @@ class AthleteMyProfileView extends StatelessWidget {
           ),
         ],
       ),
-    );
+    );});
   }
 
   Widget detailCountBox(BuildContext context, String icon, label) {

@@ -9,6 +9,8 @@ import 'package:highlight/resources/basic_export.dart';
 import 'package:highlight/resources/extensions/login_type_extension.dart';
 import 'package:highlight/resources/extensions/user_type_extension.dart';
 
+import '../../athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
+
 class AuthStateProvider extends StateNotifier<AuthState> {
   final StateNotifierProviderRef<AuthStateProvider, AuthState> ref;
   final AuthRepository repo;
@@ -261,6 +263,8 @@ class AuthStateProvider extends StateNotifier<AuthState> {
               Navigator.popAndPushNamed(
                   context, RouteName.athleteCreateProfileAcademicInfo);
             } else {
+                            ref.read(athleteCreateProfileProvider.notifier).addAtheleteData(userRes['data']);
+
               Navigator.pushNamedAndRemoveUntil(
                   context, RouteName.athleteMainHome, (route) => false);
             }
@@ -326,6 +330,7 @@ class AuthStateProvider extends StateNotifier<AuthState> {
               Navigator.popAndPushNamed(
                   context, RouteName.athleteCreateProfileAcademicInfo);
             } else {
+              ref.read(athleteCreateProfileProvider.notifier).addAtheleteData(userRes['data']);
               Navigator.pushNamedAndRemoveUntil(
                   context, RouteName.athleteMainHome, (route) => false);
             }
@@ -383,6 +388,8 @@ class AuthStateProvider extends StateNotifier<AuthState> {
               context: context,
               message: "Please complete your profile to continue");
         } else {
+            ref.read(athleteCreateProfileProvider.notifier).addAtheleteData(userRes['data']);
+           
           Navigator.pushNamedAndRemoveUntil(
               context, RouteName.athleteMainHome, (route) => false);
         }
@@ -420,6 +427,21 @@ class AuthStateProvider extends StateNotifier<AuthState> {
       );
     });
   }
+  
+  Future<void> getUserProfile() async{
+     await repo.getProfile().then((res) {
+        final data = res["data"];
+
+        
+          ref.read(businessProfileProvider.notifier).addUser(data);
+        G.Log(data);
+        return data;
+      }).onError((error, stackTrace) {
+        G.Log(error);
+        throw error ?? Exception(AppStrings.somethingWentWrong);
+      });
+  } 
+
 }
 
 final StateNotifierProvider<AuthStateProvider, AuthState> authStateProvider =

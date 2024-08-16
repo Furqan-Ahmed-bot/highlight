@@ -1,6 +1,10 @@
+// ignore_for_file: unused_local_variable
+
+import 'package:highlight/features/athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
 import 'package:highlight/features/athlete/athlete_home_fragment/provider/athlete_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
-import 'package:highlight/features/widgets/bottom_sheet.dart';
+
+import '../../../auth/provider/auth_provider.dart';
 
 class AthleteHomeFragmentView extends ConsumerStatefulWidget {
   const AthleteHomeFragmentView({super.key});
@@ -15,24 +19,38 @@ class _AthleteHomeFragmentViewState
   @override
   void initState() {
     super.initState();
+     Future.microtask(() {
+     
+      if(ref.read(athleteCreateProfileProvider).atheletedata == null){
+         ref.read(athleteCreateProfileProvider.notifier).getUserProfile();
+      }
+
+      ref.read(athleteHomeProviderNotifier.notifier).getAllJobs();
+    });
 
     homeJobsProvider = FutureProvider<List<JobModel>>(
       (ref) => ref.read(athleteHomeServiceProvider).getJobs(),
+
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final homeJobs = ref.watch(homeJobsProvider!);
+    final getAllJobs = ref.watch(athleteHomeProviderNotifier);
+    return 
+    // homeJobs.when(
+    //   data: (jobs) => buildJobsUi(context, jobs),
+    //   error: (error, stackTrace) => G.errorWidget(context),
+    //   loading: () => G.loadingWidget(context),
+    // );
 
-    return homeJobs.when(
-      data: (jobs) => buildJobsUi(context, jobs),
-      error: (error, stackTrace) => G.errorWidget(context),
-      loading: () => G.loadingWidget(context),
-    );
+      getAllJobs.loading ?
+      Utils.spinkit:
+       buildJobsUi(context, getAllJobs.allJobs);
   }
 
-  Widget buildJobsUi(BuildContext context, jobs) {
+  Widget buildJobsUi(BuildContext context, jobs,) {
     return Column(
       children: [
         38.h.verticalSpace,
@@ -41,10 +59,11 @@ class _AthleteHomeFragmentViewState
           onTap: () => CustomBottomSheet.filterSheetforAthlete(context),
         ),
         15.h.verticalSpace,
+        
         Expanded(
           child: ListView.separated(
             padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 0.055.sw),
-            itemBuilder: (_, i) => CustomCard.postJob(context, job: jobs[i]),
+            itemBuilder: (_, i) => CustomCard.postJob(context, jobData: jobs[i]),
             separatorBuilder: (_, i) => G.divider(context),
             itemCount: jobs.length,
           ),

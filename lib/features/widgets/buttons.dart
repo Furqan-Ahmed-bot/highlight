@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:highlight/resources/basic_export.dart';
 
 class CustomTextButton extends StatelessWidget {
@@ -18,6 +20,7 @@ class CustomTextButton extends StatelessWidget {
   final LinearGradient? bgGradient;
   final Color? shadowColor;
   final EdgeInsetsGeometry? padding;
+  final bool? loader;
   const CustomTextButton({
     super.key,
     this.text,
@@ -37,6 +40,7 @@ class CustomTextButton extends StatelessWidget {
     this.bgGradient,
     this.shadowColor,
     this.padding,
+    this.loader
   });
 
   @override
@@ -117,7 +121,15 @@ class CustomTextButton extends StatelessWidget {
             if (iconStr != '') 15.w.horizontalSpace,
             if (icon != null) icon!,
             if (icon != null) 8.w.horizontalSpace,
+
+
+            loader == true?
+             widget ?? 
+             
+              G.loadingWidget(context):
             widget ??
+
+        
                 Text(
                   text ?? '',
                   style: iconStr != ''

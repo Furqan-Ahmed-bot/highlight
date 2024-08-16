@@ -18,6 +18,7 @@ class AthleteAddBankView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final walletController = ref.read(athleteWalletPovider.notifier);
+      final walletControllerState = ref.read(athleteWalletPovider);
 
     return Scaffold(
       appBar: CustomAppBar.primary(
@@ -30,18 +31,18 @@ class AthleteAddBankView extends ConsumerWidget {
           vertical: 30.h,
         ),
         children: [
-          ValueListenableBuilder(
-            valueListenable: selectedBank,
-            builder: (_, v, c) {
-              return AuthDropdown(
-                label: AppStrings.selectBank,
-                options: bankNames,
-                selectedOption: v,
-                onChanged: (val) => selectedBank.value = val ?? '',
-              );
-            },
-          ),
-          16.h.verticalSpace,
+          // ValueListenableBuilder(
+          //   valueListenable: selectedBank,
+          //   builder: (_, v, c) {
+          //     return AuthDropdown(
+          //       label: AppStrings.selectBank,
+          //       options: bankNames,
+          //       selectedOption: v,
+          //       onChanged: (val) => selectedBank.value = val ?? '',
+          //     );
+          //   },
+          // ),
+          // 16.h.verticalSpace,
           AuthTextField(
             label: AppStrings.accountNumber,
             hint: '112232439812352',
@@ -56,13 +57,22 @@ class AthleteAddBankView extends ConsumerWidget {
           40.h.verticalSpace,
           CustomTextButton(
             onTap: () {
-              walletController.addBank(
-                name: selectedBank.value ?? '',
-                accountNumber: accNumController.text.trim(),
-              );
 
-              Navigator.pop(context);
+              var data = {
+                 "accountNumber" : accNumController.text,
+                 "routingNumber" : routingNumController.text
+              };
+             
+              walletController.AddBank(context, data);
+
+              // walletController.addBank(
+              //   name: selectedBank.value ?? '',
+              //   accountNumber: accNumController.text.trim(),
+              // );
+
+              // Navigator.pop(context);
             },
+            loader: walletControllerState.loading ? true : false,
             text: AppStrings.addNow,
             shadowColor: const Color(0x59060606),
           ),

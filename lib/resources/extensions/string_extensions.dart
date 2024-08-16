@@ -1,4 +1,6 @@
 import 'package:highlight/resources/app_enum.dart';
+import 'package:timeago/timeago.dart' as timeago;
+
 
 extension StringExtensions on String {
   String capatiliaze() => this[0].toUpperCase() + substring(1).toLowerCase();
@@ -67,5 +69,13 @@ extension StringExtensions on String {
     } else {
       return '';
     }
+  }
+
+  String formatTimestamp() {    
+    final date = isEmpty ? DateTime.now() : DateTime.parse(this);   
+    final now = DateTime.now();
+    final difference = now.difference(date);
+
+    return timeago.format(now.subtract(difference));
   }
 }
