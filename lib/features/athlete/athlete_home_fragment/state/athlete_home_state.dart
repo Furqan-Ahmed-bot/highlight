@@ -1,4 +1,4 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
+// ignore_for_file: public_member_api_docs, sort_constructors_first, non_constant_identifier_names
 class AthleteHomeState {
   final List<String> filterSports;
   final String filterJobType;
@@ -10,6 +10,7 @@ class AthleteHomeState {
   List<dynamic> savedJobs;
   Map singleJob;
   List<dynamic> filteredJobs;
+  List<dynamic> AllfilteredJobs;
   List<dynamic> savedJobsForUi;
   
 
@@ -24,6 +25,7 @@ class AthleteHomeState {
     this.singleJob = const {},
     this.savedJobs = const [],
     this.filteredJobs = const [],
+    this.AllfilteredJobs = const [],
     this.savedJobsForUi = const [],
   });
 
@@ -38,6 +40,7 @@ class AthleteHomeState {
     Map? singleJob,
     List<dynamic>? savedJobs,
     List<dynamic>? filteredJobs,
+    List<dynamic>? AllfilteredJobs,
     List<dynamic>? savedJobsForUi,
     
   }) {
@@ -52,6 +55,7 @@ class AthleteHomeState {
       singleJob: singleJob ?? this.singleJob,
       savedJobs: savedJobs ?? this.savedJobs,
       filteredJobs:  filteredJobs ?? this.filteredJobs,
+      AllfilteredJobs:  AllfilteredJobs ?? this.AllfilteredJobs,
       savedJobsForUi: savedJobsForUi ?? this.savedJobsForUi
 
     );

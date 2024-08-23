@@ -1,10 +1,34 @@
+// ignore_for_file: prefer_const_constructors
+
 import 'package:highlight/resources/basic_export.dart';
 
-class AthleteSingleChatView extends StatelessWidget {
-  const AthleteSingleChatView({super.key});
+import '../provider/chat_provider.dart';
+
+class AthleteSingleChatView extends ConsumerStatefulWidget {
+  final chatId;
+  const AthleteSingleChatView({super.key , this.chatId});
+
+  @override
+  ConsumerState<AthleteSingleChatView> createState() => _AthleteSingleChatViewState();
+}
+
+class _AthleteSingleChatViewState extends ConsumerState<AthleteSingleChatView> {
+
+   
+
+
+     @override
+  void initState() {
+    Future.microtask((){
+        ref.read(chatsProvider.notifier).getAllMessages(widget.chatId);  
+    });
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
+    print( " Fjf  ${widget.chatId}");
+     final chatState = ref.watch(chatsProvider);
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -29,15 +53,19 @@ class AthleteSingleChatView extends StatelessWidget {
         ),
         child: Column(
           children: [
+             
             Expanded(
-              child: ListView.separated(
+              child:
+               chatState.loading?
+               Utils.spinkit:
+               ListView.separated(
                 padding: EdgeInsets.symmetric(
                   horizontal: 0.055.sw,
                   vertical: 0.032.sh,
                 ),
-                itemCount: 4,
+                itemCount:  chatState.allMessages.length,
                 separatorBuilder: (_, i) => 16.h.verticalSpace,
-                itemBuilder: (_, i) => CustomCard.message(context, isMe: i > 1),
+                itemBuilder: (_, i) => CustomCard.message(context, isMe: i > 1 , messages:  chatState.allMessages[i]),
               ),
             ),
             Container(
@@ -54,7 +82,7 @@ class AthleteSingleChatView extends StatelessWidget {
                 ],
               ),
               padding: const EdgeInsets.all(23),
-              child: ChatTextField(),
+              child: ChatTextField(chatId: widget.chatId,),
             ),
           ],
         ),

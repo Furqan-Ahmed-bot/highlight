@@ -59,6 +59,7 @@ class AthleteCreateProfileAttachementView extends StatelessWidget {
           ),
           20.h.verticalSpace,
           SizedBox(
+            
             height: 0.3.sh,
             width: 1.sw,
             child: Consumer(builder: (_, ref, c) {

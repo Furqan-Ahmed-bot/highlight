@@ -1,6 +1,11 @@
+// ignore_for_file: unused_local_variable
+
+import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:highlight/features/auth/state/auth_state.dart';
 import 'package:highlight/features/business/business_profile/provider/business_profile_provider.dart';
 import 'package:highlight/model/remeber_model.dart';
@@ -8,6 +13,7 @@ import 'package:highlight/repository/auth_repository.dart';
 import 'package:highlight/resources/basic_export.dart';
 import 'package:highlight/resources/extensions/login_type_extension.dart';
 import 'package:highlight/resources/extensions/user_type_extension.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 import '../../athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
 
@@ -441,6 +447,188 @@ class AuthStateProvider extends StateNotifier<AuthState> {
         throw error ?? Exception(AppStrings.somethingWentWrong);
       });
   } 
+
+
+
+ 
+ Future<GoogleSignInAccount?> signInWithGoogleUser(
+      BuildContext context) async {
+    try {
+       Utils.spinkit;
+      final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+      String? deviceToken = await _firebaseMessaging.getToken();
+      String accessToken;
+      String googleId;
+      final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
+      if (googleUser == null) {
+      
+        print('User cancelled the Google login');
+        
+        Utils.warningBar(context: context, message: 'Google Sign-In cancelled');
+        return null;
+      }
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser.authentication;
+      accessToken = googleAuth.accessToken!;
+      googleId = googleUser.id;
+      print("data of user");
+      print(googleUser);
+      String displayName = "NewUser";
+      String emailGoogle = "newuser@gmail.com";
+      if (googleUser != null &&
+          googleUser.displayName != null &&
+          googleUser.email != null) {
+        displayName = googleUser.displayName.toString();
+        emailGoogle = googleUser.email.toString();
+        // Split the displayName into first and last names
+        List<String> nameParts = displayName.split(' ');
+        String firstName = nameParts.isNotEmpty ? nameParts.first : '';
+        String lastName =
+            nameParts.length > 1 ? nameParts.sublist(1).join(' ') : '';
+         
+          var data = {
+                "role": AppConfig.userType.toStringApiFormat(),
+                'loginMethod' : "GOOGLE",
+                'tokenSecret': googleId
+          };
+
+             await repo.login(data).then((res) async {
+                 print(res);
+             });
+        // final response =
+        //     await NetworkHelper().postApi(ApiUrls().userSocialLogin, {
+        //   "accessToken": googleId,
+        //   "deviceToken": deviceToken,
+        //   "deviceType": Platform.isAndroid ? "Android" : "Ios",
+        //   "socialType": "google",
+        // });
+     
+        // final body = response.body;
+        // final jsonBody = json.decode(body);
+        // if (response.statusCode == 200) {
+        //   // userToken = jsonBody['data']['userToken'];
+        //   // final bool isCompleteProfile =
+        //   //     jsonBody['data']['profile']['isCreatedProfile'];
+        //   // if (isCompleteProfile) {
+        //   //   Navigator.pushReplacement(
+        //   //     context,
+        //   //     MaterialPageRoute(builder: (context) => user_honepage()),
+        //   //   );
+        //   // } else {
+        //   //   Navigator.pushReplacement(
+        //   //     context,
+        //   //     MaterialPageRoute(
+        //   //       builder: (context) => userGoogleProfile(
+        //   //         displayName: displayName,
+        //   //         email: emailGoogle,
+        //   //         firstName: firstName,
+        //   //         lastName: lastName,
+        //   //       ),
+        //   //     ),
+        //   //   );
+        //   // }
+        // } else if (response.statusCode == 500) {
+       
+        // } else {
+        //   throw Exception(
+        //       'Failed to make the API request. Status code: ${response.statusCode}');
+        // }
+      }
+    } catch (e) {
+  
+      print('Error occurred: $e');
+    
+    }
+    return null;
+  }
+
+  // Future<void> signInWithAppleUser(
+  //     BuildContext context, String socialType) async {
+  //   try {
+  //     showLoader(context);
+  //     final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+  //     String? deviceToken = await _firebaseMessaging.getToken();
+  //     if (await SignInWithApple.isAvailable()) {
+  //       final result = await SignInWithApple.getAppleIDCredential(
+  //         scopes: [
+  //           AppleIDAuthorizationScopes.email,
+  //           AppleIDAuthorizationScopes.fullName,
+  //         ],
+  //       );
+  //       // Default name if full name is not provided
+  //       String firstname = "New";
+  //       String lastname = "User";
+  //       String emailApple = "newuser@gmail.com";
+  //       // Check if result is not null and full name is available
+  //       if (result != null &&
+  //           result.givenName != null &&
+  //           result.familyName != null &&
+  //           result.email != null) {
+  //         // fullName = '${result.givenName} ${result.familyName}';
+  //         firstname = result.givenName.toString();
+  //         lastname = result.familyName.toString();
+  //         emailApple = result.email.toString();
+  //       }
+  //       print("first name: $firstname ");
+  //       print(result);
+  //       //final String? accessToken = result.identityToken;
+  //       final String? email = result.email;
+  //       final String? appleId = result.userIdentifier;
+  //       final response =
+  //           await NetworkHelper().postApi(ApiUrls().userSocialLogin, {
+  //         "accessToken": appleId,
+  //         "deviceToken": deviceToken,
+  //         "deviceType": "Ios",
+  //         "socialType": socialType,
+  //         "userEmail": email,
+  //       });
+  //       hideLoader(context);
+  //       logger.d(response.body);
+  //       final body = response.body;
+  //       final jsonBody = json.decode(body);
+  //       if (response.statusCode == 200) {
+  //         userToken = jsonBody['data']['userToken'];
+  //         hideLoader(context);
+  //         final bool isCompleteProfile =
+  //             jsonBody['data']['profile']['isCreatedProfile'];
+  //         if (isCompleteProfile) {
+  //           // Navigate to user home page
+  //           Navigator.push(
+  //             context,
+  //             MaterialPageRoute(builder: (context) => user_honepage()),
+  //           );
+  //         } else {
+  //           // Navigate to create profile page
+  //           Navigator.push(
+  //             context,
+  //             MaterialPageRoute(
+  //                 builder: (context) => userCreateAppleProfile(
+  //                       firstName: firstname,
+  //                       lastName: lastname,
+  //                       email: emailApple,
+  //                     )),
+  //           );
+  //         }
+  //       } else if (response.statusCode == 500) {
+  //         showtoast(jsonBody['message']);
+  //       } else {
+  //         throw Exception(
+  //             'Failed to make the API request. Status code: ${response.statusCode}');
+  //       }
+  //     } else {
+  //       hideLoader(context);
+  //       showtoast("Sign in with Apple cancelled");
+  //     }
+  //   } catch (e) {
+  //     print('Error occurred: $e');
+  //     print('Stack trace: $StackTrace');
+  //     hideLoader(context);
+  //     showtoast('An error occurred. Please try again.');
+  //   }
+  // }
+
+
+
 
 }
 

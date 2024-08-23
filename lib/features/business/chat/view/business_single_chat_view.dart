@@ -1,10 +1,32 @@
+// ignore_for_file: prefer_const_constructors_in_immutables
+
+import 'package:highlight/features/athlete/chat/provider/chat_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class BusinessSingleChatView extends StatelessWidget {
-  const BusinessSingleChatView({super.key});
+import '../../../athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
+
+class BusinessSingleChatView extends ConsumerStatefulWidget {
+  final atheletid;
+   BusinessSingleChatView({super.key , this.atheletid});
+
+  @override
+  ConsumerState<BusinessSingleChatView> createState() => _BusinessSingleChatViewState();
+}
+
+class _BusinessSingleChatViewState extends ConsumerState<BusinessSingleChatView> {
+
+  @override
+  void initState() {
+    Future.microtask((){
+        ref.read(chatsProvider.notifier).getAllMessages(widget.atheletid);  
+    });
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
+    print('aaa ${widget.atheletid}');
+    final chatState = ref.watch(chatsProvider);
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -46,7 +68,14 @@ class BusinessSingleChatView extends StatelessWidget {
         ),
         child: Column(
           children: [
-            buildMessageUi(context),
+
+             if(chatState.loading) ...[
+              Utils.spinkit
+             ]
+             else ...[
+                buildMessageUi(context , chatState.allMessages)
+             ]
+            ,
             sendMessageTile(context),
           ],
         ),
@@ -54,26 +83,35 @@ class BusinessSingleChatView extends StatelessWidget {
     );
   }
 
-  Widget buildMessageUi(BuildContext context) {
+  Widget buildMessageUi(BuildContext context , messageData) {
     return Expanded(
       child: ListView.separated(
         padding: EdgeInsets.symmetric(
           horizontal: 0.055.sw,
           vertical: 0.032.sh,
         ),
-        itemCount: 4,
+        itemCount: messageData.length,
         separatorBuilder: (_, i) => 16.h.verticalSpace,
-        itemBuilder: (_, i) => i == 3
-            ? CustomCard.meetingSchedule(context)
-            : CustomCard.message(context, isMe: i > 1),
+        itemBuilder: (_, i) =>
+            // i == 3
+            // ? CustomCard.meetingSchedule(context)
+            // : 
+            
+            CustomCard.message(context, messages: messageData[i]),
       ),
     );
   }
 
   Widget sendMessageTile(BuildContext context) {
-    return Container(
+    return
+     Consumer(builder: (context, WidgetRef ref, child) {
+          final media = ref.watch(chatsProvider).media;
+              final chatState = ref.watch(chatsProvider.notifier);
+
+return
+     Container(
       width: 1.sw,
-      height: 103.h,
+      
       decoration: BoxDecoration(
         color: context.onPrimary,
         boxShadow: [
@@ -85,8 +123,39 @@ class BusinessSingleChatView extends StatelessWidget {
         ],
       ),
       padding: const EdgeInsets.all(23),
-      child: ChatTextField(),
-    );
+      child: Column(
+        children: [
+        
+           if(media.isNotEmpty) ...[
+                        SizedBox(
+            height: 0.3.sh,
+            width: 1.sw,
+            child: GridView.builder(
+              padding: EdgeInsets.all(0),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 3,
+                      crossAxisSpacing: 10,
+                      mainAxisSpacing: 10,
+                      mainAxisExtent: 110),
+                  itemCount: media.length >= 6 ? 6 : media.length,
+                  itemBuilder: (_, i) {
+                 
+                      return CustomImages.imageBox(
+                        context,
+                        onDelete: () => chatState.removeImage(index: i),
+                        image: media[i],
+                      );
+                   
+                  })
+          
+          ),
+           ],
+
+  
+          ChatTextField(chatId: widget.atheletid ,),
+        ],
+      ),
+    );});
   }
 
   dynamic scheduleBottomSheet(BuildContext context) {

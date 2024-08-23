@@ -60,6 +60,15 @@ dependencies:
   flutter_stripe: ^9.3.0
   timeago: ^3.7.0
   webview_flutter: ^3.0.4
+  firebase_core:
+  firebase_auth: ^4.16.0
+  firebase_storage: ^11.0.5
+  cloud_firestore: ^4.15.8
+  firebase_messaging: ^14.9.0
+  flutter_local_notifications: ^17.1.2
+  google_sign_in:
+  sign_in_with_apple:
+  
 
   
   

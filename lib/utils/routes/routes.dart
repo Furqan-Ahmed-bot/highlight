@@ -177,7 +177,10 @@ class Routes {
 
       // Chat
       case RouteName.athleteSingleChat:
-        return pushTo(const AthleteSingleChatView());
+       final MyArguments? args = settings.arguments as MyArguments?;
+        return pushTo( AthleteSingleChatView(
+          chatId :  args?.data ?? '',
+        ));
       case RouteName.athleteGroupChat:
         return pushTo(const AthleteGroupChatView());
       case RouteName.athleteGroupMember:
@@ -224,9 +227,13 @@ class Routes {
 
       // > Chat Fragment
       case RouteName.businessSingleChat:
-        return pushTo(const BusinessSingleChatView());
+       final MyArguments? args = settings.arguments as MyArguments?;
+        return pushTo( BusinessSingleChatView(
+            atheletid :  args?.data
+        ));
       case RouteName.businessGroupChat:
-        return pushTo(const BusinessGroupChatView());
+      final MyArguments? args = settings.arguments as MyArguments?;
+        return pushTo( BusinessGroupChatView(chatId: args?.data,));
       case RouteName.businessGroupMember:
         return pushTo(const BusinessGroupMemberView());
       case RouteName.businessStartNewChat:

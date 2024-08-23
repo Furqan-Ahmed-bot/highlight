@@ -7,6 +7,9 @@ class AthleteSearchBusinessState {
   List<dynamic> favoriteBusinesses;
   List<dynamic> premiumBusinesses;
   List<dynamic> specificBusinessJobs;
+  List<dynamic> combinedBusiness;
+  List<dynamic> combineFilteredBusiness;
+  List<dynamic>  addedToFavorite;
   bool loading;
 
   AthleteSearchBusinessState({
@@ -15,18 +18,20 @@ class AthleteSearchBusinessState {
     this.favoriteBusinesses = const [],
     this.premiumBusinesses = const [],
     this.specificBusinessJobs = const[],
-   
-    
+    this.combinedBusiness = const [],
+    this.combineFilteredBusiness = const [],
+    this.addedToFavorite = const [],    
     this.loading = false,
   
   });
   AthleteSearchBusinessState copyWith({
-
-
     List<dynamic>? allBusinesses,
     List<dynamic>? favoriteBusinesses,
     List<dynamic>? premiumBusinesses,
-    List<dynamic>? specificBusinessJobs, 
+    List<dynamic>? specificBusinessJobs,
+    List<dynamic>? combinedBusiness,
+    List<dynamic>? combineFilteredBusiness,
+    List<dynamic>? addedToFavorite, 
     bool? loading,
 
   }) {
@@ -35,6 +40,9 @@ class AthleteSearchBusinessState {
       favoriteBusinesses: favoriteBusinesses ?? this.favoriteBusinesses,
       premiumBusinesses: premiumBusinesses ?? this.premiumBusinesses,
       specificBusinessJobs: specificBusinessJobs ?? this.specificBusinessJobs,
+      combinedBusiness: combinedBusiness ?? this.combinedBusiness,
+      combineFilteredBusiness: combineFilteredBusiness ?? this.combineFilteredBusiness,
+      addedToFavorite: addedToFavorite ?? this.addedToFavorite,
       loading: loading ?? this.loading,
     );
   }

@@ -21,6 +21,7 @@ class _AthleteSearchBusinessViewState extends ConsumerState<AthleteSearchBusines
   void initState() {
       Future.microtask(() {
       ref.read(athleteSearchBusinessProvider.notifier).getAllBusinesses();
+        ref.read(athleteSearchBusinessProvider).combineFilteredBusiness = [];
     });
     super.initState();
   }
@@ -30,6 +31,7 @@ class _AthleteSearchBusinessViewState extends ConsumerState<AthleteSearchBusines
   
   Widget build(BuildContext context) {
         final getAllBusiness = ref.watch(athleteSearchBusinessProvider);
+        final businessProvider = ref.watch(athleteSearchBusinessProvider.notifier);
 
     return Scaffold(
       appBar: CustomAppBar.primary(
@@ -47,19 +49,30 @@ class _AthleteSearchBusinessViewState extends ConsumerState<AthleteSearchBusines
               padding: EdgeInsets.symmetric(
                 horizontal: 24.w,
               ),
-              child: SearchFilterField(hint: AppStrings.searchHint)),
+              child: SearchFilterField(hint: AppStrings.searchHint , onChanged: (value){
+
+                   businessProvider.searchFilteredJobs(value);
+              },)),
           30.h.verticalSpace,
-           searchResultUi(context , getAllBusiness.allBusinesses , getAllBusiness.favoriteBusinesses, getAllBusiness.premiumBusinesses),
+           searchResultUi(context , getAllBusiness.allBusinesses , getAllBusiness.favoriteBusinesses, getAllBusiness.premiumBusinesses , getAllBusiness.combineFilteredBusiness),
         ],
       ),
     );
   }
 }
 
-  Widget searchResultUi(BuildContext context , AllBussinessData , FavoriteBussinessData, PremiumBusinessData) {
+  Widget searchResultUi(BuildContext context , AllBussinessData , FavoriteBussinessData, PremiumBusinessData , combineFilteredBusiness) {
     return Expanded(
       child: ListView(
         children: [
+           
+          if( combineFilteredBusiness.contains('*')) ...[
+            
+          ]
+           else if( combineFilteredBusiness.isNotEmpty) ...[
+              resultByCategory(context, '' , combineFilteredBusiness),
+           ]
+          else ...[    
           PremiumBusinessData.isEmpty?
           Container():
           resultByCategory(context, AppStrings.premiumBusinesses , PremiumBusinessData),
@@ -100,7 +113,7 @@ class _AthleteSearchBusinessViewState extends ConsumerState<AthleteSearchBusines
             ),
           ),
         ],
-       
+          ],
         ],
       ),
     );

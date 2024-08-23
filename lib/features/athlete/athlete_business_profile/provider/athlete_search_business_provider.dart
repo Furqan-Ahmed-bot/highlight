@@ -43,6 +43,23 @@ class AthleteSearchBusinessProvider extends StateNotifier<AthleteSearchBusinessS
         premiumBusinesses: results[2]['data'],
          loading: false,
       );
+
+         final combinedBusinesses = [
+      ...results[0]['data'],
+      ...results[1]['data'],
+      ...results[2]['data'],
+    ];
+
+  state = state.copyWith(
+      combinedBusiness: combinedBusinesses
+    );
+        for (var i = 0; i < combinedBusinesses.length; i++) {
+        if (combinedBusinesses[i]['FavoriteBusinesses'].isNotEmpty) {
+          addToFavorite(combinedBusinesses[i]['FavoriteBusinesses'][0]['id'], 'yess');
+        }
+      }
+
+     print("combinedBusinesses  ${combinedBusinesses}"); 
   
     } catch (e) {
       state = state.copyWith(loading: false);
@@ -50,8 +67,21 @@ class AthleteSearchBusinessProvider extends StateNotifier<AthleteSearchBusinessS
     }
   }
 
-  
-  
+   searchFilteredJobs(query) {
+    if(query.isEmpty){
+       state = state.copyWith(combineFilteredBusiness: []);
+    }
+    else{ 
+             state = state.copyWith(combineFilteredBusiness: state.combinedBusiness.where((item) => (item['fullName'].toLowerCase()).contains(query)).toList());
+
+             if(state.combineFilteredBusiness.isEmpty){
+                state = state.copyWith(combineFilteredBusiness: ['*']);
+             }
+
+    }
+
+  }
+
   Future<dynamic> getSpecificBusinessJobs(id) async {
     try {
       state = state.copyWith(loading: true);
@@ -106,6 +136,21 @@ class AthleteSearchBusinessProvider extends StateNotifier<AthleteSearchBusinessS
         message: AppStrings.somethingWentWrong,
       );
     });
+  }
+
+    addToFavorite(id, isFavorite) {
+    if (isFavorite == 'yess') {
+      List updatedList = List.from(state.addedToFavorite)..add(id);
+      state = state.copyWith(addedToFavorite: updatedList);
+    } else {
+      if (state.addedToFavorite.contains(id)) {
+        List updatedBanks = List.from(state.addedToFavorite)..remove(id);
+        state = state.copyWith(addedToFavorite: updatedBanks);
+      } else {
+        List updatedBanks = List.from(state.addedToFavorite)..add(id);
+        state = state.copyWith(addedToFavorite: updatedBanks);
+      }
+    }
   }
   
 }

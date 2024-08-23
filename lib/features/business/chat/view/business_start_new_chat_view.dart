@@ -1,36 +1,61 @@
 import 'package:highlight/resources/basic_export.dart';
 
-class BusinessStartNewChatView extends StatelessWidget {
+import '../../business_home_fragment/provder/business_home_provider.dart';
+
+class BusinessStartNewChatView extends ConsumerStatefulWidget {
   const BusinessStartNewChatView({super.key});
 
   @override
+  ConsumerState<BusinessStartNewChatView> createState() => _BusinessStartNewChatViewState();
+}
+
+class _BusinessStartNewChatViewState extends ConsumerState<BusinessStartNewChatView> {
+ 
+   @override
+  void initState() {
+    Future.microtask(() {
+      ref.read(businessHomeProvider.notifier).getAllAthleteData();
+    });
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
+        final getAllAthletes = ref.watch(businessHomeProvider);
+
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
         title: AppStrings.startNewChat,
         titleColor: context.primary,
       ),
-      body: ListView.separated(
+      body:
+       getAllAthletes.loading?
+       Utils.spinkit:
+        
+       ListView.separated(
         padding: EdgeInsets.symmetric(
           horizontal: 0.055.sw,
           vertical: 30.h,
         ),
-        itemCount: 15,
+        itemCount: getAllAthletes.allAthelete.length,
         separatorBuilder: (_, i) => Divider(
           color: const Color(0xff9BA8BB),
           height: 20.h,
         ),
-        itemBuilder: (_, i) => contactTile(context),
+        itemBuilder: (_, i) => contactTile(context , getAllAthletes.allAthelete[i]),
       ),
     );
   }
 
-  Widget contactTile(BuildContext context) {
+  Widget contactTile(BuildContext context , data) {
     return InkWell(
       onTap: () => Navigator.popAndPushNamed(
         context,
         RouteName.businessSingleChat,
+          arguments: MyArguments(
+                              data: data['id'],
+                            ),
       ),
       child: Row(
         children: [
@@ -46,7 +71,7 @@ class BusinessStartNewChatView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Jane Cooper',
+                '${data['fullName']}',
                 style: context.titleLarge.copyWith(
                   fontWeight: FontWeight.bold,
                 ),

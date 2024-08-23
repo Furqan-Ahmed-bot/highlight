@@ -1,11 +1,12 @@
 import 'package:highlight/features/auth/provider/auth_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class PreloginView extends StatelessWidget {
+class PreloginView extends ConsumerWidget {
   const PreloginView({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context , WidgetRef ref) {
+     final authController = ref.watch(authStateProvider.notifier);
     // G.Log(AppConfig.userType);
     return Scaffold(
       appBar: CustomAppBar.primary(
@@ -61,6 +62,7 @@ class PreloginView extends StatelessWidget {
           0.032.sh.verticalSpace,
           CustomTextButton(
             onTap: () {
+              authController.signInWithGoogleUser(context);
               // Navigator.pushNamed(
               //   context,
               //   RouteName.athleteCreateProfilePersonalInfo,

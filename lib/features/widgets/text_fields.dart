@@ -1,8 +1,11 @@
 // ignore_for_file: must_be_immutable
 
+import 'package:highlight/features/athlete/chat/provider/chat_provider.dart';
 import 'package:highlight/features/widgets/input_formatters.dart';
 import 'package:highlight/resources/basic_export.dart';
 import 'package:flutter/services.dart';
+
+import '../athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
 
 class AuthTextField extends StatelessWidget {
   final String hint;
@@ -662,6 +665,7 @@ class SearchFilterField extends StatelessWidget {
   final bool readOnly;
   final TextEditingController? controller;
   final VoidCallback? onTap;
+  final void Function(String)? onChanged;
   final Widget? suffix;
 
   SearchFilterField({
@@ -672,6 +676,7 @@ class SearchFilterField extends StatelessWidget {
     this.controller,
     this.onTap,
     this.suffix,
+    this.onChanged
   });
 
   final FocusNode focus = FocusNode();
@@ -690,6 +695,7 @@ class SearchFilterField extends StatelessWidget {
         )
       ]),
       child: TextFormField(
+        onChanged: onChanged,
         style: context.titleMedium,
         controller: controller,
         readOnly: readOnly,
@@ -769,12 +775,19 @@ class SearchFilterField extends StatelessWidget {
   }
 }
 
-class ChatTextField extends StatelessWidget {
-  const ChatTextField({super.key});
-
+class ChatTextField extends StatelessWidget { 
+  final chatId;
+   ChatTextField({super.key , this.chatId});
+  final messageController = TextEditingController();
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return
+         Consumer(builder: (context, WidgetRef ref, child) {
+     final chatProviders = ref.watch(chatsProvider.notifier);
+      final authController =
+                  ref.read(athleteCreateProfileProvider.notifier);
+     return
+     Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(7.r),
         boxShadow: [
@@ -792,8 +805,7 @@ class ChatTextField extends StatelessWidget {
       ),
       child: TextFormField(
         style: context.titleMedium,
-        // controller: controller,
-
+         controller: messageController,
         decoration: InputDecoration(
           fillColor: const Color(0xffFDFDFD),
           filled: true,
@@ -808,40 +820,57 @@ class ChatTextField extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                SvgPicture.asset(
-                  AppAssets.svg.attachment,
-                ),
-                Container(
-                  margin: EdgeInsets.only(
-                    top: 5.h,
-                    bottom: 5.h,
-                    right: 5.w,
-                  ),
-                  padding: const EdgeInsets.all(8),
-                  height: 46.h,
-                  width: 46.w,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(4.r),
-                    color: context.secondary,
-                    border: Border.all(
-                      color: context.secondary.withOpacity(0.5),
-                      width: 2,
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: context.secondary.withOpacity(
-                          0.2,
-                        ),
-                        offset: const Offset(
-                          0,
-                          6,
-                        ),
-                        blurRadius: 20,
-                      ),
-                    ],
-                  ),
+                InkWell(
+                  onTap: (){
+                              HelperFuctions.pickImages().then((value) {
+                          if (value.isNotEmpty) {
+                            chatProviders.addImages(files: value);
+                          }
+                        }).catchError((e) => G.Log(e));
+                  },
                   child: SvgPicture.asset(
-                    AppAssets.svg.sendMessage,
+                    AppAssets.svg.attachment,
+                  ),
+                ),
+                InkWell(
+                   onTap: (){
+                  
+                    chatProviders.createChat(chatId, messageController.text, context);
+                      // messageController.clear();
+                     
+                   },
+                  child: Container(
+                    margin: EdgeInsets.only(
+                      top: 5.h,
+                      bottom: 5.h,
+                      right: 5.w,
+                    ),
+                    padding: const EdgeInsets.all(8),
+                    height: 46.h,
+                    width: 46.w,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(4.r),
+                      color: context.secondary,
+                      border: Border.all(
+                        color: context.secondary.withOpacity(0.5),
+                        width: 2,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: context.secondary.withOpacity(
+                            0.2,
+                          ),
+                          offset: const Offset(
+                            0,
+                            6,
+                          ),
+                          blurRadius: 20,
+                        ),
+                      ],
+                    ),
+                    child: SvgPicture.asset(
+                      AppAssets.svg.sendMessage,
+                    ),
                   ),
                 ),
               ],
@@ -888,6 +917,6 @@ class ChatTextField extends StatelessWidget {
           ),
         ),
       ),
-    );
+    );});
   }
 }

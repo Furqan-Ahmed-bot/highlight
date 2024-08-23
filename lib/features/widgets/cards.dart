@@ -1,10 +1,12 @@
-// ignore_for_file: sized_box_for_whitespace, avoid_print, unused_local_variable
+// ignore_for_file: sized_box_for_whitespace, avoid_print, unused_local_variable, unnecessary_brace_in_string_interps
 
 import 'dart:io';
 import 'package:highlight/resources/basic_export.dart';
 import '../athlete/athlete_business_profile/provider/athlete_search_business_provider.dart';
+import '../athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
 import '../athlete/athlete_home_fragment/provider/athlete_home_provider.dart';
 import '../athlete/job/view/job_detail_view.dart';
+import '../business/business_profile/provider/business_profile_provider.dart';
 
 class CustomCard {
   static Widget uploadFileWithDottedBorder(
@@ -184,209 +186,206 @@ class CustomCard {
   }
 
   static Widget postJob(BuildContext context,
-      {jobData, String? id, bool routeToBusiness = true , job}) {
-       job ??= JobModel.fromMap(G.demoJob(id: id));
+      {jobData, String? id, bool routeToBusiness = true, job}) {
+    job ??= JobModel.fromMap(G.demoJob(id: id));
     ValueNotifier<bool> isSaved = ValueNotifier(false);
 
-    if(jobData['UserSavedJobs'].isNotEmpty ){
-      isSaved.value = true;
-      print('Is saved');
-    }
-    else{ 
-      !isSaved.value;
+    // if(jobData['UserSavedJobs'].isNotEmpty ){
+    //   isSaved.value = true;
+    //   print('Is saved');
+    // }
+    // else{
+    //   !isSaved.value;
 
-    }
-    return 
-     Consumer(builder: (context, WidgetRef ref, child) {
-     final getAllJobs = ref.watch(athleteHomeProviderNotifier.notifier);
-     final jobProvider = ref.read(athleteHomeProviderNotifier.notifier);
-     final jobProviderState = ref.read(athleteHomeProviderNotifier);
-      return
-    InkWell(
-      onTap: (){
-         Navigator.push(context , MaterialPageRoute(builder: (context)=> JobDetailView(jobId: jobData['id'],)));
-                
-      },
-      child: Container(
-        padding: EdgeInsets.all(10.h),
-        decoration: G.cardDecoration1(context),
-        child: Column(
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                InkWell(
-                  onTap: !routeToBusiness
-                         ? () {}
-                    : () => Navigator.pushNamed(
-                        context, RouteName.showBusinessProfile ,
-                        
+    // }
+    return Consumer(builder: (context, WidgetRef ref, child) {
+      final getAllJobs = ref.watch(athleteHomeProviderNotifier.notifier);
+      final jobProvider = ref.read(athleteHomeProviderNotifier.notifier);
+      final jobProviderState = ref.read(athleteHomeProviderNotifier);
+      return InkWell(
+        onTap: () {
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => JobDetailView(
+                        jobId: jobData['id'],
+                      )));
+        },
+        child: Container(
+          padding: EdgeInsets.all(10.h),
+          decoration: G.cardDecoration1(context),
+          child: Column(
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  InkWell(
+                    onTap: !routeToBusiness
+                        ? () {}
+                        : () => Navigator.pushNamed(
+                              context,
+                              RouteName.showBusinessProfile,
+                              arguments: MyArguments(
+                                data: jobData['User'],
+                              ),
+                            ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        CustomImages.userAvatar(context),
+                        12.w.horizontalSpace,
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              '${jobData['User']['fullName']}',
+                              style: context.titleMedium.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            3.h.verticalSpace,
+                            Text(
+                              jobData['createdAt'].toString().formatTimestamp(),
+                              style: context.bodySmall.copyWith(
+                                color: context.outline,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  InkWell(
+                    onTap: () {
+                      CustomBottomSheet.athletejobOptionsSheet(context,
+                          jobid: jobData['id']);
+                    },
+                    child: Icon(
+                      Icons.more_vert,
+                      color: context.tertiary,
+                      size: 25.sp,
+                    ),
+                  )
+                ],
+              ),
+              16.h.verticalSpace,
+              InkWell(
+                onTap: () {
+                  // Navigator.pushNamed(
+                  //   context,
+                  //   RouteName.jobDetail,
+                  //   arguments: MyArguments(
+                  //     data: job,
+                  //   ),
+                  // );
+                },
+                child: SizedBox(
+                  height: 163.h,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(7.r),
+                    child: Image.asset(AppAssets.images.athlete1),
+                  ),
+                ),
+              ),
+              12.h.verticalSpace,
+              Text(
+                '${jobData['description']}',
+                style: context.bodySmall.copyWith(
+                  color: context.outline,
+                ),
+                maxLines: 2,
+              ),
+              6.h.verticalSpace,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  InkWell(
+                    onTap: () {
+                      jobProvider.saveJob(context, jobData['id']);
+                      //isSaved.value = !isSaved.value;
+                      jobProvider.addToSaveList(jobData['id'], '');
+                    },
+                    child: Row(
+                      children: [
+                        SvgPicture.asset(
+                          jobProviderState.savedJobsForUi
+                                  .contains(jobData['id'])
+                              ? AppAssets.svg.savedBlueFilled
+                              : AppAssets.svg.savedBlue,
+                        ),
+                        // ValueListenableBuilder(
+                        //     valueListenable:
+                        //   isSaved,
+                        //     builder: (_, v, c) {
+                        //       return SvgPicture.asset(
+                        //         v
+                        //             ? AppAssets.svg.savedBlueFilled
+                        //             : AppAssets.svg.savedBlue,
+                        //       );
+                        //     }),
+                        3.w.horizontalSpace,
+                        Text(
+                          AppStrings.save,
+                          style: context.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.pushNamed(
+                        context,
+                        RouteName.jobApply,
                         arguments: MyArguments(
-                    data: jobData['User'],
-                  ),
-                  ),
-                        
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      CustomImages.userAvatar(context),
-                      12.w.horizontalSpace,
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            '${jobData['User']['fullName']}',
-                            style: context.titleMedium.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          3.h.verticalSpace,
-                          Text(
-                            jobData['createdAt'].toString().formatTimestamp(),
-                            style: context.bodySmall.copyWith(
-                              color: context.outline,
-                            ),
-                          ),
-                        ],
+                          data: jobData['id'],
+                        ),
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      maximumSize: Size(
+                        115.w,
+                        32.h,
                       ),
-                    ],
-                  ),
-                ),
-                InkWell(
-                  onTap: () {
-                    CustomBottomSheet.athletejobOptionsSheet(context , jobid:  jobData['id']);
-                  },
-                  child: Icon(
-                    Icons.more_vert,
-                    color: context.tertiary,
-                    size: 25.sp,
-                  ),
-                )
-              ],
-            ),
-            16.h.verticalSpace,
-            InkWell(
-              onTap: () {
-                // Navigator.pushNamed(
-                //   context,
-                //   RouteName.jobDetail,
-                //   arguments: MyArguments(
-                //     data: job,
-                //   ),
-                // );
-              },
-              child: SizedBox(
-                height: 163.h,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(7.r),
-                  child: Image.asset(
-                     AppAssets.images.athlete1
-                      
-      
+                      minimumSize: Size(
+                        115.w,
+                        32.h,
                       ),
-                ),
+                      backgroundColor: context.primary,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(7.r),
+                      ),
+                    ),
+                    child: Text(
+                      AppStrings.applyNow,
+                      style: context.labelSmall.copyWith(
+                        color: context.onPrimary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ),
-            12.h.verticalSpace,
-            Text(
-              '${jobData['description']}',
-              style: context.bodySmall.copyWith(
-                color: context.outline,
-              ),
-              maxLines: 2,
-            ),
-            6.h.verticalSpace,
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                InkWell(
-                  onTap: () {
-                  jobProvider.saveJob(context, jobData['id']);
-                    //isSaved.value = !isSaved.value;
-                    jobProvider.addToSaveList(jobData['id'] , '');
-      
-                  },
-                  child: Row(
-                    children: [
-                      
-                      SvgPicture.asset(
-                              jobProviderState.savedJobsForUi.contains(jobData['id'])?
-                                   AppAssets.svg.savedBlueFilled
-                                   : AppAssets.svg.savedBlue,
-                            ),
-                      // ValueListenableBuilder(
-                      //     valueListenable: 
-                      //   isSaved,
-                      //     builder: (_, v, c) {
-                      //       return SvgPicture.asset(
-                      //         v
-                      //             ? AppAssets.svg.savedBlueFilled
-                      //             : AppAssets.svg.savedBlue,
-                      //       );
-                      //     }),
-                      3.w.horizontalSpace,
-                      Text(
-                        AppStrings.save,
-                        style: context.bodySmall,
-                      ),
-                    ],
-                  ),
-                ),
-                ElevatedButton(
-                  onPressed: () {
-                    Navigator.pushNamed(
-                      context,
-                      RouteName.jobApply,
-                      arguments: MyArguments(
-                        data: jobData['id'],
-                      ),
-                    );
-                  },
-                  style: ElevatedButton.styleFrom(
-                    padding: EdgeInsets.zero,
-                    maximumSize: Size(
-                      115.w,
-                      32.h,
-                    ),
-                    minimumSize: Size(
-                      115.w,
-                      32.h,
-                    ),
-                    backgroundColor: context.primary,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(7.r),
-                    ),
-                  ),
-                  child: Text(
-                    AppStrings.applyNow,
-                    style: context.labelSmall.copyWith(
-                      color: context.onPrimary,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
-    );
-     });
+      );
+    });
   }
 
-  static Widget athleteMyJob(
-    BuildContext context, {
-    JobModel? job,
-    String? id,
-    String? status,
-    jobdata
-  }) {
+  static Widget athleteMyJob(BuildContext context,
+      {JobModel? job, String? id, String? status, jobdata}) {
     job ??= JobModel.fromMap(G.demoJob(id: id, status: status));
     return InkWell(
-      onTap: (){
-             Navigator.push(context , MaterialPageRoute(builder: (context)=> JobDetailView(jobId: jobdata['Job']['id'],)));
+      onTap: () {
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) => JobDetailView(
+                      jobId: jobdata['Job']['id'],
+                    )));
       },
       //  Navigator.pushNamed(
       //   context,
@@ -425,7 +424,7 @@ class CustomCard {
                     ),
                     3.h.verticalSpace,
                     Text(
-                     '${jobdata['Job']['type']}',
+                      '${jobdata['Job']['type']}',
                       style: context.bodySmall.copyWith(
                         color: context.outline,
                         fontWeight: FontWeight.w500,
@@ -503,132 +502,138 @@ class CustomCard {
     );
   }
 
-  static Widget savedJob(BuildContext context, {JobModel? job, String? id , savedJobsdata}) {
+  static Widget savedJob(BuildContext context,
+      {JobModel? job, String? id, savedJobsdata}) {
     job ??= JobModel.fromMap(G.demoJob(id: id));
     ValueNotifier<bool> isFavorite = ValueNotifier(true);
 
-    return 
-          Consumer(builder: (context, WidgetRef ref, child) {
-     final getSavedJobs = ref.watch(athleteHomeProviderNotifier.notifier);
+    return Consumer(builder: (context, WidgetRef ref, child) {
+      final getSavedJobs = ref.watch(athleteHomeProviderNotifier.notifier);
       final getSavedJobState = ref.watch(athleteHomeProviderNotifier);
-      return
-    InkWell(
-      onTap: (){
-          Navigator.push(context , MaterialPageRoute(builder: (context)=> JobDetailView(jobId: savedJobsdata['Job']['id'],)));
-      },
-      child: Container(
-        padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 12.w),
-        decoration: G.cardDecoration1(context),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox.square(
-              dimension: 100.w,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(7.r),
-                child: Image.asset(
-                  AppAssets.images.athlete1,
-                  fit: BoxFit.cover,
+      return InkWell(
+        onTap: () {
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => JobDetailView(
+                        jobId: savedJobsdata['Job']['id'],
+                      )));
+        },
+        child: Container(
+          padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 12.w),
+          decoration: G.cardDecoration1(context),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox.square(
+                dimension: 100.w,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(7.r),
+                  child: Image.asset(
+                    AppAssets.images.athlete1,
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
-            ),
-            12.w.horizontalSpace,
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '${savedJobsdata['Job']['description']}',
-                    style: context.bodySmall.copyWith(
-                      color: context.surfaceVariant,
+              12.w.horizontalSpace,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${savedJobsdata['Job']['description']}',
+                      style: context.bodySmall.copyWith(
+                        color: context.surfaceVariant,
+                      ),
+                      maxLines: 3,
                     ),
-                    maxLines: 3,
-                  ),
-                  Container(
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(7.r),
-                        boxShadow: [
-                          BoxShadow(
-                            color: context.primary.withOpacity(
-                              0.3,
-                            ),
-                            blurRadius: 25,
-                            spreadRadius: -12,
-                            offset: const Offset(0, 18),
-                          ),
-                        ]),
-                    child: ElevatedButton(
-                      onPressed: () {
-                        Navigator.pushNamed(
-                          context,
-                          RouteName.jobApply,
-                          arguments: MyArguments(
-                            data: savedJobsdata['Job']['id'],
-                          ),
-                        );
-                      },
-                      style: ElevatedButton.styleFrom(
-                        padding: EdgeInsets.zero,
-                        maximumSize: Size(
-                          130.w,
-                          32.h,
-                        ),
-                        minimumSize: Size(
-                          130.w,
-                          32.h,
-                        ),
-                        backgroundColor: context.primary,
-                        shape: RoundedRectangleBorder(
+                    Container(
+                      decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(7.r),
+                          boxShadow: [
+                            BoxShadow(
+                              color: context.primary.withOpacity(
+                                0.3,
+                              ),
+                              blurRadius: 25,
+                              spreadRadius: -12,
+                              offset: const Offset(0, 18),
+                            ),
+                          ]),
+                      child: ElevatedButton(
+                        onPressed: () {
+                          Navigator.pushNamed(
+                            context,
+                            RouteName.jobApply,
+                            arguments: MyArguments(
+                              data: savedJobsdata['Job']['id'],
+                            ),
+                          );
+                        },
+                        style: ElevatedButton.styleFrom(
+                          padding: EdgeInsets.zero,
+                          maximumSize: Size(
+                            130.w,
+                            32.h,
+                          ),
+                          minimumSize: Size(
+                            130.w,
+                            32.h,
+                          ),
+                          backgroundColor: context.primary,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(7.r),
+                          ),
                         ),
-                      ),
-                      child: Text(
-                        AppStrings.applyNow,
-                        style: context.labelSmall.copyWith(
-                          color: context.onPrimary,
-                          fontWeight: FontWeight.w600,
+                        child: Text(
+                          AppStrings.applyNow,
+                          style: context.labelSmall.copyWith(
+                            color: context.onPrimary,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            22.w.horizontalSpace,
-            InkWell(
-                    onTap: (){
-                      // isFavorite.value = !isFavorite.value;
-                      
-                       getSavedJobs.saveJob(context, savedJobsdata['Job']['id']);
-                        getSavedJobs.addToSaveList(savedJobsdata['Job']['id'] , '');
-                      }, 
-                    child:  SvgPicture.asset(
-                              getSavedJobState.savedJobsForUi.contains(savedJobsdata['Job']['id'])?
-                                   AppAssets.svg.savedBlueFilled
-                                   : AppAssets.svg.savedBlue,
-                            ),
-                  ),
-            // ValueListenableBuilder(
-            //     valueListenable: isFavorite,
-            //     builder: (_, _isFavourite, c) {
-            //       return InkWell(
-            //         onTap: (){
-            //           // isFavorite.value = !isFavorite.value;
-                      
-            //            getSavedJobs.saveJob(context, savedJobsdata['Job']['id']);
-            //             getSavedJobs.addToSaveList(savedJobsdata['Job']['id'] , '');
-            //           }, 
-            //         child:  SvgPicture.asset(
-            //                   getSavedJobState.savedJobsForUi.contains(savedJobsdata['Job']['id'])?
-            //                        AppAssets.svg.savedBlueFilled
-            //                        : AppAssets.svg.savedBlue,
-            //                 ),
-            //       );
-            //     })
-          ],
+              22.w.horizontalSpace,
+              InkWell(
+                onTap: () {
+                  // isFavorite.value = !isFavorite.value;
+
+                  getSavedJobs.saveJob(context, savedJobsdata['Job']['id']);
+                  getSavedJobs.addToSaveList(savedJobsdata['Job']['id'], '');
+                },
+                child: SvgPicture.asset(
+                  getSavedJobState.savedJobsForUi
+                          .contains(savedJobsdata['Job']['id'])
+                      ? AppAssets.svg.savedBlueFilled
+                      : AppAssets.svg.savedBlue,
+                ),
+              ),
+              // ValueListenableBuilder(
+              //     valueListenable: isFavorite,
+              //     builder: (_, _isFavourite, c) {
+              //       return InkWell(
+              //         onTap: (){
+              //           // isFavorite.value = !isFavorite.value;
+
+              //            getSavedJobs.saveJob(context, savedJobsdata['Job']['id']);
+              //             getSavedJobs.addToSaveList(savedJobsdata['Job']['id'] , '');
+              //           },
+              //         child:  SvgPicture.asset(
+              //                   getSavedJobState.savedJobsForUi.contains(savedJobsdata['Job']['id'])?
+              //                        AppAssets.svg.savedBlueFilled
+              //                        : AppAssets.svg.savedBlue,
+              //                 ),
+              //       );
+              //     })
+            ],
+          ),
         ),
-      ),
-    );});
+      );
+    });
   }
 
   static Widget businessProfileSuggestion(
@@ -638,209 +643,220 @@ class CustomCard {
     final bussinessinfo,
   }) {
     ValueNotifier<bool> isFavorite = ValueNotifier(false);
-    return
-      
-    Consumer(builder: (context, WidgetRef ref, child) {
-    final athleteBusinessProvider = ref.watch(athleteSearchBusinessProvider.notifier);
-      return
-    
-     InkWell(
-      onTap: !showDetail
-          ? () {}
-          : () => Navigator.pushNamed(context, RouteName.showBusinessProfile,
-            arguments: MyArguments(
-                    data:bussinessinfo,
-            )
-          ),
-      child:
-            bussinessinfo == null?
-     Container():
-      
-       Container(
-        width: 382.w,
-        decoration: G.cardDecoration1(context),
-        padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 12.w),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                CustomImages.userAvatar(
-                  context,
-                  height: 72.h,
-                  width: 72.w,
-                  borderLinearWidth: 4,
-                  borderWhiteWidth: 2,
-                ),
-                12.w.horizontalSpace,
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
+    return Consumer(builder: (context, WidgetRef ref, child) {
+      final athleteBusinessProvider =
+          ref.watch(athleteSearchBusinessProvider.notifier);
+          final athleteBusinessProviderState =
+          ref.watch(athleteSearchBusinessProvider);
+      return InkWell(
+        onTap: !showDetail
+            ? () {}
+            : () => Navigator.pushNamed(context, RouteName.showBusinessProfile,
+                arguments: MyArguments(
+                  data: bussinessinfo,
+                )),
+        child: bussinessinfo == null
+            ? Container()
+            : Container(
+                width: 382.w,
+                decoration: G.cardDecoration1(context),
+                padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 12.w),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        Text(
-                          '${bussinessinfo['fullName']}',
-                          // 'Test',
-                          style: context.titleLarge.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
+                        CustomImages.userAvatar(
+                          context,
+                          height: 72.h,
+                          width: 72.w,
+                          borderLinearWidth: 4,
+                          borderWhiteWidth: 2,
                         ),
-                        11.w.horizontalSpace,
-                        if (premium) SvgPicture.asset(AppAssets.svg.premium)
+                        12.w.horizontalSpace,
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Row(
+                              children: [
+                                Text(
+                                  '${bussinessinfo['fullName']}',
+                                  // 'Test',
+                                  style: context.titleLarge.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                11.w.horizontalSpace,
+                                if (premium)
+                                  SvgPicture.asset(AppAssets.svg.premium)
+                              ],
+                            ),
+                            3.h.verticalSpace,
+                            Text(
+                              '${bussinessinfo['address']}',
+                              // 'Test',
+                              style: context.bodySmall.copyWith(
+                                color: context.outline,
+                              ),
+                            ),
+                          ],
+                        ),
                       ],
                     ),
-                    3.h.verticalSpace,
-                    Text(
-                        '${bussinessinfo['address']}',
-                      // 'Test',
-                      style: context.bodySmall.copyWith(
-                        color: context.outline,
+                    InkWell(
+                      onTap: () {
+                        athleteBusinessProvider.addBussinessToFavorite(
+                            context, bussinessinfo['id']);
+                             athleteBusinessProvider.addToFavorite(bussinessinfo['id'], '');
+                        // isFavorite.value = !isFavorite.value;
+                      },
+                      child: Container(
+                        height: 36.h,
+                        width: 36.w,
+                        padding: EdgeInsets.all(6.h),
+                        decoration: BoxDecoration(
+                            color: context.onPrimary,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: const Color(0X1A03384C)),
+                            boxShadow: [
+                              BoxShadow(
+                                color: context.shadow.withOpacity(0.1),
+                                offset: const Offset(0, 3),
+                                blurRadius: 10,
+                              )
+                            ]),
+                        child: SvgPicture.asset(
+                               athleteBusinessProviderState.addedToFavorite
+                                  .contains(bussinessinfo['id'])
+                                  ? AppAssets.svg.favoriteActive
+                                  : AppAssets.svg.favorite,
+                            )
+                        
+                        // ValueListenableBuilder(
+                        //   valueListenable: isFavorite,
+                        //   builder: (_, v, c) {
+                        //     return SvgPicture.asset(
+                        //       v
+                        //           ? AppAssets.svg.favoriteActive
+                        //           : AppAssets.svg.favorite,
+                        //     );
+                        //   },
+                        // ),
                       ),
-                    ),
+                    )
                   ],
                 ),
-              ],
-            ),
-            InkWell(
-              onTap: (){
-               athleteBusinessProvider.addBussinessToFavorite(context, bussinessinfo['id']); 
-               isFavorite.value = !isFavorite.value;
-              } ,
-              child: Container(
-                height: 36.h,
-                width: 36.w,
-                padding: EdgeInsets.all(6.h),
-                decoration: BoxDecoration(
-                    color: context.onPrimary,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: const Color(0X1A03384C)),
-                    boxShadow: [
-                      BoxShadow(
-                        color: context.shadow.withOpacity(0.1),
-                        offset: const Offset(0, 3),
-                        blurRadius: 10,
-                      )
-                    ]),
-                child: ValueListenableBuilder(
-                  valueListenable: isFavorite,
-                  builder: (_, v, c) {
-                    return SvgPicture.asset(
-                      v ? AppAssets.svg.favoriteActive : AppAssets.svg.favorite,
-                    );
-                  },
-                ),
               ),
-            )
-          ],
-        ),
-      ),
-    );});
+      );
+    });
   }
-    static Widget favoriteBusinessSuggestion(
+
+  static Widget favoriteBusinessSuggestion(
     BuildContext context, {
     bool premium = true,
     bool showDetail = false,
     final bussinessinfo,
   }) {
-
     print('Business Info ${bussinessinfo}');
     ValueNotifier<bool> isFavorite = ValueNotifier(false);
-    return
-     bussinessinfo.isEmpty?
-     Container():
-     InkWell(
-      onTap: !showDetail
-          ? () {}
-          : () => Navigator.pushNamed(context, RouteName.showBusinessProfile,
-            arguments: MyArguments(
-                    data:bussinessinfo,
-            )
-          ),
-      child: Container(
-        width: 382.w,
-        decoration: G.cardDecoration1(context),
-        padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 12.w),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                CustomImages.userAvatar(
-                  context,
-                  height: 72.h,
-                  width: 72.w,
-                  borderLinearWidth: 4,
-                  borderWhiteWidth: 2,
-                ),
-                12.w.horizontalSpace,
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                           '${bussinessinfo['Business']['fullName']}',
-                          //'Test',
-                          style: context.titleLarge.copyWith(
-                            fontWeight: FontWeight.bold,
+    return bussinessinfo.isEmpty
+        ? Container()
+        : InkWell(
+            onTap: !showDetail
+                ? () {}
+                : () =>
+                    Navigator.pushNamed(context, RouteName.showBusinessProfile,
+                        arguments: MyArguments(
+                          data: bussinessinfo,
+                        )),
+            child: Container(
+              width: 382.w,
+              decoration: G.cardDecoration1(context),
+              padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 12.w),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      CustomImages.userAvatar(
+                        context,
+                        height: 72.h,
+                        width: 72.w,
+                        borderLinearWidth: 4,
+                        borderWhiteWidth: 2,
+                      ),
+                      12.w.horizontalSpace,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Row(
+                            children: [
+                              Text(
+                                '${bussinessinfo['Business']['fullName']}',
+                                //'Test',
+                                style: context.titleLarge.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              11.w.horizontalSpace,
+                              if (premium)
+                                SvgPicture.asset(AppAssets.svg.premium)
+                            ],
                           ),
-                        ),
-                        11.w.horizontalSpace,
-                        if (premium) SvgPicture.asset(AppAssets.svg.premium)
-                      ],
-                    ),
-                    3.h.verticalSpace,
-                    Text(
-                      //  '${bussinessinfo['Business']['address']}',
-                      'Test',
-                      style: context.bodySmall.copyWith(
-                        color: context.outline,
+                          3.h.verticalSpace,
+                          Text(
+                            //  '${bussinessinfo['Business']['address']}',
+                            'Test',
+                            style: context.bodySmall.copyWith(
+                              color: context.outline,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  InkWell(
+                    onTap: () => isFavorite.value = !isFavorite.value,
+                    child: Container(
+                      height: 36.h,
+                      width: 36.w,
+                      padding: EdgeInsets.all(6.h),
+                      decoration: BoxDecoration(
+                          color: context.onPrimary,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: const Color(0X1A03384C)),
+                          boxShadow: [
+                            BoxShadow(
+                              color: context.shadow.withOpacity(0.1),
+                              offset: const Offset(0, 3),
+                              blurRadius: 10,
+                            )
+                          ]),
+                      child: ValueListenableBuilder(
+                        valueListenable: isFavorite,
+                        builder: (_, v, c) {
+                          return SvgPicture.asset(
+                            v
+                                ? AppAssets.svg.favoriteActive
+                                : AppAssets.svg.favorite,
+                          );
+                        },
                       ),
                     ),
-                  ],
-                ),
-              ],
-            ),
-            InkWell(
-              onTap: () => isFavorite.value = !isFavorite.value,
-              child: Container(
-                height: 36.h,
-                width: 36.w,
-                padding: EdgeInsets.all(6.h),
-                decoration: BoxDecoration(
-                    color: context.onPrimary,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: const Color(0X1A03384C)),
-                    boxShadow: [
-                      BoxShadow(
-                        color: context.shadow.withOpacity(0.1),
-                        offset: const Offset(0, 3),
-                        blurRadius: 10,
-                      )
-                    ]),
-                child: ValueListenableBuilder(
-                  valueListenable: isFavorite,
-                  builder: (_, v, c) {
-                    return SvgPicture.asset(
-                      v ? AppAssets.svg.favoriteActive : AppAssets.svg.favorite,
-                    );
-                  },
-                ),
+                  )
+                ],
               ),
-            )
-          ],
-        ),
-      ),
-    );
+            ),
+          );
   }
 
-  static Widget chatCard(BuildContext context, {String? title}) {
+  static Widget chatCard(BuildContext context, data, {String? title}) {
     return Container(
       padding: EdgeInsets.symmetric(
         vertical: 20.h,
@@ -869,7 +885,7 @@ class CustomCard {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      title ?? 'Bussiness ABC',
+                      '${data['name']}',
                       style: context.titleLarge.copyWith(
                         color: context.inversePrimary,
                         fontWeight: FontWeight.bold,
@@ -905,31 +921,51 @@ class CustomCard {
   static Widget message(
     BuildContext context, {
     bool isMe = false,
+    final messages,
   }) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (isMe) 56.w.horizontalSpace,
-        if (!isMe) ...[
-          CustomImages.userAvatar(
-            context,
-            height: 40.h,
-            width: 40.w,
-            borderWhiteWidth: 0,
-            borderLinearWidth: 2,
-          ),
-          16.w.horizontalSpace,
-        ],
-        Expanded(
-          child: Column(
+    print('kweokfsfjfcmk ${messages}');
+    return Consumer(builder: (context, WidgetRef ref, child) {
+      final athleteBusinessProvider =
+          ref.watch(athleteSearchBusinessProvider.notifier);
+      final business = ref.watch(businessProfileProvider).user;
+      final athelete = ref.watch(athleteCreateProfileProvider).atheletedata;
+      if (athelete != null) {
+        if (messages['senderId'] == athelete.id) {
+          isMe = true;
+        }
+      }
+      else{
+         if (messages['senderId'] == business!.id) {
+          isMe = true;
+        }
+      }
+
+      return Row(
+        mainAxisAlignment: isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (isMe) 56.w.horizontalSpace,
+          if (!isMe) ...[
+            CustomImages.userAvatar(
+              context,
+              height: 40.h,
+              width: 40.w,
+              borderWhiteWidth: 0,
+              borderLinearWidth: 2,
+            ),
+            16.w.horizontalSpace,
+          ],
+          Column(
             crossAxisAlignment:
                 isMe ? CrossAxisAlignment.start : CrossAxisAlignment.end,
             children: [
               20.h.verticalSpace,
               Container(
+                constraints: BoxConstraints(
+                  maxWidth: 0.6.sw
+                ),
                 padding: EdgeInsets.only(
-                    top: 10.h, left: 10.w, right: 40.w, bottom: 20.h),
+                    top: 10.h, left: isMe ? 20.w : 10.w, right: !isMe ? 20.w : 10.w, bottom: 20.h),
                 decoration: BoxDecoration(
                   color: isMe ? context.onPrimary : context.primary,
                   border: Border.all(
@@ -962,7 +998,7 @@ class CustomCard {
                   ],
                 ),
                 child: Text(
-                  'Lorem ipsum dolor sit amet consectetur adipiscing elit',
+                  messages['content'] ,
                   style: context.titleMedium.copyWith(
                     color: isMe ? context.surfaceVariant : context.onPrimary,
                     fontWeight: FontWeight.w300,
@@ -979,20 +1015,20 @@ class CustomCard {
               ),
             ],
           ),
-        ),
-        if (!isMe) 56.w.horizontalSpace,
-        if (isMe) ...[
-          16.w.horizontalSpace,
-          CustomImages.userAvatar(
-            context,
-            height: 40.h,
-            width: 40.w,
-            borderWhiteWidth: 0,
-            borderLinearWidth: 2,
-          )
+          if (!isMe) 56.w.horizontalSpace,
+          if (isMe) ...[
+            16.w.horizontalSpace,
+            CustomImages.userAvatar(
+              context,
+              height: 40.h,
+              width: 40.w,
+              borderWhiteWidth: 0,
+              borderLinearWidth: 2,
+            )
+          ],
         ],
-      ],
-    );
+      );
+    });
   }
 
   static Widget meetingSchedule(BuildContext context) {
@@ -1196,15 +1232,12 @@ class CustomCard {
     );
   }
 
-  static Widget businessJobRequest(
-    BuildContext context,
-    String status, {
-    VoidCallback? onWait,
-    VoidCallback? onAccept,
-    VoidCallback? onReject,
-    VoidCallback? onMessage,
-    final jobAlertData
-  }) {
+  static Widget businessJobRequest(BuildContext context, String status,
+      {VoidCallback? onWait,
+      VoidCallback? onAccept,
+      VoidCallback? onReject,
+      VoidCallback? onMessage,
+      final jobAlertData}) {
     return Container(
       decoration: G.cardDecoration1(context),
       padding: 20.0.allPad(),
@@ -1234,9 +1267,9 @@ class CustomCard {
                 onTap: () => Navigator.pushNamed(
                   context,
                   RouteName.athleteProfile,
-                   arguments: MyArguments(
-                athleteid: jobAlertData['User']['id'],
-              ),
+                  arguments: MyArguments(
+                    athleteid: jobAlertData['User']['id'],
+                  ),
                 ),
                 child: CustomImages.userAvatar(
                   context,

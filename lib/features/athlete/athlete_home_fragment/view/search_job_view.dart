@@ -1,12 +1,17 @@
+// ignore_for_file: prefer_const_constructors
+
 import 'package:highlight/resources/basic_export.dart';
 
 import '../provider/athlete_home_provider.dart';
 
 class SearchJobView extends ConsumerWidget {
-  const SearchJobView({super.key});
+   SearchJobView({super.key});
+  
 
+   final searchController =   TextEditingController();
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+     final jobsController = ref.read(athleteHomeProviderNotifier.notifier);
        final getjobs = ref.watch(athleteHomeProviderNotifier);
     return Scaffold(
       appBar: CustomAppBar.primary(
@@ -26,7 +31,12 @@ class SearchJobView extends ConsumerWidget {
               padding: EdgeInsets.symmetric(
                 horizontal: 24.w,
               ),
-              child: SearchFilterField(hint: AppStrings.searchHint)),
+              child: SearchFilterField(
+                controller: searchController,
+                hint: AppStrings.searchHint , onChanged: (value){
+                  jobsController.searchFilteredJobs(searchController.text);
+
+              },)),
           30.h.verticalSpace,
           searchResultUi(context , getjobs.filteredJobs),
         ],
@@ -43,7 +53,10 @@ class SearchJobView extends ConsumerWidget {
             jobdata.length,
             (i) => Column(
               children: [
-                CustomCard.postJob(context, jobData: jobdata[i]),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 10),
+                  child: CustomCard.postJob(context, jobData: jobdata[i]),
+                ),
                 16.h.verticalSpace,
               ],
             ),
@@ -74,7 +87,7 @@ class SearchJobView extends ConsumerWidget {
                   context,
                   RouteName.athleteBusinessByCategory,
                   arguments: MyArguments(
-                    data: category,
+                    data: category,                                          
                   ),
                 ),
                 child: Text(

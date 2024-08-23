@@ -66,12 +66,18 @@ class AppUrl {
 
 
   //Stripe And Bank
-   
-    static const String stripeConnect = '${AppConfig.baseUrl}users/me/stripe/onboard';
-    static const String addBank = '${AppConfig.baseUrl}users/banks';
-    static const String getAllBanks = '${AppConfig.baseUrl}users/banks';
-    static const String withdrawAmount = '${AppConfig.baseUrl}users/wallet/withdraw';
 
-   
+  static const String stripeConnect = '${AppConfig.baseUrl}users/me/stripe/onboard';
+  static const String addBank = '${AppConfig.baseUrl}users/banks';
+  static const String getAllBanks = '${AppConfig.baseUrl}users/banks';
+  static const String withdrawAmount = '${AppConfig.baseUrl}users/wallet/withdraw';
+ 
+//Chats
+  
+ static const String getAllChats = '${AppConfig.baseUrl}chats?type=PRIVATE';
+ static const String getAllGroups = '${AppConfig.baseUrl}chats?type=GROUP';
+ static const String createGroup = '${AppConfig.baseUrl}chats/group';
+ static const String createChat = '${AppConfig.baseUrl}chats';
+ static const String createChatRoom = '${AppConfig.baseUrl}chats/private';
   
 }

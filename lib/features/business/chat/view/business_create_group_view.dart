@@ -1,10 +1,33 @@
+// ignore_for_file: prefer_const_constructors_in_immutables, unused_local_variable
+
 import 'package:highlight/resources/basic_export.dart';
 
-class BusinessCreateGroupChatView extends StatelessWidget {
+import '../../../athlete/chat/provider/chat_provider.dart';
+import '../../business_home_fragment/provder/business_home_provider.dart';
+
+class BusinessCreateGroupChatView extends ConsumerStatefulWidget {
   BusinessCreateGroupChatView({super.key});
 
   @override
+  ConsumerState<BusinessCreateGroupChatView> createState() => _BusinessCreateGroupChatViewState();
+}
+
+class _BusinessCreateGroupChatViewState extends ConsumerState<BusinessCreateGroupChatView> {
+  final groupNameController = TextEditingController();
+   
+     @override
+  void initState() {
+    super.initState();
+    Future.microtask(() {
+      ref.read(businessHomeProvider.notifier).getAllAthleteData();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final getAllAthletes = ref.watch(businessHomeProvider);
+    final chatProvider = ref.watch(chatsProvider.notifier);
+     final chatState = ref.watch(chatsProvider);
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -14,6 +37,7 @@ class BusinessCreateGroupChatView extends StatelessWidget {
       body: Column(
         children: [
           AuthTextField(
+            controller: groupNameController,
             label: AppStrings.groupName,
             hint: AppStrings.enteryourGroupName,
           ).symetricPad(
@@ -42,17 +66,20 @@ class BusinessCreateGroupChatView extends StatelessWidget {
             endIndent: 24.w,
           ),
           Expanded(
-            child: ListView.separated(
+            child:
+             getAllAthletes.loading?
+             Utils.spinkit:
+             ListView.separated(
               padding: EdgeInsets.symmetric(
                 horizontal: 0.055.sw,
                 vertical: 20.h,
               ),
-              itemCount: 15,
+              itemCount: getAllAthletes.allAthelete.length,
               separatorBuilder: (_, i) => Divider(
                 color: const Color(0xff9BA8BB),
                 height: 20.h,
               ),
-              itemBuilder: (_, i) => contactTile(context),
+              itemBuilder: (_, i) => contactTile(context , getAllAthletes.allAthelete[i]),
             ),
           ),
         ],
@@ -65,11 +92,9 @@ class BusinessCreateGroupChatView extends StatelessWidget {
           top: 0.016.sh,
         ),
         child: CustomTextButton(
+          loader:  chatState.loading ? true : false,
           onTap: () {
-            Navigator.popAndPushNamed(
-              context,
-              RouteName.businessGroupChat,
-            );
+            chatProvider.createGroup(groupNameController.text, context);
           },
           bgColor: context.primary,
           text: AppStrings.createGroup,
@@ -78,10 +103,17 @@ class BusinessCreateGroupChatView extends StatelessWidget {
     );
   }
 
-  Widget contactTile(BuildContext context) {
+  Widget contactTile(BuildContext context , membersData) {
     ValueNotifier<bool> added = ValueNotifier(false);
 
-    return Row(
+    return
+     Consumer(builder: (context, WidgetRef ref, child) {
+    final chatProvider = ref.watch(chatsProvider.notifier);
+    final chatState = ref.watch(chatsProvider);
+
+    return
+      
+     Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Row(
@@ -98,14 +130,14 @@ class BusinessCreateGroupChatView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Jane Cooper',
+                  '${membersData['fullName']}',
                   style: context.titleLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 7.h.verticalSpace,
                 Text(
-                  '23, Male, New York',
+                 '${membersData['email']}',
                   style: context.bodySmall?.copyWith(
                     color: context.outline,
                   ),
@@ -118,15 +150,21 @@ class BusinessCreateGroupChatView extends StatelessWidget {
           valueListenable: added,
           builder: (_, _added, c) {
             return CustomTextButton(
-              onTap: () => added.value = !added.value,
+              onTap: (){
+                added.value = !added.value;
+                chatProvider.addAndRemoveGroupMembers(membersData['id']);
+                 
+              },
+              
+               
               fixedSize: Size(113.w, 32.h),
               padding: EdgeInsets.zero,
-              bgColor: _added ? context.onPrimary : context.primary,
-              bdColor: !_added ? context.onPrimary : context.primary,
+              bgColor: chatState.addAndRemoveMembers.contains(membersData['id']) ? context.onPrimary : context.primary,
+              bdColor: chatState.addAndRemoveMembers.contains(membersData['id']) ? context.onPrimary : context.primary,
               widget: Text(
-                _added ? AppStrings.removeMember : AppStrings.addMember,
+                chatState.addAndRemoveMembers.contains(membersData['id']) ? AppStrings.removeMember : AppStrings.addMember,
                 style: context.labelSmall.copyWith(
-                  color: _added ? context.primary : context.onPrimary,
+                  color: chatState.addAndRemoveMembers.contains(membersData['id'])? context.primary : context.onPrimary,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -134,6 +172,6 @@ class BusinessCreateGroupChatView extends StatelessWidget {
           },
         )
       ],
-    );
+    );});
   }
 }

@@ -4,7 +4,6 @@ import 'package:highlight/features/athlete/athlete_home_fragment/services/athlet
 import 'package:highlight/features/athlete/athlete_home_fragment/state/athlete_home_state.dart';
 import 'package:highlight/repository/athlete/all_jobs_repository.dart';
 import 'package:highlight/resources/basic_export.dart';
-
 import '../../../../repository/business/all_athlete_repository.dart';
 import '../../athlete_business_profile/view/athlete_search_business_view.dart';
 import '../view/search_job_view.dart';
@@ -205,7 +204,8 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
       final data = res["data"];
 
       state = state.copyWith(
-        filteredJobs: data,
+        filteredJobs : data,
+        AllfilteredJobs: data,
         loading: false,
       );
 
@@ -217,6 +217,20 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
       throw error ?? Exception(AppStrings.somethingWentWrong);
     });
   }
+
+
+
+    searchFilteredJobs(query) {
+    state.filteredJobs = state.AllfilteredJobs;
+    if (query.isEmpty) {
+      state = state.copyWith(filteredJobs: state.AllfilteredJobs);
+     
+    } else {
+      state = state.copyWith(filteredJobs: state.AllfilteredJobs.where((item) => (item['description'].toLowerCase()).contains(query)).toList());
+    
+    }
+  }
+
 
   addToSaveList(id, saved) {
     if (saved == 'yess') {

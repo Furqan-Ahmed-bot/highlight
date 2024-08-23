@@ -1,16 +1,35 @@
-import 'package:flutter/material.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class BusinessChatFragmentView extends StatelessWidget {
+import '../../../athlete/chat/provider/chat_provider.dart';
+
+class BusinessChatFragmentView extends ConsumerStatefulWidget {
   BusinessChatFragmentView({super.key});
 
+  @override
+  ConsumerState<BusinessChatFragmentView> createState() => _BusinessChatFragmentViewState();
+}
+
+class _BusinessChatFragmentViewState extends ConsumerState<BusinessChatFragmentView> {
   final List<String> tabs = [
     'Messages',
     'Groups',
   ];
 
+   
+  @override
+  void initState() {
+    Future.microtask((){
+       ref.read(chatsProvider.notifier).getAllChats();
+       ref.read(chatsProvider.notifier).getAllGroups();
+       
+    });
+ 
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
+     final chatState = ref.watch(chatsProvider);
     return DefaultTabController(
       length: tabs.length,
       initialIndex: 0,
@@ -28,30 +47,42 @@ class BusinessChatFragmentView extends StatelessWidget {
         ),
         body: TabBarView(
           children: [
-            buildMessagesUi(context),
-            buildGroupsUi(context),
+            if(chatState.loading
+                  ) ...[
+                    Utils.spinkit
+                  ]
+                  else ...[
+                     buildMessagesUi(context , chatState.allChats),
+            buildGroupsUi(context , chatState.allGroups),
+                  ],
+
+           
           ],
         ),
       ),
     );
   }
 
-  Widget buildMessagesUi(BuildContext context) {
+  Widget buildMessagesUi(BuildContext context , chatData) {
     return Stack(
       children: [
         ListView.separated(
           padding: EdgeInsets.symmetric(
             horizontal: 0.055.sw,
           ),
-          itemCount: 13,
+          itemCount: chatData.length,
           separatorBuilder: (_, i) => 20.h.verticalSpace,
           itemBuilder: (_, i) => InkWell(
             onTap: () => Navigator.pushNamed(
               context,
               RouteName.businessSingleChat,
+                 arguments: MyArguments(
+                              data:chatData[i]['id'],
+                            ),
             ),
             child: CustomCard.chatCard(
               context,
+              chatData[i],
               title: 'Darlene Robertson',
             ),
           ),
@@ -71,22 +102,26 @@ class BusinessChatFragmentView extends StatelessWidget {
     );
   }
 
-  Widget buildGroupsUi(BuildContext context) {
+  Widget buildGroupsUi(BuildContext context , groupData) {
     return Stack(
       children: [
         ListView.separated(
           padding: EdgeInsets.symmetric(
             horizontal: 0.055.sw,
           ),
-          itemCount: 2,
+          itemCount: groupData.length,
           separatorBuilder: (_, i) => 20.h.verticalSpace,
           itemBuilder: (_, i) => InkWell(
             onTap: () => Navigator.pushNamed(
               context,
               RouteName.businessGroupChat,
+                 arguments: MyArguments(
+                              data:groupData[i]['id'],
+                            ),
             ),
             child: CustomCard.chatCard(
               context,
+              groupData[i],
               title: 'Business ABC Job Group',
             ),
           ),

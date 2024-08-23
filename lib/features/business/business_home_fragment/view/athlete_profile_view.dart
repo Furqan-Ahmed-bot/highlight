@@ -1,5 +1,6 @@
 // ignore_for_file: unused_local_variable, prefer_if_null_operators
 
+import 'package:highlight/features/athlete/chat/provider/chat_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 import '../provder/business_home_provider.dart';
@@ -93,7 +94,13 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
   }
 
   Widget mainDetailBox(BuildContext context, data) {
-    return Container(
+    return
+      Consumer(builder: (context, WidgetRef ref, child) {
+    final chatProvider = ref.watch(chatsProvider.notifier);
+      return
+     
+    
+     Container(
       padding: const EdgeInsets.all(20),
       decoration: G.cardDecoration1(context),
       child: Column(
@@ -144,25 +151,38 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
                 ],
               ),
               InkWell(
-                onTap: () => CustomDialog.premiumSubscriptionAlert(
-                  context,
-                  onCancel: () => Navigator.pop(context),
-                  onConfirm: () => CustomDialog.buyPremiumConfirmation(
-                    context,
-                    onCancel: () {
-                      Navigator.pop(context);
-                      Navigator.pop(context);
-                    },
-                    onConfirm: () {
-                      Navigator.pop(context);
-                      Navigator.pop(context);
-                      Navigator.pushNamed(
-                        context,
-                        RouteName.businessBuyPremiumView,
-                      );
-                    },
-                  ),
-                ),
+                onTap: (){
+                  chatProvider.createChatRoom(data['id'], context);
+
+            //       Navigator.pushNamed(
+            //   context,
+            //   RouteName.businessSingleChat,
+            //      arguments: MyArguments(
+            //                   data:data['id'],
+            //                 ),
+            // );
+                //     CustomDialog.premiumSubscriptionAlert(
+                //   context,
+                //   onCancel: () => Navigator.pop(context),
+                //   onConfirm: () => CustomDialog.buyPremiumConfirmation(
+                //     context,
+                //     onCancel: () {
+                //       Navigator.pop(context);
+                //       Navigator.pop(context);
+                //     },
+                //     onConfirm: () {
+                //       Navigator.pop(context);
+                //       Navigator.pop(context);
+                //       Navigator.pushNamed(
+                //         context,
+                //         RouteName.businessBuyPremiumView,
+                //       );
+                //     },
+                //   ),
+                // ); 
+                },
+                
+                
                 child: SvgPicture.asset(
                   AppAssets.svg.chatBlue,
                 ),
@@ -209,7 +229,7 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
           )
         ],
       ),
-    );
+    );});
   }
 
   Widget secondaryDetailBox(BuildContext context, data) {

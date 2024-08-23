@@ -1,10 +1,33 @@
+// ignore_for_file: unused_local_variable, avoid_print
+
+import 'package:highlight/features/athlete/chat/state/chat_state.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class BusinessGroupChatView extends StatelessWidget {
-  const BusinessGroupChatView({super.key});
+import '../../../athlete/chat/provider/chat_provider.dart';
+
+class BusinessGroupChatView extends ConsumerStatefulWidget {
+  final chatId;
+  const BusinessGroupChatView({super.key , this.chatId}); 
+
+  @override
+  ConsumerState<BusinessGroupChatView> createState() => _BusinessGroupChatViewState();
+}
+
+class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
+  
+  @override
+  void initState() {
+     Future.microtask((){
+        ref.read(chatsProvider.notifier).getAllMessages(widget.chatId);  
+    });
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
+    print('chat id ${widget.chatId}');
+         final chatState = ref.watch(chatsProvider);
+
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -36,7 +59,15 @@ class BusinessGroupChatView extends StatelessWidget {
         child: Column(
           children: [
             groupBar(context),
-            builMessagesUi(context),
+            if(chatState.loading) ...[
+               Utils.spinkit
+            ]
+            else ...[
+              builMessagesUi(context , chatState.allMessages),
+ 
+            ],
+
+            
             sendMessageBar(context),
           ],
         ),
@@ -101,16 +132,16 @@ class BusinessGroupChatView extends StatelessWidget {
     ).symetricPad(20.h, 24.w);
   }
 
-  Widget builMessagesUi(BuildContext context) {
+  Widget builMessagesUi(BuildContext context , messagesData) {
     return Expanded(
       child: ListView.separated(
         padding: EdgeInsets.symmetric(
           horizontal: 0.055.sw,
           vertical: 0.016.sh,
         ),
-        itemCount: 4,
+        itemCount: messagesData.length,
         separatorBuilder: (_, i) => 16.h.verticalSpace,
-        itemBuilder: (_, i) => CustomCard.message(context, isMe: i > 1),
+        itemBuilder: (_, i) => CustomCard.message(context, isMe: i > 1 , messages: messagesData[i]),
       ),
     );
   }
@@ -130,7 +161,7 @@ class BusinessGroupChatView extends StatelessWidget {
         ],
       ),
       padding: const EdgeInsets.all(23),
-      child: ChatTextField(),
+      child: ChatTextField( chatId:  widget.chatId),
     );
   }
 
