@@ -5,6 +5,8 @@ import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 
+import 'services/notificationServices.dart';
+
 // void main() async {
 //   WidgetsFlutterBinding.ensureInitialized();
 //   await ScreenUtil.ensureScreenSize();
@@ -16,11 +18,18 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 // }
 
 
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp();
+}
+
 void main() async {
   try {
     WidgetsFlutterBinding.ensureInitialized();
     await Firebase.initializeApp();
+
      await ScreenUtil.ensureScreenSize();
+     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  gettoken();
     // FirebaseMessaging.onBackgroundMessage(handleBackgroundMessage);
   runApp(const ProviderScope(child: MyApp()));
      Stripe.publishableKey =
@@ -28,6 +37,13 @@ void main() async {
   } on Exception catch (e) {
     log("Firebase initialization error");
   }
+}
+
+gettoken() {
+  FireBaseNotificationServices notificationServices = FireBaseNotificationServices();
+  notificationServices.getDeviceToken().then((value) {
+    print("fcmToken: " + value);
+  });
 }
 
 class MyApp extends StatelessWidget {

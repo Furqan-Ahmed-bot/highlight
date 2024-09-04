@@ -1,14 +1,24 @@
+// ignore_for_file: prefer_const_constructors_in_immutables, unnecessary_brace_in_string_interps
+
 import 'package:highlight/resources/basic_export.dart';
 
-class BusinessJobDetailView extends StatelessWidget {
-  JobModel? job;
+import '../../business_create_job_fragment/provider/business_job_provider.dart';
+import '../../business_job_alert_fragment/provider/job_alert_fragment_provider.dart';
+import 'business_job_applicants_view.dart';
+import 'business_job_employees_view.dart';
+
+class BusinessJobDetailView extends ConsumerWidget {
+  final job;
   BusinessJobDetailView({
     super.key,
     this.job,
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context , WidgetRef ref) {
+   
+    print('data ${job}');
+
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -35,14 +45,15 @@ class BusinessJobDetailView extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        job?.name ?? '',
+                        '${job['User']['fullName']}',
                         style: context.titleMedium.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       3.h.verticalSpace,
                       Text(
-                        job?.timeStamp.capatiliaze() ?? '',
+                         
+                        job['User']['createdAt'].toString().formatTimestamp(),
                         style: context.bodySmall.copyWith(
                           color: context.outline,
                         ),
@@ -51,29 +62,31 @@ class BusinessJobDetailView extends StatelessWidget {
                   ),
                 ],
               ),
-              if (job != null && job!.status == 'closed')
+              if (job != null && job['status']== 'CLOSED')
                 Text(
                   'Job Closed',
                   style: context.titleMedium.copyWith(
                     color: const Color(0XFFDF2623),
                   ),
                 )
-              else if (job != null && job!.status == 'filled')
+              else if (job != null && job['status'] == 'FILLED')
                 const SizedBox.shrink()
               else
                 InkWell(
                   onTap: () {
                     CustomBottomSheet.businessjobOptionsSheet(
                       context,
-                      onDelete: (job != null && job!.status.isEmpty)
-                          ? () => CustomDialog.delete(
+                      jobdata: job,
+                      onDelete: (job != null)
+                          ? () {
+                             CustomDialog.delete(
                                 context,
                                 onDelete: () {
-                                  Navigator.pop(context);
-                                  Navigator.pop(context);
-                                  Navigator.pop(context);
+                                  ref.read(businessJobProvider.notifier).deleteJob(job['id'], context);
+                                 
                                 },
-                              )
+                              );
+                          }
                           : () => CustomDialog.delete(
                                 context,
                                 onDelete: () => Navigator.popUntil(
@@ -103,10 +116,8 @@ class BusinessJobDetailView extends StatelessWidget {
                   top: 0,
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(7.r),
-                    child: Image.asset(
-                      job != null && job!.image.isNotEmpty
-                          ? job!.image
-                          : AppAssets.images.athlete1
+                    child: Image.network(
+                     job['bannerImage']
                       // job?.image ?? AppAssets.images.athlete1
                       ,
                       fit: BoxFit.cover,
@@ -129,59 +140,59 @@ class BusinessJobDetailView extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (job != null && job!.status == '')
-                  Positioned(
-                    top: 0,
-                    right: 10,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        ElevatedButton(
-                          onPressed: () {},
-                          style: ElevatedButton.styleFrom(
-                            padding: EdgeInsets.zero,
-                            maximumSize: Size(
-                              79.w,
-                              32.h,
-                            ),
-                            minimumSize: Size(
-                              79.w,
-                              32.h,
-                            ),
-                            backgroundColor: context.onPrimary.withOpacity(0.5),
-                            shape: RoundedRectangleBorder(
-                              side: BorderSide(
-                                color: context.primary,
-                              ),
-                              borderRadius: BorderRadius.circular(32.r),
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              SvgPicture.asset(
-                                AppAssets.svg.savedBlue,
-                                height: 24.h,
-                                width: 24.w,
-                              ),
-                              3.w.horizontalSpace,
-                              Text(
-                                AppStrings.save,
-                                style: context.bodySmall,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  )
+                // if (job != null && job!.status == '')
+                  // Positioned(
+                  //   top: 0,
+                  //   right: 10,
+                  //   child: Row(
+                  //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //     children: [
+                  //       ElevatedButton(
+                  //         onPressed: () {},
+                  //         style: ElevatedButton.styleFrom(
+                  //           padding: EdgeInsets.zero,
+                  //           maximumSize: Size(
+                  //             79.w,
+                  //             32.h,
+                  //           ),
+                  //           minimumSize: Size(
+                  //             79.w,
+                  //             32.h,
+                  //           ),
+                  //           backgroundColor: context.onPrimary.withOpacity(0.5),
+                  //           shape: RoundedRectangleBorder(
+                  //             side: BorderSide(
+                  //               color: context.primary,
+                  //             ),
+                  //             borderRadius: BorderRadius.circular(32.r),
+                  //           ),
+                  //         ),
+                  //         child: Row(
+                  //           mainAxisAlignment: MainAxisAlignment.center,
+                  //           crossAxisAlignment: CrossAxisAlignment.center,
+                  //           children: [
+                  //             SvgPicture.asset(
+                  //               AppAssets.svg.savedBlue,
+                  //               height: 24.h,
+                  //               width: 24.w,
+                  //             ),
+                  //             3.w.horizontalSpace,
+                  //             Text(
+                  //               AppStrings.save,
+                  //               style: context.bodySmall,
+                  //             ),
+                  //           ],
+                  //         ),
+                  //       ),
+                  //     ],
+                  //   ),
+                  // )
               ],
             ),
           ),
           12.h.verticalSpace,
           Text(
-            job?.imageCaption ?? '',
+           'Caption',
             style: context.bodySmall.copyWith(
               color: context.outline,
             ),
@@ -190,15 +201,14 @@ class BusinessJobDetailView extends StatelessWidget {
           10.h.verticalSpace,
           G.divider(context, h: 20.h),
 
-          if (job != null && job!.status == 'open')
+          if (job != null && job['status'] == 'OPEN')
             CustomTextButton(
               text: AppStrings.viewApplicants,
               bgColor: context.primary,
               fixedSize: Size(262.w, 44.h),
-              onTap: () => Navigator.pushNamed(
-                context,
-                RouteName.businessJobApplicants,
-              ),
+              onTap: (){
+                 Navigator.push(context, MaterialPageRoute(builder: (context) => BusinessJobApplicantsView(jobid: job['id'],)));
+              }
             ),
           // Align(
           //   alignment: Alignment.centerLeft,
@@ -207,26 +217,24 @@ class BusinessJobDetailView extends StatelessWidget {
           //       context,
           //       RouteName.businessJobApplicants,
           //     ),
-          //     widget: Text(
-          //       AppStrings.applicants,
-          //       style: context.labelSmall.copyWith(
-          //         fontWeight: FontWeight.w700,
-          //         color: context.onPrimary,
-          //       ),
-          //     ),
+          //     // widget: Text(
+          //     //   'Applicants',
+          //     //   style: context.labelSmall.copyWith(
+          //     //     fontWeight: FontWeight.w700,
+          //     //     color: context.onPrimary,
+          //     //   ),
+          //     // ),
           //     bgColor: context.primary,
           //     fixedSize: Size(124.w, 32.h),
           //   ),
           // ),
-          if (job != null && job!.status == 'filled')
+          if (job != null && job['status'] == 'FILLED')
             CustomTextButton(
               text: AppStrings.selectedAthletes,
               bgColor: context.primary,
+              
               fixedSize: Size(262.w, 44.h),
-              onTap: () => Navigator.pushNamed(
-                context,
-                RouteName.businessJobEmployees,
-              ),
+              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => BusinessJobEmployeesView(jobid: job['id'],)))
             ),
           // Align(
           //   alignment: Alignment.centerLeft,
@@ -249,17 +257,31 @@ class BusinessJobDetailView extends StatelessWidget {
 
           15.h.verticalSpace,
           Text(
-            'Job Title',
+            'Title',
             style: context.labelLarge.copyWith(
               fontWeight: FontWeight.w900,
             ),
           ),
           15.h.verticalSpace,
+           
+          Text(
+             '${job['title']}',
+            style: context.bodySmall.copyWith(
+              color: context.outline,
+            ),
+          ),
 
           Text(
-            AppStrings.jobType,
+            'Type',
             style: context.titleLarge.copyWith(
               fontWeight: FontWeight.w900,
+            ),
+          ),
+          15.h.verticalSpace,
+              Text(
+             '${job['type']}',
+            style: context.bodySmall.copyWith(
+              color: context.outline,
             ),
           ),
           15.h.verticalSpace,
@@ -275,11 +297,11 @@ class BusinessJobDetailView extends StatelessWidget {
               ),
               12.w.horizontalSpace,
               ...List.generate(
-                job?.tags.length ?? 0,
+                2,
                 (index) => Padding(
                   padding: EdgeInsets.only(right: 18.w),
                   child: Text(
-                    job?.tags[index] ?? '',
+                    'Test',
                     style: context.bodySmall.copyWith(
                       decoration: TextDecoration.underline,
                     ),
@@ -297,7 +319,7 @@ class BusinessJobDetailView extends StatelessWidget {
           ),
           15.h.verticalSpace,
           Text(
-            job?.description ?? '',
+             '${job['description']}',
             style: context.bodySmall.copyWith(
               color: context.outline,
             ),
@@ -311,7 +333,7 @@ class BusinessJobDetailView extends StatelessWidget {
           ),
           15.h.verticalSpace,
           ...List.generate(
-            job?.requirements.length ?? 0,
+    job['JobRequiredQualifications'].length,
             (i) => Column(
               children: [
                 Container(
@@ -337,7 +359,7 @@ class BusinessJobDetailView extends StatelessWidget {
                       SizedBox(
                         width: 361.w,
                         child: Text(
-                          job?.requirements[i] ?? '',
+                          '${job['JobRequiredQualifications'][i]['description']}',
                           style: context.bodySmall.copyWith(
                             color: context.outline,
                           ),

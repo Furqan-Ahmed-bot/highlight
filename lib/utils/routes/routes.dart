@@ -134,7 +134,7 @@ class Routes {
       case RouteName.athleteSettings:
         return pushTo(const AthleteSettingsView());
       case RouteName.athleteUpdatePassword:
-        return pushTo(const AthleteUpdatePasswordView());
+        return pushTo( AthleteUpdatePasswordView());
       case RouteName.taxDocument:
         return pushTo(TaxDocumentView());
 
@@ -182,7 +182,8 @@ class Routes {
           chatId :  args?.data ?? '',
         ));
       case RouteName.athleteGroupChat:
-        return pushTo(const AthleteGroupChatView());
+       final MyArguments? args = settings.arguments as MyArguments?;
+        return pushTo( AthleteGroupChatView(chatId: args?.data));
       case RouteName.athleteGroupMember:
         return pushTo(const AthleteGroupMemberView());
 
@@ -235,7 +236,8 @@ class Routes {
       final MyArguments? args = settings.arguments as MyArguments?;
         return pushTo( BusinessGroupChatView(chatId: args?.data,));
       case RouteName.businessGroupMember:
-        return pushTo(const BusinessGroupMemberView());
+       final MyArguments? args = settings.arguments as MyArguments?;
+        return pushTo( BusinessGroupMemberView(chatId  : args?.data));
       case RouteName.businessStartNewChat:
         return pushTo(const BusinessStartNewChatView());
       case RouteName.businessCreateGroupChat:
@@ -269,7 +271,8 @@ class Routes {
       case RouteName.businessJobs:
         return pushTo(BusinessJobsView());
       case RouteName.businessEditPostedJob:
-        return pushTo(BusinessEditPostedJob());
+          final MyArguments? args = settings.arguments as MyArguments?;
+        return pushTo(BusinessEditPostedJob(jobdata: args?.data));
       case RouteName.businessJobDetail:
         final MyArguments? args = settings.arguments as MyArguments?;
         return pushTo(
@@ -296,7 +299,7 @@ class Routes {
       case RouteName.businessSettings:
         return pushTo(const BusinessSettingsView());
       case RouteName.businessUpdatePassword:
-        return pushTo(const BusinessUpdatePasswordView());
+        return pushTo( BusinessUpdatePasswordView());
 
       // Business Subscription
       case RouteName.businessMySubscription:

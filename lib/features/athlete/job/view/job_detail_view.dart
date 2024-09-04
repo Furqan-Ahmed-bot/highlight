@@ -88,7 +88,7 @@ class _JobDetailViewState extends ConsumerState<JobDetailView> {
               ),
               InkWell(
                 onTap: () {
-                  CustomBottomSheet.athletejobOptionsSheet(context);
+                  CustomBottomSheet.athletejobOptionsSheet(context , jobid: getSingleJob.singleJob['id']);
                 },
                 child: Icon(
                   Icons.more_vert,
@@ -110,8 +110,8 @@ class _JobDetailViewState extends ConsumerState<JobDetailView> {
                   top: 0,
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(7.r),
-                    child: Image.asset(
-                      AppAssets.images.athlete1
+                    child: Image.network(
+                      getSingleJob.singleJob['bannerImage']
                       // job?.image ?? AppAssets.images.athlete1
                       ,
                       fit: BoxFit.cover,
@@ -336,7 +336,7 @@ class _JobDetailViewState extends ConsumerState<JobDetailView> {
               ),
               child: CustomTextButton(
                 onTap: () => 
-                 getSingleJob.singleJob['UserSavedJobs'].isEmpty
+                 getSingleJob.singleJob['JobApplications'].isEmpty
           ?
                 Navigator.pushNamed(
                   context,
@@ -345,7 +345,7 @@ class _JobDetailViewState extends ConsumerState<JobDetailView> {
                 ):
                 (),
                 bgColor: context.primary,
-                text: getSingleJob.singleJob['UserSavedJobs'].isEmpty
+                text: getSingleJob.singleJob['JobApplications'].isEmpty
           ? AppStrings.applyNow : 'Applied',
               ),
             ):

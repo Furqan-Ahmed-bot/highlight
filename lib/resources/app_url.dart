@@ -13,6 +13,8 @@ class AppUrl {
   static const String resendOtp = '${AppConfig.baseUrl}users/auth/resend-otp';
   static const String verifyOtp = '${AppConfig.baseUrl}users/auth/verify-otp';
   static const String login = '${AppConfig.baseUrl}users/auth/login';
+    static const String changepassword = '${AppConfig.baseUrl}users/auth/change-password';
+
 
   //Profile
   static const String myProfile = '${AppConfig.baseUrl}users/me';
@@ -24,7 +26,7 @@ class AppUrl {
       '${AppConfig.baseUrl}users/me/athlete-info';
   static const String uploadBusinessInfo =
       '${AppConfig.baseUrl}users/me/business-info';
-
+   static const String uploadProfileImages = '${AppConfig.baseUrl}users/gallery';
   //busines
 
   static const String businessJob = '${AppConfig.baseUrl}jobs';
@@ -52,6 +54,8 @@ class AppUrl {
   static const String getFunds = '${AppConfig.baseUrl}users/wallet';
   static const String getJobs = '${AppConfig.baseUrl}jobs';
   static const String saveJob = '${AppConfig.baseUrl}athletes/saved-jobs';
+    static const String deleteJob = '${AppConfig.baseUrl}jobs';
+
   static const String reportJob = '${AppConfig.baseUrl}jobs/report';
 
   static const String applyJob = '${AppConfig.baseUrl}athletes/applications';
@@ -76,8 +80,12 @@ class AppUrl {
   
  static const String getAllChats = '${AppConfig.baseUrl}chats?type=PRIVATE';
  static const String getAllGroups = '${AppConfig.baseUrl}chats?type=GROUP';
+ static const String getAllGroupMembers = '${AppConfig.baseUrl}chats';
+ static const String removeGroupMembers = '${AppConfig.baseUrl}chats';
  static const String createGroup = '${AppConfig.baseUrl}chats/group';
  static const String createChat = '${AppConfig.baseUrl}chats';
  static const String createChatRoom = '${AppConfig.baseUrl}chats/private';
+ static const String createShedule = '${AppConfig.baseUrl}chats/schedules';
+
   
 }

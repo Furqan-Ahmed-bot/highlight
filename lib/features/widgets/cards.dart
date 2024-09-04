@@ -1,4 +1,4 @@
-// ignore_for_file: sized_box_for_whitespace, avoid_print, unused_local_variable, unnecessary_brace_in_string_interps
+// ignore_for_file: sized_box_for_whitespace, avoid_print, unused_local_variable, unnecessary_brace_in_string_interps, prefer_const_constructors, avoid_unnecessary_containers
 
 import 'dart:io';
 import 'package:highlight/resources/basic_export.dart';
@@ -7,6 +7,7 @@ import '../athlete/athlete_create_profile/provider/athlete_create_profile_provid
 import '../athlete/athlete_home_fragment/provider/athlete_home_provider.dart';
 import '../athlete/job/view/job_detail_view.dart';
 import '../business/business_profile/provider/business_profile_provider.dart';
+import 'package:badges/badges.dart' as badges;
 
 class CustomCard {
   static Widget uploadFileWithDottedBorder(
@@ -189,15 +190,6 @@ class CustomCard {
       {jobData, String? id, bool routeToBusiness = true, job}) {
     job ??= JobModel.fromMap(G.demoJob(id: id));
     ValueNotifier<bool> isSaved = ValueNotifier(false);
-
-    // if(jobData['UserSavedJobs'].isNotEmpty ){
-    //   isSaved.value = true;
-    //   print('Is saved');
-    // }
-    // else{
-    //   !isSaved.value;
-
-    // }
     return Consumer(builder: (context, WidgetRef ref, child) {
       final getAllJobs = ref.watch(athleteHomeProviderNotifier.notifier);
       final jobProvider = ref.read(athleteHomeProviderNotifier.notifier);
@@ -233,7 +225,16 @@ class CustomCard {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        CustomImages.userAvatar(context),
+                        jobData["User"]['profilePicture'] == null
+                            ? CustomImages.userAvatar(context)
+                            : SizedBox(
+                                height: 40,
+                                width: 40,
+                                child: ClipOval(
+                                  child: Image.network(
+                                      jobData["User"]['profilePicture']),
+                                ),
+                              ),
                         12.w.horizontalSpace,
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -285,13 +286,13 @@ class CustomCard {
                   height: 163.h,
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(7.r),
-                    child: Image.asset(AppAssets.images.athlete1),
+                    child: Image.network(jobData['bannerImage']),
                   ),
                 ),
               ),
               12.h.verticalSpace,
               Text(
-                '${jobData['description']}',
+                '${jobData['title']}',
                 style: context.bodySmall.copyWith(
                   color: context.outline,
                 ),
@@ -335,13 +336,16 @@ class CustomCard {
                   ),
                   ElevatedButton(
                     onPressed: () {
-                      Navigator.pushNamed(
-                        context,
-                        RouteName.jobApply,
-                        arguments: MyArguments(
-                          data: jobData['id'],
-                        ),
-                      );
+                      if (jobData['JobApplications'].isNotEmpty) {
+                      } else {
+                        Navigator.pushNamed(
+                          context,
+                          RouteName.jobApply,
+                          arguments: MyArguments(
+                            data: jobData['id'],
+                          ),
+                        );
+                      }
                     },
                     style: ElevatedButton.styleFrom(
                       padding: EdgeInsets.zero,
@@ -359,7 +363,9 @@ class CustomCard {
                       ),
                     ),
                     child: Text(
-                      AppStrings.applyNow,
+                      jobData['JobApplications'].isNotEmpty
+                          ? 'Applied'
+                          : AppStrings.applyNow,
                       style: context.labelSmall.copyWith(
                         color: context.onPrimary,
                         fontWeight: FontWeight.w600,
@@ -466,7 +472,8 @@ class CustomCard {
     );
   }
 
-  static Widget scheduleJob(BuildContext context, {JobModel? job, String? id}) {
+  static Widget scheduleJob(BuildContext context, scheduleData,
+      {JobModel? job, String? id}) {
     job ??= JobModel.fromMap(G.demoJob(id: id));
     return Container(
       padding: EdgeInsets.symmetric(vertical: 13.h, horizontal: 20.w),
@@ -477,25 +484,25 @@ class CustomCard {
           scheduleDetailRow(
             context,
             label: AppStrings.job,
-            value: job.name,
+            value: scheduleData['agenda'],
           ),
           9.h.verticalSpace,
           scheduleDetailRow(
             context,
             label: AppStrings.date,
-            value: job.date,
+            value: scheduleData['meetingDateTime'],
           ),
           9.h.verticalSpace,
           scheduleDetailRow(
             context,
             label: AppStrings.time,
-            value: job.time,
+            value: scheduleData['meetingDateTime'],
           ),
           16.h.verticalSpace,
           ...scheduleDetailColumn(
             context,
             label: AppStrings.zoomMeetingLink,
-            value: job.zoomMeetingLink,
+            value: scheduleData['zoomMeetingLink'],
           ),
         ],
       ),
@@ -529,8 +536,8 @@ class CustomCard {
                 dimension: 100.w,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(7.r),
-                  child: Image.asset(
-                    AppAssets.images.athlete1,
+                  child: Image.network(
+                    savedJobsdata['Job']['bannerImage'],
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -541,7 +548,7 @@ class CustomCard {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${savedJobsdata['Job']['description']}',
+                      '${savedJobsdata['Job']['title']}',
                       style: context.bodySmall.copyWith(
                         color: context.surfaceVariant,
                       ),
@@ -646,7 +653,7 @@ class CustomCard {
     return Consumer(builder: (context, WidgetRef ref, child) {
       final athleteBusinessProvider =
           ref.watch(athleteSearchBusinessProvider.notifier);
-          final athleteBusinessProviderState =
+      final athleteBusinessProviderState =
           ref.watch(athleteSearchBusinessProvider);
       return InkWell(
         onTap: !showDetail
@@ -668,13 +675,14 @@ class CustomCard {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        CustomImages.userAvatar(
-                          context,
-                          height: 72.h,
-                          width: 72.w,
-                          borderLinearWidth: 4,
-                          borderWhiteWidth: 2,
-                        ),
+                        SizedBox(
+                                height: 40,
+                                width: 40,
+                                child: ClipOval(
+                                  child: Image.network(
+                                    bussinessinfo['profilePicture']),
+                                ),
+                              ),
                         12.w.horizontalSpace,
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -710,42 +718,44 @@ class CustomCard {
                       onTap: () {
                         athleteBusinessProvider.addBussinessToFavorite(
                             context, bussinessinfo['id']);
-                             athleteBusinessProvider.addToFavorite(bussinessinfo['id'], '');
+                        athleteBusinessProvider.addToFavorite(
+                            bussinessinfo['id'], '');
                         // isFavorite.value = !isFavorite.value;
                       },
                       child: Container(
-                        height: 36.h,
-                        width: 36.w,
-                        padding: EdgeInsets.all(6.h),
-                        decoration: BoxDecoration(
-                            color: context.onPrimary,
-                            shape: BoxShape.circle,
-                            border: Border.all(color: const Color(0X1A03384C)),
-                            boxShadow: [
-                              BoxShadow(
-                                color: context.shadow.withOpacity(0.1),
-                                offset: const Offset(0, 3),
-                                blurRadius: 10,
-                              )
-                            ]),
-                        child: SvgPicture.asset(
-                               athleteBusinessProviderState.addedToFavorite
-                                  .contains(bussinessinfo['id'])
-                                  ? AppAssets.svg.favoriteActive
-                                  : AppAssets.svg.favorite,
-                            )
-                        
-                        // ValueListenableBuilder(
-                        //   valueListenable: isFavorite,
-                        //   builder: (_, v, c) {
-                        //     return SvgPicture.asset(
-                        //       v
-                        //           ? AppAssets.svg.favoriteActive
-                        //           : AppAssets.svg.favorite,
-                        //     );
-                        //   },
-                        // ),
-                      ),
+                          height: 36.h,
+                          width: 36.w,
+                          padding: EdgeInsets.all(6.h),
+                          decoration: BoxDecoration(
+                              color: context.onPrimary,
+                              shape: BoxShape.circle,
+                              border:
+                                  Border.all(color: const Color(0X1A03384C)),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: context.shadow.withOpacity(0.1),
+                                  offset: const Offset(0, 3),
+                                  blurRadius: 10,
+                                )
+                              ]),
+                          child: SvgPicture.asset(
+                            athleteBusinessProviderState.addedToFavorite
+                                    .contains(bussinessinfo['id'])
+                                ? AppAssets.svg.favoriteActive
+                                : AppAssets.svg.favorite,
+                          )
+
+                          // ValueListenableBuilder(
+                          //   valueListenable: isFavorite,
+                          //   builder: (_, v, c) {
+                          //     return SvgPicture.asset(
+                          //       v
+                          //           ? AppAssets.svg.favoriteActive
+                          //           : AppAssets.svg.favorite,
+                          //     );
+                          //   },
+                          // ),
+                          ),
                     )
                   ],
                 ),
@@ -902,13 +912,29 @@ class CustomCard {
               ),
               6.h.verticalSpace,
               ConstrainedBox(
-                constraints: BoxConstraints(minWidth: 39.w, maxWidth: 256.w),
-                child: Text(
-                  '1.10.33 from "de Finibus Bonorum etadipiscing elit tincidunt taciti Dolor sit',
-                  style: context.titleMedium.copyWith(
-                    color: context.surfaceVariant,
-                  ),
-                  maxLines: 2,
+                constraints: BoxConstraints(minWidth: 39.w, maxWidth: 270.w),
+                child: Row(
+                  children: [
+                    Text(
+                      '${data['lastMessage']['content']}',
+                      style: context.titleMedium.copyWith(
+                        color: context.surfaceVariant,
+                      ),
+                      maxLines: 2,
+                    ),
+                    Spacer(),
+                    badges.Badge(
+                      badgeStyle: const badges.BadgeStyle(
+                          badgeColor: Color(0xFF262E3C)),
+                      badgeContent: Text(
+                        data['unreadMessagesCount'].toString(),
+                        style: TextStyle(
+                            fontSize: 9.sp,
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -923,7 +949,6 @@ class CustomCard {
     bool isMe = false,
     final messages,
   }) {
-    print('kweokfsfjfcmk ${messages}');
     return Consumer(builder: (context, WidgetRef ref, child) {
       final athleteBusinessProvider =
           ref.watch(athleteSearchBusinessProvider.notifier);
@@ -933,15 +958,15 @@ class CustomCard {
         if (messages['senderId'] == athelete.id) {
           isMe = true;
         }
-      }
-      else{
-         if (messages['senderId'] == business!.id) {
+      } else {
+        if (messages['senderId'] == business!.id) {
           isMe = true;
         }
       }
 
       return Row(
-        mainAxisAlignment: isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
+        mainAxisAlignment:
+            isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (isMe) 56.w.horizontalSpace,
@@ -961,11 +986,12 @@ class CustomCard {
             children: [
               20.h.verticalSpace,
               Container(
-                constraints: BoxConstraints(
-                  maxWidth: 0.6.sw
-                ),
+                constraints: BoxConstraints(maxWidth: 0.6.sw),
                 padding: EdgeInsets.only(
-                    top: 10.h, left: isMe ? 20.w : 10.w, right: !isMe ? 20.w : 10.w, bottom: 20.h),
+                    top: 10.h,
+                    left: isMe ? 20.w : 10.w,
+                    right: !isMe ? 20.w : 10.w,
+                    bottom: 20.h),
                 decoration: BoxDecoration(
                   color: isMe ? context.onPrimary : context.primary,
                   border: Border.all(
@@ -997,13 +1023,29 @@ class CustomCard {
                             spreadRadius: -12),
                   ],
                 ),
-                child: Text(
-                  messages['content'] ,
-                  style: context.titleMedium.copyWith(
-                    color: isMe ? context.surfaceVariant : context.onPrimary,
-                    fontWeight: FontWeight.w300,
-                  ),
-                ),
+                child: messages['content'].isEmpty
+                    ? GridView.builder(
+                        itemCount: messages['Images'].length,
+                        shrinkWrap: true,
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2, // Number of columns
+
+                          crossAxisSpacing: 1, // Spacing between columns
+                          mainAxisSpacing: 3, // Spacing between rows
+                          childAspectRatio: 0.75,
+                        ),
+                        itemBuilder: (BuildContext context, int index) {
+                          return Container(
+                              child: Image.network(messages['Images'][index]));
+                        })
+                    : Text(
+                        messages['content'],
+                        style: context.titleMedium.copyWith(
+                          color:
+                              isMe ? context.surfaceVariant : context.onPrimary,
+                          fontWeight: FontWeight.w300,
+                        ),
+                      ),
               ),
               10.h.verticalSpace,
               Text(
@@ -1251,7 +1293,7 @@ class CustomCard {
                 style: context.titleMedium,
               ),
               Text(
-                "Today",
+                jobAlertData['createdAt'].toString().formatTimestamp(),
                 style: context.labelSmall.copyWith(
                   color: context.outline,
                   fontWeight: FontWeight.w400,
@@ -1501,7 +1543,7 @@ class CustomCard {
           context,
           RouteName.businessJobDetail,
           arguments: MyArguments(
-            data: job,
+            data: data,
           ),
         );
       },
@@ -1524,14 +1566,14 @@ class CustomCard {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          data['title'],
+                          data['User']['fullName'],
                           style: context.titleMedium.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                         3.h.verticalSpace,
                         Text(
-                          job.timeStamp.capatiliaze(),
+                          data['createdAt'].toString().formatTimestamp(),
                           style: context.bodySmall.copyWith(
                             color: context.outline,
                           ),
@@ -1556,7 +1598,7 @@ class CustomCard {
             ),
             12.h.verticalSpace,
             Text(
-              data['description'],
+              data['title'],
               style: context.bodySmall.copyWith(
                 color: context.outline,
               ),

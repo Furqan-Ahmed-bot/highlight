@@ -3,6 +3,7 @@
 import 'package:highlight/features/athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
 import 'package:highlight/features/athlete/athlete_home_fragment/provider/athlete_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
+import 'package:socket_io_client/socket_io_client.dart' as IO;
 
 import '../../../auth/provider/auth_provider.dart';
 
@@ -16,6 +17,9 @@ class AthleteHomeFragmentView extends ConsumerStatefulWidget {
 
 class _AthleteHomeFragmentViewState
     extends ConsumerState<AthleteHomeFragmentView> {
+   
+   late IO.Socket socket;
+
   @override
   void initState() {
     super.initState();
@@ -26,6 +30,8 @@ class _AthleteHomeFragmentViewState
       }
 
       ref.read(athleteHomeProviderNotifier.notifier).getAllJobs();
+
+    
     });
 
     homeJobsProvider = FutureProvider<List<JobModel>>(
@@ -33,6 +39,9 @@ class _AthleteHomeFragmentViewState
 
     );
   }
+
+
+
 
   @override
   Widget build(BuildContext context) {

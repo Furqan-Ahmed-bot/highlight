@@ -75,7 +75,7 @@ class AthleteHomeAppBar extends ConsumerWidget {
           //     ),
           //   ),
           // ),
-        if (currentIndex == 4)
+        // if (currentIndex == 4)
           SizedBox.fromSize(
             size: Size(28.w, 28.h),
             child: IconButton(

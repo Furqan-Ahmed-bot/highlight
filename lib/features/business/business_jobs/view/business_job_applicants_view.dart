@@ -1,27 +1,57 @@
+// ignore_for_file: unused_local_variable
+
 import 'package:highlight/features/business/business_job_alert_fragment/provider/job_alert_fragment_provider.dart';
 import 'package:highlight/features/business/home/provider/business_main_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class BusinessJobApplicantsView extends StatelessWidget {
-  const BusinessJobApplicantsView({super.key});
+
+
+
+class BusinessJobApplicantsView extends ConsumerStatefulWidget {
+  final jobid;
+  const BusinessJobApplicantsView({super.key , this.jobid});
+
+  @override
+  ConsumerState<BusinessJobApplicantsView> createState() => _BusinessJobApplicantsViewState();
+}
+
+class _BusinessJobApplicantsViewState extends ConsumerState<BusinessJobApplicantsView> {
+
+  
+  @override
+  void initState() {
+    Future.microtask((){
+      Future.microtask(() {
+      ref.read(businessJobProviderr.notifier).getSpecificJobsAlert('APPLIED' , widget.jobid);
+    });
+    });
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
+     final jobsalertProvider = ref.watch(businessJobProviderr);
+    final jobsalertController = ref.read(businessJobProviderr.notifier);
     return Scaffold(
       appBar: CustomAppBar.primary(context, title: AppStrings.viewApplicants),
-      body: ListView.separated(
+      body:
+         jobsalertProvider.loading?
+         Utils.spinkit:
+       ListView.separated(
         padding: [20.h, 24.w].symetricPad(),
-        itemBuilder: (_, i) => businessJobRequest(context),
+        itemBuilder: (_, i) => 
+       
+        businessJobRequest(context , jobsalertProvider.specificJobAlerts[i]),
         separatorBuilder: (_, i) => G.divider(
           context,
           h: 32.h,
         ),
-        itemCount: 6,
+        itemCount: jobsalertProvider.specificJobAlerts.length,
       ),
     );
   }
 
-  static Widget businessJobRequest(BuildContext context) {
+   Widget businessJobRequest(BuildContext context , jobsAlertData) {
     return Container(
       decoration: G.cardDecoration1(context),
       padding: 20.0.allPad(),
@@ -49,7 +79,10 @@ class BusinessJobApplicantsView extends StatelessWidget {
             children: [
               InkWell(
                 onTap: () =>
-                    Navigator.pushNamed(context, RouteName.athleteProfile),
+                    Navigator.pushNamed(context, RouteName.athleteProfile ,  arguments: MyArguments(
+                    athleteid: jobsAlertData['userId'],
+                  ),),
+                    
                 child: CustomImages.userAvatar(
                   context,
                   height: 65.h,
@@ -64,7 +97,7 @@ class BusinessJobApplicantsView extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "William Roy sent a job request",
+                      "${jobsAlertData['User']['fullName']} sent a job request",
                       style: context.titleMedium.copyWith(
                         fontWeight: FontWeight.bold,
                       ),

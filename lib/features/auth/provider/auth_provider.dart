@@ -1,4 +1,4 @@
-// ignore_for_file: unused_local_variable
+// ignore_for_file: unused_local_variable, unnecessary_null_comparison
 
 import 'dart:convert';
 import 'dart:developer';
@@ -269,7 +269,9 @@ class AuthStateProvider extends StateNotifier<AuthState> {
               Navigator.popAndPushNamed(
                   context, RouteName.athleteCreateProfileAcademicInfo);
             } else {
-                            ref.read(athleteCreateProfileProvider.notifier).addAtheleteData(userRes['data']);
+              ref
+                  .read(athleteCreateProfileProvider.notifier)
+                  .addAtheleteData(userRes['data']);
 
               Navigator.pushNamedAndRemoveUntil(
                   context, RouteName.athleteMainHome, (route) => false);
@@ -336,7 +338,9 @@ class AuthStateProvider extends StateNotifier<AuthState> {
               Navigator.popAndPushNamed(
                   context, RouteName.athleteCreateProfileAcademicInfo);
             } else {
-              ref.read(athleteCreateProfileProvider.notifier).addAtheleteData(userRes['data']);
+              ref
+                  .read(athleteCreateProfileProvider.notifier)
+                  .addAtheleteData(userRes['data']);
               Navigator.pushNamedAndRemoveUntil(
                   context, RouteName.athleteMainHome, (route) => false);
             }
@@ -394,8 +398,10 @@ class AuthStateProvider extends StateNotifier<AuthState> {
               context: context,
               message: "Please complete your profile to continue");
         } else {
-            ref.read(athleteCreateProfileProvider.notifier).addAtheleteData(userRes['data']);
-           
+          ref
+              .read(athleteCreateProfileProvider.notifier)
+              .addAtheleteData(userRes['data']);
+
           Navigator.pushNamedAndRemoveUntil(
               context, RouteName.athleteMainHome, (route) => false);
         }
@@ -433,37 +439,46 @@ class AuthStateProvider extends StateNotifier<AuthState> {
       );
     });
   }
-  
-  Future<void> getUserProfile() async{
-     await repo.getProfile().then((res) {
-        final data = res["data"];
 
-        
-          ref.read(businessProfileProvider.notifier).addUser(data);
-        G.Log(data);
-        return data;
-      }).onError((error, stackTrace) {
-        G.Log(error);
-        throw error ?? Exception(AppStrings.somethingWentWrong);
-      });
-  } 
+  Future<void> getBusinessProfile({isProfileUpdated, context}) async {
+    await repo.getProfile().then((res) {
+      final data = res["data"];
 
+      ref.read(businessProfileProvider.notifier).addUser(data);
 
+      if (isProfileUpdated == true) {
+        Navigator.pop(context);
+        Navigator.pop(context);
+        //          Navigator.pushNamedAndRemoveUntil(
+        //   context,
+        //   RouteName.businessMyProfle,
+        //   (route) => false,
+        // );
+        Utils.successBar(
+          context: context,
+          message: 'Profile Updated Successfully',
+        );
+      }
+      G.Log(data);
+      return data;
+    }).onError((error, stackTrace) {
+      G.Log(error);
+      throw error ?? Exception(AppStrings.somethingWentWrong);
+    });
+  }
 
- 
- Future<GoogleSignInAccount?> signInWithGoogleUser(
+  Future<GoogleSignInAccount?> signInWithGoogleUser(
       BuildContext context) async {
     try {
-       Utils.spinkit;
+      Utils.spinkit;
       final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
       String? deviceToken = await _firebaseMessaging.getToken();
       String accessToken;
       String googleId;
       final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
       if (googleUser == null) {
-      
         print('User cancelled the Google login');
-        
+
         Utils.warningBar(context: context, message: 'Google Sign-In cancelled');
         return null;
       }
@@ -485,59 +500,19 @@ class AuthStateProvider extends StateNotifier<AuthState> {
         String firstName = nameParts.isNotEmpty ? nameParts.first : '';
         String lastName =
             nameParts.length > 1 ? nameParts.sublist(1).join(' ') : '';
-         
-          var data = {
-                "role": AppConfig.userType.toStringApiFormat(),
-                'loginMethod' : "GOOGLE",
-                'tokenSecret': googleId
-          };
 
-             await repo.login(data).then((res) async {
-                 print(res);
-             });
-        // final response =
-        //     await NetworkHelper().postApi(ApiUrls().userSocialLogin, {
-        //   "accessToken": googleId,
-        //   "deviceToken": deviceToken,
-        //   "deviceType": Platform.isAndroid ? "Android" : "Ios",
-        //   "socialType": "google",
-        // });
-     
-        // final body = response.body;
-        // final jsonBody = json.decode(body);
-        // if (response.statusCode == 200) {
-        //   // userToken = jsonBody['data']['userToken'];
-        //   // final bool isCompleteProfile =
-        //   //     jsonBody['data']['profile']['isCreatedProfile'];
-        //   // if (isCompleteProfile) {
-        //   //   Navigator.pushReplacement(
-        //   //     context,
-        //   //     MaterialPageRoute(builder: (context) => user_honepage()),
-        //   //   );
-        //   // } else {
-        //   //   Navigator.pushReplacement(
-        //   //     context,
-        //   //     MaterialPageRoute(
-        //   //       builder: (context) => userGoogleProfile(
-        //   //         displayName: displayName,
-        //   //         email: emailGoogle,
-        //   //         firstName: firstName,
-        //   //         lastName: lastName,
-        //   //       ),
-        //   //     ),
-        //   //   );
-        //   // }
-        // } else if (response.statusCode == 500) {
-       
-        // } else {
-        //   throw Exception(
-        //       'Failed to make the API request. Status code: ${response.statusCode}');
-        // }
+        var data = {
+          "role": AppConfig.userType.toStringApiFormat(),
+          'loginMethod': "GOOGLE",
+          'tokenSecret': googleAuth.idToken
+        };
+
+        await repo.login(data).then((res) async {
+          print(res);
+        });
       }
     } catch (e) {
-  
       print('Error occurred: $e');
-    
     }
     return null;
   }
@@ -627,9 +602,26 @@ class AuthStateProvider extends StateNotifier<AuthState> {
   //   }
   // }
 
-
-
-
+  Future<void> changePassword(BuildContext context, data) async {
+    G.Log(data);
+    Utils.loader(context);
+    await repo.changePassword(data).then((res) {
+      G.Log(res);
+      Navigator.pop(context);
+      Navigator.pop(context);
+      Utils.successBar(
+        context: context,
+        message: res['message'] ?? 'Password change successfully',
+      );
+    }).onError((error, stackTrace) {
+      G.Log(error);
+      Navigator.pop(context);
+      Utils.errorSnack(
+        context: context,
+        message: error.toString(),
+      );
+    });
+  }
 }
 
 final StateNotifierProvider<AuthStateProvider, AuthState> authStateProvider =

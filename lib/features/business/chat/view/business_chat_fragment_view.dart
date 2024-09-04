@@ -1,4 +1,7 @@
+// ignore_for_file: unnecessary_string_interpolations
+
 import 'package:highlight/resources/basic_export.dart';
+import 'package:socket_io_client/socket_io_client.dart' as IO;
 
 import '../../../athlete/chat/provider/chat_provider.dart';
 
@@ -6,30 +9,60 @@ class BusinessChatFragmentView extends ConsumerStatefulWidget {
   BusinessChatFragmentView({super.key});
 
   @override
-  ConsumerState<BusinessChatFragmentView> createState() => _BusinessChatFragmentViewState();
+  ConsumerState<BusinessChatFragmentView> createState() =>
+      _BusinessChatFragmentViewState();
 }
 
-class _BusinessChatFragmentViewState extends ConsumerState<BusinessChatFragmentView> {
+class _BusinessChatFragmentViewState
+    extends ConsumerState<BusinessChatFragmentView> {
+  late IO.Socket socket;
+
   final List<String> tabs = [
     'Messages',
     'Groups',
   ];
 
-   
   @override
   void initState() {
-    Future.microtask((){
-       ref.read(chatsProvider.notifier).getAllChats();
-       ref.read(chatsProvider.notifier).getAllGroups();
-       
+    Future.microtask(() {
+      ref.read(chatsProvider.notifier).getAllChats();
+      ref.read(chatsProvider.notifier).getAllGroups();
+
+      _connectToSocket();
     });
- 
+
     super.initState();
+  }
+
+  void _connectToSocket() {
+    socket = IO.io(
+      '${AppConfig.socketUrl}',
+      IO.OptionBuilder()
+          .setTransports(['websocket']) // for Flutter or Dart VM
+          .setExtraHeaders({
+            'Authorization': 'Bearer ${UserAuth.token}'
+          }) // Add authorization header
+          .disableAutoConnect() // disable auto-connection
+          .build(),
+    );
+    socket.connect();
+    updateChat();
+  }
+
+  updateChat() {
+    socket.on('updateChat', (data) {
+      print('Updated Business Data ${data}');
+      if(mounted){
+               ref.read(chatsProvider.notifier).updateChatWithNewMessage(data);
+
+      }
+
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-     final chatState = ref.watch(chatsProvider);
+    final chatState = ref.watch(chatsProvider);
     return DefaultTabController(
       length: tabs.length,
       initialIndex: 0,
@@ -47,23 +80,19 @@ class _BusinessChatFragmentViewState extends ConsumerState<BusinessChatFragmentV
         ),
         body: TabBarView(
           children: [
-            if(chatState.loading
-                  ) ...[
-                    Utils.spinkit
-                  ]
-                  else ...[
-                     buildMessagesUi(context , chatState.allChats),
-            buildGroupsUi(context , chatState.allGroups),
-                  ],
-
-           
+            if (chatState.loading) ...[
+              Utils.spinkit
+            ] else ...[
+              buildMessagesUi(context, chatState.allChats),
+              buildGroupsUi(context, chatState.allGroups),
+            ],
           ],
         ),
       ),
     );
   }
 
-  Widget buildMessagesUi(BuildContext context , chatData) {
+  Widget buildMessagesUi(BuildContext context, chatData) {
     return Stack(
       children: [
         ListView.separated(
@@ -76,9 +105,9 @@ class _BusinessChatFragmentViewState extends ConsumerState<BusinessChatFragmentV
             onTap: () => Navigator.pushNamed(
               context,
               RouteName.businessSingleChat,
-                 arguments: MyArguments(
-                              data:chatData[i]['id'],
-                            ),
+              arguments: MyArguments(
+                data: chatData[i]['id'],
+              ),
             ),
             child: CustomCard.chatCard(
               context,
@@ -102,7 +131,7 @@ class _BusinessChatFragmentViewState extends ConsumerState<BusinessChatFragmentV
     );
   }
 
-  Widget buildGroupsUi(BuildContext context , groupData) {
+  Widget buildGroupsUi(BuildContext context, groupData) {
     return Stack(
       children: [
         ListView.separated(
@@ -115,9 +144,9 @@ class _BusinessChatFragmentViewState extends ConsumerState<BusinessChatFragmentV
             onTap: () => Navigator.pushNamed(
               context,
               RouteName.businessGroupChat,
-                 arguments: MyArguments(
-                              data:groupData[i]['id'],
-                            ),
+              arguments: MyArguments(
+                data: groupData[i]['id'],
+              ),
             ),
             child: CustomCard.chatCard(
               context,

@@ -35,6 +35,20 @@ class ChatProvider extends StateNotifier<ChatState> {
     });
   }
 
+     void updateChatWithNewMessage(dynamic newMessage) {
+    final updatedChats = [...state.allChats]; 
+
+ 
+    updatedChats.removeWhere((chat) => chat['id'] == newMessage['id']);
+
+    
+    updatedChats.insert(0, newMessage);
+
+  
+    state = state.copyWith(allChats: updatedChats);
+  }
+
+
   Future<dynamic> getAllGroups() async {
     state = state.copyWith(loading: true);
     await repo.getAllGroups().then((res) {
@@ -105,13 +119,14 @@ class ChatProvider extends StateNotifier<ChatState> {
         );
       } else {
         Navigator.pop(context);
-        Utils.errorSnack(
+        Utils.errorSnack( 
           context: context,
           message: AppStrings.somethingWentWrong,
         );
       }
       G.Log(res);
     }).onError((error, stackTrace) {
+       Navigator.pop(context);
       state = state.copyWith(loading: false);
       G.Log(error);
       Utils.errorSnack(
@@ -129,7 +144,7 @@ class ChatProvider extends StateNotifier<ChatState> {
          List msgs = List.from(state.allMessages)..add({
            'content' : message,
            'createdAt' : DateTime.now(),
-           'senderId' : res['data']['senderId']
+          //  'senderId' : res['data']['senderId']
         });
 
         print('msgs List  ${msgs}');
@@ -153,7 +168,58 @@ class ChatProvider extends StateNotifier<ChatState> {
     });
   }
 
- 
+  
+  Future<void> createChatwithMessages(chatid, message, context) async {
+    var data = {"content": message};
+  final List<File> media = state.media.where((e) => e != null).cast<File>().toList();
+
+    
+    await repo.createMessageWithAttachments(chatid, {} , media).then((res) {
+      if (res['status']['success'] == true) {
+
+        G.Log(res);
+            List msgs = List.from(state.allMessages)..add({
+           'content' : '',
+           'Images' : res['data'],
+           'createdAt' : DateTime.now(),
+           
+        });
+
+         state =  state.copyWith(allMessages: msgs);
+
+      
+        //  List msgs = List.from(state.allMessages)..add({
+        //    'content' : message,
+        //    'createdAt' : DateTime.now(),
+        //    'senderId' : res['data']['senderId']
+        // });
+
+      //   print('msgs List  ${msgs}');
+
+      // state =  state.copyWith(allMessages: msgs);
+
+
+        // print('AllMsgs ${state.allMessages}');
+       
+      } else {
+        
+      }
+      G.Log(res);
+    }).onError((error, stackTrace) {
+      // Navigator.pop(context);
+      G.Log(error);
+      Utils.errorSnack(
+        context: context,
+        message: AppStrings.somethingWentWrong,
+      );
+    });
+  }
+
+    void updateNewMessage(dynamic newMessage) {
+    final updatedChats = [...state.allMessages]; 
+    updatedChats.add(newMessage);  
+    state = state.copyWith(allMessages: updatedChats);
+  }
   
    
   Future<dynamic> getAllMessages(chatId) async {
@@ -172,6 +238,151 @@ class ChatProvider extends StateNotifier<ChatState> {
       state = state.copyWith(loading: false);
       G.Log(error);
       throw error ?? Exception(AppStrings.somethingWentWrong);
+    });
+  }
+
+
+  Future<void> createShedule(data, context) async {
+    Utils.loader(context);
+    await repo.createShedule(data).then((res) {
+      if (res['status']['success'] == true) {
+     Navigator.pop(context);
+     Navigator.pop(context);
+        Utils.successBar(
+        context: context,
+        message: 'Meeting Created Successfully',
+      );
+      } else {
+        Navigator.pop(context);
+        Utils.errorSnack(
+          context: context,
+          message: AppStrings.somethingWentWrong,
+        );
+      }
+      G.Log(res);
+    }).onError((error, stackTrace) {
+             Navigator.pop(context);
+
+      G.Log(error);
+      Utils.errorSnack(
+        context: context,
+        message: AppStrings.somethingWentWrong,
+      );
+    });
+  }
+
+   Future<dynamic> getAllShedules() async {
+    state = state.copyWith(loading: true);
+    await repo.getAllSchedules().then((res) {
+      G.Log(res);
+      final data = res["data"];
+      state = state.copyWith(
+        upcomingSchedules: data['upcomingSchedules'],
+        pastSchedules: data['pastSchedules'],
+        loading: false,
+      );
+      G.Log(data);
+      print('dataaaaaaa  ${data}');
+      return data;
+    }).onError((error, stackTrace) {
+      state = state.copyWith(loading: false);
+      G.Log(error);
+      throw error ?? Exception(AppStrings.somethingWentWrong);
+    });
+  }
+
+   Future<dynamic> getAllGroupMembers(chatId) async {
+    state = state.copyWith(loading: true);
+    await repo.getAllgroupMembers(chatId).then((res) {
+      G.Log(res);
+      final data = res["data"];
+      state = state.copyWith(
+        allGroupMembers: data,
+      
+        loading: false,
+      );
+      G.Log(data);
+      print('dataaaaaaa  ${data}');
+      return data;
+    }).onError((error, stackTrace) {
+      state = state.copyWith(loading: false);
+      G.Log(error);
+      throw error ?? Exception(AppStrings.somethingWentWrong);
+    });
+  }
+
+
+     Future<dynamic> getNonParticipants(chatId) async {
+    state = state.copyWith(loading: true);
+    await repo.getNonParticipants(chatId).then((res) {
+      G.Log(res);
+      final data = res["data"];
+      state = state.copyWith(
+        allNonParticipants: data,
+      
+        loading: false,
+      );
+      G.Log(data);
+      print('dataaaaaaa  ${data}');
+      return data;
+    }).onError((error, stackTrace) {
+      state = state.copyWith(loading: false);
+      G.Log(error);
+      throw error ?? Exception(AppStrings.somethingWentWrong);
+    });
+  }
+
+    Future<void> removeGroupMembers(memberid, context , chatid) async {
+      var data = {
+         'memberIds' : [memberid]
+      };
+    
+    await repo.removeGroupMembers(data , chatid).then((res) {
+      if (res['status']['success'] == true) {
+          G.Log('Removed Successfully');
+      } else {
+       
+        Utils.errorSnack(
+          context: context,
+          message: AppStrings.somethingWentWrong,
+        );
+      }
+      G.Log(res);
+    }).onError((error, stackTrace) {
+             Navigator.pop(context);
+
+      G.Log(error);
+      Utils.errorSnack(
+        context: context,
+        message: AppStrings.somethingWentWrong,
+      );
+    });
+  }
+  
+      Future<void> addGroupMembers(memberid, context , chatid) async {
+      var data = {
+         'memberIds' : [memberid]
+      };
+    
+    await repo.addGroupMembers(data , chatid).then((res) {
+      if (res['status']['success'] == true) {
+          G.Log('Removed Successfully');
+      } else {
+       
+        Utils.errorSnack(
+          context: context,
+          message: AppStrings.somethingWentWrong,
+        );
+      }
+      G.Log(res);
+    }).onError((error, stackTrace) {
+             Navigator.pop(context);
+
+      G.Log(error);
+      Utils.errorSnack(
+        context: context,
+        message: AppStrings.somethingWentWrong,
+      );
     });
   }
 

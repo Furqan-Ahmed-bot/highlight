@@ -1,6 +1,8 @@
 import 'package:highlight/features/auth/provider/auth_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
+import '../../services/notificationServices.dart';
+
 class SplashView extends ConsumerStatefulWidget {
   const SplashView({super.key});
 
@@ -9,8 +11,13 @@ class SplashView extends ConsumerStatefulWidget {
 }
 
 class _SplashViewState extends ConsumerState<SplashView> {
+   final notificationServices = FireBaseNotificationServices();
   @override
   void initState() {
+    notificationServices.requestNotificationPermission();
+    notificationServices.forgroundMessage();
+    notificationServices.firebaseInit(context);
+    notificationServices.setupInteractMessage(context);
     super.initState();
     onSplashInit();
   }

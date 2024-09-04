@@ -1,18 +1,36 @@
-import 'package:flutter/material.dart';
+// ignore_for_file: unused_local_variable, prefer_const_constructors_in_immutables
+
+import 'package:highlight/features/athlete/chat/provider/chat_provider.dart';
 import 'package:highlight/model/date_range_model.dart';
 import 'package:highlight/resources/basic_export.dart';
 import 'package:table_calendar/table_calendar.dart';
 
-class BusinessScheduleFragmentView extends StatelessWidget {
+class BusinessScheduleFragmentView extends ConsumerStatefulWidget {
   BusinessScheduleFragmentView({super.key});
 
+  @override
+  ConsumerState<BusinessScheduleFragmentView> createState() => _BusinessScheduleFragmentViewState();
+}
+
+class _BusinessScheduleFragmentViewState extends ConsumerState<BusinessScheduleFragmentView> {
   final List<String> tabs = [
     'Upcoming Dates',
     'Past Dates',
   ];
 
   @override
+  void initState() {
+
+    Future.microtask((){
+     ref.read(chatsProvider.notifier).getAllShedules();
+    });
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
+     final chatState = ref.watch(chatsProvider);
+    final chatController = ref.read(chatsProvider.notifier);
     return DefaultTabController(
       length: tabs.length,
       initialIndex: 0,
@@ -26,8 +44,10 @@ class BusinessScheduleFragmentView extends StatelessWidget {
           Expanded(
             child: TabBarView(
               children: [
-                buildScheduleJobsUi(context),
-                buildScheduleJobsUi(context),
+                chatState.loading?
+                Utils.spinkit:
+                buildScheduleJobsUi(context  , chatState.upcomingSchedules),
+                buildScheduleJobsUi(context , chatState.pastSchedules),
               ],
             ),
           ),
@@ -36,7 +56,7 @@ class BusinessScheduleFragmentView extends StatelessWidget {
     );
   }
 
-  Widget buildScheduleJobsUi(BuildContext context) {
+  Widget buildScheduleJobsUi(BuildContext context , sheduleData) {
     return Column(
       children: [
         Padding(
@@ -58,9 +78,9 @@ class BusinessScheduleFragmentView extends StatelessWidget {
         Expanded(
           child: ListView.separated(
             padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 0.055.sw),
-            itemBuilder: (_, i) => CustomCard.scheduleJob(context),
+            itemBuilder: (_, i) => CustomCard.scheduleJob(context , sheduleData[i]),
             separatorBuilder: (_, i) => 12.h.verticalSpace,
-            itemCount: 2,
+            itemCount: sheduleData.length,
           ),
         ),
       ],

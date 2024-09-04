@@ -9,7 +9,11 @@ class AthleteMyProfileView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
+    return
+       Consumer(builder: (context, WidgetRef ref, child) {
+      final user = ref.watch(athleteCreateProfileProvider).atheletedata;
+      return
+     ListView(
       padding: EdgeInsets.symmetric(
         horizontal: 0.055.sw,
         vertical: 30.h,
@@ -19,7 +23,9 @@ class AthleteMyProfileView extends StatelessWidget {
         20.h.verticalSpace,
         secondaryDetailBox(context),
         20.h.verticalSpace,
-        Text(
+
+        if(user!.userGallery.isNotEmpty) ...[
+               Text(
           AppStrings.photosVideos,
           style: context.labelLarge.copyWith(
             fontWeight: FontWeight.w900,
@@ -36,7 +42,7 @@ class AthleteMyProfileView extends StatelessWidget {
                 crossAxisSpacing: 15,
                 mainAxisSpacing: 15,
                 mainAxisExtent: 117),
-            itemCount: 6,
+            itemCount: user!.userGallery.length,
             itemBuilder: (_, i) {
               return Container(
                 height: 117.h,
@@ -45,7 +51,7 @@ class AthleteMyProfileView extends StatelessWidget {
                   color: context.primary,
                   borderRadius: BorderRadius.circular(7.r),
                   image: DecorationImage(
-                    image: AssetImage(AppAssets.images.athlete1),
+                    image: NetworkImage(user.userGallery[i].path),
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -53,8 +59,10 @@ class AthleteMyProfileView extends StatelessWidget {
             },
           ),
         ),
+        ],
+   
       ],
-    );
+    );});
   }
 
   Widget mainDetailBox(BuildContext context) {
@@ -224,7 +232,7 @@ class AthleteMyProfileView extends StatelessWidget {
             context,
             label: AppStrings.biography,
             value:
-                'The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections 1.10.32 and 1.10.33 from "de Finibus Bonorum et Malorum" by Cicero are also reproduced in their exact original form,The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections 1.10.32 and 1.10.33 from "de Finibus Bonorum et Malorum" by Cicero are also reproduced in their exact original form,',
+                '${user.athleteInfo.bio}',
           ),
         ],
       ),

@@ -119,7 +119,6 @@ class AthleteSearchBusinessProvider extends StateNotifier<AthleteSearchBusinessS
   }
 
     Future<void> addBussinessToFavorite(context , businessId) async {
-   
     final data = {
       "businessId": businessId,
     };

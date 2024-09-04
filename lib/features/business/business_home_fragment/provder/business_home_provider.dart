@@ -189,7 +189,7 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
       final data = res["data"];
 
       state = state.copyWith(
-        allAthelete: data,
+        filteredAthletes: data,
         loading: false,
       );
 
@@ -200,6 +200,17 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
       G.Log(error);
       throw error ?? Exception(AppStrings.somethingWentWrong);
     });
+  }
+
+   searchFilteredAthlete(query) {
+    state.allAthelete = state.filteredAthletes;
+    if (query.isEmpty) {
+      state = state.copyWith(allAthelete: state.filteredAthletes);
+     
+    } else {
+      state = state.copyWith(allAthelete: state.filteredAthletes.where((item) => (item['fullName'].toLowerCase()).contains(query)).toList());
+    
+    }
   }
 
   void setCategory(String category) =>

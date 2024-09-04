@@ -1,13 +1,49 @@
+// ignore_for_file: must_be_immutable
+
 import 'package:highlight/features/business/business_profile/provider/business_profile_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class EditBusinessInfoView extends ConsumerWidget {
-  EditBusinessInfoView({super.key});
+class EditBusinessInfoView extends ConsumerStatefulWidget {
+  const EditBusinessInfoView({super.key});
+
+  @override
+  ConsumerState<EditBusinessInfoView> createState() =>
+      _EditBusinessInfoViewState();
+}
+
+class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
   final TextEditingController dobController = TextEditingController();
   ValueNotifier<String?> selectedIndustry = ValueNotifier(null);
 
+  final organizationController = TextEditingController();
+  final foundedController = TextEditingController();
+  final overViewController = TextEditingController();
+  final phoneNumberController = TextEditingController();
+  final emailController = TextEditingController();
+  final websiteController = TextEditingController();
+  final zoomIdController = TextEditingController();
+  final addressController = TextEditingController();
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  void initState() {
+    final user = ref.read(businessProfileProvider).user;
+
+    organizationController.text = user!.businessInfo!.organizationName;
+    foundedController.text = user.businessInfo!.founded;
+    overViewController.text = user.businessInfo!.overview;
+    phoneNumberController.text = user.businessInfo!.phoneNumber;
+    emailController.text = user.businessInfo!.email;
+    websiteController.text = user.businessInfo!.website;
+    //zoomIdController.text = user.businessInfo!.zoomId!;
+    //addressController.text = user.businessInfo!.address!;
+    
+
+
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final authProvider = ref.watch(businessProfileProvider);
     final authController = ref.read(businessProfileProvider.notifier);
 
@@ -17,24 +53,37 @@ class EditBusinessInfoView extends ConsumerWidget {
         title: AppStrings.editBusinessProfile,
         titleColor: context.primaryContainer,
         actionStr: AppStrings.save,
-        onActionTap: () => Navigator.pop(context),
+        onActionTap: (){
+           var data = {
+             'organizationName' : organizationController.text,
+             'founded' :  foundedController.text,
+             'overview' : overViewController.text,
+             'phoneNumber' : phoneNumberController.text,
+             'email' :emailController.text,
+             'website' : websiteController.text  
+           };
+
+            authController.updateBusinessProfile(context, data , true);
+        },
       ),
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 0.055.sw, vertical: 34.h),
         children: [
           Center(
-              child: ProfilePicture(
-            file: authProvider.profilePicture,
-            onTap: () async {
-              await HelperFuctions.pickImage().then((value) {
-                if (value != null) {
-                  authController.setProfilePicture(value);
-                }
-              });
-            },
-          )),
+            child: ProfilePicture(
+              file: authProvider.profilePicture,
+              onTap: () async {
+                await HelperFuctions.pickImage().then((value) {
+                  if (value != null) {
+                    authController.setProfilePicture(value);
+                  }
+                });
+              },
+            ),
+          ),
           50.h.verticalSpace,
           AuthTextField(
+            controller: organizationController,
             hint: AppStrings.enteryourorganizationname,
             label: AppStrings.organizationName,
           ),
@@ -53,11 +102,13 @@ class EditBusinessInfoView extends ConsumerWidget {
           ),
           0.016.sh.verticalSpace,
           AuthTextField(
+            controller: foundedController,
             hint: AppStrings.enterFounded,
             label: AppStrings.founded,
           ),
           0.016.sh.verticalSpace,
           AuthTextField(
+            controller: overViewController,
             hint: AppStrings.companyOverview,
             label: AppStrings.companyOverview,
             minLine: 5,
@@ -65,32 +116,44 @@ class EditBusinessInfoView extends ConsumerWidget {
           ),
           0.016.sh.verticalSpace,
           AuthTextField(
+            controller: phoneNumberController,
             hint: AppStrings.enteryourbusinessPhoneNumber,
             label: AppStrings.businessPhoneNumber,
           ),
           0.016.sh.verticalSpace,
           AuthTextField(
+            controller: emailController,
             hint: AppStrings.enteryourbusinessemailaddress,
             label: AppStrings.businessEmailAddress,
           ),
           0.016.sh.verticalSpace,
           AuthTextField(
+            controller: websiteController,
             hint: AppStrings.enteryourbusinesswebsite,
             label: AppStrings.businessWebsite,
           ),
           0.016.sh.verticalSpace,
           AuthTextField(
+            controller: zoomIdController,
             hint: AppStrings.enterZoomID,
             label: AppStrings.zoomId,
             icon: AppAssets.svg.profileGrey,
           ),
           0.016.sh.verticalSpace,
           AuthTextField(
+            controller: addressController,
             hint: AppStrings.enterAddress,
             label: AppStrings.address,
           ),
         ],
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    dobController.dispose();
+    selectedIndustry.dispose();
+    super.dispose();
   }
 }

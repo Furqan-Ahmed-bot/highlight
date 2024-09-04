@@ -47,4 +47,20 @@ class BuisnessProfileRepository {
       rethrow;
     }
   }
+
+  Future<dynamic> editBusinessProfile(dynamic data , isBusinessInfo) async {
+    try {
+      final response = await apiServices.getPatchApiResponse(
+        isBusinessInfo == true?
+        AppUrl.uploadBusinessInfo:
+        AppUrl.myProfile,
+        data,
+        withHeader: true,
+      );
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
 }

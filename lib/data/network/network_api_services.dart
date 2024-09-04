@@ -1,3 +1,5 @@
+// ignore_for_file: override_on_non_overriding_member
+
 import 'dart:convert';
 import 'dart:io';
 import 'package:http/http.dart' as http;
@@ -131,6 +133,42 @@ class NetworkApiService extends BaseApiServices {
 
     try {
       var request = http.MultipartRequest('POST', Uri.parse(url));
+
+      if (data != {}) {
+        request.fields.addAll(data);
+      }
+
+      if (files != null) {
+        for (var element in files) {
+          request.files
+              .add(await http.MultipartFile.fromPath(key, element.path));
+        }
+      }
+      request.headers.addAll(headers);
+
+      http.StreamedResponse response = await request.send();
+
+      G.Log("response statusCode ${response.statusCode}");
+      responseJson = await returnStreamedResponse(response);
+    } on SocketException {
+      throw FetchDataException(" No Internet Connection");
+    }
+
+    return responseJson;
+  }
+
+    @override
+  Future getPatchMulitpartApiResponse(String url, Map<String, String> data,
+      {List<File>? files, String key = 'profile', withHeader = false}) async {
+    dynamic responseJson;
+    var headers =
+        header(t: withHeader ? AppUrl.tempApiToken(UserAuth.token) : null);
+
+    G.Log("api Url $url");
+    G.Log("api headers $headers");
+
+    try {
+      var request = http.MultipartRequest('PATCH', Uri.parse(url));
 
       if (data != {}) {
         request.fields.addAll(data);

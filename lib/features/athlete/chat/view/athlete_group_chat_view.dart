@@ -1,10 +1,32 @@
+// ignore_for_file: prefer_const_constructors
+
 import 'package:highlight/resources/basic_export.dart';
 
-class AthleteGroupChatView extends StatelessWidget {
-  const AthleteGroupChatView({super.key});
+import '../provider/chat_provider.dart';
+
+class AthleteGroupChatView extends ConsumerStatefulWidget {
+  final chatId;
+  const AthleteGroupChatView({super.key , this.chatId});
 
   @override
+  ConsumerState<AthleteGroupChatView> createState() => _AthleteGroupChatViewState();
+}
+
+class _AthleteGroupChatViewState extends ConsumerState<AthleteGroupChatView> {
+
+ 
+  @override
+  void initState() {
+     Future.microtask((){
+         ref.read(chatsProvider.notifier).getAllMessages(widget.chatId);  
+    });
+    super.initState();
+  }
+    
+  @override
   Widget build(BuildContext context) {
+    final chatState = ref.watch(chatsProvider);
+
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -90,15 +112,19 @@ class AthleteGroupChatView extends StatelessWidget {
                 ],
               ),
             ),
+
+
+            chatState.loading?
+            Utils.spinkit:
             Expanded(
               child: ListView.separated(
                 padding: EdgeInsets.symmetric(
                   horizontal: 0.055.sw,
                   vertical: 0.016.sh,
                 ),
-                itemCount: 4,
+                itemCount:  chatState.allMessages.length,
                 separatorBuilder: (_, i) => 16.h.verticalSpace,
-                itemBuilder: (_, i) => CustomCard.message(context, isMe: i > 1),
+                itemBuilder: (_, i) => CustomCard.message(context, isMe: i > 1 , messages: chatState.allMessages[i]),
               ),
             ),
             Container(
@@ -114,8 +140,8 @@ class AthleteGroupChatView extends StatelessWidget {
                   ),
                 ],
               ),
-              padding: const EdgeInsets.all(23),
-              child: ChatTextField(),
+              padding:  EdgeInsets.all(23),
+              child: ChatTextField(chatId:  widget.chatId)
             ),
           ],
         ),

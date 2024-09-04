@@ -1,34 +1,80 @@
+// ignore_for_file: prefer_const_constructors_in_immutables, avoid_print
+
 import 'dart:io';
-
 import 'package:highlight/resources/basic_export.dart';
+import '../../business_create_job_fragment/provider/business_job_provider.dart';
+import '../../business_create_job_fragment/provider/get_allsports_provider.dart';
 
-class BusinessEditPostedJob extends StatelessWidget {
-  BusinessEditPostedJob({super.key});
+class BusinessEditPostedJob extends ConsumerStatefulWidget {
+  final jobdata;
+  BusinessEditPostedJob({super.key, this.jobdata});
 
+  @override
+  ConsumerState<BusinessEditPostedJob> createState() =>
+      _BusinessEditPostedJobState();
+}
+
+class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
   final ValueNotifier<String?> jobSport = ValueNotifier(null);
+
   final ValueNotifier<String?> jobType = ValueNotifier(null);
   final ValueNotifier<String?> jobCompensation = ValueNotifier(null);
   final ValueNotifier<File?> jobImage = ValueNotifier(null);
+  final titleController = TextEditingController();
+  final descriptionController = TextEditingController();
+  final requirmentController = TextEditingController();
+  final salaryController = TextEditingController();
+  var type = '';
+
+  @override
+  void initState() {
+    Future.microtask(() {
+      print('Jobs Data ${widget.jobdata}');
+      ref.read(businessJobProvider.notifier).initCreateState(
+          title: widget.jobdata['title'],
+          desc: widget.jobdata['description'],
+          salary: widget.jobdata['salary'].toString());
+      ref.read(getAllSportsProvider.notifier).getAllsports();
+      ref
+          .read(businessJobProvider.notifier)
+          .updateJobTypeTag(widget.jobdata['type']);
+      ref.read(businessJobProvider.notifier).updateSportTag(
+          widget.jobdata['Sport']['name'],
+          widget.jobdata['Sport']['id'].toString());
+    });
+
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final getAllJobsState = ref.watch(getAllSportsProvider);
+    final createJobProvider = ref.watch(businessJobProvider).createJobState;
+
+    final controller = ref.read(businessJobProvider.notifier);
+
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
         title: AppStrings.editJob,
         actionStr: AppStrings.save,
-        onActionTap: () => Navigator.pop(context),
+        onActionTap: (){
+          
+          controller.editJob(context , widget.jobdata['id']);
+        },
       ),
       body: ListView(
         padding: 24.0.horizontalPad(),
         children: [
           30.h.verticalSpace,
           AuthTextField(
+            controller: createJobProvider?.titleController,
             label: AppStrings.jobTitle,
             hint: AppStrings.enterJobTitle,
           ),
           16.h.verticalSpace,
           AuthTextField(
+            controller: createJobProvider?.descriptionController,
             label: AppStrings.description,
             hint: AppStrings.writeDescription,
             minLine: 5,
@@ -36,11 +82,13 @@ class BusinessEditPostedJob extends StatelessWidget {
           ),
           16.h.verticalSpace,
           AuthTextField(
+            controller: createJobProvider?.qualificationController,
             label: AppStrings.requirements,
             hint: '',
           ),
           16.h.verticalSpace,
           AuthTextField(
+            controller: createJobProvider?.salaryController,
             label: AppStrings.salary,
             hint: '\$100',
             readOnly: true,
@@ -53,38 +101,33 @@ class BusinessEditPostedJob extends StatelessWidget {
             ),
           ),
           18.h.verticalSpace,
-          ValueListenableBuilder(
-            valueListenable: jobSport,
-            builder: (_, sport, c) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: CustomBottomSheet.selectableTagBox(
-                  context,
+          if (getAllJobsState.loading) ...[
+            Center(
+              child: Utils.spinkit,
+            )
+          ] else ...[
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: CustomBottomSheet.selectableTagBox(context,
                   title: AppStrings.sport,
-                  options: AppStrings.sports,
+                  options: getAllJobsState.allSport,
                   isMultiple: true,
-                  value: sport,
-                  onTap: (p0) => jobSport.value = p0,
-                ),
-              );
-            },
-          ),
+                  value: createJobProvider?.sportTag, onTap: (p0) {
+                controller.updateSportTag(p0['name'], p0['id'].toString());
+              }),
+            )
+          ],
+
           30.h.verticalSpace,
-          ValueListenableBuilder(
-            valueListenable: jobType,
-            builder: (_, type, c) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: CustomBottomSheet.selectableTagBox(
-                  context,
-                  title: AppStrings.jobType,
-                  options: AppStrings.jobTypes,
-                  isMultiple: true,
-                  value: type,
-                  onTap: (p0) => jobType.value = p0,
-                ),
-              );
-            },
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: CustomBottomSheet.selectableTagBox(context,
+                title: AppStrings.jobType,
+                options: AppStrings.jobTypes,
+                isMultiple: true,
+                value: createJobProvider?.jobTypeTag, onTap: (p0) {
+              controller.updateJobTypeTag(p0['name']);
+            }),
           ),
           // 30.h.verticalSpace,
           // ValueListenableBuilder(

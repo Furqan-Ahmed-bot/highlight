@@ -1,7 +1,11 @@
+// ignore_for_file: no_leading_underscores_for_local_identifiers, must_be_immutable, unused_local_variable
+
 import 'package:highlight/features/widgets/select_time.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class BusinessSetScheduleView extends StatelessWidget {
+import '../../../athlete/chat/provider/chat_provider.dart';
+
+class BusinessSetScheduleView extends ConsumerWidget {
   BusinessSetScheduleView({super.key});
 
   ValueNotifier<String?> selectedJob = ValueNotifier(null);
@@ -9,10 +13,58 @@ class BusinessSetScheduleView extends StatelessWidget {
   ValueNotifier<String?> selectedHour = ValueNotifier(null);
   ValueNotifier<String?> selectedMinute = ValueNotifier(null);
   ValueNotifier<String?> selectedAmPm = ValueNotifier(null);
+  String utcDateTimeString = '';
+  DateTime combineDateAndTimeToUTC(
+      DateTime date, dynamic hour, dynamic minute, dynamic amPm) {
+    // Convert 12-hour format to 24-hour format
+    if (amPm == "PM" && hour != 12) {
+      hour += 12;
+    } else if (amPm == "AM" && hour == 12) {
+      hour = 0;
+    }
+
+    // Combine the date and time
+    DateTime combinedDateTime = DateTime(
+      date.year,
+      date.month,
+      date.day,
+      hour,
+      minute,
+    );
+    
+    // Convert to UTC
+    return combinedDateTime.toUtc();
+  }
+
+  void onSubmit() {
+    if (selectedDate.value != null) {
+      DateTime utcDateTime = combineDateAndTimeToUTC(
+        selectedDate.value!,
+        int.parse(selectedHour.value.toString()),
+        int.parse(selectedMinute.value.toString()),
+        selectedAmPm.value.toString(),
+      );
+
+      // Convert to ISO 8601 string
+       utcDateTimeString = utcDateTime.toIso8601String();
+
+      // Log or send the utcDateTimeString to the backend
+      G.Log('UTC DateTime String: $utcDateTimeString');
+
+      // Here you would send utcDateTimeString to your backend API
+      // e.g., yourApiService.sendSchedule(utcDateTimeString);
+    } else {
+      G.Log('Date is not selected');
+    }
+  }
+
+  final jobNameController = TextEditingController();
+  final zoomLinkController = TextEditingController();
+
   final TextEditingController dateController = TextEditingController();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context , WidgetRef ref) {
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -21,15 +73,10 @@ class BusinessSetScheduleView extends StatelessWidget {
       body: ListView(
         padding: [30.h, 24.w].symetricPad(),
         children: [
-          ValueListenableBuilder(
-            valueListenable: selectedJob,
-            builder: (_, val, c) => AuthDropdown(
-              label: AppStrings.job,
-              hint: AppStrings.selectJob,
-              options: List.generate(3, (i) => 'Job ${i + 1}'),
-              selectedOption: val,
-              onChanged: (p0) => selectedJob.value = p0,
-            ),
+          AuthTextField(
+            label: 'Job Name',
+            hint: 'Enter job name',
+            controller: jobNameController,
           ),
           16.h.verticalSpace,
           AuthTextField(
@@ -68,6 +115,7 @@ class BusinessSetScheduleView extends StatelessWidget {
           AuthTextField(
             label: AppStrings.zoomMeetingLink,
             hint: AppStrings.enterMeetingLink,
+            controller: zoomLinkController,
           )
         ],
       ),
@@ -80,7 +128,23 @@ class BusinessSetScheduleView extends StatelessWidget {
         ),
         child: CustomTextButton(
           onTap: () {
-            Navigator.pop(context);
+            onSubmit();
+            var data = {
+              'agenda' : jobNameController.text,
+              'chatId' : 1,
+              'meetingDateTime' : utcDateTimeString,
+              'zoomMeetingLink' : zoomLinkController.text
+                
+            };
+   
+
+           ref.read(chatsProvider.notifier).createShedule( data , context);
+
+
+
+            print('data ${data}');
+            // Navigator.pop(context);
+            
           },
           bgColor: context.primary,
           text: AppStrings.done,

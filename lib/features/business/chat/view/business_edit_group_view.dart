@@ -1,10 +1,29 @@
+// ignore_for_file: prefer_const_constructors_in_immutables
+
+import 'package:highlight/features/athlete/chat/provider/chat_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class BusinessEditGroupChatView extends StatelessWidget {
-  BusinessEditGroupChatView({super.key});
+class BusinessEditGroupChatView extends ConsumerStatefulWidget {
+  final chatId;
+  BusinessEditGroupChatView({super.key , this.chatId});
+
+  @override
+  ConsumerState<BusinessEditGroupChatView> createState() => _BusinessEditGroupChatViewState();
+}
+
+class _BusinessEditGroupChatViewState extends ConsumerState<BusinessEditGroupChatView> {
+  
+   @override
+  void initState() {
+    Future.microtask((){
+       ref.read(chatsProvider.notifier).getNonParticipants(widget.chatId);
+    });
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final chatState = ref.watch(chatsProvider);
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -41,18 +60,20 @@ class BusinessEditGroupChatView extends StatelessWidget {
             indent: 24.w,
             endIndent: 24.w,
           ),
+
+          chatState.loading?Utils.spinkit:
           Expanded(
             child: ListView.separated(
               padding: EdgeInsets.symmetric(
                 horizontal: 0.055.sw,
                 vertical: 20.h,
               ),
-              itemCount: 15,
+              itemCount: chatState.allNonParticipants.length,
               separatorBuilder: (_, i) => Divider(
                 color: const Color(0xff9BA8BB),
                 height: 20.h,
               ),
-              itemBuilder: (_, i) => contactTile(context),
+              itemBuilder: (_, i) => contactTile(context ,  chatState.allNonParticipants[i] , widget.chatId),
             ),
           ),
         ],
@@ -75,10 +96,14 @@ class BusinessEditGroupChatView extends StatelessWidget {
     );
   }
 
-  Widget contactTile(BuildContext context) {
+  Widget contactTile(BuildContext context , participantsData , chatid) {
     ValueNotifier<bool> added = ValueNotifier(false);
 
-    return Row(
+    return 
+    Consumer(builder: (context, WidgetRef ref, child) {
+      final chatProvider = ref.watch(chatsProvider.notifier);
+      return
+    Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Row(
@@ -95,14 +120,14 @@ class BusinessEditGroupChatView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Jane Cooper',
+                  '${participantsData['fullName']}',
                   style: context.titleLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 7.h.verticalSpace,
                 Text(
-                  '23, Male, New York',
+                  '${participantsData['email']}',
                   style: context.bodySmall?.copyWith(
                     color: context.outline,
                   ),
@@ -115,13 +140,18 @@ class BusinessEditGroupChatView extends StatelessWidget {
           valueListenable: added,
           builder: (_, _added, c) {
             return CustomTextButton(
-              onTap: () => added.value = !added.value,
+              onTap: (){
+                 added.value = true;
+               
+                  chatProvider.addGroupMembers(participantsData['id'], context, chatid);
+                
+              },
               fixedSize: Size(113.w, 32.h),
               padding: EdgeInsets.zero,
               bgColor: _added ? context.onPrimary : context.primary,
               bdColor: !_added ? context.onPrimary : context.primary,
               widget: Text(
-                _added ? AppStrings.removeMember : AppStrings.addMember,
+                _added ? 'Added' : AppStrings.addMember,
                 style: context.labelSmall.copyWith(
                   color: _added ? context.primary : context.onPrimary,
                   fontWeight: FontWeight.w500,
@@ -131,6 +161,6 @@ class BusinessEditGroupChatView extends StatelessWidget {
           },
         )
       ],
-    );
+    );});
   }
 }

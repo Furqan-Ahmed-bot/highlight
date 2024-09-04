@@ -139,12 +139,7 @@ class _BusinessCreateJobFragmentState
                       isMultiple: true,
                       value: createJobProvider?.sportTag, onTap: (p0) {
                     controller.updateSportTag(p0['name'], p0['id'].toString());
-                    // for (var i = 0; i < getAllJobs.allSport.length; i++) {
-                    //   if (p0['name'] == getAllJobs.allSport[i]['name']) {
-                    //     createJobProvider!.sportTagId =
-                    //         getAllJobs.allSport[i]['id'].toString();
-                    //   }
-                    // }
+             
                   }),
                 )
               ],
@@ -186,11 +181,15 @@ class _BusinessCreateJobFragmentState
               CustomTextButton(
                 onTap: () {
                   
-                  if(G.widthdrawbalance < createJobProvider!.salaryController.text){
+                     
+                  if (formKey.currentState?.validate() ?? false) {
+                    
+                    
+                  if(G.widthdrawbalance <  int.parse(createJobProvider!.salaryController.text) ){
                           CustomDialog.businessFundsAlert(
                     context,
                     onCancel: () => Navigator.pop(context),
-                    onConfirm: () => Navigator.popAndPushNamed(
+                    onConfirm: () => Navigator.popAndPushNamed( 
                       context,
                       RouteName.businessAddFund,
                     ),
@@ -198,11 +197,8 @@ class _BusinessCreateJobFragmentState
 
                   }
                   else{
-                         if (formKey.currentState?.validate() ?? false) {
-                    // controller.createJob(context);
-                    controller.validation(context, is_draft: true);
+                     controller.validation(context);
                   }
-                    
                   }
              
                 },
@@ -217,7 +213,11 @@ class _BusinessCreateJobFragmentState
               ),
               CustomTextButton(
                 onTap: () {
-
+                    
+                    
+                  if (formKey.currentState?.validate() ?? false) {
+                    
+                    
                   if(G.widthdrawbalance <  int.parse(createJobProvider!.salaryController.text) ){
                           CustomDialog.businessFundsAlert(
                     context,
@@ -230,17 +230,10 @@ class _BusinessCreateJobFragmentState
 
                   }
                   else{
-                    
-
-                  if (formKey.currentState?.validate() ?? false) {
-                    // controller.createJob(context);
-                    controller.validation(context);
+                     controller.validation(context);
                   }
-
                   }
-
-
-            
+ 
                 },
                 fixedSize: Size(
                   182.w,

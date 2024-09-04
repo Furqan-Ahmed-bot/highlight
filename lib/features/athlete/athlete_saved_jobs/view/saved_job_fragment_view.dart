@@ -32,7 +32,7 @@ class _AthleteSavedJobFragmentViewState
 
     return  
      getsavedjobs.loading?
-     G.loadingWidget(context):
+    Utils.spinkit:
     buildSavedJobsUi(context, getsavedjobs.savedJobs);
 
     

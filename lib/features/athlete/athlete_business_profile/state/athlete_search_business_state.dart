@@ -11,7 +11,6 @@ class AthleteSearchBusinessState {
   List<dynamic> combineFilteredBusiness;
   List<dynamic>  addedToFavorite;
   bool loading;
-
   AthleteSearchBusinessState({
 
     this.allBusinesses = const [],

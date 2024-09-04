@@ -28,6 +28,8 @@ class AthleteModel {
   final DateTime updatedAt;
   final AthleteInfo athleteInfo;
   final BusinessInfo? businessInfo;
+  final List<UserAthleticAchievement> userAthleticAchievements;
+  final List<UserGalleryItem> userGallery;
   final int age;
 
   AthleteModel({
@@ -57,6 +59,8 @@ class AthleteModel {
     required this.updatedAt,
     required this.athleteInfo,
     this.businessInfo,
+    required this.userAthleticAchievements,
+    required this.userGallery,
     required this.age,
   });
 
@@ -89,6 +93,12 @@ class AthleteModel {
       updatedAt: DateTime.parse(json['updatedAt']),
       athleteInfo: AthleteInfo.fromJson(json['AthleteInfo']),
       businessInfo: json['BusinessInfo'] != null ? BusinessInfo.fromJson(json['BusinessInfo']) : null,
+      userAthleticAchievements: (json['UserAthleticAchievements'] as List<dynamic>)
+          .map((achievementJson) => UserAthleticAchievement.fromJson(achievementJson))
+          .toList(),
+      userGallery: (json['UserGallery'] as List<dynamic>)
+          .map((galleryJson) => UserGalleryItem.fromJson(galleryJson))
+          .toList(),
       age: json['age'],
     );
   }
@@ -122,6 +132,8 @@ class AthleteModel {
       'updatedAt': updatedAt.toIso8601String(),
       'AthleteInfo': athleteInfo.toJson(),
       'BusinessInfo': businessInfo?.toJson(),
+      'UserAthleticAchievements': userAthleticAchievements.map((e) => e.toJson()).toList(),
+      'UserGallery': userGallery.map((e) => e.toJson()).toList(),
       'age': age,
     };
   }
@@ -209,5 +221,83 @@ class BusinessInfo {
   // Convert the BusinessInfo object to JSON
   Map<String, dynamic> toJson() {
     return {};
+  }
+}
+
+// Define the UserAthleticAchievement class
+class UserAthleticAchievement {
+  final int id;
+  final int userId;
+  final String gameName;
+  final int medalCount;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+
+  UserAthleticAchievement({
+    required this.id,
+    required this.userId,
+    required this.gameName,
+    required this.medalCount,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  factory UserAthleticAchievement.fromJson(Map<String, dynamic> json) {
+    return UserAthleticAchievement(
+      id: json['id'],
+      userId: json['userId'],
+      gameName: json['gameName'],
+      medalCount: json['medalCount'],
+      createdAt: DateTime.parse(json['createdAt']),
+      updatedAt: DateTime.parse(json['updatedAt']),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'userId': userId,
+      'gameName': gameName,
+      'medalCount': medalCount,
+      'createdAt': createdAt.toIso8601String(),
+      'updatedAt': updatedAt.toIso8601String(),
+    };
+  }
+}
+
+// Define the UserGalleryItem class
+class UserGalleryItem {
+  final int id;
+  final int userId;
+  final String path;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+
+  UserGalleryItem({
+    required this.id,
+    required this.userId,
+    required this.path,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  factory UserGalleryItem.fromJson(Map<String, dynamic> json) {
+    return UserGalleryItem(
+      id: json['id'],
+      userId: json['userId'],
+      path: json['path'],
+      createdAt: DateTime.parse(json['createdAt']),
+      updatedAt: DateTime.parse(json['updatedAt']),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'userId': userId,
+      'path': path,
+      'createdAt': createdAt.toIso8601String(),
+      'updatedAt': updatedAt.toIso8601String(),
+    };
   }
 }

@@ -140,18 +140,18 @@ class BusinessHomeDrawer extends StatelessWidget {
                       );
                     },
                   ),
-                  CustomDrawerButton(
-                    iconPadding: 2,
-                    title: AppStrings.paymentMethods,
-                    iconSvg: AppAssets.svg.paymentBlue,
-                    onTap: () {
-                      mainHomeKey.currentState?.closeDrawer();
-                      Navigator.pushNamed(
-                        context,
-                        RouteName.businessSelectPayment,
-                      );
-                    },
-                  ),
+                  // CustomDrawerButton(
+                  //   iconPadding: 2,
+                  //   title: AppStrings.paymentMethods,
+                  //   iconSvg: AppAssets.svg.paymentBlue,
+                  //   onTap: () {
+                  //     mainHomeKey.currentState?.closeDrawer();
+                  //     Navigator.pushNamed(
+                  //       context,
+                  //       RouteName.businessSelectPayment,
+                  //     );
+                  //   },
+                  // ),
                   CustomDrawerButton(
                     iconPadding: 2,
                     title: AppStrings.myWallet,

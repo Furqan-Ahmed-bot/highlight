@@ -11,4 +11,7 @@ abstract class BaseApiServices {
   Future<dynamic> getPostMulitpartApiResponse(
       String url, Map<String, String> data,
       {List<File>? files, String key, withHeader = false});
+       Future<dynamic> getPatchMulitpartApiResponse(
+      String url, Map<String, String> data,
+      {List<File>? files, String key, withHeader = false});
 }

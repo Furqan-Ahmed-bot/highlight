@@ -1,15 +1,41 @@
+// ignore_for_file: prefer_const_constructors_in_immutables, unused_local_variable
+
 import 'package:highlight/resources/basic_export.dart';
 
-class BusinessJobEmployeesView extends StatelessWidget {
-  BusinessJobEmployeesView({super.key});
+import '../../business_job_alert_fragment/provider/job_alert_fragment_provider.dart';
 
+class BusinessJobEmployeesView extends ConsumerStatefulWidget {
+  final jobid;
+  BusinessJobEmployeesView({super.key , this.jobid});
+
+  @override
+  ConsumerState<BusinessJobEmployeesView> createState() => _BusinessJobEmployeesViewState();
+}
+
+class _BusinessJobEmployeesViewState extends ConsumerState<BusinessJobEmployeesView> {
   final List<String> subTitles = [
     'Completed job!',
     'Pending job!',
   ];
 
+
+    @override
+  void initState() {
+    Future.microtask((){
+      Future.microtask(() {
+      ref.read(businessJobProviderr.notifier).getSpecificJobsAlert('HIRED' , widget.jobid);
+    });
+    });
+    super.initState();
+  }
+
+
   @override
   Widget build(BuildContext context) {
+
+   final jobsalertProvider = ref.watch(businessJobProviderr);
+    final jobsalertController = ref.read(businessJobProviderr.notifier);
+
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -27,7 +53,7 @@ class BusinessJobEmployeesView extends StatelessWidget {
     );
   }
 
-  static Widget jobEmployeeCard(BuildContext context, String subTitle) {
+   Widget jobEmployeeCard(BuildContext context, String subTitle) {
     return InkWell(
       onTap: subTitle.toLowerCase().trim().contains('pending')
           ? () {}

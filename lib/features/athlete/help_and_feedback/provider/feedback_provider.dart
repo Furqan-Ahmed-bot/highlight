@@ -5,41 +5,35 @@ import 'dart:io';
 import 'package:highlight/features/athlete/help_and_feedback/state/feedback_state.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-
 class FeedBackStateProvider extends StateNotifier<FeedbackState> {
   FeedBackStateProvider() : super(FeedbackState());
 
-    BaseApiServices apiServices = NetworkApiService();
+  BaseApiServices apiServices = NetworkApiService();
 
-
-   bool _isLoading = false;
-
-   
-
+  bool _isLoading = false;
   bool get isLoading => _isLoading;
-    void setLoading(bool value) {
+
+  void setLoading(bool value) {
     _isLoading = value;
-    state = state.copyWith(); 
+    state = state.copyWith();
   }
-   
-    bool _isFeedbackCreate = false;
-     bool get isFeedbackCreate => _isFeedbackCreate;
-    void setFeedBackLoader(bool value) {
+
+  bool _isFeedbackCreate = false;
+  bool get isFeedbackCreate => _isFeedbackCreate;
+  void setFeedBackLoader(bool value) {
     _isFeedbackCreate = value;
-    state = state.copyWith(); 
+    state = state.copyWith();
   }
-   
- List<File?> currentImages = [];
+
+  List<File?> currentImages = [];
   addImages({
-   required List<File?> feedbackImages,
+    required List<File?> feedbackImages,
   }) {
-     currentImages = [...state.feedbackImages!];
-      currentImages.addAll(feedbackImages);
-      state = state.copyWith(feedbackImages: currentImages);
-
-
-    
+    currentImages = [...state.feedbackImages!];
+    currentImages.addAll(feedbackImages);
+    state = state.copyWith(feedbackImages: currentImages);
   }
+
   removeImage({
     File? feedbackImage,
   }) {
@@ -49,103 +43,85 @@ class FeedBackStateProvider extends StateNotifier<FeedbackState> {
       state = state.copyWith(feedbackImages: currentImages);
     }
   }
-   Future<void> uploadImagesSequentially() async {
-    setLoading(true); 
+
+  Future<void> uploadImagesSequentially() async {
+    setLoading(true);
     for (var image in currentImages) {
       if (image != null) {
         try {
           bool success = await uploadImage('', image);
-          if (!success) {  
+          if (!success) {
             break;
           }
         } catch (e) {
           G.Log(e);
-       
-        }
-        finally {
-         
-           
-        }
+        } finally {}
       }
     }
   }
+
   List urls = [];
   Future<bool> uploadImage(data, File file) async {
-   
     try {
       final response = await apiServices.getPostMulitpartApiResponse(
         AppUrl.uploadFeedBackImages, // Your backend API endpoint
-          {},
-       
+        {},
+
         files: [file],
         key: "image",
         withHeader: true,
       );
       print(response);
-      urls.add({
-        'path' : response['data']['Key']
-      });
+      urls.add({'path': response['data']['Key']});
       print('Urls ${urls}');
-      return  response['status']['success'];
+      return response['status']['success'];
     } on Exception catch (e) {
       G.Log(e);
-    
+
       return false;
     }
-
-  
   }
 
+  Future<dynamic> createFeedBack(dynamic data, context) async {
+    var bodydata = {
+      'subject': data['subject'],
+      'description': data['description'],
+    };
 
-  Future<dynamic> createFeedBack(dynamic data , context) async {
-
-     var bodydata= {
-         'subject' : data['subject'],
-          'description' : data['description'],
-         
-     }; 
-
-
-     if(urls.isNotEmpty){
-       bodydata['images'] = urls;
-     }
-     setFeedBackLoader(true);
+    if (urls.isNotEmpty) {
+      bodydata['images'] = urls;
+    }
+    setFeedBackLoader(true);
     try {
       final response = await apiServices.getPostApiResponse(
         AppUrl.createfeedback,
         bodydata,
         withHeader: true,
-      ); 
+      );
 
-      if(response['status']['success'] == true){
+      if (response['status']['success'] == true) {
+        setFeedBackLoader(false);
+        CustomDialog.successDialog(
+          context,
+          buttonText: AppStrings.goBack,
+          subTitle: AppStrings.feedbackSubmitted,
+          onTap: () => Navigator.popUntil(context, (route) => route.isFirst),
+        );
 
-         setFeedBackLoader(false);
-              CustomDialog.successDialog(
-            context,
-            buttonText: AppStrings.goBack,
-            subTitle: AppStrings.feedbackSubmitted,
-            onTap: () => Navigator.popUntil(context, (route) => route.isFirst),
-          );
-
-
-          urls.clear();
-         
-      } 
+        urls.clear();
+      }
       return response;
     } on Exception catch (e) {
-       urls.clear();
+      urls.clear();
 
-       setFeedBackLoader(true);
+      setFeedBackLoader(true);
       G.Log(e);
       rethrow;
-    }
-      finally{
-       setLoading(false);
+    } finally {
+      setLoading(false);
     }
   }
 }
-
-
 
 final AutoDisposeStateNotifierProvider<FeedBackStateProvider, FeedbackState>
     feedbackStateNotifier =

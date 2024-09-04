@@ -1,13 +1,20 @@
 import 'dart:io';
+import 'package:highlight/features/auth/provider/auth_provider.dart';
 import 'package:highlight/features/business/business_profile/state/business_profile_state.dart';
 import 'package:highlight/repository/business/business_profile_repository.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class BusinessProfileProvider extends StateNotifier<BusinessProfileState> {
   final BuisnessProfileRepository repo;
-  BusinessProfileProvider({required this.repo}) : super(BusinessProfileState());
+  final  StateNotifierProviderRef<BusinessProfileProvider, BusinessProfileState> ref;
+  
+  BusinessProfileProvider({required this.repo,required this.ref}) : super(BusinessProfileState());
+
+
+
 
   void setDob(DateTime dob) {
+    
     state = state.copyWith(dob: dob);
   }
 
@@ -74,6 +81,26 @@ class BusinessProfileProvider extends StateNotifier<BusinessProfileState> {
       );
     });
   }
+
+
+    Future<void> updateBusinessProfile(BuildContext context, data , isBusinessInfo) async {
+  final authController  = ref.read(authStateProvider.notifier);
+
+    Utils.loader(context);
+
+    await repo.editBusinessProfile(data , isBusinessInfo).then((value) {
+      G.Log(value);
+      authController.getBusinessProfile(isProfileUpdated:  true , context: context);
+    
+    }).onError((error, stackTrace) {
+      G.Log(error);
+      Navigator.pop(context);
+      Utils.errorSnack(
+        context: context,
+        message: error.toString(),
+      );
+    });
+  }
 }
 
 final StateNotifierProvider<BusinessProfileProvider, BusinessProfileState>
@@ -81,5 +108,6 @@ final StateNotifierProvider<BusinessProfileProvider, BusinessProfileState>
     StateNotifierProvider<BusinessProfileProvider, BusinessProfileState>(
   (ref) => BusinessProfileProvider(
     repo: BuisnessProfileRepository(),
+    ref: ref
   ),
 );

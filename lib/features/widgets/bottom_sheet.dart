@@ -141,8 +141,11 @@ class CustomBottomSheet {
     );
   }
 
-  static dynamic businessjobOptionsSheet(BuildContext context,
-      {VoidCallback? onDelete}) {
+static dynamic businessjobOptionsSheet(
+  BuildContext context, {
+  VoidCallback? onDelete,
+  dynamic jobdata,
+}){
     return showModalBottomSheet(
       context: context,
       builder: (BuildContext context) {
@@ -197,6 +200,9 @@ class CustomBottomSheet {
                       onTap: () => Navigator.popAndPushNamed(
                         context,
                         RouteName.businessEditPostedJob,
+                         arguments: MyArguments(
+                              data:jobdata,
+                            ), 
                       ),
                       child: Row(
                         children: [

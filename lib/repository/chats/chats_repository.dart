@@ -71,10 +71,100 @@ class ChatsRepository {
     }
   }
 
+  Future<dynamic> createMessageWithAttachments(
+      chatid, dynamic data, dynamic file) async {
+    try {
+      final response = await apiServices.getPostMulitpartApiResponse(
+          '${AppUrl.createChat}/${chatid}', {},
+          files: file, withHeader: true, key: "attachments");
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+
   Future<dynamic> getAllMessages(chatId) async {
     try {
       final response = await apiServices
           .getGetApiResponse('${AppUrl.createChat}/${chatId}', withToken: true);
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+
+  Future<dynamic> createShedule(dynamic data) async {
+    try {
+      final response = await apiServices.getPostApiResponse(
+        AppUrl.createShedule,
+        data,
+        withHeader: true,
+      );
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+
+  Future<dynamic> getAllSchedules() async {
+    try {
+      final response = await apiServices.getGetApiResponse(AppUrl.createShedule,
+          withToken: true);
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+
+  Future<dynamic> getAllgroupMembers(chatId) async {
+    try {
+      final response = await apiServices.getGetApiResponse(
+          '${AppUrl.createChat}/${chatId}/participants',
+          withToken: true);
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+
+   Future<dynamic> getNonParticipants(chatId) async {
+    try {
+      final response = await apiServices.getGetApiResponse(
+        '${AppUrl.createChat}/${chatId}/non-participants',
+          withToken: true);
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+
+  Future<dynamic> removeGroupMembers(dynamic data, chatid) async {
+    try {
+      final response = await apiServices.getPostApiResponse(
+        '${AppUrl.removeGroupMembers}/${chatid}/remove-members',
+        data,
+        withHeader: true,
+      );
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+
+   Future<dynamic> addGroupMembers(dynamic data, chatid) async {
+    try {
+      final response = await apiServices.getPatchApiResponse(
+        '${AppUrl.removeGroupMembers}/${chatid}/add-members',
+        data,
+        withHeader: true,
+      );
       return response;
     } on Exception catch (e) {
       G.Log(e);

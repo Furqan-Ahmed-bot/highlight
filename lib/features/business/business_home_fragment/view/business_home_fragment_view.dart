@@ -22,6 +22,7 @@ class BusinessHomeFragmentView extends ConsumerStatefulWidget {
 
 class _BusinessHomeFragmentViewState
     extends ConsumerState<BusinessHomeFragmentView> {
+
   @override
   void initState() {
     super.initState();
@@ -30,6 +31,8 @@ class _BusinessHomeFragmentViewState
     });
   }
 
+   
+
   @override
   Widget build(BuildContext context) {
     final getAllAthletes = ref.watch(businessHomeProvider);
@@ -37,20 +40,37 @@ class _BusinessHomeFragmentViewState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CustomTiles.searchTile(
-            context,
-            onFilterTap: () {
+          10.verticalSpace,
+            filterTile(
+          context,
+          onTap: () {  
+            
               ref.read(businessHomeProvider.notifier).initSearchFilter();
-              ref.read(getAllSportsProvider.notifier).getAllsports();
-              CustomBottomSheet.filterSheetforBusiness(
+               ref.read(getAllSportsProvider.notifier).getAllsports();
+            CustomBottomSheet.filterSheetforBusiness(
                 context,
                 onApply: () => Navigator.popAndPushNamed(
                   context,
                   RouteName.searchAthlete,
                 ),
-              );
-            },
-          ),
+              );}
+        ),
+                  10.verticalSpace,
+
+          // CustomTiles.searchTile(
+          //   context,
+          //   onFilterTap: () {
+          //     ref.read(businessHomeProvider.notifier).initSearchFilter();
+          //     ref.read(getAllSportsProvider.notifier).getAllsports();
+          //     CustomBottomSheet.filterSheetforBusiness(
+          //       context,
+          //       onApply: () => Navigator.popAndPushNamed(
+          //         context,
+          //         RouteName.searchAthlete,
+          //       ),
+          //     );
+          //   },
+          // ),
 
           if (getAllAthletes.loading) ...[
             Center(child: Utils.spinkit)
@@ -197,6 +217,9 @@ class _BusinessHomeFragmentViewState
         ],
       ),
     );
+
+
+    
   }
 
   // Widget showAthletesByCategories(BuildContext context, String category) {
@@ -229,4 +252,41 @@ class _BusinessHomeFragmentViewState
   //     ],
   //   );
   // }
+
+    Widget filterTile(BuildContext context, {VoidCallback? onTap}) {
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        margin: EdgeInsets.symmetric(horizontal: 0.055.sw),
+        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 14.h),
+        decoration: BoxDecoration(
+          color: context.onPrimary,
+          borderRadius: BorderRadius.circular(7.r),
+          border: Border.all(
+            color: context.primary.withOpacity(0.1),
+          ),
+          boxShadow: [
+            BoxShadow(
+                color: context.shadow.withOpacity(
+                  0.16,
+                ),
+                blurRadius: 18,
+                offset: const Offset(0, 12))
+          ],
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              AppStrings.filter,
+              style: context.bodySmall?.copyWith(
+                color: context.onBackground,
+              ),
+            ),
+            SvgPicture.asset(AppAssets.svg.arrowDropDown)
+          ],
+        ),
+      ),
+    );
+  }
 }

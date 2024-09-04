@@ -1,11 +1,43 @@
 import 'package:highlight/features/business/business_profile/provider/business_profile_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class EditPersonalInfoView extends ConsumerWidget {
-  EditPersonalInfoView({super.key});
-  final TextEditingController dobController = TextEditingController();
+class EditPersonalInfoView extends ConsumerStatefulWidget {
+  const EditPersonalInfoView({super.key});
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<EditPersonalInfoView> createState() => _EditPersonalInfoViewState();
+}
+
+class _EditPersonalInfoViewState extends ConsumerState<EditPersonalInfoView> {
+  
+   final dobController = TextEditingController();
+   final nameController = TextEditingController();
+   final addressController = TextEditingController();
+   final emailController = TextEditingController();
+   final phoneNumberController = TextEditingController();
+   dynamic dob;
+  @override
+  void initState() {
+    final user = ref.read(businessProfileProvider).user;
+    bool isEdit = false;
+    nameController.text = user!.fullName;
+    addressController.text = user.address;
+    emailController.text = user.email;
+    phoneNumberController.text = user.phoneNumber;
+    dobController.text = user.dateOfBirth; 
+    print('Date of Birth ${user.dateOfBirth.runtimeType}');
+    super.initState();
+   
+  }
+
+  @override
+  void dispose() {
+    dobController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final authProvider = ref.watch(businessProfileProvider);
     final authController = ref.read(businessProfileProvider.notifier);
 
@@ -15,30 +47,43 @@ class EditPersonalInfoView extends ConsumerWidget {
         title: AppStrings.editPersonalProfile,
         titleColor: context.primaryContainer,
         actionStr: AppStrings.save,
-        onActionTap: () => Navigator.pop(context),
+        onActionTap: (){
+           var data = {
+              'fullName' : nameController.text,
+              'dateOfBirth' : dobController.text,
+              'address' : addressController.text,
+              'phoneNumber' : phoneNumberController.text
+           };
+
+           authController.updateBusinessProfile(context, data , false);
+        },
       ),
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 0.055.sw, vertical: 34.h),
         children: [
           Center(
-              child: ProfilePicture(
-            file: authProvider.profilePicture,
-            onTap: () async {
-              await HelperFuctions.pickImage().then((value) {
-                if (value != null) {
-                  authController.setProfilePicture(value);
-                }
-              });
-            },
-          )),
+            child: ProfilePicture(
+              file: authProvider.profilePicture,
+              onTap: () async {
+                await HelperFuctions.pickImage().then((value) {
+                  if (value != null) {
+               
+                    authController.setProfilePicture(value);
+                  }
+                });
+              },
+            ),
+          ),
           50.h.verticalSpace,
           AuthTextField(
+            controller: nameController,
             hint: AppStrings.enterFullName,
             label: AppStrings.fullName,
             icon: AppAssets.svg.profileGrey,
           ),
           0.016.sh.verticalSpace,
           AuthTextField(
+            
             hint: AppStrings.enterDOB,
             label: AppStrings.dobLabel,
             controller: dobController,
@@ -49,7 +94,7 @@ class EditPersonalInfoView extends ConsumerWidget {
             onTap: () async {
               await HelperFuctions.selectDate(context).then((value) {
                 if (value != null) {
-                  G.Log(value);
+                  G.Log(value.runtimeType);
                   authController.setDob(value);
                   dobController.text = HelperFuctions.getFormattedDate(value);
                   G.Log('select Dob  ${authProvider.dob}');
@@ -59,17 +104,21 @@ class EditPersonalInfoView extends ConsumerWidget {
           ),
           0.016.sh.verticalSpace,
           AuthTextField(
+            controller: addressController,
             hint: AppStrings.enterAddress,
             label: AppStrings.address,
           ),
           0.016.sh.verticalSpace,
           AuthTextField(
+             
+             controller: emailController,
             hint: AppStrings.enterEmail,
             label: AppStrings.emaiID,
             icon: AppAssets.svg.email,
           ),
           0.016.sh.verticalSpace,
           AuthTextField(
+            controller: phoneNumberController,
             hint: AppStrings.enterPhone,
             label: AppStrings.phoneNum,
             icon: AppAssets.svg.phoneGrey,

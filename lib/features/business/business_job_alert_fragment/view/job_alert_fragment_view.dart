@@ -27,15 +27,15 @@ class _JobAlertFragmentViewState extends ConsumerState<JobAlertFragmentView>
     super.initState();
     tabController = TabController(length: 3, vsync: this);
     Future.microtask(() {
-      ref.read(businessJobProvider.notifier).getJobsAlert('APPLIED');
+      ref.read(businessJobProviderr.notifier).getJobsAlert('APPLIED');
     });
   }
 
   @override
   Widget build(BuildContext context) {
     final initialIndex = ref.watch(jobAlerProvider);
-    final jobsalertProvider = ref.watch(businessJobProvider);
-    final jobsalertController = ref.read(businessJobProvider.notifier);
+    final jobsalertProvider = ref.watch(businessJobProviderr);
+    final jobsalertController = ref.read(businessJobProviderr.notifier);
     return DefaultTabController(
       length: tabs.length,
       initialIndex: initialIndex,
@@ -87,7 +87,7 @@ class _JobAlertFragmentViewState extends ConsumerState<JobAlertFragmentView>
 
     return
       Consumer(builder: (context, WidgetRef ref, child) {
-     final jobsalertController = ref.read(businessJobProvider.notifier);
+     final jobsalertController = ref.read(businessJobProviderr.notifier);
      return
     
      ListView.separated(
@@ -109,7 +109,7 @@ class _JobAlertFragmentViewState extends ConsumerState<JobAlertFragmentView>
                      'status' : 'WAIT_LISTED'
                   };
 
-                   jobsalertController.changeApplicationStatus(data, jobsAlertData[i]['jobId']).then((value){
+                   jobsalertController.changeApplicationStatus(data, jobsAlertData[i]['id']).then((value){
                     tabController.animateTo(2);
                      jobsalertController.getJobsAlert('WAIT_LISTED');
                    });
@@ -119,12 +119,19 @@ class _JobAlertFragmentViewState extends ConsumerState<JobAlertFragmentView>
                   var data = {
                      'status' : 'HIRED'
                   };
-                   jobsalertController.changeApplicationStatus(data, jobsAlertData[i]['jobId']).then((value){
+                   jobsalertController.changeApplicationStatus(data, jobsAlertData[i]['id']).then((value){
                     tabController.animateTo(1);
                       jobsalertController.getJobsAlert('HIRED');
 
                    });
                 },
+                onReject: (){
+                    var data = {
+                     'status' : 'REJECTED'
+                  };
+                  jobsalertController.changeApplicationStatus(data,  jobsAlertData[i]['id']);
+                },
+                
                 
                 jobAlertData:  jobsAlertData[i]),
         separatorBuilder: (_, i) => G.divider(

@@ -171,13 +171,13 @@ class AthleteCreateProfilePersonalInfoView extends ConsumerWidget {
             0.014.sh.verticalSpace,
             CustomTextButton(
               onTap: () {
-                // if (athleteProfileProvider.profilePicture == null) {
-                //   Utils.warningSnack(
-                //     context: context,
-                //     message: AppStrings.pleaseSelectProfilePicture,
-                //   );
-                //   return;
-                // }
+                if (athleteProfileProvider.profilePicture == null) {
+                  Utils.warningSnack(
+                    context: context,
+                    message: AppStrings.pleaseSelectProfilePicture,
+                  );
+                  return;
+                }
                 if (formKey.currentState?.validate() ?? false) {
                   final data = {
                     "fullName": fullnameController.text.trim(),

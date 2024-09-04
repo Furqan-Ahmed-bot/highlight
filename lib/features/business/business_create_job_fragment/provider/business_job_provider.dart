@@ -14,13 +14,20 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
     required this.repo,
   }) : super(BusinessJobState());
 
-  initCreateState() {
+  initCreateState({
+    String? title,
+    String? desc,
+    String? qualification,
+    String? salary,
+  }) {
     state = state.copyWith(
       createJobState: CreateJobState(
-        titleController: TextEditingController(),
-        descriptionController: TextEditingController(),
-        qualificationController: TextEditingController(),
-        salaryController: TextEditingController(),
+        titleController: TextEditingController(
+          text: title,
+        ),
+        descriptionController: TextEditingController(text: desc),
+        qualificationController: TextEditingController(text: qualification),
+        salaryController: TextEditingController(text: salary),
       ),
     );
   }
@@ -87,6 +94,37 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
       G.Log(res);
       Navigator.pop(context);
       Navigator.pop(context);
+      Utils.successBar(context: context, message: 'Jobs Created Successfully');
+    }).onError((error, stackTrace) {
+      G.Log(error);
+      Navigator.pop(context);
+      Utils.errorSnack(
+        context: context,
+        message: AppStrings.somethingWentWrong,
+      );
+    });
+  }
+
+  Future<void> editJob(BuildContext context, jobid) async {
+    Utils.loader(context);
+
+    final data = {
+      "title": state.createJobState!.titleController.text.trim(),
+      "description": state.createJobState!.descriptionController.text.trim(),
+      "sportId": state.createJobState!.sportTagId.toString(),
+      "type": state.createJobState!.jobTypeTag.toString(),
+      'requiredQualification': json.encode([
+        state.createJobState!.qualificationController.text.trim(),
+        state.createJobState!.qualificationController.text.trim(),
+      ])
+    };
+    await repo.editjob(data, jobid).then((res) {
+      G.Log(res);
+      Navigator.pop(context);
+      Navigator.pop(context);
+      Navigator.pop(context);
+      Navigator.pop(context);
+      Utils.successBar(context: context, message: 'Jobs Edit Successfully');
     }).onError((error, stackTrace) {
       G.Log(error);
       Navigator.pop(context);
@@ -107,6 +145,25 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
         G.Log(error);
         throw error ?? Exception(AppStrings.somethingWentWrong);
       });
+
+  Future<void> deleteJob(jobId, context) async {
+    Utils.loader(context);
+
+    await repo.deleteJob(jobId).then((res) {
+      G.Log(res);
+      Navigator.pop(context);
+      Navigator.pop(context);
+      Navigator.pop(context);
+      Utils.successBar(context: context, message: 'Job Deleted Successfully');
+    }).onError((error, stackTrace) {
+      G.Log(error);
+      Navigator.pop(context);
+      Utils.errorSnack(
+        context: context,
+        message: AppStrings.somethingWentWrong,
+      );
+    });
+  }
 }
 
 final StateNotifierProvider<BusinessJobProvider, BusinessJobState>

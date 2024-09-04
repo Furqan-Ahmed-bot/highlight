@@ -141,7 +141,7 @@ class AthleteHomeDrawer extends ConsumerWidget {
                   title: AppStrings.myWallet,
                   iconSvg: AppAssets.svg.walletBlue,
                   onTap: () {
-                    authController.getUserProfile();
+                    authController.getBusinessProfile();
                     print('stripe verified ${user.isStripeVerified}');
                     mainHomeKey.currentState?.closeDrawer();
                     Navigator.pushNamed(context, RouteName.athleteMyWallet);

@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:highlight/resources/basic_export.dart';
 
+import '../athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
+
 class CustomImages {
   static Widget logo({double? h, w}) => SizedBox(
         width: w ?? 0.651.sw,
@@ -20,7 +22,11 @@ class CustomImages {
     double? borderLinearWidth,
     double? borderWhiteWidth,
   }) {
-    return Container(
+    return
+     Consumer(builder: (context, WidgetRef ref, child) {
+       final user = ref.watch(athleteCreateProfileProvider).atheletedata;
+      return
+     Container(
       height: height ?? 50.h,
       width: width ?? 50.w,
       padding: EdgeInsets.all(borderLinearWidth ?? 2.5),
@@ -40,19 +46,20 @@ class CustomImages {
             shape: BoxShape.circle,
             border: Border.all(
                 color: context.onPrimary, width: borderWhiteWidth ?? 1)),
-        child: ClipOval(
-          child: file != null
-              ? Image.file(
-                  file,
-                  fit: BoxFit.cover,
-                )
-              : Image.asset(
-                  AppAssets.images.user1,
-                  fit: BoxFit.cover,
-                ),
-        ),
+        child:
+        //  SizedBox(
+        //                         height: 40,
+        //                         width: 40,
+        //                         child: ClipOval(
+        //                           child: Image.network(
+        //                              user!.profilePicture.toString()),
+        //                         ),
+        //                       ),
+        Container(
+          
+        )
       ),
-    );
+    );});
   }
 
   static Widget addImageBox(BuildContext context, onTap) {

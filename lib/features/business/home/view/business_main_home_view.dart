@@ -40,8 +40,8 @@ class BusinessMainHomeView extends ConsumerWidget {
           preferredSize: Size(1.sw, 55.h),
           child: BusinessHomeAppBar(
             mainHomeKey: mainHomeKey,
-          ),
         ),
+          ),
         body: businesshomeFragments[currentIndex].body,
         drawer: BusinessHomeDrawer(
           mainHomeKey: mainHomeKey,

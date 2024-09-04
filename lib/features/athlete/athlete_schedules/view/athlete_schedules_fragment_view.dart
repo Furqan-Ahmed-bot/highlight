@@ -1,7 +1,11 @@
+// ignore_for_file: unused_local_variable
+
 import 'package:highlight/features/athlete/athlete_schedules/provider/athlete_schedules_provider.dart';
 import 'package:highlight/model/date_range_model.dart';
 import 'package:highlight/resources/basic_export.dart';
 import 'package:table_calendar/table_calendar.dart';
+
+import '../../chat/provider/chat_provider.dart';
 
 class AthleteSchedulesFragmentView extends ConsumerStatefulWidget {
   const AthleteSchedulesFragmentView({super.key});
@@ -15,22 +19,28 @@ class _AthleteSchedulesFragmentViewState
     extends ConsumerState<AthleteSchedulesFragmentView> {
   @override
   void initState() {
+      Future.microtask((){
+     ref.read(chatsProvider.notifier).getAllShedules();
+    });
     super.initState();
 
-    schelduleJobsProvider = FutureProvider<List<JobModel>>(
-      (ref) => ref.read(athleteScheduleServiceProvider).getScheduleJobs(),
-    );
+   
   }
 
   @override
   Widget build(BuildContext context) {
-    final scheduleJobs = ref.watch(schelduleJobsProvider!);
+    final chatState = ref.watch(chatsProvider);
+    final chatController = ref.read(chatsProvider.notifier);
 
-    return scheduleJobs.when(
-      data: (jobs) => buildScheduleJobsUi(context, jobs),
-      error: (error, stackTrace) => G.errorWidget(context),
-      loading: () => G.loadingWidget(context),
-    );
+    return  
+    chatState.loading?
+    Utils.spinkit:
+    buildScheduleJobsUi(context, chatState.upcomingSchedules);
+    // scheduleJobs.when(
+    //   data: (jobs) => buildScheduleJobsUi(context, jobs),
+    //   error: (error, stackTrace) => G.errorWidget(context),
+    //   loading: () => G.loadingWidget(context),
+    // );
   }
 
   Widget buildScheduleJobsUi(BuildContext context, jobs) {
@@ -57,7 +67,7 @@ class _AthleteSchedulesFragmentViewState
           child: ListView.separated(
             padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 0.055.sw),
             itemBuilder: (_, i) =>
-                CustomCard.scheduleJob(context, job: jobs[i]),
+                CustomCard.scheduleJob(context, [], job: jobs[i]),
             separatorBuilder: (_, i) => 12.h.verticalSpace,
             itemCount: jobs.length,
           ),

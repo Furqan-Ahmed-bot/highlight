@@ -25,6 +25,8 @@ class _SearchAthleteViewState extends ConsumerState<SearchAthleteView> {
   @override
   Widget build(BuildContext context) {
     final getFilteredAthletes = ref.watch(businessHomeProvider);
+      final FilteredAthletesController = ref.read(businessHomeProvider.notifier);
+    final searchController = TextEditingController();
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -32,9 +34,21 @@ class _SearchAthleteViewState extends ConsumerState<SearchAthleteView> {
       ),
       body: Column(
         children: [
+
           30.h.verticalSpace,
-          CustomTiles.searchTile(context,
-              padding: 24.w.horizontalPad(), onFilterTap: () {}),
+          // CustomTiles.searchTile(context,
+          //     padding: 24.w.horizontalPad(), onFilterTap: () {}),
+
+                 Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: 24.w,
+              ),
+              child: SearchFilterField(
+                controller: searchController,
+                hint: AppStrings.searchHint , onChanged: (value){
+                  FilteredAthletesController.searchFilteredAthlete(searchController.text);
+
+              },)),
           // tabBar(context),
           SizedBox(
             height: 20,

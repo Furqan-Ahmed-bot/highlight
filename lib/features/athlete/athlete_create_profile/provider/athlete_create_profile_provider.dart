@@ -1,4 +1,4 @@
-// ignore_for_file: no_leading_underscores_for_local_identifiers
+// ignore_for_file: no_leading_underscores_for_local_identifiers, unnecessary_brace_in_string_interps
 
 import 'dart:io';
 import 'package:highlight/features/athlete/athlete_create_profile/state/athlete_create_profile_state.dart';
@@ -12,6 +12,25 @@ class AthleteCreateProfileProvider
   final AthleteProfileRepository repo;
   AthleteCreateProfileProvider({required this.repo})
       : super(AthleteCreateProfileState());
+
+
+   BaseApiServices apiServices = NetworkApiService();
+
+  bool _isLoading = false;
+  bool get isLoading => _isLoading;
+
+  void setLoading(bool value) {
+    _isLoading = value;
+    state = state.copyWith();
+  }
+
+   bool _isFeedbackCreate = false;
+  bool get isFeedbackCreate => _isFeedbackCreate;
+  void setFeedBackLoader(bool value) {
+    _isFeedbackCreate = value;
+    state = state.copyWith();
+  }
+
 
   void setProfilePicture(File image) {
     state = state.copyWith(profilePicture: image);
@@ -86,13 +105,24 @@ class AthleteCreateProfileProvider
     );
   }
 
+  
+
+
+  List<File?> currentImages = [];
   void addImages({
     required List<File?> files,
   }) {
+     currentImages = [...state.media];
     List<File?> _files = [...state.media];
-    _files.addAll(files);
-    state = state.copyWith(media: _files);
+   
+     currentImages.addAll(files);
+    state = state.copyWith(media: currentImages);
+
+    print('Images ${currentImages}');
   }
+
+
+
 
   void removeImage({
     int? index,
@@ -100,18 +130,65 @@ class AthleteCreateProfileProvider
     if (index != null) {
       List<File?> _media = [...state.media];
       _media.removeAt(index);
+       currentImages.removeAt(index);
       state = state.copyWith(media: _media);
+
+      print('Images ${currentImages}');
+      
+    }
+  }
+
+  
+
+
+
+  Future<void> uploadImagesSequentially() async {
+    setLoading(true);
+    for (var image in currentImages) {
+      if (image != null) {
+        try {
+          bool success = await uploadImage('', image);
+          if (!success) {
+            break;
+          }
+        } catch (e) {
+          G.Log(e);
+        } finally {}
+      }
+    }
+  }
+
+   List urls = [];
+  Future<bool> uploadImage(data, File file) async {
+    try {
+      final response = await apiServices.getPostMulitpartApiResponse(
+        AppUrl.uploadProfileImages, // Your backend API endpoint
+        {},
+
+        files: [file],
+        key: "image",
+        withHeader: true,
+      );
+      print(response);
+      urls.add({'path': response['data']['Key']});
+      print('Urls ${urls}');
+      return response['status']['success'];
+    } on Exception catch (e) {
+      G.Log(e);
+
+      return false;
     }
   }
 
   // Api Calling Functions
+  
 
   Future<void> createProfile(BuildContext context, data) async {
     Utils.loader(context);
     List<Future<void>> futures = [repo.uploadProfileInfo(data)];
-    // if (state.profilePicture != null) {
-    //   futures.add(repo.uploadProfilePicture(state.profilePicture!));
-    // }
+    if (state.profilePicture != null) {
+      futures.add(repo.uploadProfilePicture(state.profilePicture!));
+    }
 
     await Future.wait(futures).then((value) {
       G.Log(value);
@@ -146,12 +223,12 @@ class AthleteCreateProfileProvider
     }
 
     List<Future<void>> uploadFilesfuture = [];
-    // if (state.coverLetter != null) {
-    //   uploadFilesfuture.add(repo.uploadProfilePicture(state.coverLetter!));
-    // }
-    // if (state.resume != null) {
-    //   uploadFilesfuture.add(repo.uploadProfilePicture(state.resume!));
-    // }
+    if (state.coverLetter != null) {
+      uploadFilesfuture.add(repo.uploadProfilePicture(state.coverLetter!));
+    }
+    if (state.resume != null) {
+      uploadFilesfuture.add(repo.uploadProfilePicture(state.resume!));
+    }
 
     await Future.wait(uploadFilesfuture).then((attachementsRes) async {
       G.Log(attachementsRes);
@@ -176,6 +253,47 @@ class AthleteCreateProfileProvider
     });
   }
 
+  Future<dynamic> uploadBio(dynamic data, context) async {
+    var bodydata = {
+      'bio': data['bio'],
+    };
+
+    if (urls.isNotEmpty) {
+      bodydata['gallery'] = urls;
+    }
+    setFeedBackLoader(true);
+    try {
+      final response = await apiServices.getPatchApiResponse(
+        AppUrl.uploadAcademicsInfo,
+        bodydata,
+        withHeader: true,
+      );
+
+      if (response['status']['success'] == true) {
+        setFeedBackLoader(false);
+        // CustomDialog.successDialog(
+        //   context,
+        //   buttonText: AppStrings.goBack,
+        //   subTitle: AppStrings.feedbackSubmitted,
+        //   onTap: () => Navigator.popUntil(context, (route) => route.isFirst),
+        // );
+           Navigator.pushNamedAndRemoveUntil(
+                  context, RouteName.athleteMainHome, (route) => false);
+
+        urls.clear();
+      }
+      return response;
+    } on Exception catch (e) {
+      urls.clear();
+
+      setFeedBackLoader(true);
+      G.Log(e);
+      rethrow;
+    } finally {
+      setLoading(false);
+    }
+  }
+
 
    Future<void> getUserProfile() async{
      await repo.getProfile().then((res) {
@@ -190,6 +308,8 @@ class AthleteCreateProfileProvider
         throw error ?? Exception(AppStrings.somethingWentWrong);
       });
   } 
+
+  
 
 }
 

@@ -19,3 +19,4 @@ class UserAuth extends LocalStorage {
     token = UserAuth(map: await readFromFile()).accessToken;
   }
 }
+  

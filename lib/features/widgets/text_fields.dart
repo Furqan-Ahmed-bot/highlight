@@ -824,6 +824,7 @@ class ChatTextField extends StatelessWidget {
                   onTap: (){
                               HelperFuctions.pickImages().then((value) {
                           if (value.isNotEmpty) {
+                            
                             chatProviders.addImages(files: value);
                           }
                         }).catchError((e) => G.Log(e));
@@ -835,7 +836,8 @@ class ChatTextField extends StatelessWidget {
                 InkWell(
                    onTap: (){
                   
-                    chatProviders.createChat(chatId, messageController.text, context);
+                     chatProviders.createChat(chatId, messageController.text, context);
+                   // chatProviders.createChatwithMessages(chatId, messageController.text, context);
                       // messageController.clear();
                      
                    },

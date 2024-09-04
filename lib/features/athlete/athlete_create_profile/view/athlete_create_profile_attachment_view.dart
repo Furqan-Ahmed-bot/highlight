@@ -1,4 +1,7 @@
+// ignore_for_file: unused_local_variable
+
 import 'package:highlight/features/athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
+import 'package:highlight/features/athlete/chat/state/chat_state.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class AthleteCreateProfileAttachementView extends StatelessWidget {
@@ -7,7 +10,12 @@ class AthleteCreateProfileAttachementView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return
+     Consumer(builder: (context, WidgetRef ref, child) {
+      final athleteProvider = ref.watch(athleteCreateProfileProvider.notifier);
+      final athleteState = ref.watch(athleteCreateProfileProvider);
+      return 
+     Scaffold(
       appBar: CustomAppBar.primary(
         context,
         title: AppStrings.createProfile,
@@ -115,14 +123,37 @@ class AthleteCreateProfileAttachementView extends StatelessWidget {
               fixedSize: Size(181.w, 52.h),
             ),
             CustomTextButton(
-              onTap: () => Navigator.pushNamedAndRemoveUntil(
-                  context, RouteName.athleteMainHome, (route) => false),
+              onTap: (){
+
+                if(bioController.text.isEmpty){
+                   Utils.warningBar(context: context, message: 'Please Write Bio');
+                }
+                else if(athleteState.media.isEmpty){
+                                      Utils.warningBar(context: context, message: 'Upload Images');
+
+                }
+                else{
+                              athleteProvider.uploadImagesSequentially().then((value){
+                       var data = {
+               'bio' : bioController.text,
+             
+            };
+         athleteProvider.uploadBio(data, context);
+                   
+                });
+                   
+                }
+                //  Navigator.pushNamedAndRemoveUntil(
+                //   context, RouteName.athleteMainHome, (route) => false);
+   
+          
+              },
               fixedSize: Size(181.w, 52.h),
               text: AppStrings.continueStr,
             ),
           ],
         ),
       ),
-    );
+    );});
   }
 }

@@ -4,6 +4,7 @@ import 'package:highlight/features/athlete/chat/state/chat_state.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 import '../../../athlete/chat/provider/chat_provider.dart';
+import 'business_edit_group_view.dart';
 
 class BusinessGroupChatView extends ConsumerStatefulWidget {
   final chatId;
@@ -33,7 +34,7 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
         context,
         title: 'Business ABC Job Group',
         action: IconButton(
-          onPressed: () => groupOptionsSheet(context),
+          onPressed: () => groupOptionsSheet(context , widget.chatId),
           icon: Icon(
             Icons.more_vert,
             color: context.tertiary,
@@ -58,7 +59,7 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
         ),
         child: Column(
           children: [
-            groupBar(context),
+            groupBar(context , widget.chatId),
             if(chatState.loading) ...[
                Utils.spinkit
             ]
@@ -75,7 +76,7 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
     );
   }
 
-  Widget groupBar(BuildContext context) {
+  Widget groupBar(BuildContext context , chatId) {
     return Column(
       children: [
         SizedBox(
@@ -101,6 +102,9 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
                   onTap: () => Navigator.pushNamed(
                     context,
                     RouteName.businessGroupMember,
+                      arguments: MyArguments(
+                    data: chatId,
+                  ),
                   ),
                   child: Stack(
                     alignment: Alignment.topRight,
@@ -165,7 +169,7 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
     );
   }
 
-  dynamic groupOptionsSheet(BuildContext context) {
+  dynamic groupOptionsSheet(BuildContext context , chatId) {
     return showModalBottomSheet(
       context: context,
       builder: (BuildContext context) {
@@ -219,10 +223,7 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
                     children: [
                       17.h.verticalSpace,
                       InkWell(
-                        onTap: () => Navigator.popAndPushNamed(
-                          context,
-                          RouteName.businessEditGroupChat,
-                        ),
+                        onTap: () => Navigator.push(context , MaterialPageRoute(builder: (context) => BusinessEditGroupChatView(chatId: chatId,))),
                         child: Row(
                           children: [
                             15.w.horizontalSpace,

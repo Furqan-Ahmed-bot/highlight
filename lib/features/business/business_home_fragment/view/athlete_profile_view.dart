@@ -14,7 +14,9 @@ class AthleteProfileView extends ConsumerStatefulWidget {
 }
 
 class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
-  @override
+
+  
+  
   @override
   void initState() {
     super.initState();
@@ -27,6 +29,8 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
 
   @override
   Widget build(BuildContext context) {
+
+     print('wdad ${widget.athleteid}');
     final getSingleAthleteData = ref.watch(businessHomeProvider);
     return Scaffold(
       appBar: CustomAppBar.primary(
