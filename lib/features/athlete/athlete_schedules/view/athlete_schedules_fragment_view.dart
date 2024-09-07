@@ -27,15 +27,43 @@ class _AthleteSchedulesFragmentViewState
    
   }
 
+    final List<String> tabs = [
+    'Upcoming Dates',
+    'Past Dates',
+  ];
+
   @override
   Widget build(BuildContext context) {
     final chatState = ref.watch(chatsProvider);
     final chatController = ref.read(chatsProvider.notifier);
 
-    return  
-    chatState.loading?
-    Utils.spinkit:
-    buildScheduleJobsUi(context, chatState.upcomingSchedules);
+    return
+     DefaultTabController(
+      length: tabs.length,
+      initialIndex: 0,
+      child: Column(
+        children: [
+          34.h.verticalSpace,
+          CustomTabBar.detault(
+            context,
+            tabs,
+          ),
+          Expanded(
+            child: TabBarView( 
+              children: [
+                chatState.loading?
+                Utils.spinkit:
+                buildScheduleJobsUi(context  , chatState.upcomingSchedules),
+                buildScheduleJobsUi(context , chatState.pastSchedules),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );  
+    // chatState.loading?
+    // Utils.spinkit:
+    // buildScheduleJobsUi(context, chatState.upcomingSchedules);
     // scheduleJobs.when(
     //   data: (jobs) => buildScheduleJobsUi(context, jobs),
     //   error: (error, stackTrace) => G.errorWidget(context),
@@ -43,7 +71,7 @@ class _AthleteSchedulesFragmentViewState
     // );
   }
 
-  Widget buildScheduleJobsUi(BuildContext context, jobs) {
+  Widget buildScheduleJobsUi(BuildContext context, sheduleData) {
     return Column(
       children: [
         28.h.verticalSpace,
@@ -67,9 +95,9 @@ class _AthleteSchedulesFragmentViewState
           child: ListView.separated(
             padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 0.055.sw),
             itemBuilder: (_, i) =>
-                CustomCard.scheduleJob(context, [], job: jobs[i]),
+                CustomCard.scheduleJob(context, sheduleData[i]),
             separatorBuilder: (_, i) => 12.h.verticalSpace,
-            itemCount: jobs.length,
+            itemCount: sheduleData.length,
           ),
         ),
       ],

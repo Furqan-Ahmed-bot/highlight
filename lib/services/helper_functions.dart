@@ -76,12 +76,13 @@ class HelperFuctions {
     int? startYear,
     int? initialYear,
     DateTime? lastDate,
+    DateTime? initialDate,
   }) async {
     DateTime? selectedDate;
     final DateTime? picked = await showDatePicker(
       context: context,
 
-      initialDate: DateTime(initialYear ?? DateTime.now().year),
+      initialDate: initialDate ?? DateTime(initialYear ?? DateTime.now().year),
       // initialDate: DateTime(DateTime.now().year + 10),
       firstDate: DateTime(startYear ?? 1900),
       lastDate: lastDate ?? DateTime.now(),

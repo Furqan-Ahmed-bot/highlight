@@ -147,6 +147,18 @@ class AllJobsRepository {
     }
   }
 
+     Future<dynamic> uploadTaxData(data) async {
+    try {
+      final response = await apiServices
+          .getPatchApiResponse(AppUrl.uploadTax, data ,  withHeader: true,);
+          
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+
 
 
 }

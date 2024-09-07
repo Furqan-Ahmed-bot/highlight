@@ -6,6 +6,7 @@ import 'package:highlight/resources/basic_export.dart';
 
 class BusinessProfileProvider extends StateNotifier<BusinessProfileState> {
   final BuisnessProfileRepository repo;
+   BaseApiServices apiServices = NetworkApiService();
   final  StateNotifierProviderRef<BusinessProfileProvider, BusinessProfileState> ref;
   
   BusinessProfileProvider({required this.repo,required this.ref}) : super(BusinessProfileState());
@@ -33,9 +34,9 @@ class BusinessProfileProvider extends StateNotifier<BusinessProfileState> {
   Future<void> createProfile(BuildContext context, data) async {
     Utils.loader(context);
     List<Future<void>> futures = [repo.uploadProfileInfo(data)];
-    // if (state.profilePicture != null) {
-    //   futures.add(repo.uploadProfilePicture(state.profilePicture!));
-    // }
+    if (state.profilePicture != null) {
+      futures.add(repo.uploadProfilePicture(state.profilePicture!));
+    }
 
     await Future.wait(futures).then((value) {
       G.Log(value);
@@ -56,6 +57,29 @@ class BusinessProfileProvider extends StateNotifier<BusinessProfileState> {
         message: error.toString(),
       );
     });
+  }
+
+
+    Future<dynamic> uploadProfilePicture(context) async {
+      final authController  = ref.read(authStateProvider.notifier);
+
+    try {
+      final response = await apiServices.getPostMulitpartApiResponse(
+        AppUrl.uploadProfilePicture,
+        {},
+        files: [state.profilePicture!],
+        withHeader: true,
+      );
+
+      if(response['status']['success'] == true){
+           authController.getBusinessProfile(isProfileUpdated:  true , context: context);
+    
+      }
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
   }
 
   Future<void> uploadBusinessInfo(BuildContext context, data) async {

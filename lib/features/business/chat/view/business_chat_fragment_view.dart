@@ -1,4 +1,4 @@
-// ignore_for_file: unnecessary_string_interpolations
+// ignore_for_file: unnecessary_string_interpolations, unnecessary_brace_in_string_interps
 
 import 'package:highlight/resources/basic_export.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
@@ -51,12 +51,9 @@ class _BusinessChatFragmentViewState
 
   updateChat() {
     socket.on('updateChat', (data) {
-      print('Updated Business Data ${data}');
-      if(mounted){
-               ref.read(chatsProvider.notifier).updateChatWithNewMessage(data);
-
+      if (mounted) {
+        ref.read(chatsProvider.notifier).updateChatWithNewMessage(data);
       }
-
     });
   }
 

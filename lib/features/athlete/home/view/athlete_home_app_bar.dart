@@ -1,7 +1,11 @@
 // CustomNavBar
 
+// ignore_for_file: prefer_const_constructors
+
 import 'package:highlight/features/athlete/home/provider/athlete_main_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
+
+import '../../../others/view/athlete_notificationsview.dart';
 
 class AthleteHomeAppBar extends ConsumerWidget {
   final GlobalKey<ScaffoldState> mainHomeKey;
@@ -96,10 +100,9 @@ class AthleteHomeAppBar extends ConsumerWidget {
         SizedBox.fromSize(
           size: Size(28.w, 28.h),
           child: IconButton(
-            onPressed: () => Navigator.pushNamed(
-              context,
-              RouteName.notifications,
-            ),
+            onPressed: (){
+               Navigator.push(context, MaterialPageRoute(builder: (context) => AthleteNotificationsView()));
+            },
             style: IconButton.styleFrom(
               fixedSize: Size(28.w, 28.h),
               padding: EdgeInsets.zero,

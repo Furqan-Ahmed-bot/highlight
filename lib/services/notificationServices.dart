@@ -1,6 +1,6 @@
 
 
-// ignore_for_file: prefer_interpolation_to_compose_strings, avoid_print, unused_local_variable
+// ignore_for_file: prefer_interpolation_to_compose_strings, avoid_print, unused_local_variable, use_build_context_synchronously
 
 import 'dart:convert';
 import 'dart:io';
@@ -143,6 +143,8 @@ class FireBaseNotificationServices {
   }
 
   void handleMessage(BuildContext context, RemoteMessage message) async {
+
+    print('Hello');
     // Get.to(OrderListScreen());
   
     }

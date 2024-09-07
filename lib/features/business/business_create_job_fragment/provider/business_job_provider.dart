@@ -105,7 +105,7 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
     });
   }
 
-  Future<void> editJob(BuildContext context, jobid) async {
+  Future<void> editJob(BuildContext context, jobid ) async {
     Utils.loader(context);
 
     final data = {
@@ -115,10 +115,10 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
       "type": state.createJobState!.jobTypeTag.toString(),
       'requiredQualification': json.encode([
         state.createJobState!.qualificationController.text.trim(),
-        state.createJobState!.qualificationController.text.trim(),
+        // state.createJobState!.qualificationController.text.trim(),
       ])
     };
-    await repo.editjob(data, jobid).then((res) {
+    await repo.editjob(data, jobid ,  state.createJobState!.image!).then((res) {
       G.Log(res);
       Navigator.pop(context);
       Navigator.pop(context);

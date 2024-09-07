@@ -75,7 +75,7 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
                             crossAxisSpacing: 15,
                             mainAxisSpacing: 15,
                             mainAxisExtent: 117),
-                    itemCount: 6,
+                    itemCount:  getSingleAthleteData.singleAthelete['UserGallery'].length,
                     itemBuilder: (_, i) {
                       return Container(
                         height: 117.h,
@@ -84,7 +84,7 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
                           color: context.primary,
                           borderRadius: BorderRadius.circular(7.r),
                           image: DecorationImage(
-                            image: AssetImage(AppAssets.images.athlete1),
+                            image: NetworkImage(getSingleAthleteData.singleAthelete['UserGallery'][i]['path']),
                             fit: BoxFit.cover,
                           ),
                         ),
@@ -287,7 +287,7 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
             context,
             label: AppStrings.biography,
             value:
-                'The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections 1.10.32 and 1.10.33 from "de Finibus Bonorum et Malorum" by Cicero are also reproduced in their exact original form,The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections 1.10.32 and 1.10.33 from "de Finibus Bonorum et Malorum" by Cicero are also reproduced in their exact original form,',
+                '${ data['AthleteInfo']['bio']}',
           ),
         ],
       ),

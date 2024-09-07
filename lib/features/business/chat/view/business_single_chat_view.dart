@@ -8,6 +8,7 @@ import 'package:socket_io_client/socket_io_client.dart' as IO;
 
 
 import '../../../athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
+import 'business_set_schedule_view.dart';
 
 class BusinessSingleChatView extends ConsumerStatefulWidget {
   final atheletid;
@@ -88,7 +89,7 @@ class _BusinessSingleChatViewState extends ConsumerState<BusinessSingleChatView>
         context,
         title: 'Business ABC',
         action: IconButton(
-          onPressed: () => scheduleBottomSheet(context),
+          onPressed: () => scheduleBottomSheet(context , widget.atheletid),
           style: IconButton.styleFrom(
             fixedSize: Size(38.w, 38.h),
             backgroundColor: context.onPrimary,
@@ -214,8 +215,8 @@ return
     );});
   }
 
-  dynamic scheduleBottomSheet(BuildContext context) {
-    return showModalBottomSheet(
+  dynamic scheduleBottomSheet(BuildContext context , chatid) {
+    return showModalBottomSheet( 
       context: context,
       builder: (BuildContext context) {
         return Container(
@@ -289,10 +290,7 @@ return
                         thickness: 1,
                       ),
                       InkWell(
-                        onTap: () => Navigator.popAndPushNamed(
-                          context,
-                          RouteName.businessSetSchedule,
-                        ),
+                        onTap: () => Navigator.push(context , MaterialPageRoute(builder: (context)=> BusinessSetScheduleView(chatid: chatid,))),
                         child: Row(
                           children: [
                             15.w.horizontalSpace,

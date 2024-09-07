@@ -264,6 +264,34 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
     });
   }
 
+
+    Future<void> UploadTaxData(context, data) async {
+    state = state.copyWith(loading: true);
+
+
+    await repo.uploadTaxData(data).then((res) {
+      G.Log(res);
+      state = state.copyWith(loading: false);
+           CustomDialog.successDialog(
+              context,
+              buttonText: AppStrings.goBack,
+              subTitle: AppStrings.taxInfoSubmittedSubtitle,
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.pop(context);
+              },
+            );
+    }).onError((error, stackTrace) {
+      G.Log(error);
+      state = state.copyWith(loading: false);
+      Utils.errorSnack(
+        context: context,
+        message: error.toString(),
+      );
+    });
+  }
+
+
 void removeJobById( id) {
   print('ID to remove: $id');
   print('Jobs before removal: ${state.allJobs.map((job) => job['id']).toList()}');

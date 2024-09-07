@@ -16,6 +16,7 @@ class _EditPersonalInfoViewState extends ConsumerState<EditPersonalInfoView> {
    final emailController = TextEditingController();
    final phoneNumberController = TextEditingController();
    dynamic dob;
+   dynamic networkImage;
   @override
   void initState() {
     final user = ref.read(businessProfileProvider).user;
@@ -25,6 +26,7 @@ class _EditPersonalInfoViewState extends ConsumerState<EditPersonalInfoView> {
     emailController.text = user.email;
     phoneNumberController.text = user.phoneNumber;
     dobController.text = user.dateOfBirth; 
+    networkImage = user.profilePicture.toString();
     print('Date of Birth ${user.dateOfBirth.runtimeType}');
     super.initState();
    
@@ -63,6 +65,7 @@ class _EditPersonalInfoViewState extends ConsumerState<EditPersonalInfoView> {
         children: [
           Center(
             child: ProfilePicture(
+               networkImage: networkImage,
               file: authProvider.profilePicture,
               onTap: () async {
                 await HelperFuctions.pickImage().then((value) {

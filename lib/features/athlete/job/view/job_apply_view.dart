@@ -1,3 +1,5 @@
+// ignore_for_file: unnecessary_string_interpolations
+
 import 'package:highlight/resources/basic_export.dart';
 
 import '../../athlete_create_profile/provider/athlete_create_profile_provider.dart';
@@ -7,10 +9,12 @@ class JobApplyView extends StatelessWidget {
 
 
   final  job;
+  final jobstatus;
 
   const JobApplyView({
     super.key,
      this.job,
+     this.jobstatus
   });
 
 
@@ -18,6 +22,7 @@ class JobApplyView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print(jobstatus);
     return 
     
       Consumer(builder: (context, WidgetRef ref, child) {
@@ -149,7 +154,7 @@ class JobApplyView extends StatelessWidget {
                 ),
                 15.h.verticalSpace,
                 Text(
-                  "job.description",
+                 user.athleteInfo.bio.toString(),
                   style: context.bodySmall.copyWith(
                     color: context.outline,
                   ),
@@ -198,7 +203,7 @@ class JobApplyView extends StatelessWidget {
             
          
           },
-          text: AppStrings.submit,
+          text:  AppStrings.submit  ,
         ),
       ),
     );});

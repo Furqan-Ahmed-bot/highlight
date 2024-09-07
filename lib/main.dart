@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_interpolation_to_compose_strings
+
 import 'dart:developer';
 
 import 'package:highlight/resources/basic_export.dart';
@@ -17,6 +19,7 @@ import 'services/notificationServices.dart';
 //       'pk_test_51PIVq9CuPDpzvWxoTisGMf02ApKk6Eq8avPT7nrqN4OQBdOTqeqaDI4ilXEPLPvEa5y6V70kjUFWY8H7acOKdDPT00KKIJ3wU1';
 // }
 
+@pragma('vm:entry-point')
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
@@ -26,10 +29,11 @@ void main() async {
   try {
     WidgetsFlutterBinding.ensureInitialized();
     await Firebase.initializeApp();
+         FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  gettoken();
 
      await ScreenUtil.ensureScreenSize();
-     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-  gettoken();
+
     // FirebaseMessaging.onBackgroundMessage(handleBackgroundMessage);
   runApp(const ProviderScope(child: MyApp()));
      Stripe.publishableKey =

@@ -1,4 +1,4 @@
-// ignore_for_file: non_constant_identifier_names, unnecessary_brace_in_string_interps
+// ignore_for_file: non_constant_identifier_names, unnecessary_brace_in_string_interps, unnecessary_null_comparison
 
 import 'dart:io';
 
@@ -24,17 +24,28 @@ class BuisnessJobRepository {
       rethrow;
     }
   }
-    Future<dynamic> editjob(dynamic data,  jobId) async {
+
+  Future<dynamic> editjob(dynamic data, jobId, File file) async {
     try {
-      final response = await apiServices.getPatchMulitpartApiResponse(
-     
-              '${AppUrl.deleteJob}/${jobId}',
-        data,
-        // files: [file],
-        // key: "banner",
-        withHeader: true,
-      );
-      return response;
+      if (file != null) {
+        final response = await apiServices.getPatchMulitpartApiResponse(
+          '${AppUrl.deleteJob}/${jobId}',
+          data,
+          files: [file],
+          key: "banner",
+          withHeader: true,
+        );
+
+        return response;
+      } else {
+        final response = await apiServices.getPatchMulitpartApiResponse(
+          '${AppUrl.deleteJob}/${jobId}',
+          data,
+          withHeader: true,
+        );
+
+        return response;
+      }
     } on Exception catch (e) {
       G.Log(e);
       rethrow;
@@ -51,6 +62,7 @@ class BuisnessJobRepository {
       rethrow;
     }
   }
+
   Future<dynamic> getAllSports() async {
     try {
       final response = await apiServices.getGetApiResponse(AppUrl.geAllSports,
@@ -61,12 +73,13 @@ class BuisnessJobRepository {
       rethrow;
     }
   }
-   Future<dynamic> getAllJobAlerts(params) async {
+
+  Future<dynamic> getAllJobAlerts(params) async {
     try {
       final response = await apiServices.getGetApiResponse(
-         params.isNotEmpty?
-        '${AppUrl.getJobsAlert}?status=${params}':
-        AppUrl.getJobsAlert,
+          params.isNotEmpty
+              ? '${AppUrl.getJobsAlert}?status=${params}'
+              : AppUrl.getJobsAlert,
           withToken: true);
       return response;
     } on Exception catch (e) {
@@ -75,12 +88,12 @@ class BuisnessJobRepository {
     }
   }
 
-    Future<dynamic> getSpecificJobAlerts(params , jobid) async {
+  Future<dynamic> getSpecificJobAlerts(params, jobid) async {
     try {
       final response = await apiServices.getGetApiResponse(
-         params.isNotEmpty?
-        '${AppUrl.getJobsAlert}?status=${params}&jobId=${jobid}':
-        AppUrl.getJobsAlert,
+          params.isNotEmpty
+              ? '${AppUrl.getJobsAlert}?status=${params}&jobId=${jobid}'
+              : AppUrl.getJobsAlert,
           withToken: true);
       return response;
     } on Exception catch (e) {
@@ -89,24 +102,24 @@ class BuisnessJobRepository {
     }
   }
 
-  Future<dynamic> changeJobApplicationStatus(data , id) async {
+  Future<dynamic> changeJobApplicationStatus(data, id) async {
     try {
       final response = await apiServices.getPatchApiResponse(
-      
         "${AppUrl.changeApplicationStatus}/${id}",
         data,
         withHeader: true,
-         );
+      );
       return response;
     } on Exception catch (e) {
       G.Log(e);
       rethrow;
     }
   }
-    Future<dynamic> deleteJob(jobId) async {
+
+  Future<dynamic> deleteJob(jobId) async {
     try {
       final response = await apiServices.getDeleteApiResponse(
-        '${AppUrl.deleteJob}/${jobId}',
+          '${AppUrl.deleteJob}/${jobId}',
           withHeader: true);
       return response;
     } on Exception catch (e) {
@@ -114,5 +127,4 @@ class BuisnessJobRepository {
       rethrow;
     }
   }
-
 }

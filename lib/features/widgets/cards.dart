@@ -1,19 +1,27 @@
 // ignore_for_file: sized_box_for_whitespace, avoid_print, unused_local_variable, unnecessary_brace_in_string_interps, prefer_const_constructors, avoid_unnecessary_containers
 
 import 'dart:io';
+import 'package:highlight/features/athlete/home/provider/athlete_main_home_provider.dart';
+import 'package:highlight/features/athlete/home/view/athlete_main_home_view.dart';
 import 'package:highlight/resources/basic_export.dart';
+import 'package:intl/intl.dart';
 import '../athlete/athlete_business_profile/provider/athlete_search_business_provider.dart';
 import '../athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
 import '../athlete/athlete_home_fragment/provider/athlete_home_provider.dart';
+import '../athlete/athlete_wallet/provider/athlete_wallet_provider.dart';
+import '../athlete/chat/view/athlete_chat_fragment_view.dart';
 import '../athlete/job/view/job_detail_view.dart';
 import '../business/business_profile/provider/business_profile_provider.dart';
 import 'package:badges/badges.dart' as badges;
+
+import '../business/home/provider/business_main_home_provider.dart';
 
 class CustomCard {
   static Widget uploadFileWithDottedBorder(
     BuildContext context, {
     String? title,
     File? file,
+    dynamic networkImage = '',
     VoidCallback? onTap,
     VoidCallback? onDelete,
   }) {
@@ -53,13 +61,21 @@ class CustomCard {
                                   fit: BoxFit.cover,
                                 ),
                         )
-                      : SizedBox(
-                          height: 18.h,
-                          width: 18.w,
-                          child: SvgPicture.asset(
-                            AppAssets.svg.uploadFile,
-                          ),
-                        ),
+                      : networkImage.isNotEmpty
+                          ? SizedBox(
+                              height: 100.h,
+                              width: 350.w,
+                              child: Image.network(
+                                networkImage,
+                                fit: BoxFit.cover,
+                              ))
+                          : SizedBox(
+                              height: 18.h,
+                              width: 18.w,
+                              child: SvgPicture.asset(
+                                AppAssets.svg.uploadFile,
+                              ),
+                            ),
                   10.h.verticalSpace,
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -342,8 +358,8 @@ class CustomCard {
                           context,
                           RouteName.jobApply,
                           arguments: MyArguments(
-                            data: jobData['id'],
-                          ),
+                              data: jobData['id'],
+                              otherData: jobData['JobApplications']),
                         );
                       }
                     },
@@ -474,7 +490,13 @@ class CustomCard {
 
   static Widget scheduleJob(BuildContext context, scheduleData,
       {JobModel? job, String? id}) {
-    job ??= JobModel.fromMap(G.demoJob(id: id));
+    DateTime parsedDateTime = DateTime.parse(scheduleData['meetingDateTime']);
+
+    // Format the date and time separately
+    String formattedDate =
+        DateFormat('yyyy-MM-dd').format(parsedDateTime); // e.g., 2024-01-01
+    String formattedTime = DateFormat('HH:mm:a').format(parsedDateTime);
+
     return Container(
       padding: EdgeInsets.symmetric(vertical: 13.h, horizontal: 20.w),
       decoration: G.cardDecoration1(context),
@@ -490,16 +512,23 @@ class CustomCard {
           scheduleDetailRow(
             context,
             label: AppStrings.date,
-            value: scheduleData['meetingDateTime'],
+            value: formattedDate,
           ),
           9.h.verticalSpace,
           scheduleDetailRow(
             context,
             label: AppStrings.time,
-            value: scheduleData['meetingDateTime'],
+            value: formattedTime,
           ),
           16.h.verticalSpace,
           ...scheduleDetailColumn(
+            onTap: () {
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => PaymentWebView(
+                          url: scheduleData['zoomMeetingLink'])));
+            },
             context,
             label: AppStrings.zoomMeetingLink,
             value: scheduleData['zoomMeetingLink'],
@@ -676,13 +705,13 @@ class CustomCard {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         SizedBox(
-                                height: 40,
-                                width: 40,
-                                child: ClipOval(
-                                  child: Image.network(
-                                    bussinessinfo['profilePicture']),
-                                ),
-                              ),
+                          height: 40,
+                          width: 40,
+                          child: ClipOval(
+                            child:
+                                Image.network(bussinessinfo['profilePicture']),
+                          ),
+                        ),
                         12.w.horizontalSpace,
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1135,42 +1164,141 @@ class CustomCard {
     );
   }
 
-  static Widget notification(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 12.w),
-      decoration: G.cardDecoration1(context),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  static Widget notification(BuildContext context, notificationsData) {
+    return Consumer(builder: (_, ref, c) {
+      return InkWell(
+        onTap: () {
+          if (notificationsData['notificationType'] == 'PRIVATE_CHAT') {
+            Navigator.pop(context);
+            ref.read(athleteMainHomeProvider.notifier).setIndex(2);
+          } else if (notificationsData['notificationType'] ==
+              'APPLICATION_WAIT_LISTED') {
+            Navigator.pop(context);
+
+            Navigator.pushNamed(
+              context,
+              RouteName.athleteJobs,
+            );
+          }
+           else if (notificationsData['notificationType'] ==
+              'APPLICATION_REJECTED') {
+            Navigator.pop(context);
+
+            Navigator.pushNamed(
+              context,
+              RouteName.athleteJobs,
+            );
+          }
+           else if (notificationsData['notificationType'] ==
+              'APPLICATION_SELECTED') {
+            Navigator.pop(context);
+
+            Navigator.pushNamed(
+              context,
+              RouteName.athleteJobs,
+            );
+          }
+           else if (notificationsData['notificationType'] ==
+              'JOB_COMPLETED') {
+            Navigator.pop(context);
+
+            Navigator.pushNamed(
+              context,
+              RouteName.athleteJobs,
+            );
+          }
+        },
+        child: Container(
+          padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 12.w),
+          decoration: G.cardDecoration1(context),
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Text(
-                  'William Roy schedule Zoom Meeting',
-                  style: context.titleMedium.copyWith(
-                    fontWeight: FontWeight.bold,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(
+                      '${notificationsData['title']}',
+                      style: context.titleMedium.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
-                ),
+                  Text(
+                    'Today',
+                    style: context.labelSmall,
+                  ),
+                ],
               ),
+              10.h.verticalSpace,
               Text(
-                'Today',
-                style: context.labelSmall,
+                '${notificationsData['description']}',
+                style: context.bodySmall.copyWith(
+                  color: context.outline,
+                ),
+                maxLines: 2,
               ),
             ],
           ),
-          10.h.verticalSpace,
-          Text(
-            'The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested.',
-            style: context.bodySmall.copyWith(
-              color: context.outline,
-            ),
-            maxLines: 2,
+        ),
+      );
+    });
+  }
+
+  static Widget bussinessnotification(BuildContext context, notificationsData) {
+    return Consumer(builder: (_, ref, c) {
+      return InkWell(
+        onTap: () {
+          if (notificationsData['notificationType'] == 'JOB_APPLICATION') {
+            Navigator.pop(context);
+            Navigator.pushNamed(
+              context,
+              RouteName.businessJobs,
+            );
+          } else if (notificationsData['notificationType'] == 'PRIVATE_CHAT') {
+            Navigator.pop(context);
+            ref.read(businessMainHomeProvider.notifier).setIndex(3);
+          }
+        },
+        child: Container(
+          padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 12.w),
+          decoration: G.cardDecoration1(context),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(
+                      '${notificationsData['title']}',
+                      style: context.titleMedium.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    'Today',
+                    style: context.labelSmall,
+                  ),
+                ],
+              ),
+              10.h.verticalSpace,
+              Text(
+                '${notificationsData['description']}',
+                style: context.bodySmall.copyWith(
+                  color: context.outline,
+                ),
+                maxLines: 2,
+              ),
+            ],
           ),
-        ],
-      ),
-    );
+        ),
+      );
+    });
   }
 
   static Widget athleteSuggestion(BuildContext context, data) {
@@ -1228,12 +1356,13 @@ class CustomCard {
             ),
             Align(
               alignment: Alignment.topCenter,
-              child: CustomImages.userAvatar(
-                context,
-                height: 72.h,
-                width: 72.w,
-                borderLinearWidth: 3.5,
-                borderWhiteWidth: 3,
+              child: SizedBox(
+                height: 40,
+                width: 40,
+                child: ClipOval(
+                  child: Image(
+                      image: NetworkImage(data['profilePicture'].toString())),
+                ),
               ),
             ),
             Align(
@@ -1463,7 +1592,7 @@ class CustomCard {
   }
 
   static List<Widget> scheduleDetailColumn(BuildContext context,
-      {required String label, value}) {
+      {required String label, value, void Function()? onTap}) {
     return [
       Text(
         '$label:',
@@ -1472,13 +1601,16 @@ class CustomCard {
         ),
       ),
       9.h.verticalSpace,
-      Text(
-        value,
-        style: context.bodySmall.copyWith(
-          color: context.secondary,
-          fontWeight: FontWeight.w300,
-          decoration: TextDecoration.underline,
-          decorationColor: context.secondary,
+      InkWell(
+        onTap: onTap,
+        child: Text(
+          value,
+          style: context.bodySmall.copyWith(
+            color: context.secondary,
+            fontWeight: FontWeight.w300,
+            decoration: TextDecoration.underline,
+            decorationColor: context.secondary,
+          ),
         ),
       ),
     ];

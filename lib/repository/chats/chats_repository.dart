@@ -171,4 +171,18 @@ class ChatsRepository {
       rethrow;
     }
   }
+
+
+    Future<dynamic> searchSchedules(startDate , endDate) async {
+        print('${AppUrl.createShedule}?dateRange=${startDate}_${endDate}');
+    try {
+      final response = await apiServices.getGetApiResponse(
+        '${AppUrl.createShedule}?dateRange=${startDate}_${endDate}',
+          withToken: true);
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
 }

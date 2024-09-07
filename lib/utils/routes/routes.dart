@@ -122,6 +122,8 @@ class Routes {
         return pushTo(
           JobApplyView(
             job: args?.data,
+            jobstatus: args?.otherData,
+
           ),
         );
       case RouteName.reportJob:

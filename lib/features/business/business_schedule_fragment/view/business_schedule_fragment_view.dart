@@ -1,18 +1,21 @@
-// ignore_for_file: unused_local_variable, prefer_const_constructors_in_immutables
+// ignore_for_file: unused_local_variable, prefer_const_constructors_in_immutables, unnecessary_brace_in_string_interps
 
 import 'package:highlight/features/athlete/chat/provider/chat_provider.dart';
 import 'package:highlight/model/date_range_model.dart';
 import 'package:highlight/resources/basic_export.dart';
+import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class BusinessScheduleFragmentView extends ConsumerStatefulWidget {
   BusinessScheduleFragmentView({super.key});
 
   @override
-  ConsumerState<BusinessScheduleFragmentView> createState() => _BusinessScheduleFragmentViewState();
+  ConsumerState<BusinessScheduleFragmentView> createState() =>
+      _BusinessScheduleFragmentViewState();
 }
 
-class _BusinessScheduleFragmentViewState extends ConsumerState<BusinessScheduleFragmentView> {
+class _BusinessScheduleFragmentViewState
+    extends ConsumerState<BusinessScheduleFragmentView> {
   final List<String> tabs = [
     'Upcoming Dates',
     'Past Dates',
@@ -20,16 +23,15 @@ class _BusinessScheduleFragmentViewState extends ConsumerState<BusinessScheduleF
 
   @override
   void initState() {
-
-    Future.microtask((){
-     ref.read(chatsProvider.notifier).getAllShedules();
+    Future.microtask(() {
+      ref.read(chatsProvider.notifier).getAllShedules();
     });
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-     final chatState = ref.watch(chatsProvider);
+    final chatState = ref.watch(chatsProvider);
     final chatController = ref.read(chatsProvider.notifier);
     return DefaultTabController(
       length: tabs.length,
@@ -44,10 +46,11 @@ class _BusinessScheduleFragmentViewState extends ConsumerState<BusinessScheduleF
           Expanded(
             child: TabBarView(
               children: [
-                chatState.loading?
-                Utils.spinkit:
-                buildScheduleJobsUi(context  , chatState.upcomingSchedules),
-                buildScheduleJobsUi(context , chatState.pastSchedules),
+                chatState.loading
+                    ? Utils.spinkit
+                    : buildScheduleJobsUi(
+                        context, chatState.upcomingSchedules, 0),
+                buildScheduleJobsUi(context, chatState.pastSchedules, 1),
               ],
             ),
           ),
@@ -56,18 +59,23 @@ class _BusinessScheduleFragmentViewState extends ConsumerState<BusinessScheduleF
     );
   }
 
-  Widget buildScheduleJobsUi(BuildContext context , sheduleData) {
+  Widget buildScheduleJobsUi(BuildContext context, sheduleData, index) {
     return Column(
       children: [
         Padding(
           padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 0.055.sw),
           child: SearchFilterField(
+            onChanged: (value){
+               ref.read(chatsProvider.notifier).searchFilteredAthlete(value , index);
+            },
             hint: AppStrings.searchHint,
             suffix: SizedBox(
               height: 24.h,
               width: 24.w,
               child: InkWell(
-                onTap: () => rangeDatePickerDialog(context),
+                onTap: () {
+                  rangeDatePickerDialog(context , index);
+                },
                 child: SvgPicture.asset(
                   AppAssets.svg.calendarBlue,
                 ),
@@ -78,7 +86,8 @@ class _BusinessScheduleFragmentViewState extends ConsumerState<BusinessScheduleF
         Expanded(
           child: ListView.separated(
             padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 0.055.sw),
-            itemBuilder: (_, i) => CustomCard.scheduleJob(context , sheduleData[i]),
+            itemBuilder: (_, i) =>
+                CustomCard.scheduleJob(context, sheduleData[i]),
             separatorBuilder: (_, i) => 12.h.verticalSpace,
             itemCount: sheduleData.length,
           ),
@@ -87,7 +96,9 @@ class _BusinessScheduleFragmentViewState extends ConsumerState<BusinessScheduleF
     );
   }
 
-  dynamic rangeDatePickerDialog(BuildContext context) {
+  dynamic rangeDatePickerDialog(BuildContext context , index) {
+    dynamic startDate;
+    dynamic endDate;
     ValueNotifier<RangeDateTime?> rangeDate = ValueNotifier(
       RangeDateTime(
         start: DateTime(2024, 3, 10),
@@ -136,7 +147,10 @@ class _BusinessScheduleFragmentViewState extends ConsumerState<BusinessScheduleF
                           Align(
                             alignment: Alignment.topRight,
                             child: InkWell(
-                              onTap: () => Navigator.pop(context),
+                              onTap: (){
+                                 Navigator.pop(context);
+                               
+                              },
                               child: Container(
                                 height: 53.h,
                                 width: 63.w,
@@ -174,6 +188,19 @@ class _BusinessScheduleFragmentViewState extends ConsumerState<BusinessScheduleF
                                   start: start,
                                   end: end,
                                 );
+
+                                String startdate = DateFormat('yyyy-MM-dd')
+                                    .format(DateTime.parse(start.toString()));
+
+                                    if(end != null){
+                                        String enddate = DateFormat('yyyy-MM-dd')
+                                    .format(DateTime.parse(end.toString()));
+                                      endDate = enddate;
+                                    }
+                               
+
+                                startDate = startdate;
+                              
                               },
                               rowHeight: 40,
                               headerStyle: HeaderStyle(
@@ -267,7 +294,15 @@ class _BusinessScheduleFragmentViewState extends ConsumerState<BusinessScheduleF
                           bottom: 30.h,
                         ),
                         child: CustomTextButton(
-                          onTap: () => Navigator.pop(context),
+                          onTap: (){
+                            if(endDate == null){
+                              Utils.warningBar(context: context, message: 'Please Select End Data');
+                             }
+                             else{
+                                ref.read(chatsProvider.notifier).searchShedule(startDate, endDate , context , index);
+                             }
+                           
+                          },
                           text: AppStrings.apply,
                           bgColor: context.primary,
                         ),

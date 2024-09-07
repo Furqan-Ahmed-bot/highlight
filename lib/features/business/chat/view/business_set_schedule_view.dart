@@ -6,7 +6,8 @@ import 'package:highlight/resources/basic_export.dart';
 import '../../../athlete/chat/provider/chat_provider.dart';
 
 class BusinessSetScheduleView extends ConsumerWidget {
-  BusinessSetScheduleView({super.key});
+  final chatid;
+  BusinessSetScheduleView({super.key , this.chatid});
 
   ValueNotifier<String?> selectedJob = ValueNotifier(null);
   ValueNotifier<DateTime?> selectedDate = ValueNotifier(null);
@@ -25,13 +26,13 @@ class BusinessSetScheduleView extends ConsumerWidget {
 
     // Combine the date and time
     DateTime combinedDateTime = DateTime(
-      date.year,
+      date.year, 
       date.month,
       date.day,
       hour,
       minute,
     );
-    
+
     // Convert to UTC
     return combinedDateTime.toUtc();
   }
@@ -46,7 +47,7 @@ class BusinessSetScheduleView extends ConsumerWidget {
       );
 
       // Convert to ISO 8601 string
-       utcDateTimeString = utcDateTime.toIso8601String();
+      utcDateTimeString = utcDateTime.toIso8601String();
 
       // Log or send the utcDateTimeString to the backend
       G.Log('UTC DateTime String: $utcDateTimeString');
@@ -64,7 +65,9 @@ class BusinessSetScheduleView extends ConsumerWidget {
   final TextEditingController dateController = TextEditingController();
 
   @override
-  Widget build(BuildContext context , WidgetRef ref) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    print(chatid);
+    
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -88,7 +91,7 @@ class BusinessSetScheduleView extends ConsumerWidget {
             initialValue: HelperFuctions.getFormattedDate(
                 selectedDate.value ?? DateTime.now()),
             onTap: () async {
-              await HelperFuctions.selectDate(context).then((value) {
+              await HelperFuctions.selectDate(context ,initialDate: DateTime.now() ).then((value) {
                 if (value != null) {
                   selectedDate.value = value;
                   dateController.text = HelperFuctions.getFormattedDate(value);
@@ -129,22 +132,28 @@ class BusinessSetScheduleView extends ConsumerWidget {
         child: CustomTextButton(
           onTap: () {
             onSubmit();
-            var data = {
-              'agenda' : jobNameController.text,
-              'chatId' : 1,
-              'meetingDateTime' : utcDateTimeString,
-              'zoomMeetingLink' : zoomLinkController.text
-                
-            };
-   
+            if (jobNameController.text.isEmpty) {
+            } else if (utcDateTimeString.isEmpty) {
+            } else if (zoomLinkController.text.isEmpty) {
+              Utils.warningBar(context: context, message: 'Enter zoom link');
+            } else if (!zoomLinkController.text.contains('zoom')) {
+              Utils.warningBar(
+                  context: context,
+                  message: 'Please paste valid zoom meeting link');
+            } else {
+              var data = {
+                'agenda': jobNameController.text,
+                'chatId': chatid,
+                'meetingDateTime': utcDateTimeString,
+                'zoomMeetingLink': zoomLinkController.text
+              };
 
-           ref.read(chatsProvider.notifier).createShedule( data , context);
+              ref.read(chatsProvider.notifier).createShedule(data, context);
 
+              print('data ${data}');
+            }
 
-
-            print('data ${data}');
             // Navigator.pop(context);
-            
           },
           bgColor: context.primary,
           text: AppStrings.done,

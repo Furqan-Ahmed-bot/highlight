@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:highlight/resources/basic_export.dart';
 
 import '../athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
+import '../business/business_profile/provider/business_profile_provider.dart';
 
 class CustomImages {
   static Widget logo({double? h, w}) => SizedBox(
@@ -22,44 +23,35 @@ class CustomImages {
     double? borderLinearWidth,
     double? borderWhiteWidth,
   }) {
-    return
-     Consumer(builder: (context, WidgetRef ref, child) {
-       final user = ref.watch(athleteCreateProfileProvider).atheletedata;
-      return
-     Container(
-      height: height ?? 50.h,
-      width: width ?? 50.w,
-      padding: EdgeInsets.all(borderLinearWidth ?? 2.5),
-      decoration: const BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Color(0xff172671),
-            Color(0xffF6530F),
-          ],
+    return Consumer(builder: (context, WidgetRef ref, child) {
+      final athlete = ref.watch(athleteCreateProfileProvider).atheletedata;
+      final business = ref.watch(businessProfileProvider).user;
+      return Container(
+        height: height ?? 50.h,
+        width: width ?? 50.w,
+        padding: EdgeInsets.all(borderLinearWidth ?? 2.5),
+        decoration: const BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color(0xff172671),
+              Color(0xffF6530F),
+            ],
+          ),
         ),
-      ),
-      child: Container(
-        decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(
-                color: context.onPrimary, width: borderWhiteWidth ?? 1)),
-        child:
-        //  SizedBox(
-        //                         height: 40,
-        //                         width: 40,
-        //                         child: ClipOval(
-        //                           child: Image.network(
-        //                              user!.profilePicture.toString()),
-        //                         ),
-        //                       ),
-        Container(
-          
-        )
-      ),
-    );});
+        child: SizedBox(
+          height: 40,
+          width: 40,
+        child: 
+        
+           ClipOval(
+            child: Image.network(athlete != null?  athlete.profilePicture.toString() : business!.profilePicture.toString()),
+          ),
+        ),
+      );
+    });
   }
 
   static Widget addImageBox(BuildContext context, onTap) {

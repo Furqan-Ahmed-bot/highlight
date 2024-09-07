@@ -64,6 +64,7 @@ class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
            };
 
             authController.updateBusinessProfile(context, data , true);
+            authController.uploadProfilePicture(context);
         },
       ),
       body: ListView(

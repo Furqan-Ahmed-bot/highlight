@@ -2,6 +2,7 @@
 
 import 'package:highlight/resources/basic_export.dart';
 
+import '../../../athlete/chat/provider/chat_provider.dart';
 import '../../business_job_alert_fragment/provider/job_alert_fragment_provider.dart';
 
 class BusinessJobEmployeesView extends ConsumerStatefulWidget {
@@ -41,26 +42,32 @@ class _BusinessJobEmployeesViewState extends ConsumerState<BusinessJobEmployeesV
         context,
         title: AppStrings.selectedAthletes,
       ),
-      body: ListView.separated(
+      body:
+       jobsalertProvider.loading?
+       Utils.spinkit:
+       ListView.separated(
         padding: [20.h, 24.w].symetricPad(),
-        itemBuilder: (_, i) => jobEmployeeCard(context, subTitles[i]),
+        itemBuilder: (_, i) => jobEmployeeCard(context, subTitles[i] , jobsalertProvider.specificJobAlerts[i]),
         separatorBuilder: (_, i) => G.divider(
           context,
           h: 32.h,
         ),
-        itemCount: subTitles.length,
+        itemCount: jobsalertProvider.specificJobAlerts.length,
       ),
     );
   }
 
-   Widget jobEmployeeCard(BuildContext context, String subTitle) {
+   Widget jobEmployeeCard(BuildContext context, String subTitle , athleteData) {
     return InkWell(
       onTap: subTitle.toLowerCase().trim().contains('pending')
           ? () {}
           : () => Navigator.pushNamed(
-                context,
-                RouteName.businessEmployeeDetail,
-              ),
+                    context,
+                    RouteName.athleteProfile,
+                    arguments: MyArguments(
+                      athleteid: athleteData['User']['id'],
+                    ),
+                  ),
       child: Container(
         decoration: G.cardDecoration1(context),
         padding: 20.0.allPad(),
@@ -72,20 +79,21 @@ class _BusinessJobEmployeesViewState extends ConsumerState<BusinessJobEmployeesV
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  CustomImages.userAvatar(
-                    context,
-                    height: 72.h,
-                    width: 72.h,
-                    borderLinearWidth: 3.5,
-                    borderWhiteWidth: 3,
-                  ),
+               SizedBox(
+                height: 40,
+                width: 40,
+                child: ClipOval(
+                  child: Image(
+                      image: NetworkImage(athleteData['User']['profilePicture'])),
+                ),
+              ),
                   12.w.horizontalSpace,
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "William Roy",
+                          "${athleteData['User']['fullName']}",
                           style: context.labelLarge.copyWith(
                             fontWeight: FontWeight.w700,
                             color: context.primary,
@@ -93,11 +101,9 @@ class _BusinessJobEmployeesViewState extends ConsumerState<BusinessJobEmployeesV
                         ),
                         5.h.verticalSpace,
                         Text(
-                          subTitle,
+                          athleteData['User']['email'],
                           style: context.bodySmall.copyWith(
-                            color: subTitle.toLowerCase().contains('pending')
-                                ? const Color(0XFFDF2623)
-                                : const Color(0XFF00C21F),
+                            color: context.primary
                           ),
                         ),
                       ],
@@ -107,8 +113,10 @@ class _BusinessJobEmployeesViewState extends ConsumerState<BusinessJobEmployeesV
               ),
             ),
             CustomTextButton(
-              onTap: () =>
-                  Navigator.pushNamed(context, RouteName.businessSingleChat),
+              onTap: (){
+                 ref.read(chatsProvider.notifier).createChatRoom( athleteData['User']['id'], context); 
+              }
+                   ,
               fixedSize: Size(113.w, 32.h),
               bgColor: context.primary,
               widget: Text(

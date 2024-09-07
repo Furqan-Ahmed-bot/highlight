@@ -382,7 +382,7 @@ class BusinessJobDetailView extends ConsumerWidget {
                 ),
               ),
               Text(
-                '\$ 20',
+                '\$ ${job['salary']}',
                 style: context.labelLarge.copyWith(
                   fontWeight: FontWeight.w900,
                   color: context.outline,

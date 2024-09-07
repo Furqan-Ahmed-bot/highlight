@@ -12,6 +12,8 @@ class ChatState {
   List<dynamic> pastSchedules;
   List<dynamic> allGroupMembers;
   List<dynamic> allNonParticipants;
+  List<dynamic> filteredpastShedule;
+  List<dynamic> filteredupcomingShedule;
    final List<File?> media;
   bool loading;
   bool secondaryLoder;
@@ -25,6 +27,8 @@ class ChatState {
     this.pastSchedules = const [],
     this.allGroupMembers = const [],
     this.allNonParticipants = const [],
+    this.filteredpastShedule = const[],
+    this.filteredupcomingShedule = const[],
     this.media = const [],
     this.loading = false,
     this.secondaryLoder = false,
@@ -41,6 +45,8 @@ class ChatState {
     List<dynamic>? pastSchedules,
     List<dynamic>? allGroupMembers,
     List<dynamic>? allNonParticipants,
+    List<dynamic>? filteredpastShedule,
+    List<dynamic>? filteredupcomingShedule,
      List<File?>? media,
     bool? loading,
     bool? secondaryLoder,
@@ -55,6 +61,8 @@ class ChatState {
       pastSchedules: pastSchedules?? this.pastSchedules,
       allGroupMembers: allGroupMembers?? this.allGroupMembers,
       allNonParticipants: allNonParticipants?? this.allNonParticipants,
+      filteredpastShedule: filteredpastShedule?? this.filteredpastShedule,
+      filteredupcomingShedule: filteredupcomingShedule?? this.filteredupcomingShedule,
       media: media ?? this.media,
       loading: loading ?? this.loading,
     );

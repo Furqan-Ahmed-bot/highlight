@@ -381,8 +381,18 @@ static dynamic businessjobOptionsSheet(
 
   static Widget buildTaxFormUI(BuildContext context) {
     final TextEditingController dobController = TextEditingController();
+        final TextEditingController dobformattedController = TextEditingController();
 
-    return Expanded(
+     final TextEditingController firsnameController = TextEditingController();
+      final TextEditingController lastnameController = TextEditingController();
+       final TextEditingController addressController = TextEditingController();
+        final TextEditingController ssnController = TextEditingController();
+
+    return
+    Consumer(builder: (context, WidgetRef ref, child) {
+      final getAllJobs = ref.watch(athleteHomeProviderNotifier.notifier);
+    return
+     Expanded(
       child: ListView(
         // crossAxisAlignment: CrossAxisAlignment.center,
         padding: EdgeInsets.symmetric(
@@ -398,16 +408,19 @@ static dynamic businessjobOptionsSheet(
           ),
           40.h.verticalSpace,
           AuthTextField(
+            controller: firsnameController,
             label: AppStrings.legalfirstName,
             hint: AppStrings.enterLegalFirstName,
           ),
           20.h.verticalSpace,
           AuthTextField(
+            controller: lastnameController,
             label: AppStrings.legalLastName,
             hint: AppStrings.enterLegalLastName,
           ),
           20.h.verticalSpace,
           AuthTextField(
+            
             hint: AppStrings.enterDOB,
             label: AppStrings.dobLabel,
             controller: dobController,
@@ -417,8 +430,9 @@ static dynamic businessjobOptionsSheet(
             onTap: () async {
               await HelperFuctions.selectDate(context).then((value) {
                 if (value != null) {
-                  G.Log(value);
+                  G.Log(value.toIso8601String());
                   dobController.text = HelperFuctions.getFormattedDate(value);
+                  dobformattedController.text = "${value.toIso8601String()}Z" ;
                   G.Log('select Dob  $value');
                 }
               });
@@ -426,11 +440,13 @@ static dynamic businessjobOptionsSheet(
           ),
           20.h.verticalSpace,
           AuthTextField(
+            controller: addressController,
             label: AppStrings.address,
             hint: AppStrings.enterAddress,
           ),
           20.h.verticalSpace,
           AuthTextField(
+            controller: ssnController,
             label: AppStrings.ssnAndItin,
             hint: AppStrings.enterSsnAndItin,
           ),
@@ -449,15 +465,20 @@ static dynamic businessjobOptionsSheet(
           ),
           75.h.verticalSpace,
           CustomTextButton(
-            onTap: () => CustomDialog.successDialog(
-              context,
-              buttonText: AppStrings.goBack,
-              subTitle: AppStrings.taxInfoSubmittedSubtitle,
-              onTap: () {
-                Navigator.pop(context);
-                Navigator.pop(context);
-              },
-            ),
+            onTap: (){
+
+              var data ={
+                  'firstName' : firsnameController.text,
+                   'lastName' : lastnameController.text,
+                   'dateOfBirth' : dobformattedController.text,
+                   'address' : addressController.text,
+                   'SSN' : ssnController.text
+              };
+
+
+              getAllJobs.UploadTaxData(context, data);
+      
+            },
             text: AppStrings.submit,
             bgColor: context.primary,
             
@@ -465,7 +486,7 @@ static dynamic businessjobOptionsSheet(
           200.h.verticalSpace,
         ],
       ),
-    );
+    );});
   }
 
   static dynamic filterSheetforAthlete(BuildContext context) {

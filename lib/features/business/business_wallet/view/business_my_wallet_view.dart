@@ -1,4 +1,7 @@
+// ignore_for_file: unnecessary_brace_in_string_interps
+
 import 'package:highlight/resources/basic_export.dart';
+import 'package:intl/intl.dart';
 
 import '../../business_profile/provider/business_profile_provider.dart';
 import '../provider/add_funds_provider.dart';
@@ -185,6 +188,12 @@ class BusinessMyWalletView extends ConsumerWidget {
   }
 
   Widget transactionTile(BuildContext context, data) {
+     DateTime parsedDateTime = DateTime.parse(data['createdAt']);
+
+    // Format the date and time separately
+    String formattedDate =
+        DateFormat('yyyy-MM-dd').format(parsedDateTime); // e.g., 2024-01-01
+    String formattedTime = DateFormat('HH:mm:a').format(parsedDateTime);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -213,7 +222,7 @@ class BusinessMyWalletView extends ConsumerWidget {
                 ),
                 9.h.verticalSpace,
                 Text(
-                  'Aug 25, 2022 | 10:00 AM',
+                  '${formattedDate} | ${formattedTime}',
                   style: context.labelSmall,
                 ),
               ],

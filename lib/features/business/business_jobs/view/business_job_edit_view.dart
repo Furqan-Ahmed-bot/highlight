@@ -25,6 +25,7 @@ class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
   final requirmentController = TextEditingController();
   final salaryController = TextEditingController();
   var type = '';
+  dynamic bannerimage;
 
   @override
   void initState() {
@@ -33,6 +34,8 @@ class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
       ref.read(businessJobProvider.notifier).initCreateState(
           title: widget.jobdata['title'],
           desc: widget.jobdata['description'],
+          qualification: widget.jobdata['JobRequiredQualifications'][0]
+              ['description'],
           salary: widget.jobdata['salary'].toString());
       ref.read(getAllSportsProvider.notifier).getAllsports();
       ref
@@ -41,6 +44,9 @@ class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
       ref.read(businessJobProvider.notifier).updateSportTag(
           widget.jobdata['Sport']['name'],
           widget.jobdata['Sport']['id'].toString());
+
+
+          bannerimage = widget.jobdata['bannerImage'];
     });
 
     super.initState();
@@ -58,9 +64,8 @@ class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
         context,
         title: AppStrings.editJob,
         actionStr: AppStrings.save,
-        onActionTap: (){
-          
-          controller.editJob(context , widget.jobdata['id']);
+        onActionTap: () {
+          controller.editJob(context, widget.jobdata['id']);
         },
       ),
       body: ListView(
@@ -153,10 +158,12 @@ class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
               return CustomCard.uploadFileWithDottedBorder(
                 context,
                 file: image,
+                networkImage: bannerimage,
                 title: AppStrings.uploadImage,
-                onTap: () => HelperFuctions.pickImage().then(
-                  (value) => jobImage.value = value,
-                ),
+                onTap: () => HelperFuctions.pickImage().then((value) {
+                  jobImage.value = value;
+                  controller.updateImage(value);
+                }),
                 onDelete: () => jobImage.value = null,
               );
             },

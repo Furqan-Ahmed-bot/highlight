@@ -5,8 +5,9 @@ import 'package:highlight/resources/basic_export.dart';
 class ProfilePicture extends StatelessWidget {
   final double? size;
   final File? file;
+  final networkImage;
   final VoidCallback? onTap;
-  const ProfilePicture({super.key, this.size, this.file, this.onTap});
+  const ProfilePicture({super.key, this.size, this.file, this.networkImage, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +32,22 @@ class ProfilePicture extends StatelessWidget {
                 decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(color: context.onPrimary, width: 5)),
-                child: ClipOval(
+                child:
+                 networkImage != null?
+                     ClipOval(
+                  child: file != null
+                      ? Image.file(
+                          file!,
+                          fit: BoxFit.cover,
+                        ):
+                         Image.network(
+                           networkImage,
+                          fit: BoxFit.cover,
+                        )
+                      
+                ):
+
+                 ClipOval(
                   child: file != null
                       ? Image.file(
                           file!,

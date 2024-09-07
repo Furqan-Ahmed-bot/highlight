@@ -87,5 +87,18 @@ class AppUrl {
  static const String createChatRoom = '${AppConfig.baseUrl}chats/private';
  static const String createShedule = '${AppConfig.baseUrl}chats/schedules';
 
-  
+
+
+ //Notifications 
+ 
+
+  static const String allNotifications = '${AppConfig.baseUrl}users/notifications';  
+
+
+
+  //Tax
+
+   static const String uploadTax = '${AppConfig.baseUrl}users/tax/verification';  
+
+   
 }
