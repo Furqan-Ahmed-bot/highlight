@@ -6,16 +6,18 @@ import 'package:highlight/resources/basic_export.dart';
 
 class BusinessProfileProvider extends StateNotifier<BusinessProfileState> {
   final BuisnessProfileRepository repo;
-   BaseApiServices apiServices = NetworkApiService();
-  final  StateNotifierProviderRef<BusinessProfileProvider, BusinessProfileState> ref;
-  
-  BusinessProfileProvider({required this.repo,required this.ref}) : super(BusinessProfileState());
+  BaseApiServices apiServices = NetworkApiService();
+  final StateNotifierProviderRef<BusinessProfileProvider, BusinessProfileState>
+      ref;
 
+  BusinessProfileProvider({required this.repo, required this.ref})
+      : super(BusinessProfileState());
 
-
+  void clearState() {
+    state = BusinessProfileState();
+  }
 
   void setDob(DateTime dob) {
-    
     state = state.copyWith(dob: dob);
   }
 
@@ -31,9 +33,9 @@ class BusinessProfileProvider extends StateNotifier<BusinessProfileState> {
     state = state.copyWith(user: UserModel.fromMap(userData));
   }
 
- void addBusinessData(Map<String, dynamic> userData) {
-  state = state.copyWith(user: UserModel.fromMap(userData));
-}
+  void addBusinessData(Map<String, dynamic> userData) {
+    state = state.copyWith(user: UserModel.fromMap(userData));
+  }
 
   Future<void> createProfile(BuildContext context, data) async {
     Utils.loader(context);
@@ -63,9 +65,8 @@ class BusinessProfileProvider extends StateNotifier<BusinessProfileState> {
     });
   }
 
-
-    Future<dynamic> uploadProfilePicture(context) async {
-      final authController  = ref.read(authStateProvider.notifier);
+  Future<dynamic> uploadProfilePicture(context) async {
+    final authController = ref.read(authStateProvider.notifier);
 
     try {
       final response = await apiServices.getPostMulitpartApiResponse(
@@ -75,9 +76,9 @@ class BusinessProfileProvider extends StateNotifier<BusinessProfileState> {
         withHeader: true,
       );
 
-      if(response['status']['success'] == true){
-           authController.getBusinessProfile(isProfileUpdated:  true , context: context);
-    
+      if (response['status']['success'] == true) {
+        authController.getBusinessProfile(
+            isProfileUpdated: true, context: context);
       }
       return response;
     } on Exception catch (e) {
@@ -110,16 +111,16 @@ class BusinessProfileProvider extends StateNotifier<BusinessProfileState> {
     });
   }
 
-
-    Future<void> updateBusinessProfile(BuildContext context, data , isBusinessInfo) async {
-  final authController  = ref.read(authStateProvider.notifier);
+  Future<void> updateBusinessProfile(
+      BuildContext context, data, isBusinessInfo) async {
+    final authController = ref.read(authStateProvider.notifier);
 
     Utils.loader(context);
 
-    await repo.editBusinessProfile(data , isBusinessInfo).then((value) {
+    await repo.editBusinessProfile(data, isBusinessInfo).then((value) {
       G.Log(value);
-      authController.getBusinessProfile(isProfileUpdated:  true , context: context);
-    
+      authController.getBusinessProfile(
+          isProfileUpdated: true, context: context);
     }).onError((error, stackTrace) {
       G.Log(error);
       Navigator.pop(context);
@@ -130,27 +131,21 @@ class BusinessProfileProvider extends StateNotifier<BusinessProfileState> {
     });
   }
 
+  Future<void> getBussinessProfile() async {
+    await repo.getBussinessProfile().then((res) {
+      final data = res["data"];
 
-     Future<void> getBussinessProfile() async{
-     await repo.getBussinessProfile().then((res) {
-        final data = res["data"];
-
-        
-        addBusinessData(data);
-        G.Log(data);
-       
-      }).onError((error, stackTrace) {
-        G.Log(error);
-        throw error ?? Exception(AppStrings.somethingWentWrong);
-      });
-  } 
+      addBusinessData(data);
+      G.Log(data);
+    }).onError((error, stackTrace) {
+      G.Log(error);
+      throw error ?? Exception(AppStrings.somethingWentWrong);
+    });
+  }
 }
 
 final StateNotifierProvider<BusinessProfileProvider, BusinessProfileState>
     businessProfileProvider =
     StateNotifierProvider<BusinessProfileProvider, BusinessProfileState>(
-  (ref) => BusinessProfileProvider(
-    repo: BuisnessProfileRepository(),
-    ref: ref
-  ),
+  (ref) => BusinessProfileProvider(repo: BuisnessProfileRepository(), ref: ref),
 );

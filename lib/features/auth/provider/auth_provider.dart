@@ -478,7 +478,7 @@ class AuthStateProvider extends StateNotifier<AuthState> {
       String googleId;
       final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
       if (googleUser == null) {
-        print('User cancelled the Google login');
+        G.Log('User cancelled the Google login');
 
         Utils.warningBar(context: context, message: 'Google Sign-In cancelled');
         return null;
@@ -487,8 +487,8 @@ class AuthStateProvider extends StateNotifier<AuthState> {
           await googleUser.authentication;
       accessToken = googleAuth.accessToken!;
       googleId = googleUser.id;
-      print("data of user");
-      print(googleUser);
+      G.Log("data of user");
+      G.Log(googleUser);
       String displayName = "NewUser";
       String emailGoogle = "newuser@gmail.com";
       if (googleUser != null &&
@@ -509,11 +509,11 @@ class AuthStateProvider extends StateNotifier<AuthState> {
         };
 
         await repo.login(data).then((res) async {
-          print(res);
+          G.Log(res);
         });
       }
     } catch (e) {
-      print('Error occurred: $e');
+      G.Log('Error occurred: $e');
     }
     return null;
   }

@@ -1,3 +1,5 @@
+import 'package:highlight/features/athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
+import 'package:highlight/features/business/business_profile/provider/business_profile_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 class CustomDialog {
@@ -221,36 +223,47 @@ class CustomDialog {
                         ),
                       ),
                       20.w.horizontalSpace,
-                      ElevatedButton(
-                        onPressed: () async {
-                          Navigator.pushNamedAndRemoveUntil(
-                              context, RouteName.selectUser, (route) => false);
-                          await UserAuth().clear();
-                        },
-                        // onPressed: () => Navigator.pushNamedAndRemoveUntil(
-                        //     context, RouteName.selectUser, (route) => false),
-                        style: ElevatedButton.styleFrom(
-                          fixedSize: Size(125.w, 44.h),
-                          padding: EdgeInsets.zero,
-                          backgroundColor: context.primary,
-                          elevation: 0,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(7.r),
-                            side: BorderSide(
-                              color: context.onPrimary.withOpacity(0.1),
-                              width: 1,
+                      Consumer(builder: (_, ref, c) {
+                        return ElevatedButton(
+                          onPressed: () async {
+                            if (AppConfig.userType == UserType.business) {
+                              ref
+                                  .read(businessProfileProvider.notifier)
+                                  .clearState();
+                            } else {
+                              ref
+                                  .read(athleteCreateProfileProvider.notifier)
+                                  .clearState();
+                            }
+                            Navigator.pushNamedAndRemoveUntil(context,
+                                RouteName.selectUser, (route) => false);
+                            await UserAuth().clear();
+                          },
+                          // onPressed: () => Navigator.pushNamedAndRemoveUntil(
+                          //     context, RouteName.selectUser, (route) => false),
+                          style: ElevatedButton.styleFrom(
+                            fixedSize: Size(125.w, 44.h),
+                            padding: EdgeInsets.zero,
+                            backgroundColor: context.primary,
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(7.r),
+                              side: BorderSide(
+                                color: context.onPrimary.withOpacity(0.1),
+                                width: 1,
+                              ),
                             ),
                           ),
-                        ),
-                        child: Text(
-                          AppStrings.logout,
-                          style: context.titleMedium.copyWith(
-                            color: context.onPrimary,
-                            fontWeight: FontWeight.bold,
+                          child: Text(
+                            AppStrings.logout,
+                            style: context.titleMedium.copyWith(
+                              color: context.onPrimary,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            textAlign: TextAlign.center,
                           ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
+                        );
+                      }),
                     ],
                   ),
                 ],

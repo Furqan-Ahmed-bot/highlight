@@ -13,24 +13,26 @@ class AthleteCreateProfileProvider
   AthleteCreateProfileProvider({required this.repo})
       : super(AthleteCreateProfileState());
 
-
-   BaseApiServices apiServices = NetworkApiService();
+  BaseApiServices apiServices = NetworkApiService();
 
   bool _isLoading = false;
   bool get isLoading => _isLoading;
+
+  void clearState() {
+    state = AthleteCreateProfileState();
+  }
 
   void setLoading(bool value) {
     _isLoading = value;
     state = state.copyWith();
   }
 
-   bool _isFeedbackCreate = false;
+  bool _isFeedbackCreate = false;
   bool get isFeedbackCreate => _isFeedbackCreate;
   void setFeedBackLoader(bool value) {
     _isFeedbackCreate = value;
     state = state.copyWith();
   }
-
 
   void setProfilePicture(File image) {
     state = state.copyWith(profilePicture: image);
@@ -40,8 +42,7 @@ class AthleteCreateProfileProvider
     state = state.copyWith(dob: dob);
   }
 
-
-   void addAtheleteData(Map<String, dynamic> userData) {
+  void addAtheleteData(Map<String, dynamic> userData) {
     state = state.copyWith(atheletedata: AthleteModel.fromJson(userData));
   }
 
@@ -105,24 +106,18 @@ class AthleteCreateProfileProvider
     );
   }
 
-  
-
-
   List<File?> currentImages = [];
   void addImages({
     required List<File?> files,
   }) {
-     currentImages = [...state.media];
+    currentImages = [...state.media];
     List<File?> _files = [...state.media];
-   
-     currentImages.addAll(files);
+
+    currentImages.addAll(files);
     state = state.copyWith(media: currentImages);
 
     print('Images ${currentImages}');
   }
-
-
-
 
   void removeImage({
     int? index,
@@ -130,21 +125,16 @@ class AthleteCreateProfileProvider
     if (index != null) {
       List<File?> _media = [...state.media];
       _media.removeAt(index);
-       currentImages.removeAt(index);
+      currentImages.removeAt(index);
       state = state.copyWith(media: _media);
 
       print('Images ${currentImages}');
-      
     }
   }
 
-  
-
-
-
   Future<void> uploadImagesSequentially(context) async {
-     Utils.loader(context);
-     
+    Utils.loader(context);
+
     for (var image in currentImages) {
       if (image != null) {
         try {
@@ -153,7 +143,6 @@ class AthleteCreateProfileProvider
             break;
           }
         } catch (e) {
-
           G.Log(e);
           Navigator.pop(context);
         } finally {}
@@ -161,7 +150,7 @@ class AthleteCreateProfileProvider
     }
   }
 
-   List urls = [];
+  List urls = [];
   Future<bool> uploadImage(data, File file) async {
     try {
       final response = await apiServices.getPostMulitpartApiResponse(
@@ -184,7 +173,6 @@ class AthleteCreateProfileProvider
   }
 
   // Api Calling Functions
-  
 
   Future<void> createProfile(BuildContext context, data) async {
     Utils.loader(context);
@@ -202,8 +190,6 @@ class AthleteCreateProfileProvider
         context: context,
         message: AppStrings.profileUpdatedSuccess,
       );
-
-     
     }).onError((error, stackTrace) {
       G.Log(error);
       Navigator.pop(context);
@@ -259,7 +245,6 @@ class AthleteCreateProfileProvider
   }
 
   Future<dynamic> uploadBio(dynamic data, context) async {
-   
     var bodydata = {
       'bio': data['bio'],
     };
@@ -283,15 +268,15 @@ class AthleteCreateProfileProvider
         //   subTitle: AppStrings.feedbackSubmitted,
         //   onTap: () => Navigator.popUntil(context, (route) => route.isFirst),
         // );
-           Navigator.pushNamedAndRemoveUntil(
-                  context, RouteName.athleteMainHome, (route) => false);
+        Navigator.pushNamedAndRemoveUntil(
+            context, RouteName.athleteMainHome, (route) => false);
 
         urls.clear();
       }
       return response;
     } on Exception catch (e) {
       urls.clear();
-   
+
       setFeedBackLoader(true);
       G.Log(e);
       rethrow;
@@ -300,23 +285,17 @@ class AthleteCreateProfileProvider
     }
   }
 
+  Future<void> getUserProfile() async {
+    await repo.getProfile().then((res) {
+      final data = res["data"];
 
-   Future<void> getUserProfile() async{
-     await repo.getProfile().then((res) {
-        final data = res["data"];
-
-        
-        addAtheleteData(data);
-        G.Log(data);
-       
-      }).onError((error, stackTrace) {
-        G.Log(error);
-        throw error ?? Exception(AppStrings.somethingWentWrong);
-      });
-  } 
-
-  
-
+      addAtheleteData(data);
+      G.Log(data);
+    }).onError((error, stackTrace) {
+      G.Log(error);
+      throw error ?? Exception(AppStrings.somethingWentWrong);
+    });
+  }
 }
 
 final StateNotifierProvider<AthleteCreateProfileProvider,
