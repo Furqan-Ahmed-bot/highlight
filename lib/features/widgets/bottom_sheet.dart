@@ -9,143 +9,138 @@ import '../athlete/athlete_home_fragment/view/search_job_view.dart';
 import '../business/business_create_job_fragment/provider/get_allsports_provider.dart';
 
 class CustomBottomSheet {
-  static dynamic athletejobOptionsSheet(BuildContext context , {jobid}) {
-    return 
-
-    
-    showModalBottomSheet(
+  static dynamic athletejobOptionsSheet(BuildContext context, {jobid}) {
+    return showModalBottomSheet(
       context: context,
       builder: (BuildContext context) {
-        return
-              Consumer(builder: (context, WidgetRef ref, child) {
-     final JobProvider = ref.read(athleteHomeProviderNotifier.notifier);
-        return
-         Container(
-          width: 1.sw,
-          height: 270.h,
-          decoration: BoxDecoration(
-            color: context.onPrimary,
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(30.r),
-              topRight: Radius.circular(15.r),
-            ),
-          ),
-          child: Column(
-            children: [
-              Align(
-                alignment: Alignment.topRight,
-                child: InkWell(
-                  onTap: () => Navigator.pop(context),
-                  child: Container(
-                    height: 53.h,
-                    width: 63.w,
-                    decoration: BoxDecoration(
-                        color: context.onPrimary,
-                        borderRadius: BorderRadius.only(
-                          topRight: Radius.circular(15.r),
-                          bottomLeft: Radius.circular(30.r),
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: context.tertiary.withOpacity(0.1),
-                            offset: const Offset(-2, 2),
-                            blurRadius: 15,
-                          )
-                        ]),
-                    child: Icon(
-                      Icons.close,
-                      size: 30.sp,
-                      color: const Color(0XFF002461),
-                    ),
-                  ),
-                ),
+        return Consumer(builder: (context, WidgetRef ref, child) {
+          final JobProvider = ref.read(athleteHomeProviderNotifier.notifier);
+          return Container(
+            width: 1.sw,
+            height: 270.h,
+            decoration: BoxDecoration(
+              color: context.onPrimary,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(30.r),
+                topRight: Radius.circular(15.r),
               ),
-              Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 20.w,
-                ),
-                child: Column(
-                  children: [
-                    19.h.verticalSpace,
-                    InkWell(
-                      onTap: (){
-                        JobProvider.HideJob(context , jobid);
-                        
-                      },
-                      child: Row(
-                        children: [
-                          15.w.horizontalSpace,
-                          SvgPicture.asset(AppAssets.svg.eyeOff),
-                          28.w.horizontalSpace,
-                          Text(
-                            AppStrings.hideJob,
-                            style: context.titleLarge.copyWith(
-                              fontWeight: FontWeight.w400,
-                            ),
+            ),
+            child: Column(
+              children: [
+                Align(
+                  alignment: Alignment.topRight,
+                  child: InkWell(
+                    onTap: () => Navigator.pop(context),
+                    child: Container(
+                      height: 53.h,
+                      width: 63.w,
+                      decoration: BoxDecoration(
+                          color: context.onPrimary,
+                          borderRadius: BorderRadius.only(
+                            topRight: Radius.circular(15.r),
+                            bottomLeft: Radius.circular(30.r),
                           ),
-                        ],
+                          boxShadow: [
+                            BoxShadow(
+                              color: context.tertiary.withOpacity(0.1),
+                              offset: const Offset(-2, 2),
+                              blurRadius: 15,
+                            )
+                          ]),
+                      child: Icon(
+                        Icons.close,
+                        size: 30.sp,
+                        color: const Color(0XFF002461),
                       ),
                     ),
-                    19.h.verticalSpace,
-                    const Divider(
-                      color: Color(0XFF9BA8BB),
-                    ),
-                    16.h.verticalSpace,
-                    InkWell(
-                      onTap: () => Navigator.pushNamed(
-                        context,
-                        RouteName.reportJob,
-                        arguments: MyArguments(
-                    data: jobid,
                   ),
-                      ),
-                      child: Row(
-                        children: [
-                          15.w.horizontalSpace,
-                          SvgPicture.asset(AppAssets.svg.report),
-                          28.w.horizontalSpace,
-                          Text(
-                            AppStrings.reportJob,
-                            style: context.titleLarge.copyWith(
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    // 19.h.verticalSpace,
-                    // const Divider(
-                    //   color: Color(0XFF9BA8BB),
-                    // ),
-                    // 16.h.verticalSpace,
-                    // Row(
-                    //   children: [
-                    //     15.w.horizontalSpace,
-                    //     SvgPicture.asset(AppAssets.svg.copy),
-                    //     28.w.horizontalSpace,
-                    //     Text(
-                    //       AppStrings.copyLink,
-                    //       style: context.titleLarge.copyWith(
-                    //         fontWeight: FontWeight.w400,
-                    //       ),
-                    //     ),
-                    //   ],
-                    // ),
-                  ],
                 ),
-              )
-            ],
-          ),
-        );});
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 20.w,
+                  ),
+                  child: Column(
+                    children: [
+                      19.h.verticalSpace,
+                      InkWell(
+                        onTap: () {
+                          JobProvider.HideJob(context, jobid);
+                        },
+                        child: Row(
+                          children: [
+                            15.w.horizontalSpace,
+                            SvgPicture.asset(AppAssets.svg.eyeOff),
+                            28.w.horizontalSpace,
+                            Text(
+                              AppStrings.hideJob,
+                              style: context.titleLarge.copyWith(
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      19.h.verticalSpace,
+                      const Divider(
+                        color: Color(0XFF9BA8BB),
+                      ),
+                      16.h.verticalSpace,
+                      InkWell(
+                        onTap: () => Navigator.pushNamed(
+                          context,
+                          RouteName.reportJob,
+                          arguments: MyArguments(
+                            data: jobid,
+                          ),
+                        ),
+                        child: Row(
+                          children: [
+                            15.w.horizontalSpace,
+                            SvgPicture.asset(AppAssets.svg.report),
+                            28.w.horizontalSpace,
+                            Text(
+                              AppStrings.reportJob,
+                              style: context.titleLarge.copyWith(
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      // 19.h.verticalSpace,
+                      // const Divider(
+                      //   color: Color(0XFF9BA8BB),
+                      // ),
+                      // 16.h.verticalSpace,
+                      // Row(
+                      //   children: [
+                      //     15.w.horizontalSpace,
+                      //     SvgPicture.asset(AppAssets.svg.copy),
+                      //     28.w.horizontalSpace,
+                      //     Text(
+                      //       AppStrings.copyLink,
+                      //       style: context.titleLarge.copyWith(
+                      //         fontWeight: FontWeight.w400,
+                      //       ),
+                      //     ),
+                      //   ],
+                      // ),
+                    ],
+                  ),
+                )
+              ],
+            ),
+          );
+        });
       },
     );
   }
 
-static dynamic businessjobOptionsSheet(
-  BuildContext context, {
-  VoidCallback? onDelete,
-  dynamic jobdata,
-}){
+  static dynamic businessjobOptionsSheet(
+    BuildContext context, {
+    VoidCallback? onDelete,
+    dynamic jobdata,
+  }) {
     return showModalBottomSheet(
       context: context,
       builder: (BuildContext context) {
@@ -200,9 +195,9 @@ static dynamic businessjobOptionsSheet(
                       onTap: () => Navigator.popAndPushNamed(
                         context,
                         RouteName.businessEditPostedJob,
-                         arguments: MyArguments(
-                              data:jobdata,
-                            ), 
+                        arguments: MyArguments(
+                          data: jobdata,
+                        ),
                       ),
                       child: Row(
                         children: [
@@ -380,113 +375,159 @@ static dynamic businessjobOptionsSheet(
   }
 
   static Widget buildTaxFormUI(BuildContext context) {
+    print('Helllooo');
     final TextEditingController dobController = TextEditingController();
-        final TextEditingController dobformattedController = TextEditingController();
+    final TextEditingController dobformattedController =
+        TextEditingController();
 
-     final TextEditingController firsnameController = TextEditingController();
-      final TextEditingController lastnameController = TextEditingController();
-       final TextEditingController addressController = TextEditingController();
-        final TextEditingController ssnController = TextEditingController();
-
-    return
-    Consumer(builder: (context, WidgetRef ref, child) {
+    final TextEditingController firsnameController = TextEditingController();
+    final TextEditingController lastnameController = TextEditingController();
+    final TextEditingController addressController = TextEditingController();
+    final TextEditingController ssnController = TextEditingController();
+  bool iseditable = false;
+    return Consumer(builder: (context, WidgetRef ref, child) {
       final getAllJobs = ref.watch(athleteHomeProviderNotifier.notifier);
-    return
-     Expanded(
-      child: ListView(
-        // crossAxisAlignment: CrossAxisAlignment.center,
-        padding: EdgeInsets.symmetric(
-          horizontal: 20.w,
+      final taxProvider = ref.watch(taxFutureProvider);
+      return Expanded(
+          child: taxProvider.when(
+         loading: () => Center(child: Utils.spinkit),
+        error: (error, stackTrace) => Center(
+          child: Text('Error $error'),
         ),
-        children: [
-          Text(
-            'Enter the info you use when\nfiling your taxes',
-            style: context.displayMedium.copyWith(
-              fontWeight: FontWeight.w500,
+        data: (data) {
+
+           firsnameController.text = data['userTaxVerification']['firstName'] ?? '';
+            lastnameController.text = data['userTaxVerification']['lastName'] ?? '';
+            dobController.text = HelperFuctions.getFormattedDate(DateTime.parse(data['userTaxVerification']['dateOfBirth']));
+            dobformattedController.text = "${DateTime.parse(data['userTaxVerification']['dateOfBirth']).toIso8601String()}Z";
+            addressController.text = data['userTaxVerification']['address'] ?? '';
+            ssnController.text = data['userTaxVerification']['SSN'] ?? '';
+
+          print('data ${data['userTaxVerification']}');
+
+          if(data['userTaxVerification'] != null){
+             iseditable  = true;
+          }
+
+          return ListView(
+            // crossAxisAlignment: CrossAxisAlignment.center,
+            padding: EdgeInsets.symmetric(
+              horizontal: 20.w,
             ),
-            textAlign: TextAlign.center,
-          ),
-          40.h.verticalSpace,
-          AuthTextField(
-            controller: firsnameController,
-            label: AppStrings.legalfirstName,
-            hint: AppStrings.enterLegalFirstName,
-          ),
-          20.h.verticalSpace,
-          AuthTextField(
-            controller: lastnameController,
-            label: AppStrings.legalLastName,
-            hint: AppStrings.enterLegalLastName,
-          ),
-          20.h.verticalSpace,
-          AuthTextField(
-            
-            hint: AppStrings.enterDOB,
-            label: AppStrings.dobLabel,
-            controller: dobController,
-            icon: AppAssets.svg.calendarGrey,
-            readOnly: true,
-            initialValue: HelperFuctions.getFormattedDate(DateTime.now()),
-            onTap: () async {
-              await HelperFuctions.selectDate(context).then((value) {
-                if (value != null) {
-                  G.Log(value.toIso8601String());
-                  dobController.text = HelperFuctions.getFormattedDate(value);
-                  dobformattedController.text = "${value.toIso8601String()}Z" ;
-                  G.Log('select Dob  $value');
-                }
-              });
-            },
-          ),
-          20.h.verticalSpace,
-          AuthTextField(
-            controller: addressController,
-            label: AppStrings.address,
-            hint: AppStrings.enterAddress,
-          ),
-          20.h.verticalSpace,
-          AuthTextField(
-            controller: ssnController,
-            label: AppStrings.ssnAndItin,
-            hint: AppStrings.enterSsnAndItin,
-          ),
-          20.h.verticalSpace,
-          Text(
-            'For any year you sell \$600 or more, we’ll share your\n earnings with the IRS and issue you a form 1099.k.',
-            style: context.titleMedium,
-          ),
-          20.h.verticalSpace,
-          Text(
-            'What’s form 1099-K?',
-            style: context.titleMedium.copyWith(
-              color: context.secondary,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          75.h.verticalSpace,
-          CustomTextButton(
-            onTap: (){
+            children: [
+              Text(
+                'Enter the info you use when\nfiling your taxes',
+                style: context.displayMedium.copyWith(
+                  fontWeight: FontWeight.w500,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              40.h.verticalSpace,
+              AuthTextField(
+                controller: firsnameController,
+                label: AppStrings.legalfirstName,
+                hint: AppStrings.enterLegalFirstName,
+              ),
+              20.h.verticalSpace,
+              AuthTextField(
+                controller: lastnameController,
+                label: AppStrings.legalLastName,
+                hint: AppStrings.enterLegalLastName,
+              ),
+              20.h.verticalSpace,
+              AuthTextField(
+                hint: AppStrings.enterDOB,
+                label: AppStrings.dobLabel,
+                controller: dobController,
+                icon: AppAssets.svg.calendarGrey,
+                readOnly: true,
+                initialValue: HelperFuctions.getFormattedDate(DateTime.now()),
+                onTap: () async {
+                  await HelperFuctions.selectDate(context,
+                          initialDate: DateTime.now())
+                      .then((value) {
+                    if (value != null) {
+                      G.Log(value.toIso8601String());
+                      dobController.text =
+                          HelperFuctions.getFormattedDate(value);
+                      dobformattedController.text =
+                          "${value.toIso8601String()}Z";
+                      G.Log('select Dob  $value');
+                    }
+                  });
+                },
+              ),
+              20.h.verticalSpace,
+              AuthTextField(
+                controller: addressController,
+                label: AppStrings.address,
+                hint: AppStrings.enterAddress,
+              ),
+              20.h.verticalSpace,
+              AuthTextField(
+                controller: ssnController,
+                label: AppStrings.ssnAndItin,
+                hint: AppStrings.enterSsnAndItin,
+              ),
+              20.h.verticalSpace,
+              Text(
+                'For any year you sell \$600 or more, we’ll share your\n earnings with the IRS and issue you a form 1099.k.',
+                style: context.titleMedium,
+              ),
+              20.h.verticalSpace,
+              Text(
+                'What’s form 1099-K?',
+                style: context.titleMedium.copyWith(
+                  color: context.secondary,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              75.h.verticalSpace,
+              if(iseditable == true) ...[]
+              else ...[
+                    CustomTextButton(
+                onTap: () {
+               
+                  if(firsnameController.text.isEmpty){ 
 
-              var data ={
-                  'firstName' : firsnameController.text,
-                   'lastName' : lastnameController.text,
-                   'dateOfBirth' : dobformattedController.text,
-                   'address' : addressController.text,
-                   'SSN' : ssnController.text
-              };
+                  }
+                  else if(lastnameController.text.isEmpty){
+                     
+                  }
+                   else if(lastnameController.text.isEmpty){
+                     
+                  }
+                   else if(lastnameController.text.isEmpty){
+                     
+                  }
+                   else if(lastnameController.text.isEmpty){
+                     
+                  }
 
+                 
+                 
 
-              getAllJobs.UploadTaxData(context, data);
-      
-            },
-            text: AppStrings.submit,
-            bgColor: context.primary,
-            
-          ),
-          200.h.verticalSpace,
-        ],
-      ),
-    );});
+                  var data = {
+                    'firstName': firsnameController.text,
+                    'lastName': lastnameController.text,
+                    'dateOfBirth': dobformattedController.text,
+                    'address': addressController.text,
+                    'SSN': ssnController.text
+                  };
+
+                  getAllJobs.UploadTaxData(context, data);
+                },
+                text: AppStrings.submit,
+                bgColor: context.primary,
+              ),
+              ],
+          
+              200.h.verticalSpace,
+            ],
+          );
+        },
+      ));
+    });
   }
 
   static dynamic filterSheetforAthlete(BuildContext context) {
@@ -567,7 +608,8 @@ static dynamic businessjobOptionsSheet(
                         title: AppStrings.sport,
                         options: AppStrings.dummySports,
                         value: athleteHomeProvider.filterSports,
-                        onTap: (val) => controller.setSportFilter(sport: val['name']),
+                        onTap: (val) =>
+                            controller.setSportFilter(sport: val['name']),
                       ),
                       30.h.verticalSpace,
                       ...selectableTagBox(
@@ -585,8 +627,8 @@ static dynamic businessjobOptionsSheet(
                         options: AppStrings.datePosteds,
                         value: athleteHomeProvider.filterDuration,
                         isMultiple: false,
-                        onTap: (val) =>
-                            controller.setDurationFilter(duration: val['name'] , value: val['value']),
+                        onTap: (val) => controller.setDurationFilter(
+                            duration: val['name'], value: val['value']),
                       ),
                       30.h.verticalSpace,
                       ...selectableTagBox(
@@ -595,8 +637,8 @@ static dynamic businessjobOptionsSheet(
                         options: AppStrings.minimumCompensations,
                         value: athleteHomeProvider.filterCompensation,
                         isMultiple: false,
-                        onTap: (val) =>
-                            controller.setCompensationFilter(compensation: val['name']),
+                        onTap: (val) => controller.setCompensationFilter(
+                            compensation: val['name']),
                       ),
                     ],
                   ),
@@ -607,12 +649,10 @@ static dynamic businessjobOptionsSheet(
                   padding: EdgeInsets.only(
                       top: 18.h, bottom: 34.h, left: 0.055.sw, right: 0.055.sw),
                   child: CustomTextButton(
-                    onTap: (){
-                     
-                      
+                    onTap: () {
                       //  Navigator.pop(context);
-                       controller.validation(context);
-                    } ,
+                      controller.validation(context);
+                    },
                     text: AppStrings.apply,
                     bgColor: context.primary,
                   ),

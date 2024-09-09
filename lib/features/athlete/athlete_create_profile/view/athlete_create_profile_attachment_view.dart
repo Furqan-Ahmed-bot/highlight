@@ -10,150 +10,142 @@ class AthleteCreateProfileAttachementView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return
-     Consumer(builder: (context, WidgetRef ref, child) {
+    return Consumer(builder: (context, WidgetRef ref, child) {
       final athleteProvider = ref.watch(athleteCreateProfileProvider.notifier);
       final athleteState = ref.watch(athleteCreateProfileProvider);
-      return 
-     Scaffold(
-      appBar: CustomAppBar.primary(
-        context,
-        title: AppStrings.createProfile,
-        titleColor: context.primaryContainer,
-        actionStr: '3/3',
-        onLeadingTap: () async {
-          if (!Navigator.canPop(context)) {
-            Navigator.pushReplacementNamed(
-              context,
-              RouteName.selectUser,
-            );
-          } else {
-            Navigator.pop(context);
-          }
-          await UserAuth().clear();
-        },
-      ),
-      body: ListView(
-        padding: EdgeInsets.symmetric(horizontal: 0.055.sw, vertical: 34.h),
-        children: [
-          AuthTextField(
-            controller: bioController,
-            hint: AppStrings.bioHint,
-            radius: 7.r,
-            minLine: 10,
-            maxLine: 10,
-          ),
-          32.h.verticalSpace,
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                AppStrings.addPhotosVideos,
-                style: context.titleLarge.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              Consumer(builder: (_, ref, c) {
-                final media = ref.watch(athleteCreateProfileProvider).media;
-
-                return Text(
-                  '${media.length}/6',
-                  style: context.bodySmall.copyWith(
-                    color: context.primaryContainer,
-                  ),
-                );
-              }),
-            ],
-          ),
-          20.h.verticalSpace,
-          SizedBox(
-            
-            height: 0.3.sh,
-            width: 1.sw,
-            child: Consumer(builder: (_, ref, c) {
-              final media = ref.watch(athleteCreateProfileProvider).media;
-              final authController =
-                  ref.read(athleteCreateProfileProvider.notifier);
-              return GridView.builder(
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 3,
-                      crossAxisSpacing: 10,
-                      mainAxisSpacing: 10,
-                      mainAxisExtent: 117),
-                  itemCount: media.length >= 6 ? 6 : media.length + 1,
-                  itemBuilder: (_, i) {
-                    if (i == media.length) {
-                      return CustomImages.addImageBox(context, () async {
-                        //  ref.read(feedbackProvider.notifier).update((state) => HelperFuctions.pickImages());
-
-                        HelperFuctions.pickImages().then((value) {
-                          if (value.isNotEmpty) {
-                            authController.addImages(files: value);
-                          }
-                        }).catchError((e) => G.Log(e));
-                      });
-                    } else {
-                      return CustomImages.imageBox(
-                        context,
-                        onDelete: () => authController.removeImage(index: i),
-                        image: media[i],
-                      );
-                    }
-                  });
-            }),
-          ),
-        ],
-      ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.only(
-          left: 0.055.sw,
-          right: 0.055.sw,
-          bottom: 0.035.sh,
-          top: 0.016.sh,
+      return Scaffold(
+        appBar: CustomAppBar.primary(
+          context,
+          title: AppStrings.createProfile,
+          titleColor: context.primaryContainer,
+          actionStr: '3/3',
+          onLeadingTap: () async {
+            if (!Navigator.canPop(context)) {
+              Navigator.pushReplacementNamed(
+                context,
+                RouteName.selectUser,
+              );
+            } else {
+              Navigator.pop(context);
+            }
+            await UserAuth().clear();
+          },
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        body: ListView(
+          padding: EdgeInsets.symmetric(horizontal: 0.055.sw, vertical: 34.h),
           children: [
-            CustomTextButton(
-              onTap: () => Navigator.pushNamedAndRemoveUntil(
-                  context, RouteName.athleteMainHome, (route) => false),
-              text: AppStrings.skip,
-              bgColor: context.onPrimary,
-              bdColor: context.primary,
-              fixedSize: Size(181.w, 52.h),
+            AuthTextField(
+              controller: bioController,
+              hint: AppStrings.bioHint,
+              radius: 7.r,
+              minLine: 10,
+              maxLine: 10,
             ),
-            CustomTextButton(
-              onTap: (){
+            32.h.verticalSpace,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  AppStrings.addPhotosVideos,
+                  style: context.titleLarge.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Consumer(builder: (_, ref, c) {
+                  final media = ref.watch(athleteCreateProfileProvider).media;
 
-                if(bioController.text.isEmpty){
-                   Utils.warningBar(context: context, message: 'Please Write Bio');
-                }
-                else if(athleteState.media.isEmpty){
-                                      Utils.warningBar(context: context, message: 'Upload Images');
+                  return Text(
+                    '${media.length}/6',
+                    style: context.bodySmall.copyWith(
+                      color: context.primaryContainer,
+                    ),
+                  );
+                }),
+              ],
+            ),
+            20.h.verticalSpace,
+            SizedBox(
+              height: 0.3.sh,
+              width: 1.sw,
+              child: Consumer(builder: (_, ref, c) {
+                final media = ref.watch(athleteCreateProfileProvider).media;
+                final authController =
+                    ref.read(athleteCreateProfileProvider.notifier);
+                return GridView.builder(
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 3,
+                            crossAxisSpacing: 10,
+                            mainAxisSpacing: 10,
+                            mainAxisExtent: 117),
+                    itemCount: media.length >= 6 ? 6 : media.length + 1,
+                    itemBuilder: (_, i) {
+                      if (i == media.length) {
+                        return CustomImages.addImageBox(context, () async {
+                          //  ref.read(feedbackProvider.notifier).update((state) => HelperFuctions.pickImages());
 
-                }
-                else{
-                              athleteProvider.uploadImagesSequentially().then((value){
-                       var data = {
-               'bio' : bioController.text,
-             
-            };
-         athleteProvider.uploadBio(data, context);
-                   
-                });
-                   
-                }
-                //  Navigator.pushNamedAndRemoveUntil(
-                //   context, RouteName.athleteMainHome, (route) => false);
-   
-          
-              },
-              fixedSize: Size(181.w, 52.h),
-              text: AppStrings.continueStr,
+                          HelperFuctions.pickImages().then((value) {
+                            if (value.isNotEmpty) {
+                              authController.addImages(files: value);
+                            }
+                          }).catchError((e) => G.Log(e));
+                        });
+                      } else {
+                        return CustomImages.imageBox(
+                          context,
+                          onDelete: () => authController.removeImage(index: i),
+                          image: media[i],
+                        );
+                      }
+                    });
+              }),
             ),
           ],
         ),
-      ),
-    );});
+        bottomNavigationBar: Padding(
+          padding: EdgeInsets.only(
+            left: 0.055.sw,
+            right: 0.055.sw,
+            bottom: 0.035.sh,
+            top: 0.016.sh,
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              CustomTextButton(
+                onTap: () => Navigator.pushNamedAndRemoveUntil(
+                    context, RouteName.athleteMainHome, (route) => false),
+                text: AppStrings.skip,
+                bgColor: context.onPrimary,
+                bdColor: context.primary,
+                fixedSize: Size(181.w, 52.h),
+              ),
+              CustomTextButton(
+                onTap: () {
+                  if (bioController.text.isEmpty) {
+                    Utils.warningBar(
+                        context: context, message: 'Please Write Bio');
+                  } else if (athleteState.media.isEmpty) {
+                    Utils.warningBar(
+                        context: context, message: 'Upload Images');
+                  } else {
+                    athleteProvider.uploadImagesSequentially(context).then((value) {
+                      var data = {
+                        'bio': bioController.text,
+                      };
+                      athleteProvider.uploadBio(data, context);
+                    });
+                  }
+                  //  Navigator.pushNamedAndRemoveUntil(
+                  //   context, RouteName.athleteMainHome, (route) => false);
+                },
+                fixedSize: Size(181.w, 52.h),
+                text: AppStrings.continueStr,
+              ),
+            ],
+          ),
+        ),
+      );
+    });
   }
 }

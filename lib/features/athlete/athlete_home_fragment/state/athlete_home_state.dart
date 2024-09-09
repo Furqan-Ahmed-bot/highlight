@@ -12,6 +12,8 @@ class AthleteHomeState {
   List<dynamic> filteredJobs;
   List<dynamic> AllfilteredJobs;
   List<dynamic> savedJobsForUi;
+    Map taxData;
+
   
 
    AthleteHomeState({
@@ -27,6 +29,7 @@ class AthleteHomeState {
     this.filteredJobs = const [],
     this.AllfilteredJobs = const [],
     this.savedJobsForUi = const [],
+    this.taxData = const {},
   });
 
   AthleteHomeState copyWith({
@@ -42,6 +45,7 @@ class AthleteHomeState {
     List<dynamic>? filteredJobs,
     List<dynamic>? AllfilteredJobs,
     List<dynamic>? savedJobsForUi,
+    Map? taxData
     
   }) {
     return AthleteHomeState(
@@ -56,7 +60,8 @@ class AthleteHomeState {
       savedJobs: savedJobs ?? this.savedJobs,
       filteredJobs:  filteredJobs ?? this.filteredJobs,
       AllfilteredJobs:  AllfilteredJobs ?? this.AllfilteredJobs,
-      savedJobsForUi: savedJobsForUi ?? this.savedJobsForUi
+      savedJobsForUi: savedJobsForUi ?? this.savedJobsForUi,
+      taxData: taxData?? this.taxData
 
     );
   }

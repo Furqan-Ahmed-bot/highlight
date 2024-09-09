@@ -18,7 +18,7 @@ class AthleteAddBankView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final walletController = ref.read(athleteWalletPovider.notifier);
-      final walletControllerState = ref.read(athleteWalletPovider);
+      final walletControllerState = ref.watch(athleteWalletPovider);
 
     return Scaffold(
       appBar: CustomAppBar.primary(
@@ -58,12 +58,27 @@ class AthleteAddBankView extends ConsumerWidget {
           CustomTextButton(
             onTap: () {
 
-              var data = {
+               if(accNumController.text.isEmpty){
+                  Utils.warningBar(context: context, message: 'Please Enter Account Number');
+               }
+               else if(routingNumController.text.isEmpty){
+                 Utils.warningBar(context: context, message: 'Please Enter Routing Number');
+                  
+                 
+               }
+               else{
+                   var data = {
                  "accountNumber" : accNumController.text,
                  "routingNumber" : routingNumController.text
               };
+
+                 walletController.AddBank(context, data);
+                 
+               }
+
+           
              
-              walletController.AddBank(context, data);
+           
 
               // walletController.addBank(
               //   name: selectedBank.value ?? '',

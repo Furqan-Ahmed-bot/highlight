@@ -290,7 +290,38 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
       );
     });
   }
+ 
+  
+  //    getTaxData() async {
+  //   state = state.copyWith(loading: true);
+  //   await repo.getTaxData().then((res) {
+  //     G.Log(res);
 
+  //     final data = res["data"];
+
+  //     state = state.copyWith(
+  //       taxData: data['userTaxVerification'],
+  //       loading: false, 
+  //     );
+  //     G.Log(data);
+  //     return data;
+  //   }).onError((error, stackTrace) {
+  //     state = state.copyWith(loading: false);
+  //     G.Log(error);
+  //     throw error ?? Exception(AppStrings.somethingWentWrong);
+  //   });
+  // }
+
+    Future<dynamic> getTaxData() async => await repo.getTaxData().then((res) {
+        G.Log(res);
+        // Navigator.pop(context);
+        final data = res["data"] as Map<String, dynamic>;
+        G.Log(data);
+        return data;
+      }).onError((error, stackTrace) {
+        G.Log(error);
+        throw error ?? Exception(AppStrings.somethingWentWrong);
+      });
 
 void removeJobById( id) {
   print('ID to remove: $id');
@@ -308,3 +339,8 @@ final AutoDisposeStateNotifierProvider<AthleteHomeProvider, AthleteHomeState>
     athleteHomeProviderNotifier =
     AutoDisposeStateNotifierProvider<AthleteHomeProvider, AthleteHomeState>(
         (ref) => AthleteHomeProvider(repo: AllJobsRepository()));
+
+        
+final AutoDisposeFutureProvider<dynamic> taxFutureProvider =
+    AutoDisposeFutureProvider<dynamic>(
+        (ref) => ref.read(athleteHomeProviderNotifier.notifier).getTaxData());

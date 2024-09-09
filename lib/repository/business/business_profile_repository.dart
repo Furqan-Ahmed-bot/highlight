@@ -63,4 +63,19 @@ class BuisnessProfileRepository {
       rethrow;
     }
   }
+
+ 
+     Future<dynamic> getBussinessProfile() async {
+    try {
+      final response = await apiServices.getGetApiResponse(
+        AppUrl.myProfile,
+        withToken: true,
+      );
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+   
 }

@@ -107,7 +107,7 @@ class AthleteMyProfileView extends StatelessWidget {
                   ),
                   3.h.verticalSpace,
                   Text(
-                    '${user!.age}, ${user.address}',
+                    '${user.address}',
                     style: context.bodySmall.copyWith(
                       color: context.outline,
                       fontWeight: FontWeight.w500,
@@ -141,7 +141,7 @@ class AthleteMyProfileView extends StatelessWidget {
               detailCountBox(
                 context,
                 AppAssets.svg.footBall,
-                'Soccer',
+                '${user.athleteInfo.sport.name}',
                 // AppStrings.football,
               ),
               SizedBox(
@@ -167,7 +167,7 @@ class AthleteMyProfileView extends StatelessWidget {
               ),
               detailCountBox(
                 context,
-                '4.5',
+                 '${user.averageReceivedRating}',
                 AppStrings.rating,
               ),
             ],
@@ -211,7 +211,7 @@ class AthleteMyProfileView extends StatelessWidget {
           aboutDetailRow(
             context,
             label: AppStrings.sport,
-            value: 'Soccer',
+            value: '${user.athleteInfo.sport.name}',
           ),
           24.h.verticalSpace,
           aboutDetailRow(
@@ -226,8 +226,8 @@ class AthleteMyProfileView extends StatelessWidget {
             value: '${user.athleteInfo.position}',
           ),
           24.h.verticalSpace,
-          socialMediaBar(context),
-          24.h.verticalSpace,
+          // socialMediaBar(context),
+          // 24.h.verticalSpace,
           ...aboutDetailColumn(
             context,
             label: AppStrings.biography,
@@ -290,13 +290,13 @@ class AthleteMyProfileView extends StatelessWidget {
         // ),
         12.w.horizontalSpace,
         SvgPicture.asset(AppAssets.svg.instagramIcon),
-        7.w.horizontalSpace,
-        Text(
-          '2.5k',
-          style: context.titleMedium.copyWith(
-            color: context.outline,
-          ),
-        ),
+        // 7.w.horizontalSpace,
+        // Text(
+        //   '2.5k',
+        //   style: context.titleMedium.copyWith(
+        //     color: context.outline,
+        //   ),
+        // ),
       ],
     );
   }

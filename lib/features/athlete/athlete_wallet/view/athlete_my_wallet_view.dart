@@ -1,4 +1,5 @@
 import 'package:highlight/resources/basic_export.dart';
+import 'package:intl/intl.dart';
 
 import '../../athlete_create_profile/provider/athlete_create_profile_provider.dart';
 import '../provider/athlete_wallet_provider.dart';
@@ -28,11 +29,13 @@ class AthleteMyWalletView extends ConsumerWidget {
                   context,
                   balance: '\$${data['walletBalance']}',
                   onTransfer: () {
+                    
                     if (user!.isStripeVerified == false) {
                       ref
                           .read(athleteWalletPovider.notifier)
                           .connectStripe(context);
                     } else {
+                      G.widthdrawbalance = data['walletBalance'];
                       Navigator.pushNamed(
                         context,
                         RouteName.athleteSelectBank,
@@ -176,6 +179,12 @@ class AthleteMyWalletView extends ConsumerWidget {
   }
 
   Widget transactionTile(BuildContext context, data) {
+     DateTime parsedDateTime = DateTime.parse(data[0]['createdAt']);
+
+    // Format the date and time separately
+    String formattedDate =
+        DateFormat('yyyy-MM-dd').format(parsedDateTime); // e.g., 2024-01-01
+    String formattedTime = DateFormat('HH:mm:a').format(parsedDateTime);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -197,14 +206,14 @@ class AthleteMyWalletView extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${data['transactionType']}',
+                  '${data[0]['transactionType']}',
                   style: context.titleMedium.copyWith(
                     fontWeight: FontWeight.w500,
                   ),
                 ),
                 9.h.verticalSpace,
                 Text(
-                  'Aug 25, 2022 | 10:00 AM',
+                  '${formattedDate} | ${formattedTime}',
                   style: context.labelSmall,
                 ),
               ],
@@ -215,14 +224,14 @@ class AthleteMyWalletView extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '\$ ${data['amount']}',
+              '\$ ${data[0]['amount']}',
               style: context.titleMedium.copyWith(
                 fontWeight: FontWeight.w500,
               ),
             ),
             9.h.verticalSpace,
             Text(
-              '${data['transactionType']}',
+              '${data[0]['transactionType']}',
               style: context.labelSmall,
             ),
           ],

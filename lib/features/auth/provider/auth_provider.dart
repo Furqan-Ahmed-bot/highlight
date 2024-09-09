@@ -249,6 +249,7 @@ class AuthStateProvider extends StateNotifier<AuthState> {
       "email": email,
       "password": password,
       "loginMethod": type.toStringApiFormat(),
+      "fcmToken" :G.fcmToken
     };
 
     G.Log(data);

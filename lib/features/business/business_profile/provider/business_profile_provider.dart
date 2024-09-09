@@ -31,6 +31,10 @@ class BusinessProfileProvider extends StateNotifier<BusinessProfileState> {
     state = state.copyWith(user: UserModel.fromMap(userData));
   }
 
+ void addBusinessData(Map<String, dynamic> userData) {
+  state = state.copyWith(user: UserModel.fromMap(userData));
+}
+
   Future<void> createProfile(BuildContext context, data) async {
     Utils.loader(context);
     List<Future<void>> futures = [repo.uploadProfileInfo(data)];
@@ -125,6 +129,21 @@ class BusinessProfileProvider extends StateNotifier<BusinessProfileState> {
       );
     });
   }
+
+
+     Future<void> getBussinessProfile() async{
+     await repo.getBussinessProfile().then((res) {
+        final data = res["data"];
+
+        
+        addBusinessData(data);
+        G.Log(data);
+       
+      }).onError((error, stackTrace) {
+        G.Log(error);
+        throw error ?? Exception(AppStrings.somethingWentWrong);
+      });
+  } 
 }
 
 final StateNotifierProvider<BusinessProfileProvider, BusinessProfileState>

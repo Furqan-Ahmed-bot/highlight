@@ -709,7 +709,7 @@ class CustomCard {
                           width: 40,
                           child: ClipOval(
                             child:
-                                Image.network(bussinessinfo['profilePicture']),
+                                Image.network(bussinessinfo['profilePicture'] != null ? bussinessinfo['profilePicture'] : "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ0AAACUCAMAAAC+99ssAAAAOVBMVEX///+vs7Tu7uyssLHx8e+pra78/Pz39/eytrfIy8u2ubq8v7/f4N7p6efv8PDEx8fY2drQ0tLj5OUxwHkOAAAEv0lEQVR4nO2b0RKjIAxFKwFR0CL+/8cuaretVgkS0J1Z7mNn2h4TkpCAj0dRUVFRUVFRUVFRUVFR0X+tWsqnk5R3g6xVy+fQGtVULzXa2O4p67u5nJ5dq0EIqL4F7pNK2/FeM8pBN9Ua7BuxUma8DW004ojsTSig7e+AGzRgbLNEdbkB5eD+NVQg9HhliIw6nG3mA/O8ik0G+nTNZ68x33CebZJQFyw/Z7gYtmvMNzaxcBOfzpueuzivvvFUxuCoWxLbJNFlo6PDOWXCS2C5STBkoTNJ4PI4t7aJ4Koczk0IVwmWGG48V1j9ApU27/UJ2SY8nbJq1NHl6wjPJqRrU/p1wUu3JRgTW25SsqUnVQY6aBPR2eR+nSTSdEPyhOVObGHAJInbsAoG0ChtWqO1OuxwN99IUTKeDf5HU9s1dD1jnDPWd1aFrAVQCegCTAdV2zustzjvdABegu2AxM0gTMe/4Ra+gC0+vWIEVH+7ZZv5+gCjU1OyxFddt8M286EPRs55eJk4gnNCN9NAKxg16p7hGA7HE7RdvETYROuDYwyrgZpE1yERq/xwvEOeriL1t5hjBy+cE/IDpHpRIxGrMTjWI3SUqEU27OANicW3iPEok5UBeXLUdG7lIWuDsPD8+RQ0ajrnWuV/wPhygWQ7sAF0zN8wETKeRJ4bjdhJ/owMJpoO29p1AXDc+n8jPh8//Su66UPoBj9dE02HjCeS0InoPR5Wx1J4VkQnvCEBHWsRuuiEhzSyAaWCoZU2Hx2yfVqE9D/xszxsCIDsn2b1SFbKRydGFA5tLuI9i0VFgGu5v9xQ6LCMUiks43H0J+IzCjosxo2HzgTiszFD20XovXh4S1tVsXAhAx7l9ysOFz/qQXZQs/E8vuXIznP+fvwOCu+1fXi8D5jUC8LwPeSAB9oDuDFk3CwIgx6k63nhqb3Q4EPYKTih6wk94rEbPs5HEzYKp3SMAfOxWaAcH/+wdW3o7LilDBiDz2QBtB263qkbWoXej3qLNJzFKu2KDyqlVHPmVIA45Qk4q4BG761/UCEnA7QJGZrxRGNH3pkNCEDT9gxffcTp4sNfi6CxjE9h0FvdzM6d/FspM7w+3mJvv088yuOeqIVqZnvFad9Za4xpXXCwd/z6J+/0w6jjQQPo9UCbL0x8dT7AmS8rk49Tjk9Tdo8pdorGcVeW4Px9v5RD4zkJ2OogL1FjYtJuNQPt33ZuzDfsbgjiRygf7SUVYUJGKF94407sprly9DuJAnya/YP3a71El/G2YXsebkotP/ZPdA95s4EHby9xiLc5WCFs2TdaH+WhTewB3nqQl/Cy0fdWEk6kkjWeXf1KMrhH/fFt2FhsH+8T/cluo8x6r+mgM4ojvedRqS+R/Z2HRC66l/H+dlFN6quzS/MYdoByjLeURUqbuK+lZITME30amyrTvVSHB0FzbJ9cZs9zaVZqYahwLjAoswmvTGyq+4jbPNeNnWoyHGM57+FLKlzedxhoeDz3CxY1BS4z26Ro813zZl6c+bJ79a3z5uNXvtJYn+O7lG1WON/1bDNf2CzgttdUUQfzm9/xrQ8tyO9GW1TXUvLNOErK+l9A+1L90t0cRUVFRUVFRUVFRUVFRSn0B4LKQqxeTzDOAAAAAElFTkSuQmCC"),
                           ),
                         ),
                         12.w.horizontalSpace,
@@ -952,7 +952,9 @@ class CustomCard {
                       maxLines: 2,
                     ),
                     Spacer(),
-                    badges.Badge(
+                    if( data['unreadMessagesCount'] == 0) ...[]
+                    else ...[
+                          badges.Badge(
                       badgeStyle: const badges.BadgeStyle(
                           badgeColor: Color(0xFF262E3C)),
                       badgeContent: Text(
@@ -963,6 +965,8 @@ class CustomCard {
                             fontWeight: FontWeight.bold),
                       ),
                     ),
+                    ]
+                
                   ],
                 ),
               ),

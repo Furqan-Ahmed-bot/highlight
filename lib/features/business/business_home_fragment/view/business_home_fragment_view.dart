@@ -3,6 +3,7 @@
 import 'package:highlight/features/business/business_create_job_fragment/provider/get_allsports_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
+import '../../business_profile/provider/business_profile_provider.dart';
 import '../provder/business_home_provider.dart';
 
 class BusinessHomeFragmentView extends ConsumerStatefulWidget {
@@ -27,6 +28,12 @@ class _BusinessHomeFragmentViewState
   void initState() {
     super.initState();
     Future.microtask(() {
+      
+         
+      if(ref.read(businessProfileProvider).user == null){
+         ref.read(businessProfileProvider.notifier).getBussinessProfile();
+      }
+
       ref.read(businessHomeProvider.notifier).getAllAthletes();
     });
   }

@@ -3,6 +3,7 @@
 import 'package:highlight/features/athlete/athlete_schedules/provider/athlete_schedules_provider.dart';
 import 'package:highlight/model/date_range_model.dart';
 import 'package:highlight/resources/basic_export.dart';
+import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 import '../../chat/provider/chat_provider.dart';
@@ -19,15 +20,13 @@ class _AthleteSchedulesFragmentViewState
     extends ConsumerState<AthleteSchedulesFragmentView> {
   @override
   void initState() {
-      Future.microtask((){
-     ref.read(chatsProvider.notifier).getAllShedules();
+    Future.microtask(() {
+      ref.read(chatsProvider.notifier).getAllShedules();
     });
     super.initState();
-
-   
   }
 
-    final List<String> tabs = [
+  final List<String> tabs = [
     'Upcoming Dates',
     'Past Dates',
   ];
@@ -37,8 +36,7 @@ class _AthleteSchedulesFragmentViewState
     final chatState = ref.watch(chatsProvider);
     final chatController = ref.read(chatsProvider.notifier);
 
-    return
-     DefaultTabController(
+    return DefaultTabController(
       length: tabs.length,
       initialIndex: 0,
       child: Column(
@@ -49,18 +47,19 @@ class _AthleteSchedulesFragmentViewState
             tabs,
           ),
           Expanded(
-            child: TabBarView( 
+            child: TabBarView(
               children: [
-                chatState.loading?
-                Utils.spinkit:
-                buildScheduleJobsUi(context  , chatState.upcomingSchedules),
-                buildScheduleJobsUi(context , chatState.pastSchedules),
+                chatState.loading
+                    ? Utils.spinkit
+                    : buildScheduleJobsUi(
+                        context, chatState.upcomingSchedules, 0),
+                buildScheduleJobsUi(context, chatState.pastSchedules, 1),
               ],
             ),
           ),
         ],
       ),
-    );  
+    );
     // chatState.loading?
     // Utils.spinkit:
     // buildScheduleJobsUi(context, chatState.upcomingSchedules);
@@ -71,19 +70,24 @@ class _AthleteSchedulesFragmentViewState
     // );
   }
 
-  Widget buildScheduleJobsUi(BuildContext context, sheduleData) {
+  Widget buildScheduleJobsUi(BuildContext context, sheduleData, index) {
     return Column(
       children: [
         28.h.verticalSpace,
         Padding(
           padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 0.055.sw),
           child: SearchFilterField(
+            onChanged: (value) {
+              ref
+                  .read(chatsProvider.notifier)
+                  .searchFilteredAthlete(value, index);
+            },
             hint: AppStrings.searchHint,
             suffix: SizedBox(
               height: 24.h,
               width: 24.w,
               child: InkWell(
-                onTap: () => rangeDatePickerDialog(context),
+                onTap: () => rangeDatePickerDialog(context, index),
                 child: SvgPicture.asset(
                   AppAssets.svg.calendarBlue,
                 ),
@@ -104,7 +108,9 @@ class _AthleteSchedulesFragmentViewState
     );
   }
 
-  dynamic rangeDatePickerDialog(BuildContext context) {
+  dynamic rangeDatePickerDialog(BuildContext context, index) {
+    dynamic startDate;
+    dynamic endDate;
     ValueNotifier<RangeDateTime?> rangeDate = ValueNotifier(
       RangeDateTime(
         start: DateTime(2024, 3, 10),
@@ -191,6 +197,17 @@ class _AthleteSchedulesFragmentViewState
                                   start: start,
                                   end: end,
                                 );
+
+                                String startdate = DateFormat('yyyy-MM-dd')
+                                    .format(DateTime.parse(start.toString()));
+
+                                if (end != null) {
+                                  String enddate = DateFormat('yyyy-MM-dd')
+                                      .format(DateTime.parse(end.toString()));
+                                  endDate = enddate;
+                                }
+
+                                startDate = startdate;
                               },
                               rowHeight: 40,
                               headerStyle: HeaderStyle(
@@ -284,7 +301,16 @@ class _AthleteSchedulesFragmentViewState
                           bottom: 30.h,
                         ),
                         child: CustomTextButton(
-                          onTap: () => Navigator.pop(context),
+                          onTap: () {
+                            if (endDate == null) {
+                              Utils.warningBar(
+                                  context: context,
+                                  message: 'Please Select End Data');
+                            } else {
+                              ref.read(chatsProvider.notifier).searchShedule(
+                                  startDate, endDate, context, index);
+                            }
+                          },
                           text: AppStrings.apply,
                           bgColor: context.primary,
                         ),
@@ -299,6 +325,4 @@ class _AthleteSchedulesFragmentViewState
       ),
     );
   }
-
-
 }

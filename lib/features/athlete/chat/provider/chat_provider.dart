@@ -81,23 +81,21 @@ class ChatProvider extends StateNotifier<ChatState> {
 
     await repo.createGroup(data).then((res) {
       if (res['status']['success'] == true) {
-       
         state = state.copyWith(loading: false);
         Navigator.popAndPushNamed(
           context,
           RouteName.businessGroupChat,
+          arguments: MyArguments(
+            data: res['data']['id'],
+          ),
         );
 
-          // Future.delayed(
-          //   const Duration(seconds: 2),
-          //   (){
-          //      getAllGroups();
-          //   },
-          // );
-
-      
-      
-
+        Future.delayed(
+          const Duration(seconds: 2),
+          () {
+            getAllGroups();
+          },
+        );
       } else {
         state = state.copyWith(loading: false);
       }
@@ -297,8 +295,7 @@ class ChatProvider extends StateNotifier<ChatState> {
       } else {
         state = state.copyWith(
             upcomingSchedules: state.filteredupcomingShedule
-                .where(
-                    (item) => (item['agenda'].toLowerCase()).contains(query))
+                .where((item) => (item['agenda'].toLowerCase()).contains(query))
                 .toList());
       }
     } else {
@@ -313,7 +310,6 @@ class ChatProvider extends StateNotifier<ChatState> {
                 .toList());
       }
     }
-
   }
 
   Future<dynamic> searchShedule(startDate, endDate, context, index) async {

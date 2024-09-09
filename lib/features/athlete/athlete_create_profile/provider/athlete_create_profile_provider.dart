@@ -142,8 +142,9 @@ class AthleteCreateProfileProvider
 
 
 
-  Future<void> uploadImagesSequentially() async {
-    setLoading(true);
+  Future<void> uploadImagesSequentially(context) async {
+     Utils.loader(context);
+     
     for (var image in currentImages) {
       if (image != null) {
         try {
@@ -152,7 +153,9 @@ class AthleteCreateProfileProvider
             break;
           }
         } catch (e) {
+
           G.Log(e);
+          Navigator.pop(context);
         } finally {}
       }
     }
@@ -199,6 +202,8 @@ class AthleteCreateProfileProvider
         context: context,
         message: AppStrings.profileUpdatedSuccess,
       );
+
+     
     }).onError((error, stackTrace) {
       G.Log(error);
       Navigator.pop(context);
@@ -254,6 +259,7 @@ class AthleteCreateProfileProvider
   }
 
   Future<dynamic> uploadBio(dynamic data, context) async {
+   
     var bodydata = {
       'bio': data['bio'],
     };
@@ -285,7 +291,7 @@ class AthleteCreateProfileProvider
       return response;
     } on Exception catch (e) {
       urls.clear();
-
+   
       setFeedBackLoader(true);
       G.Log(e);
       rethrow;

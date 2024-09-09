@@ -1,5 +1,3 @@
-
-
 // ignore_for_file: avoid_print
 
 import 'dart:io';
@@ -11,8 +9,8 @@ class AllJobsRepository {
 
   Future<dynamic> getAllJobs() async {
     try {
-      final response = await apiServices
-          .getGetApiResponse(AppUrl.getJobs, withToken: true);
+      final response =
+          await apiServices.getGetApiResponse(AppUrl.getJobs, withToken: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -20,7 +18,7 @@ class AllJobsRepository {
     }
   }
 
-    Future<dynamic> getSingleJobs(id) async {
+  Future<dynamic> getSingleJobs(id) async {
     try {
       final response = await apiServices
           .getGetApiResponse('${AppUrl.getJobs}/$id', withToken: true);
@@ -30,11 +28,15 @@ class AllJobsRepository {
       rethrow;
     }
   }
-   Future<dynamic> saveJob(data) async {
+
+  Future<dynamic> saveJob(data) async {
     try {
-      final response = await apiServices
-          .getPostApiResponse(AppUrl.saveJob, data ,  withHeader: true,);
-          
+      final response = await apiServices.getPostApiResponse(
+        AppUrl.saveJob,
+        data,
+        withHeader: true,
+      );
+
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -42,11 +44,14 @@ class AllJobsRepository {
     }
   }
 
-   Future<dynamic> applyjob(data) async {
+  Future<dynamic> applyjob(data) async {
     try {
-      final response = await apiServices
-          .getPostApiResponse(AppUrl.applyJob, data ,  withHeader: true,);
-          
+      final response = await apiServices.getPostApiResponse(
+        AppUrl.applyJob,
+        data,
+        withHeader: true,
+      );
+
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -54,10 +59,10 @@ class AllJobsRepository {
     }
   }
 
-    Future<dynamic> getSavedJobs() async {
+  Future<dynamic> getSavedJobs() async {
     try {
-      final response = await apiServices
-          .getGetApiResponse(AppUrl.getsavedJobs, withToken: true);
+      final response = await apiServices.getGetApiResponse(AppUrl.getsavedJobs,
+          withToken: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -65,8 +70,7 @@ class AllJobsRepository {
     }
   }
 
-
-   Future<dynamic> getAppliedJobs() async {
+  Future<dynamic> getAppliedJobs() async {
     try {
       final response = await apiServices
           .getGetApiResponse(AppUrl.getappliedJobs, withToken: true);
@@ -77,10 +81,10 @@ class AllJobsRepository {
     }
   }
 
-   Future<dynamic> getongoingJobs() async {
+  Future<dynamic> getongoingJobs() async {
     try {
-      final response = await apiServices
-          .getGetApiResponse(AppUrl.getongoing, withToken: true);
+      final response = await apiServices.getGetApiResponse(AppUrl.getongoing,
+          withToken: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -88,10 +92,10 @@ class AllJobsRepository {
     }
   }
 
-   Future<dynamic> getclosedJobs() async {
+  Future<dynamic> getclosedJobs() async {
     try {
-      final response = await apiServices
-          .getGetApiResponse(AppUrl.getclosedJobs, withToken: true);
+      final response = await apiServices.getGetApiResponse(AppUrl.getclosedJobs,
+          withToken: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -123,11 +127,14 @@ class AllJobsRepository {
     }
   }
 
-     Future<dynamic> hideJob(data) async {
+  Future<dynamic> hideJob(data) async {
     try {
-      final response = await apiServices
-          .getPostApiResponse(AppUrl.hideJob, data ,  withHeader: true,);
-          
+      final response = await apiServices.getPostApiResponse(
+        AppUrl.hideJob,
+        data,
+        withHeader: true,
+      );
+
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -135,11 +142,14 @@ class AllJobsRepository {
     }
   }
 
-    Future<dynamic> reportJob(data) async {
+  Future<dynamic> reportJob(data) async {
     try {
-      final response = await apiServices
-          .getPostApiResponse(AppUrl.reportJob, data ,  withHeader: true,);
-          
+      final response = await apiServices.getPostApiResponse(
+        AppUrl.reportJob,
+        data,
+        withHeader: true,
+      );
+
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -147,11 +157,14 @@ class AllJobsRepository {
     }
   }
 
-     Future<dynamic> uploadTaxData(data) async {
+  Future<dynamic> uploadTaxData(data) async {
     try {
-      final response = await apiServices
-          .getPatchApiResponse(AppUrl.uploadTax, data ,  withHeader: true,);
-          
+      final response = await apiServices.getPatchApiResponse(
+        AppUrl.uploadTax,
+        data,
+        withHeader: true,
+      );
+
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -159,6 +172,14 @@ class AllJobsRepository {
     }
   }
 
-
-
+  Future<dynamic> getTaxData() async {
+    try {
+      final response = await apiServices.getGetApiResponse(AppUrl.uploadTax,
+          withToken: true);
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
 }

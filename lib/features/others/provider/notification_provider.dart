@@ -1,3 +1,4 @@
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:highlight/features/business/business_wallet/view/payment_intent.dart';
 import 'package:highlight/resources/basic_export.dart';
 import '../../../../repository/addfunds/add_funds_repository.dart';
@@ -11,6 +12,13 @@ class NotificationProvider extends StateNotifier<NotificationState> {
   NotificationProvider({
     required this.repo,
   }) : super(NotificationState());
+
+  increaseNotificaionCount(count){
+    state = state.copyWith(notificationcount: count);
+
+    print('Count ${state.notificationcount}');
+     
+  }
 
   Future<dynamic> getNotifications() async {
      state = state.copyWith(loading: true);

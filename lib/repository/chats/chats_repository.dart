@@ -171,6 +171,19 @@ class ChatsRepository {
       rethrow;
     }
   }
+     Future<dynamic> editGroup(dynamic data, chatid) async {
+    try {
+      final response = await apiServices.getPatchApiResponse(
+        '${AppUrl.removeGroupMembers}/${chatid}/add-members',
+        data,
+        withHeader: true,
+      );
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
 
 
     Future<dynamic> searchSchedules(startDate , endDate) async {

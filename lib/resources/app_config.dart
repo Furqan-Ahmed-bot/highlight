@@ -10,11 +10,11 @@ class AppConfig {
   static const String apiVersion = 'v1';
   // API Url
   static const String baseUrl =  
-  'https://gqtpw5tc-4400.inc1.devtunnels.ms/api/$apiVersion/';
-  //'https://xrwtph4c-4400.inc1.devtunnels.ms/api/$apiVersion/';
+  //'https://gqtpw5tc-4400.inc1.devtunnels.ms/api/$apiVersion/';
+  'https://xrwtph4c-4400.inc1.devtunnels.ms/api/$apiVersion/';
 
   static const String socketUrl = 
-  //'https://xrwtph4c-4400.inc1.devtunnels.ms';
-       'https://gqtpw5tc-4400.inc1.devtunnels.ms';
+  'https://xrwtph4c-4400.inc1.devtunnels.ms';
+     //  'https://gqtpw5tc-4400.inc1.devtunnels.ms';
     
 }

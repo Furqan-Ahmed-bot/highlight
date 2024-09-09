@@ -26,7 +26,7 @@ class AthleteWithdrawView extends ConsumerWidget {
           vertical: 30.h,
         ),
         children: [
-          buildWalletBalanceCard(context, balance: '\$15,658.2'),
+          buildWalletBalanceCard(context, balance: '\$ ${G.widthdrawbalance}'),
           20.h.verticalSpace,
           if (walletProvider.bankName.isNotEmpty)
             bankDetailTile(

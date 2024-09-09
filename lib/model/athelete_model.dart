@@ -31,6 +31,7 @@ class AthleteModel {
   final List<UserAthleticAchievement> userAthleticAchievements;
   final List<UserGalleryItem> userGallery;
   final int age;
+  final double averageReceivedRating;  // New field added
 
   AthleteModel({
     required this.id,
@@ -62,6 +63,7 @@ class AthleteModel {
     required this.userAthleticAchievements,
     required this.userGallery,
     required this.age,
+    required this.averageReceivedRating,  // Ensure this is required if present in every API response
   });
 
   // Create a factory constructor to parse JSON into an AthleteModel object
@@ -100,6 +102,7 @@ class AthleteModel {
           .map((galleryJson) => UserGalleryItem.fromJson(galleryJson))
           .toList(),
       age: json['age'],
+      averageReceivedRating: (json['averageReceivedRating'] as num).toDouble(),  // Parse the new field
     );
   }
 
@@ -135,6 +138,7 @@ class AthleteModel {
       'UserAthleticAchievements': userAthleticAchievements.map((e) => e.toJson()).toList(),
       'UserGallery': userGallery.map((e) => e.toJson()).toList(),
       'age': age,
+      'averageReceivedRating': averageReceivedRating,  // Add new field to JSON
     };
   }
 }
@@ -153,6 +157,7 @@ class AthleteInfo {
   final String? bio;
   final DateTime createdAt;
   final DateTime updatedAt;
+  final Sport sport;
 
   AthleteInfo({
     required this.id,
@@ -167,6 +172,7 @@ class AthleteInfo {
     this.bio,
     required this.createdAt,
     required this.updatedAt,
+    required this.sport,
   });
 
   // Create a factory constructor to parse JSON into an AthleteInfo object
@@ -184,6 +190,7 @@ class AthleteInfo {
       bio: json['bio'],
       createdAt: DateTime.parse(json['createdAt']),
       updatedAt: DateTime.parse(json['updatedAt']),
+       sport: Sport.fromJson(json['Sport']),
     );
   }
 
@@ -202,15 +209,47 @@ class AthleteInfo {
       'bio': bio,
       'createdAt': createdAt.toIso8601String(),
       'updatedAt': updatedAt.toIso8601String(),
+       'Sport': sport.toJson(),
+    };
+  }
+}
+
+class Sport {
+  final int id;
+  final String name;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+
+  Sport({
+    required this.id,
+    required this.name,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  // Create a factory constructor to parse JSON into a Sport object
+  factory Sport.fromJson(Map<String, dynamic> json) {
+    return Sport(
+      id: json['id'],
+      name: json['name'],
+      createdAt: DateTime.parse(json['createdAt']),
+      updatedAt: DateTime.parse(json['updatedAt']),
+    );
+  }
+
+  // Convert the Sport object to JSON
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'createdAt': createdAt.toIso8601String(),
+      'updatedAt': updatedAt.toIso8601String(),
     };
   }
 }
 
 // Define the BusinessInfo class
 class BusinessInfo {
-  // Define fields for BusinessInfo based on your JSON structure.
-  // As the provided JSON does not contain BusinessInfo fields, this class is left empty.
-
   BusinessInfo();
 
   // Create a factory constructor to parse JSON into a BusinessInfo object

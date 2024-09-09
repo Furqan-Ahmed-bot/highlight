@@ -117,9 +117,9 @@ class AthleteWalletProvider extends StateNotifier<AthleteWalletState> {
     state = state.copyWith(loading: true);
     // Utils.loader(context);
 
-    var dataa = {"accountNumber": "000999999991", "routingNumber": "110000000"};
+    // var dataa = {"accountNumber": "000999999991", "routingNumber": "110000000"};
 
-    await repo.addBank(dataa).then((res) {
+    await repo.addBank(data).then((res) {
       if (res['status']['success'] == true) {
         state = state.copyWith(loading: false);
         var data =  res['data'];

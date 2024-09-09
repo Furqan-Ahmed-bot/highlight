@@ -1,10 +1,12 @@
 // CustomNavBar
 
-// ignore_for_file: prefer_const_constructors
+// ignore_for_file: prefer_const_constructors, sort_child_properties_last, unnecessary_brace_in_string_interps
 
 import 'package:highlight/features/athlete/home/provider/athlete_main_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
+import '../../../others/provider/notification_count_provider.dart';
+import '../../../others/provider/notification_provider.dart';
 import '../../../others/view/athlete_notificationsview.dart';
 
 class AthleteHomeAppBar extends ConsumerWidget {
@@ -14,7 +16,7 @@ class AthleteHomeAppBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final currentIndex = ref.watch(athleteMainHomeProvider);
-
+    final notificationCount = ref.watch(notificationProvider);
     return AppBar(
       // toolbarHeight: 78.h,
       automaticallyImplyLeading: false,
@@ -34,7 +36,6 @@ class AthleteHomeAppBar extends ConsumerWidget {
         ),
         child: IconButton(
             onPressed: () {
-              
               mainHomeKey.currentState?.openDrawer();
             },
             style: IconButton.styleFrom(
@@ -79,7 +80,7 @@ class AthleteHomeAppBar extends ConsumerWidget {
           //     ),
           //   ),
           // ),
-        // if (currentIndex == 4)
+          // if (currentIndex == 4)
           SizedBox.fromSize(
             size: Size(28.w, 28.h),
             child: IconButton(
@@ -97,21 +98,62 @@ class AthleteHomeAppBar extends ConsumerWidget {
             ),
           ),
         10.w.horizontalSpace,
-        SizedBox.fromSize(
-          size: Size(28.w, 28.h),
-          child: IconButton(
-            onPressed: (){
-               Navigator.push(context, MaterialPageRoute(builder: (context) => AthleteNotificationsView()));
-            },
-            style: IconButton.styleFrom(
-              fixedSize: Size(28.w, 28.h),
-              padding: EdgeInsets.zero,
-            ),
-            icon: SvgPicture.asset(
-              AppAssets.svg.notification,
+        GestureDetector(
+          onTap: () {},
+          child: SizedBox(
+            height: 50,
+            width: 30.w,
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: Align(
+                    alignment: Alignment.topRight,
+                    child: Icon(
+                      Icons.notifications,
+                      color: Colors.blue,
+                    ),
+                  ),
+                ),
+                Positioned(
+                  top: 0.w,
+                  right: 0.5.w,
+                  child: Container(
+                    width: 10,
+                    height: 10,
+                    child: Center(
+                        child: Padding(
+                      padding: const EdgeInsets.all(0.1),
+                      child: Text(
+                        '${notificationCount.notificationcount}',
+                        style: TextStyle(fontSize: 8, color: Colors.white),
+                      ),
+                    )),
+                    decoration: BoxDecoration(
+                      color: Colors.red,
+                      borderRadius: BorderRadius.circular(30.w),
+                    ),
+                  ),
+                )
+              ],
             ),
           ),
         ),
+
+        // SizedBox.fromSize(
+        //   size: Size(28.w, 28.h),
+        //   child: IconButton(
+        //     onPressed: (){
+        //        Navigator.push(context, MaterialPageRoute(builder: (context) => AthleteNotificationsView()));
+        //     },
+        //     style: IconButton.styleFrom(
+        //       fixedSize: Size(28.w, 28.h),
+        //       padding: EdgeInsets.zero,
+        //     ),
+        //     icon: SvgPicture.asset(
+        //       AppAssets.svg.notification,
+        //     ),
+        //   ),
+        // ),
         0.055.sw.horizontalSpace,
       ],
     );
