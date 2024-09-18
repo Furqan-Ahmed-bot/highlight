@@ -1,4 +1,3 @@
-
 // ignore_for_file: prefer_const_constructors
 
 import 'dart:io';
@@ -136,15 +135,19 @@ class NotificationServices {
   }
 
   void handleMessage(BuildContext context, [RemoteMessage? message]) {
-    if (AppConfig.userType == UserType.athlete) {
-      Navigator.push(context,
-          MaterialPageRoute(builder: (context) => AthleteNotificationsView()));
-    }
+    // Navigator.pushNamed(context, RouteName.athleteBusinessByCategory);
     G.Log("handle message called");
 
     G.Log("Notitfication title ${message?.notification?.title}");
     G.Log("Notitfication Body ${message?.notification?.body}");
     G.Log("Notitfication Payload ${message?.data}");
+    try {
+      Navigator.push(context,
+          MaterialPageRoute(builder: (context) => AthleteNotificationsView()));
+    } on Exception catch (e) {
+      // TODO
+      G.Log(e);
+    }
   }
 
   Future<void> setUpInteractMessage(BuildContext context) async {
@@ -159,6 +162,10 @@ class NotificationServices {
     });
     // when app is in background
     FirebaseMessaging.onMessageOpenedApp.listen((event) {
+      //    if (AppConfig.userType == UserType.athlete) {
+      //   Navigator.push(context,
+      //       MaterialPageRoute(builder: (context) => AthleteNotificationsView()));
+      // }
       G.Log("when in background");
       handleMessage(context);
     });

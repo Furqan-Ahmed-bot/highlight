@@ -51,10 +51,11 @@ class _MyAppState extends ConsumerState<MyApp> {
     // LocalNotificationService.initialize(context);
     super.initState();
     noti.requestNotificationPermission();
-    noti.firebaseInit(context, () {
-      // notificationCount +=1;
+    noti.firebaseInit(context, () { 
+      // notificationCount +=1; 
       ref.read(notificationProvider.notifier).increaseNotificaionCount();
     });
+    noti.setUpInteractMessage(context);
   }
 
   @override

@@ -67,7 +67,7 @@ class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
         title: AppStrings.editJob,
         actionStr: AppStrings.save,
         onActionTap: () {
-          controller.editJob(context, widget.jobdata['id']);
+          controller.editJob(context, widget.jobdata['id'] , widget.jobisDarft);
         },
       ),
       body: ListView(
