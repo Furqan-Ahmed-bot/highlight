@@ -1,4 +1,4 @@
-// ignore_for_file: must_be_immutable
+// ignore_for_file: must_be_immutable, unused_local_variable
 
 import 'package:highlight/features/athlete/chat/provider/chat_provider.dart';
 import 'package:highlight/features/widgets/input_formatters.dart';
@@ -777,13 +777,15 @@ class SearchFilterField extends StatelessWidget {
 
 class ChatTextField extends StatelessWidget { 
   final chatId;
-   ChatTextField({super.key , this.chatId});
+  final userId;
+   ChatTextField({super.key , this.chatId , this.userId});
   final messageController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return
          Consumer(builder: (context, WidgetRef ref, child) {
      final chatProviders = ref.watch(chatsProvider.notifier);
+     final chatState = ref.watch(chatsProvider);
       final authController =
                   ref.read(athleteCreateProfileProvider.notifier);
      return
@@ -833,11 +835,21 @@ class ChatTextField extends StatelessWidget {
                     AppAssets.svg.attachment,
                   ),
                 ),
+
+                chatState.ismessageSend?
+                Container():
                 InkWell(
                    onTap: (){
                   
-                     chatProviders.createChat(chatId, messageController.text, context);
-                   // chatProviders.createChatwithMessages(chatId, messageController.text, context);
+                    if(chatState.media.isNotEmpty){
+                        chatProviders.createChatwithMessages(chatId,  'dummy', context , userId);
+                    }
+                    else{
+                      chatProviders.createChatwithMessages(chatId,  messageController.text, context , userId);
+
+                    }
+                     //chatProviders.createChat(chatId, messageController.text, context);
+                    
                       // messageController.clear();
                      
                    },
@@ -874,7 +886,8 @@ class ChatTextField extends StatelessWidget {
                       AppAssets.svg.sendMessage,
                     ),
                   ),
-                ),
+                )
+                ,
               ],
             ),
           ),

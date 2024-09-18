@@ -1,17 +1,81 @@
+// ignore_for_file: unused_local_variable, prefer_const_constructors_in_immutables, library_private_types_in_public_api, non_constant_identifier_names
+
+import 'dart:io';
+
 import 'package:highlight/features/athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 final canPopProvider = StateProvider.autoDispose<bool>((ref) => false);
 
-class AthleteEditProfileView extends ConsumerWidget {
+class AthleteEditProfileView extends ConsumerStatefulWidget {
   AthleteEditProfileView({super.key});
 
-  final TextEditingController dobController = TextEditingController();
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  _AthleteEditProfileViewState createState() => _AthleteEditProfileViewState();
+}
+
+class _AthleteEditProfileViewState
+    extends ConsumerState<AthleteEditProfileView> {
+  final dobController = TextEditingController();
+  final nameController = TextEditingController();
+  final addressController = TextEditingController();
+  final phoneNoController = TextEditingController();
+  final zoomIdController = TextEditingController();
+  final instagramUserController = TextEditingController();
+  final schoolNameController = TextEditingController();
+  final genderController = TextEditingController();
+  final positionController = TextEditingController();
+  final bioController = TextEditingController();
+
+  List ImageList = [];
+
+  @override
+  void initState() {
+    Future.microtask(() {
+      final user = ref.watch(athleteCreateProfileProvider).atheletedata;
+      final authController = ref.read(athleteCreateProfileProvider.notifier);
+      nameController.text = user!.fullName;
+      addressController.text = user.address;
+      phoneNoController.text = user.phoneNumber;
+      zoomIdController.text = user.zoomId;
+      instagramUserController.text = user.athleteInfo.instagramUsername;
+      schoolNameController.text = user.athleteInfo.schoolName;
+      genderController.text = user.gender;
+      dobController.text = user.dateOfBirth.toString();
+      positionController.text = user.athleteInfo.position;
+      bioController.text = user.athleteInfo.bio!;
+      // authController.setSport(val);
+      authController.setSkillLevel(user.athleteInfo.experience);
+
+      if (user.userGallery.isNotEmpty) {
+        for (var i = 0; i < user.userGallery.length; i++) {
+          ImageList.add(user.userGallery[i].path);
+        }
+      }
+      authController.addUserProfileImages(ImageList);
+    });
+
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    dobController.dispose();
+    nameController.dispose();
+    addressController.dispose();
+    phoneNoController.dispose();
+    zoomIdController.dispose();
+    instagramUserController.dispose();
+    schoolNameController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final authProvider = ref.watch(athleteCreateProfileProvider);
     final authController = ref.read(athleteCreateProfileProvider.notifier);
     final canPop = ref.watch(canPopProvider);
+    final user = ref.watch(athleteCreateProfileProvider).atheletedata;
 
     return PopScope(
       canPop: canPop,
@@ -21,22 +85,23 @@ class AthleteEditProfileView extends ConsumerWidget {
         }
       },
       child: Scaffold(
-        appBar: CustomAppBar.primary(
-          context,
-          title: AppStrings.editProfile,
-          actionStr: AppStrings.save,
-          onLeadingTap: () {
-            if (!canPop) {
-              CustomDialog.backWithoutSaveDialog(context);
-            }
-          },
-          onActionTap: () => Navigator.pop(context),
-        ),
+        appBar: CustomAppBar.primary(context,
+            title: AppStrings.editProfile,
+            actionStr: AppStrings.save, onLeadingTap: () {
+          authController.uploadProfilePicture(context);
+          if (!canPop) {
+            CustomDialog.backWithoutSaveDialog(context);
+          }
+        }, onActionTap: () {
+          // authController.uploadProfilePicture(context);
+          Navigator.pop(context);
+        }),
         body: ListView(
           padding: EdgeInsets.symmetric(horizontal: 0.055.sw, vertical: 34.h),
           children: [
             Center(
               child: ProfilePicture(
+                networkImage: user!.profilePicture,
                 file: authProvider.profilePicture,
                 onTap: () async {
                   await HelperFuctions.pickImage().then(
@@ -51,6 +116,7 @@ class AthleteEditProfileView extends ConsumerWidget {
             ),
             50.h.verticalSpace,
             AuthTextField(
+              controller: nameController,
               hint: AppStrings.enterFullName,
               label: AppStrings.fullName,
               icon: AppAssets.svg.profileGrey,
@@ -80,6 +146,7 @@ class AthleteEditProfileView extends ConsumerWidget {
             ),
             0.016.sh.verticalSpace,
             AuthTextField(
+              controller: genderController,
               hint: AppStrings.selectGender,
               label: AppStrings.gender,
               icon: AppAssets.images.genderGrey,
@@ -88,29 +155,34 @@ class AthleteEditProfileView extends ConsumerWidget {
             ),
             0.016.sh.verticalSpace,
             AuthTextField(
+              controller: addressController,
               hint: AppStrings.enterAddress,
               label: AppStrings.address,
             ),
             0.016.sh.verticalSpace,
             AuthTextField(
+              controller: phoneNoController,
               hint: AppStrings.enterPhone,
               label: AppStrings.phoneNum,
               icon: AppAssets.svg.phoneGrey,
             ),
             0.016.sh.verticalSpace,
             AuthTextField(
+              controller: zoomIdController,
               hint: AppStrings.enterZoomID,
               label: AppStrings.zoomId,
               icon: AppAssets.svg.profileGrey,
             ),
             0.016.sh.verticalSpace,
             AuthTextField(
+              controller: instagramUserController,
               label: 'Instagram Username',
               hint: 'Enter your instagram username',
               icon: AppAssets.svg.profileGrey,
             ),
             0.016.sh.verticalSpace,
             AuthTextField(
+              controller: schoolNameController,
               label: AppStrings.schoolName,
               hint: AppStrings.typeSchoolName,
             ),
@@ -132,42 +204,43 @@ class AthleteEditProfileView extends ConsumerWidget {
             ),
             0.016.sh.verticalSpace,
             AuthTextField(
+              controller: positionController,
               hint: AppStrings.enterYourPosition,
               label: AppStrings.position,
             ),
             0.016.sh.verticalSpace,
-            Text(
-              AppStrings.attachment,
-              style: context.labelMedium,
-            ),
-            0.006.sh.verticalSpace,
-            CustomCard.uploadFileWithDottedBorder(
-              context,
-              title: AppStrings.uploadCoverLetter,
-              file: authProvider.coverLetter,
-              onTap: () {
-                HelperFuctions.pickFile().then((file) {
-                  if (file != null) {
-                    authController.addCoverLetter(file);
-                  }
-                });
-              },
-              onDelete: () => authController.removeCoverLetter(),
-            ),
-            0.016.sh.verticalSpace,
-            CustomCard.uploadFileWithDottedBorder(
-              context,
-              title: AppStrings.uploadResume,
-              file: authProvider.resume,
-              onTap: () {
-                HelperFuctions.pickFile().then((file) {
-                  if (file != null) {
-                    authController.addResume(file);
-                  }
-                });
-              },
-              onDelete: () => authController.removeResume(),
-            ),
+            // Text(
+            //   AppStrings.attachment,
+            //   style: context.labelMedium,
+            // ),
+            // 0.006.sh.verticalSpace,
+            // // CustomCard.uploadFileWithDottedBorder(
+            // //   context,
+            // //   title: AppStrings.uploadCoverLetter,
+            // //   file: authProvider.coverLetter,
+            // //   onTap: () {
+            // //     HelperFuctions.pickFile().then((file) {
+            // //       if (file != null) {
+            // //         authController.addCoverLetter(file);
+            // //       }
+            // //     });
+            // //   },
+            // //   onDelete: () => authController.removeCoverLetter(),
+            // // ),
+            // // 0.016.sh.verticalSpace,
+            // // CustomCard.uploadFileWithDottedBorder(
+            // //   context,
+            // //   title: AppStrings.uploadResume,
+            // //   file: authProvider.resume,
+            // //   onTap: () {
+            // //     HelperFuctions.pickFile().then((file) {
+            // //       if (file != null) {
+            // //         authController.addResume(file);
+            // //       }
+            // //     });
+            // //   },
+            // //   onDelete: () => authController.removeResume(),
+            // // ),
             0.016.sh.verticalSpace,
             Text(
               AppStrings.athleticAchievements,
@@ -217,6 +290,7 @@ class AthleteEditProfileView extends ConsumerWidget {
             ),
             0.017.sh.verticalSpace,
             AuthTextField(
+              controller: bioController,
               hint: AppStrings.bioHint,
               radius: 7.r,
               minLine: 10,
@@ -234,9 +308,9 @@ class AthleteEditProfileView extends ConsumerWidget {
                 ),
                 Consumer(builder: (_, ref, c) {
                   final media = ref.watch(athleteCreateProfileProvider).media;
-
+                   final authProvider = ref.watch(athleteCreateProfileProvider);
                   return Text(
-                    '${media.length}/6',
+                    '${authProvider.imageList.length}/6',
                     style: context.bodySmall?.copyWith(
                       color: context.primaryContainer,
                     ),
@@ -245,42 +319,95 @@ class AthleteEditProfileView extends ConsumerWidget {
               ],
             ),
             20.h.verticalSpace,
-            SizedBox(
-              height: 0.3.sh,
-              width: 1.sw,
-              child: Consumer(builder: (_, ref, c) {
-                final media = ref.watch(athleteCreateProfileProvider).media;
-                final authController =
-                    ref.read(athleteCreateProfileProvider.notifier);
-                return GridView.builder(
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 3,
-                            crossAxisSpacing: 10,
-                            mainAxisSpacing: 10,
-                            mainAxisExtent: 117),
-                    itemCount: media.length >= 6 ? 6 : media.length + 1,
-                    itemBuilder: (_, i) {
-                      if (i == media.length) {
-                        return CustomImages.addImageBox(context, () async {
-                          //  ref.read(feedbackProvider.notifier).update((state) => HelperFuctions.pickImages());
-
+            Consumer(builder: (_, ref, c) {
+              final media = ref.watch(athleteCreateProfileProvider).media;
+              final authController =
+                  ref.read(athleteCreateProfileProvider.notifier);
+                  final authProvider = ref.watch(athleteCreateProfileProvider);
+              return GridView.builder(
+                physics: NeverScrollableScrollPhysics(),
+                itemCount:  authProvider.imageList.length  + 1,
+                shrinkWrap: true,
+                padding: EdgeInsets.symmetric(horizontal: 20.w),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisSpacing: 10,
+                  mainAxisSpacing: 10,
+                  crossAxisCount: 3,
+                ),
+                itemBuilder: (context, index) => index == authProvider.imageList.length
+                    ? GestureDetector(
+                        onTap: () {
                           HelperFuctions.pickImages().then((value) {
                             if (value.isNotEmpty) {
                               authController.addImages(files: value);
                             }
                           }).catchError((e) => G.Log(e));
-                        });
-                      } else {
-                        return CustomImages.imageBox(
-                          context,
-                          onDelete: () => authController.removeImage(index: i),
-                          image: media[i],
-                        );
-                      }
-                    });
-              }),
-            ),
+                        },
+                        child: DottedBorder(
+                            radius: Radius.circular(15.r),
+                            borderType: BorderType.RRect,
+                            strokeCap: StrokeCap.round,
+                            dashPattern: const [5, 5],
+                            strokeWidth: 1.5,
+                            color: Colors.blue,
+                            child: Container(
+                                decoration: const BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius:
+                                        BorderRadius.all(Radius.circular(10))),
+                                child: Center(
+                                    child:  Icon(
+                    Icons.add_circle,
+                    color: context.outline,
+                    size: 30,
+                  ),))),
+                      )
+                    : Stack(
+                        children: [
+                          Stack(
+                            children: [
+                              Container(
+                                decoration: BoxDecoration(
+                                    image:  authProvider.imageList[index].contains('http')
+                                        ? DecorationImage(
+                                            image: NetworkImage(
+                                              authProvider.imageList[index],
+                                            ),
+                                            //  FileImage(
+                                            //   File(imageFileList[index]),
+                                            // ),
+                                            fit: BoxFit.cover)
+                                        : DecorationImage(
+                                            image: FileImage(File(authProvider.imageList[index])),
+                                            fit: BoxFit.cover,
+                                          ),
+                                    borderRadius: BorderRadius.all(
+                                        Radius.circular(15.r))),
+                              ),
+                              Positioned(
+                                right: 1,
+                                top: 1,
+                                child: GestureDetector(
+                                  onTap: () {
+
+                                    authController.removeImage(index: index);
+                                    // if (imageFileList[index].contains('http')) {
+                                    //   deletedImagesData
+                                    //       .add(imageFileList[index]);
+                                    // }
+                                    // print('Deleted data ${deletedImagesData}');
+
+                                    // removeImage(index);
+                                  },
+                                  child: Icon(Icons.cancel , color: Colors.red,),
+                                ),
+                              )
+                            ],
+                          ),
+                        ],
+                      ),
+              );
+            })
           ],
         ),
       ),

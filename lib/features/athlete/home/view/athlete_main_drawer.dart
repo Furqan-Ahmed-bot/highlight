@@ -63,13 +63,16 @@ class AthleteHomeDrawer extends ConsumerWidget {
                       mainHomeKey.currentState!.closeDrawer();
                       ref.read(athleteMainHomeProvider.notifier).setIndex(4);
                     },
-                    child: CustomImages.userAvatar(
-                      context,
-                      height: 100.h,
-                      width: 100.w,
-                      borderLinearWidth: 5,
-                      borderWhiteWidth: 3,
-                    )),
+                    child:SizedBox(
+          height: 70,
+          width: 70,
+        child: 
+        
+           ClipOval(
+            child: Image.network(user!.profilePicture.toString()),
+          ),
+        ),
+                    ),
               );
             }),
             0.016.sh.verticalSpace,

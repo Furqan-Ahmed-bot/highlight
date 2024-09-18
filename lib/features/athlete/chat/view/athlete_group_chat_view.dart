@@ -1,7 +1,9 @@
 // ignore_for_file: prefer_const_constructors
 
-import 'package:highlight/resources/basic_export.dart';
+import 'dart:convert';
 
+import 'package:highlight/resources/basic_export.dart';
+import 'package:socket_io_client/socket_io_client.dart' as IO;
 import '../provider/chat_provider.dart';
 
 class AthleteGroupChatView extends ConsumerStatefulWidget {
@@ -14,13 +16,54 @@ class AthleteGroupChatView extends ConsumerStatefulWidget {
 
 class _AthleteGroupChatViewState extends ConsumerState<AthleteGroupChatView> {
 
- 
+   late IO.Socket socket;
   @override
   void initState() {
      Future.microtask((){
-         ref.read(chatsProvider.notifier).getAllMessages(widget.chatId);  
+         ref.read(chatsProvider.notifier).getAllMessages(widget.chatId); 
+         _connectToSocket(); 
     });
     super.initState();
+  }
+
+    void _connectToSocket() {
+    socket = IO.io(
+      '${AppConfig.socketUrl}',
+      IO.OptionBuilder()
+          .setTransports(['websocket']) // for Flutter or Dart VM
+          .setExtraHeaders({
+            'Authorization': 'Bearer ${UserAuth.token}'
+          }) // Add authorization header
+          .disableAutoConnect() // disable auto-connection
+          .build(),
+    );
+    socket.connect();
+    joinChat();
+    newMessage();
+  }
+
+    joinChat() {
+    socket.emit("joinChat", widget.chatId);
+  }
+
+  leaveChat() {
+    socket.emit("leaveChat", widget.chatId);
+  }
+
+  void newMessage() {
+    socket.on('newMessage', (data) {
+      if (mounted) {
+        print('Business Data ${json.encode(data)}');
+        ref.read(chatsProvider.notifier).updateNewMessage(json.decode(data));
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    leaveChat();
+    // TODO: implement dispose
+    super.dispose();
   }
     
   @override

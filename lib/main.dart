@@ -9,70 +9,52 @@ import 'features/others/provider/notification_count_provider.dart';
 import 'features/others/provider/notification_provider.dart';
 import 'services/notificationServices.dart';
 
-// void main() async {
-//   WidgetsFlutterBinding.ensureInitialized();
-//   await ScreenUtil.ensureScreenSize();
-//   // WidgetsFlutterBinding.ensureInitialized();
-
-//   runApp(const ProviderScope(child: MyApp()));
-//   Stripe.publishableKey =
-//       'pk_test_51PIVq9CuPDpzvWxoTisGMf02ApKk6Eq8avPT7nrqN4OQBdOTqeqaDI4ilXEPLPvEa5y6V70kjUFWY8H7acOKdDPT00KKIJ3wU1';
-// }
-
-Future<void> backgroundHandler(RemoteMessage message) async {
-  print(message.data.toString());
-  print(message.notification!.title);
+@pragma("vm:entry-point")
+Future<void> handleBackgroundMessage(RemoteMessage message) async {
+  await Firebase.initializeApp();
+  G.Log("From Main Notitfication Title ${message.notification!.title}");
+  G.Log("From Main Notitfication Body ${message.notification!.body}");
+  G.Log("From Main Notitfication Payload ${message.data}");
 }
 
 void main() async {
   try {
     WidgetsFlutterBinding.ensureInitialized();
     await Firebase.initializeApp();
-    FirebaseMessaging.onBackgroundMessage(backgroundHandler);
-    LocalNotificationService.initialize();
-    LocalNotificationService.requestPermissionForIOS();
-    final container = ProviderContainer();
+    FirebaseMessaging.onBackgroundMessage(handleBackgroundMessage);
     FirebaseMessaging.instance.getToken().then((value) {
       G.fcmToken = value!;
       log('fcmtokenMAIN abcd ' + G.fcmToken.toString());
     });
 
     await ScreenUtil.ensureScreenSize();
-
-    // FirebaseMessaging.onBackgroundMessage(handleBackgroundMessage);
-    runApp(const ProviderScope(child: MyApp()));
-
     Stripe.publishableKey =
         'pk_test_51PIVq9CuPDpzvWxoTisGMf02ApKk6Eq8avPT7nrqN4OQBdOTqeqaDI4ilXEPLPvEa5y6V70kjUFWY8H7acOKdDPT00KKIJ3wU1';
-
-    FirebaseMessaging.instance.getInitialMessage().then(
-      (message) {
-        print("FirebaseMessaging.instance.getInitialMessage");
-        if (message != null) {
-          print("New Notification");
-          
-        }
-      },
-    );
-    FirebaseMessaging.onMessage.listen(
-      (message) {
-        print("FirebaseMessaging.onMessage.listen");
-        G.notificationCount++;
-         container.read(notificationProvider.notifier).increaseNotificaionCount(1);
-      },
-    );
-    // 3. This method only call when App in background and not terminated(not closed)
-    FirebaseMessaging.onMessageOpenedApp.listen((message) {
-      print('Foreground');
-       container.read(notificationProvider.notifier).increaseNotificaionCount(1);
-    });
+    runApp(const ProviderScope(child: MyApp()));
   } on Exception catch (e) {
     log("Firebase initialization error");
   }
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends ConsumerStatefulWidget {
   const MyApp({super.key});
+
+  @override
+  ConsumerState<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends ConsumerState<MyApp> {
+  final NotificationServices noti = NotificationServices();
+  @override
+  void initState() {
+    // LocalNotificationService.initialize(context);
+    super.initState();
+    noti.requestNotificationPermission();
+    noti.firebaseInit(context, () { 
+      // notificationCount +=1; 
+      ref.read(notificationProvider.notifier).increaseNotificaionCount();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

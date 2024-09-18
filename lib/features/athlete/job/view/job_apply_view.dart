@@ -60,13 +60,14 @@ class JobApplyView extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    CustomImages.userAvatar(
-                      context,
-                      height: 72.h,
-                      width: 72.w,
-                      borderLinearWidth: 4,
-                      borderWhiteWidth: 2,
-                    ),
+                     SizedBox(
+                            height: 60,
+                            width: 60,
+                            child: ClipOval(
+                              child: Image.network(
+                                 user!.profilePicture.toString()),
+                            ),
+                          ),
                     12.w.horizontalSpace,
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

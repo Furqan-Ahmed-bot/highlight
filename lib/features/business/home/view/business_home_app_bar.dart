@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_const_constructors, prefer_if_null_operators, sort_child_properties_last
+
 import 'package:highlight/features/business/home/provider/business_main_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
@@ -65,22 +67,55 @@ class _BusinessHomeAppBarState extends ConsumerState<BusinessHomeAppBar> {
               ),
             ),
       actions: [
-        SizedBox.fromSize(
-          size: Size(28.w, 28.h),
-          child: IconButton(
-            onPressed: () => Navigator.pushNamed(
+
+        GestureDetector(
+            onTap: () {
+               Navigator.pushNamed(
               context,
               RouteName.notifications,
-            ),
-            style: IconButton.styleFrom(
-              fixedSize: Size(28.w, 28.h),
-              padding: EdgeInsets.zero,
-            ),
-            icon: SvgPicture.asset(
-              AppAssets.svg.notification,
+            );
+            },
+            child: SizedBox(
+              height: 50,
+              width: 30.w,
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: Align(
+                      alignment: Alignment.topRight,
+                      child: Icon(
+                        Icons.notifications,
+                        color: Color(0XFF172671),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    top: 0.w,
+                    right: 0.5.w,
+                    child: Container(
+                      width: 12,
+                      height: 12,
+                      child: Center(
+                          child: Padding(
+                        padding: const EdgeInsets.all(0.1),
+                        child: Text(
+                          '${notificationCount == null ? '0' : notificationCount}',
+                          style: TextStyle(fontSize: 8, color: Colors.white),
+                        ),
+                      )),
+                      decoration: BoxDecoration(
+                        color: Colors.red,
+                        borderRadius: BorderRadius.circular(30.w),
+                      ),
+                    ),
+                  )
+                ],
+              ),
             ),
           ),
-        ),
+
+        
+   
         0.055.sw.horizontalSpace,
       ],
     );

@@ -1,4 +1,4 @@
-// ignore_for_file: sized_box_for_whitespace, avoid_print, unused_local_variable, unnecessary_brace_in_string_interps, prefer_const_constructors, avoid_unnecessary_containers
+// ignore_for_file: sized_box_for_whitespace, avoid_print, unused_local_variable, unnecessary_brace_in_string_interps, prefer_const_constructors, avoid_unnecessary_containers, unnecessary_string_interpolations, prefer_if_null_operators
 
 import 'dart:io';
 import 'package:highlight/features/athlete/home/provider/athlete_main_home_provider.dart';
@@ -708,8 +708,11 @@ class CustomCard {
                           height: 40,
                           width: 40,
                           child: ClipOval(
-                            child:
-                                Image.network(bussinessinfo['profilePicture'] != null ? bussinessinfo['profilePicture'] : "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ0AAACUCAMAAAC+99ssAAAAOVBMVEX///+vs7Tu7uyssLHx8e+pra78/Pz39/eytrfIy8u2ubq8v7/f4N7p6efv8PDEx8fY2drQ0tLj5OUxwHkOAAAEv0lEQVR4nO2b0RKjIAxFKwFR0CL+/8cuaretVgkS0J1Z7mNn2h4TkpCAj0dRUVFRUVFRUVFRUVFR0X+tWsqnk5R3g6xVy+fQGtVULzXa2O4p67u5nJ5dq0EIqL4F7pNK2/FeM8pBN9Ua7BuxUma8DW004ojsTSig7e+AGzRgbLNEdbkB5eD+NVQg9HhliIw6nG3mA/O8ik0G+nTNZ68x33CebZJQFyw/Z7gYtmvMNzaxcBOfzpueuzivvvFUxuCoWxLbJNFlo6PDOWXCS2C5STBkoTNJ4PI4t7aJ4Koczk0IVwmWGG48V1j9ApU27/UJ2SY8nbJq1NHl6wjPJqRrU/p1wUu3JRgTW25SsqUnVQY6aBPR2eR+nSTSdEPyhOVObGHAJInbsAoG0ChtWqO1OuxwN99IUTKeDf5HU9s1dD1jnDPWd1aFrAVQCegCTAdV2zustzjvdABegu2AxM0gTMe/4Ra+gC0+vWIEVH+7ZZv5+gCjU1OyxFddt8M286EPRs55eJk4gnNCN9NAKxg16p7hGA7HE7RdvETYROuDYwyrgZpE1yERq/xwvEOeriL1t5hjBy+cE/IDpHpRIxGrMTjWI3SUqEU27OANicW3iPEok5UBeXLUdG7lIWuDsPD8+RQ0ajrnWuV/wPhygWQ7sAF0zN8wETKeRJ4bjdhJ/owMJpoO29p1AXDc+n8jPh8//Su66UPoBj9dE02HjCeS0InoPR5Wx1J4VkQnvCEBHWsRuuiEhzSyAaWCoZU2Hx2yfVqE9D/xszxsCIDsn2b1SFbKRydGFA5tLuI9i0VFgGu5v9xQ6LCMUiks43H0J+IzCjosxo2HzgTiszFD20XovXh4S1tVsXAhAx7l9ysOFz/qQXZQs/E8vuXIznP+fvwOCu+1fXi8D5jUC8LwPeSAB9oDuDFk3CwIgx6k63nhqb3Q4EPYKTih6wk94rEbPs5HEzYKp3SMAfOxWaAcH/+wdW3o7LilDBiDz2QBtB263qkbWoXej3qLNJzFKu2KDyqlVHPmVIA45Qk4q4BG761/UCEnA7QJGZrxRGNH3pkNCEDT9gxffcTp4sNfi6CxjE9h0FvdzM6d/FspM7w+3mJvv088yuOeqIVqZnvFad9Za4xpXXCwd/z6J+/0w6jjQQPo9UCbL0x8dT7AmS8rk49Tjk9Tdo8pdorGcVeW4Px9v5RD4zkJ2OogL1FjYtJuNQPt33ZuzDfsbgjiRygf7SUVYUJGKF94407sprly9DuJAnya/YP3a71El/G2YXsebkotP/ZPdA95s4EHby9xiLc5WCFs2TdaH+WhTewB3nqQl/Cy0fdWEk6kkjWeXf1KMrhH/fFt2FhsH+8T/cluo8x6r+mgM4ojvedRqS+R/Z2HRC66l/H+dlFN6quzS/MYdoByjLeURUqbuK+lZITME30amyrTvVSHB0FzbJ9cZs9zaVZqYahwLjAoswmvTGyq+4jbPNeNnWoyHGM57+FLKlzedxhoeDz3CxY1BS4z26Ro813zZl6c+bJ79a3z5uNXvtJYn+O7lG1WON/1bDNf2CzgttdUUQfzm9/xrQ8tyO9GW1TXUvLNOErK+l9A+1L90t0cRUVFRUVFRUVFRUVFRSn0B4LKQqxeTzDOAAAAAElFTkSuQmCC"),
+                            child: Image.network(bussinessinfo[
+                                        'profilePicture'] !=
+                                    null
+                                ? bussinessinfo['profilePicture']
+                                : "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ0AAACUCAMAAAC+99ssAAAAOVBMVEX///+vs7Tu7uyssLHx8e+pra78/Pz39/eytrfIy8u2ubq8v7/f4N7p6efv8PDEx8fY2drQ0tLj5OUxwHkOAAAEv0lEQVR4nO2b0RKjIAxFKwFR0CL+/8cuaretVgkS0J1Z7mNn2h4TkpCAj0dRUVFRUVFRUVFRUVFR0X+tWsqnk5R3g6xVy+fQGtVULzXa2O4p67u5nJ5dq0EIqL4F7pNK2/FeM8pBN9Ua7BuxUma8DW004ojsTSig7e+AGzRgbLNEdbkB5eD+NVQg9HhliIw6nG3mA/O8ik0G+nTNZ68x33CebZJQFyw/Z7gYtmvMNzaxcBOfzpueuzivvvFUxuCoWxLbJNFlo6PDOWXCS2C5STBkoTNJ4PI4t7aJ4Koczk0IVwmWGG48V1j9ApU27/UJ2SY8nbJq1NHl6wjPJqRrU/p1wUu3JRgTW25SsqUnVQY6aBPR2eR+nSTSdEPyhOVObGHAJInbsAoG0ChtWqO1OuxwN99IUTKeDf5HU9s1dD1jnDPWd1aFrAVQCegCTAdV2zustzjvdABegu2AxM0gTMe/4Ra+gC0+vWIEVH+7ZZv5+gCjU1OyxFddt8M286EPRs55eJk4gnNCN9NAKxg16p7hGA7HE7RdvETYROuDYwyrgZpE1yERq/xwvEOeriL1t5hjBy+cE/IDpHpRIxGrMTjWI3SUqEU27OANicW3iPEok5UBeXLUdG7lIWuDsPD8+RQ0ajrnWuV/wPhygWQ7sAF0zN8wETKeRJ4bjdhJ/owMJpoO29p1AXDc+n8jPh8//Su66UPoBj9dE02HjCeS0InoPR5Wx1J4VkQnvCEBHWsRuuiEhzSyAaWCoZU2Hx2yfVqE9D/xszxsCIDsn2b1SFbKRydGFA5tLuI9i0VFgGu5v9xQ6LCMUiks43H0J+IzCjosxo2HzgTiszFD20XovXh4S1tVsXAhAx7l9ysOFz/qQXZQs/E8vuXIznP+fvwOCu+1fXi8D5jUC8LwPeSAB9oDuDFk3CwIgx6k63nhqb3Q4EPYKTih6wk94rEbPs5HEzYKp3SMAfOxWaAcH/+wdW3o7LilDBiDz2QBtB263qkbWoXej3qLNJzFKu2KDyqlVHPmVIA45Qk4q4BG761/UCEnA7QJGZrxRGNH3pkNCEDT9gxffcTp4sNfi6CxjE9h0FvdzM6d/FspM7w+3mJvv088yuOeqIVqZnvFad9Za4xpXXCwd/z6J+/0w6jjQQPo9UCbL0x8dT7AmS8rk49Tjk9Tdo8pdorGcVeW4Px9v5RD4zkJ2OogL1FjYtJuNQPt33ZuzDfsbgjiRygf7SUVYUJGKF94407sprly9DuJAnya/YP3a71El/G2YXsebkotP/ZPdA95s4EHby9xiLc5WCFs2TdaH+WhTewB3nqQl/Cy0fdWEk6kkjWeXf1KMrhH/fFt2FhsH+8T/cluo8x6r+mgM4ojvedRqS+R/Z2HRC66l/H+dlFN6quzS/MYdoByjLeURUqbuK+lZITME30amyrTvVSHB0FzbJ9cZs9zaVZqYahwLjAoswmvTGyq+4jbPNeNnWoyHGM57+FLKlzedxhoeDz3CxY1BS4z26Ro813zZl6c+bJ79a3z5uNXvtJYn+O7lG1WON/1bDNf2CzgttdUUQfzm9/xrQ8tyO9GW1TXUvLNOErK+l9A+1L90t0cRUVFRUVFRUVFRUVFRSn0B4LKQqxeTzDOAAAAAElFTkSuQmCC"),
                           ),
                         ),
                         12.w.horizontalSpace,
@@ -931,7 +934,7 @@ class CustomCard {
                       ),
                     ),
                     Text(
-                      '12:30',
+                      '${data['lastMessage']['createdAt'].toString().formatTimestamp()}',
                       style: context.labelSmall.copyWith(
                         color: context.surfaceVariant,
                       ),
@@ -952,21 +955,21 @@ class CustomCard {
                       maxLines: 2,
                     ),
                     Spacer(),
-                    if( data['unreadMessagesCount'] == 0) ...[]
+                    if (data['unreadMessagesCount'] == 0)
+                      ...[]
                     else ...[
-                          badges.Badge(
-                      badgeStyle: const badges.BadgeStyle(
-                          badgeColor: Color(0xFF262E3C)),
-                      badgeContent: Text(
-                        data['unreadMessagesCount'].toString(),
-                        style: TextStyle(
-                            fontSize: 9.sp,
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold),
+                      badges.Badge(
+                        badgeStyle: const badges.BadgeStyle(
+                            badgeColor: Color(0xFF262E3C)),
+                        badgeContent: Text(
+                          data['unreadMessagesCount'].toString(),
+                          style: TextStyle(
+                              fontSize: 9.sp,
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold),
+                        ),
                       ),
-                    ),
                     ]
-                
                   ],
                 ),
               ),
@@ -981,29 +984,30 @@ class CustomCard {
     BuildContext context, {
     bool isMe = false,
     final messages,
+    final userid
   }) {
     return Consumer(builder: (context, WidgetRef ref, child) {
       final athleteBusinessProvider =
           ref.watch(athleteSearchBusinessProvider.notifier);
       final business = ref.watch(businessProfileProvider).user;
       final athelete = ref.watch(athleteCreateProfileProvider).atheletedata;
-      if (athelete != null) {
-        if (messages['senderId'] == athelete.id) {
-          isMe = true;
-        }
-      } else {
-        if (messages['senderId'] == business!.id) {
-          isMe = true;
-        }
-      }
+      // if (athelete != null) {
+      //   if (messages['senderId'] == athelete.id) {
+      //     isMe = true;
+      //   }
+      // } else {
+      //   if (messages['senderId'] == business!.id) {
+      //     isMe = true;
+      //   }
+      // }
 
       return Row(
         mainAxisAlignment:
-            isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
+             messages['senderId'] == userid ? MainAxisAlignment.end : MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (isMe) 56.w.horizontalSpace,
-          if (!isMe) ...[
+          if (messages['senderId'] == userid) 56.w.horizontalSpace,
+          if (messages['senderId'] != userid) ...[
             CustomImages.userAvatar(
               context,
               height: 40.h,
@@ -1015,31 +1019,33 @@ class CustomCard {
           ],
           Column(
             crossAxisAlignment:
-                isMe ? CrossAxisAlignment.start : CrossAxisAlignment.end,
+                messages['senderId'] == userid ? CrossAxisAlignment.start : CrossAxisAlignment.end,
             children: [
               20.h.verticalSpace,
-              Container(
+            
+            
+             Container(
                 constraints: BoxConstraints(maxWidth: 0.6.sw),
                 padding: EdgeInsets.only(
                     top: 10.h,
-                    left: isMe ? 20.w : 10.w,
-                    right: !isMe ? 20.w : 10.w,
+                    left:  messages['senderId'] == userid ? 20.w : 10.w,
+                    right:  messages['senderId'] != userid ? 20.w : 10.w,
                     bottom: 20.h),
                 decoration: BoxDecoration(
-                  color: isMe ? context.onPrimary : context.primary,
+                  color:  messages['senderId'] == userid ? context.onPrimary : context.primary,
                   border: Border.all(
-                    color: isMe
+                    color:  messages['senderId'] == userid
                         ? context.onInverseSurface.withOpacity(0.1)
                         : context.onPrimary.withOpacity(0.1),
                   ),
                   borderRadius: BorderRadius.only(
                     bottomLeft: Radius.circular(7.r),
                     bottomRight: Radius.circular(7.r),
-                    topRight: Radius.circular(!isMe ? 7.r : 0.r),
-                    topLeft: Radius.circular(isMe ? 7.r : 0.r),
+                    topRight: Radius.circular( messages['senderId'] != userid ? 7.r : 0.r),
+                    topLeft: Radius.circular( messages['senderId'] == userid ? 7.r : 0.r),
                   ),
                   boxShadow: [
-                    isMe
+                     messages['senderId'] == userid
                         ? BoxShadow(
                             color: context.surface.withOpacity(
                               0.06,
@@ -1056,33 +1062,51 @@ class CustomCard {
                             spreadRadius: -12),
                   ],
                 ),
-                child: messages['content'].isEmpty
-                    ? GridView.builder(
-                        itemCount: messages['Images'].length,
-                        shrinkWrap: true,
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2, // Number of columns
+                child: messages['content'] == 'attachment'
+                    ? messages['attachment'].runtimeType == List
+                        ? Wrap(
+                            children: List.generate(
+                              messages['attachment'].length,
+                              (i) => Container(
+                                child: Image.network(
+                                  messages['attachment'][i],
+                                  height: 150.h,
+                                  width: 150.w,
+                                ),
+                              ),
+                            ),
+                          )
 
-                          crossAxisSpacing: 1, // Spacing between columns
-                          mainAxisSpacing: 3, // Spacing between rows
-                          childAspectRatio: 0.75,
-                        ),
-                        itemBuilder: (BuildContext context, int index) {
-                          return Container(
-                              child: Image.network(messages['Images'][index]));
-                        })
+                        // GridView.builder(
+                        //     itemCount: messages['attachment'].length,
+                        //     shrinkWrap: true,
+                        //     gridDelegate:
+                        //         SliverGridDelegateWithMaxCrossAxisExtent(
+                        //       maxCrossAxisExtent: 100, // Number of columns
+
+                        //       crossAxisSpacing: 1, // Spacing between columns
+                        //       mainAxisSpacing: 3, // Spacing between rows
+                        //       childAspectRatio: 0.75,
+                        //     ),
+                        //     itemBuilder: (BuildContext context, int index) {
+                        //       return Container(
+                        //           child: Image.network(
+                        //               messages['attachment'][index]));
+                        //     })
+                        : Image(
+                            image: NetworkImage('${messages['attachment']}'))
                     : Text(
-                        messages['content'],
+                        messages['content'] != null ? messages['content'] : '',
                         style: context.titleMedium.copyWith(
                           color:
-                              isMe ? context.surfaceVariant : context.onPrimary,
+                               messages['senderId'] == userid ? context.surfaceVariant : context.onPrimary,
                           fontWeight: FontWeight.w300,
                         ),
                       ),
               ),
               10.h.verticalSpace,
               Text(
-                '12:31',
+                messages['createdAt'].toString().formatTimestamp(),
                 style: context.labelSmall.copyWith(
                   color: context.surfaceVariant,
                   fontWeight: FontWeight.w300,
@@ -1090,8 +1114,8 @@ class CustomCard {
               ),
             ],
           ),
-          if (!isMe) 56.w.horizontalSpace,
-          if (isMe) ...[
+          if (messages['senderId'] != userid) 56.w.horizontalSpace,
+          if (messages['senderId'] == userid) ...[
             16.w.horizontalSpace,
             CustomImages.userAvatar(
               context,
@@ -1183,8 +1207,7 @@ class CustomCard {
               context,
               RouteName.athleteJobs,
             );
-          }
-           else if (notificationsData['notificationType'] ==
+          } else if (notificationsData['notificationType'] ==
               'APPLICATION_REJECTED') {
             Navigator.pop(context);
 
@@ -1192,8 +1215,7 @@ class CustomCard {
               context,
               RouteName.athleteJobs,
             );
-          }
-           else if (notificationsData['notificationType'] ==
+          } else if (notificationsData['notificationType'] ==
               'APPLICATION_SELECTED') {
             Navigator.pop(context);
 
@@ -1201,9 +1223,7 @@ class CustomCard {
               context,
               RouteName.athleteJobs,
             );
-          }
-           else if (notificationsData['notificationType'] ==
-              'JOB_COMPLETED') {
+          } else if (notificationsData['notificationType'] == 'JOB_COMPLETED') {
             Navigator.pop(context);
 
             Navigator.pushNamed(
@@ -1365,7 +1385,7 @@ class CustomCard {
                 width: 40,
                 child: ClipOval(
                   child: Image(
-                      image: NetworkImage(data['profilePicture'].toString())),
+                      image: NetworkImage(data['profilePicture'].toString(),) , fit: BoxFit.fill,),
                 ),
               ),
             ),

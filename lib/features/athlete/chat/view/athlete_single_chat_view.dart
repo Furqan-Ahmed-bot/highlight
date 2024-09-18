@@ -5,6 +5,8 @@ import 'dart:convert';
 import 'package:highlight/resources/basic_export.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 
+import '../../../business/business_profile/provider/business_profile_provider.dart';
+import '../../athlete_create_profile/provider/athlete_create_profile_provider.dart';
 import '../provider/chat_provider.dart';
 
 class AthleteSingleChatView extends ConsumerStatefulWidget {
@@ -82,6 +84,13 @@ class _AthleteSingleChatViewState extends ConsumerState<AthleteSingleChatView> {
   Widget build(BuildContext context) {
     print( " Fjf  ${widget.chatId}");
      final chatState = ref.watch(chatsProvider);
+     final business = ref.watch(businessProfileProvider).user;
+      final athelete = ref.watch(athleteCreateProfileProvider).atheletedata;
+         final media = ref.watch(chatsProvider).media;
+           final chatProvider = ref.watch(chatsProvider.notifier);
+       
+  
+ 
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -118,24 +127,53 @@ class _AthleteSingleChatViewState extends ConsumerState<AthleteSingleChatView> {
                 ),
                 itemCount:  chatState.allMessages.length,
                 separatorBuilder: (_, i) => 16.h.verticalSpace,
-                itemBuilder: (_, i) => CustomCard.message(context, isMe: i > 1 , messages:  chatState.allMessages[i]),
+                itemBuilder: (_, i) => CustomCard.message(context, isMe: i > 1 , messages:  chatState.allMessages[i] , userid: athelete !=null?  athelete.id : business!.id ),
               ),
             ),
-            Container(
-              width: 1.sw,
-              height: 103.h,
-              decoration: BoxDecoration(
-                color: context.onPrimary,
-                boxShadow: [
-                  BoxShadow(
-                    color: context.surface.withOpacity(0.06),
-                    offset: const Offset(0, -6),
-                    blurRadius: 20,
+            Column(
+              children: [
+                SizedBox(
+                  height: 20,
+                ),
+             
+                  if (media.isNotEmpty) ...[
+              SizedBox(
+                  height: 0.2.sh,
+                  width: 1.sw,
+                  child: GridView.builder(
+                      padding: EdgeInsets.all(0),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 3,
+                              crossAxisSpacing: 10,
+                              mainAxisSpacing: 10,
+                              mainAxisExtent: 110),
+                      itemCount: media.length >= 6 ? 6 : media.length,
+                      itemBuilder: (_, i) {
+                        return CustomImages.imageBox(
+                          context,
+                          onDelete: () => chatProvider.removeImage(index: i),
+                          image: media[i],
+                        );
+                      })),
+            ],
+                Container(
+                  width: 1.sw,
+                  height: 103.h,
+                  decoration: BoxDecoration(
+                    color: context.onPrimary,
+                    boxShadow: [
+                      BoxShadow(
+                        color: context.surface.withOpacity(0.06),
+                        offset: const Offset(0, -6),
+                        blurRadius: 20,
+                      ),
+                    ],
                   ),
-                ],
-              ),
-              padding: const EdgeInsets.all(23),
-              child: ChatTextField(chatId: widget.chatId,),
+                  padding: const EdgeInsets.all(23),
+                  child: ChatTextField(chatId: widget.chatId, userId : athelete!.id),
+                ),
+              ],
             ),
           ],
         ),

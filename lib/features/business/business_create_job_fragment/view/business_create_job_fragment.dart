@@ -152,7 +152,7 @@ class _BusinessCreateJobFragmentState
                   options: AppStrings.jobTypes,
                   isMultiple: true,
                   value: createJobProvider?.jobTypeTag,
-                  onTap: (p0) => controller.updateJobTypeTag(p0['name']),
+                  onTap: (p0) => controller.updateJobTypeTag(p0['name'] , p0['value']),
                 ),
               ),
               30.h.verticalSpace,

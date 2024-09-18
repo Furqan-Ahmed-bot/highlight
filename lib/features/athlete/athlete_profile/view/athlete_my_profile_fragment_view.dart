@@ -79,13 +79,14 @@ class AthleteMyProfileView extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CustomImages.userAvatar(
-                context,
-                height: 72.h,
-                width: 72.w,
-                borderLinearWidth: 4,
-                borderWhiteWidth: 2,
-              ),
+                SizedBox(
+                            height: 50,
+                            width: 50,
+                            child: ClipOval(
+                              child: Image.network(
+                                  user!.profilePicture.toString()),
+                            ),
+                          ),
               15.w.horizontalSpace,
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

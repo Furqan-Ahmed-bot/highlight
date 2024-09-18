@@ -1,4 +1,4 @@
-// ignore_for_file: no_leading_underscores_for_local_identifiers, unnecessary_brace_in_string_interps
+// ignore_for_file: no_leading_underscores_for_local_identifiers, unnecessary_brace_in_string_interps, avoid_print
 
 import 'dart:io';
 import 'package:highlight/features/athlete/athlete_create_profile/state/athlete_create_profile_state.dart';
@@ -76,6 +76,8 @@ class AthleteCreateProfileProvider
     state = state.copyWith(achievements: _achievement);
   }
 
+
+
   void removeAchievement(int index) {
     List<AthleticAchievment> _achievement = [...state.achievements];
     _achievement.removeAt(index);
@@ -105,29 +107,76 @@ class AthleteCreateProfileProvider
       coverLetter: 'null',
     );
   }
+  
+   Future<dynamic> uploadProfilePicture(context) async {
+    
+    try {
+      final response = await apiServices.getPostMulitpartApiResponse(
+        AppUrl.uploadProfilePicture,
+        {},
+        files: [state.profilePicture!],
+        withHeader: true,
+      );
 
+      if (response['status']['success'] == true) {
+        
+      }
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
   List<File?> currentImages = [];
   void addImages({
     required List<File?> files,
   }) {
     currentImages = [...state.media];
-    List<File?> _files = [...state.media];
+    // List<File?> _files = [...state.media];
 
     currentImages.addAll(files);
+    List<String> paths = currentImages.map((image) => image!.path).toList();
     state = state.copyWith(media: currentImages);
+    List images = [];
+    if(state.imageList.isNotEmpty){
+       images = [...state.imageList];
 
-    print('Images ${currentImages}');
+       if(images.contains(paths)){
+        
+       }
+       else{
+          images.addAll(paths);
+       }
+       
+      //  images = [...paths];
+           state = state.copyWith(imageList: images);
+     
+    }
+    else{
+       state = state.copyWith(imageList: paths);
+    }
+     print('Images ${images}');
   }
 
   void removeImage({
     int? index,
   }) {
     if (index != null) {
+      print(state.imageList);
       List<File?> _media = [...state.media];
-      _media.removeAt(index);
-      currentImages.removeAt(index);
+      List images = [...state.imageList];
+      if(_media.isNotEmpty){
+          _media.removeAt(index);
+      }
+      if(images.isNotEmpty){
+          images.removeAt(index);
+      }
+      if(currentImages.isNotEmpty){
+           currentImages.removeAt(index);
+      }
+    
       state = state.copyWith(media: _media);
-
+      state  = state.copyWith(imageList: images);
       print('Images ${currentImages}');
     }
   }
@@ -172,13 +221,22 @@ class AthleteCreateProfileProvider
     }
   }
 
+  addUserProfileImages(Images){
+
+     state = state.copyWith(imageList: Images);
+
+
+     print('Images ${state.imageList}');
+     
+  }
+
   // Api Calling Functions
 
   Future<void> createProfile(BuildContext context, data) async {
     Utils.loader(context);
     List<Future<void>> futures = [repo.uploadProfileInfo(data)];
     if (state.profilePicture != null) {
-      futures.add(repo.uploadProfilePicture(state.profilePicture!));
+      futures.add(uploadProfilePicture(context));
     }
 
     await Future.wait(futures).then((value) {
@@ -214,9 +272,9 @@ class AthleteCreateProfileProvider
     }
 
     List<Future<void>> uploadFilesfuture = [];
-    if (state.coverLetter != null) {
-      uploadFilesfuture.add(repo.uploadProfilePicture(state.coverLetter!));
-    }
+    // if (state.coverLetter != null) {
+    //   uploadFilesfuture.add(repo.uploadProfilePicture(state.coverLetter!));
+    // }
     if (state.resume != null) {
       uploadFilesfuture.add(repo.uploadProfilePicture(state.resume!));
     }
@@ -233,6 +291,7 @@ class AthleteCreateProfileProvider
           context: context,
           message: AppStrings.profileUpdatedSuccess,
         );
+        clearState();
       }).onError((error, stackTrace) => throw Exception(error));
     }).onError((error, stackTrace) {
       G.Log(error);

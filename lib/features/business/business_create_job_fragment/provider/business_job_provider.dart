@@ -45,10 +45,11 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
     );
   }
 
-  updateJobTypeTag(String? jobTypeTag) {
+  updateJobTypeTag(String? jobTypeTag , String? jobTypeTagValue) {
     state = state.copyWith(
       createJobState: state.createJobState?.copyWith(
         jobTypeTag: jobTypeTag,
+        jobTypeTagValue: jobTypeTagValue
       ),
     );
   }
@@ -82,10 +83,10 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
       "description": state.createJobState!.descriptionController.text.trim(),
       "salary": state.createJobState!.salaryController.text.trim(),
       "sportId": state.createJobState!.sportTagId.toString(),
-      "type": state.createJobState!.jobTypeTag.toString(),
+      "type": state.createJobState!.jobTypeTagValue.toString(),
       'requiredQualification': json.encode([
         state.createJobState!.qualificationController.text.trim(),
-        state.createJobState!.qualificationController.text.trim(),
+    
       ])
     };
     await repo

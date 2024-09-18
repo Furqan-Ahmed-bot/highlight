@@ -13,6 +13,8 @@ class AthleteCreateProfileState {
   final String? selectedSkillLevel;
   final List<AthleticAchievment> achievements;
   final List<File?> media;
+  List<dynamic> imageList;
+
   AthleteModel? atheletedata;
 
   AthleteCreateProfileState({
@@ -25,33 +27,35 @@ class AthleteCreateProfileState {
     this.coverLetter,
     this.media = const [],
     this.achievements = const [],
-    this.atheletedata
+    this.atheletedata,
+    this.imageList = const [],
   });
 
-  AthleteCreateProfileState copyWith({
-    File? profilePicture,
-    dynamic resume,
-    dynamic coverLetter,
-    String? selectedSport,
-    String? gender,
-    String? selectedSkillLevel,
-    DateTime? dob,
-    List<AthleticAchievment>? achievements,
-    List<File?>? media,
-     AthleteModel? atheletedata,
-  }) {
+  AthleteCreateProfileState copyWith(
+      {File? profilePicture,
+      dynamic resume,
+      dynamic coverLetter,
+      String? selectedSport,
+      String? gender,
+      String? selectedSkillLevel,
+      DateTime? dob,
+      List<AthleticAchievment>? achievements,
+      List<File?>? media,
+      AthleteModel? atheletedata,
+      List<dynamic>? imageList}) {
     return AthleteCreateProfileState(
-      profilePicture: profilePicture ?? this.profilePicture,
-      dob: dob ?? this.dob,
-      gender: gender ?? this.gender,
-      selectedSport: selectedSport ?? this.selectedSport,
-      selectedSkillLevel: selectedSkillLevel ?? this.selectedSkillLevel,
-      achievements: achievements ?? this.achievements,
-      media: media ?? this.media,
-      resume: resume == 'null' ? null : resume ?? this.resume,
-      coverLetter:
-          coverLetter == 'null' ? null : coverLetter ?? this.coverLetter,
-          atheletedata: atheletedata ?? this.atheletedata
-    );
+        profilePicture: profilePicture ?? this.profilePicture,
+        dob: dob ?? this.dob,
+        gender: gender ?? this.gender,
+        selectedSport: selectedSport ?? this.selectedSport,
+        selectedSkillLevel: selectedSkillLevel ?? this.selectedSkillLevel,
+        achievements: achievements ?? this.achievements,
+        media: media ?? this.media,
+        resume: resume == 'null' ? null : resume ?? this.resume,
+        coverLetter:
+            coverLetter == 'null' ? null : coverLetter ?? this.coverLetter,
+        atheletedata: atheletedata ?? this.atheletedata,
+        imageList: imageList ?? this.imageList
+        );
   }
 }

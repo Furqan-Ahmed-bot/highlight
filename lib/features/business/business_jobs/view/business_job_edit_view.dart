@@ -40,7 +40,7 @@ class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
       ref.read(getAllSportsProvider.notifier).getAllsports();
       ref
           .read(businessJobProvider.notifier)
-          .updateJobTypeTag(widget.jobdata['type']);
+          .updateJobTypeTag(widget.jobdata['type'] , widget.jobdata['type']);
       ref.read(businessJobProvider.notifier).updateSportTag(
           widget.jobdata['Sport']['name'],
           widget.jobdata['Sport']['id'].toString());
@@ -131,7 +131,7 @@ class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
                 options: AppStrings.jobTypes,
                 isMultiple: true,
                 value: createJobProvider?.jobTypeTag, onTap: (p0) {
-              controller.updateJobTypeTag(p0['name']);
+              controller.updateJobTypeTag(p0['name'] , p0['value']);
             }),
           ),
           // 30.h.verticalSpace,

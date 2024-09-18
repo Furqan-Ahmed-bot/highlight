@@ -619,19 +619,24 @@ class AppStrings {
 
   static List jobTypes = [
     {
-      'name': 'SOCIAL_MEDIA',
+      'name': 'SOCIAL MEDIA',
+      'value' : 'SOCIAL_MEDIA',
     },
     {
-      'name': 'MEET_AND_GREET',
+      'name': 'MEET AND GREET',
+      'value' : 'MEET_AND_GREET',
     },
     {
       'name': 'Autographs',
+      'value' : 'AUTOGRAPHS'
     },
     {
       'name': 'Photoshoots',
+      'value' : 'PHOTO_SHOOTS'
     },
     {
       'name': 'Others',
+      'value' : 'OTHER'
     },
   ];
 
@@ -685,7 +690,6 @@ class AppStrings {
     'Cross Country',
     'Diving',
     'Fencing',
-    'Football',
     'Football',
     'Golf',
     'Gymnastics',

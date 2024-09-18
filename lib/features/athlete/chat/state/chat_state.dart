@@ -14,10 +14,10 @@ class ChatState {
   List<dynamic> allNonParticipants;
   List<dynamic> filteredpastShedule;
   List<dynamic> filteredupcomingShedule;
-   final List<File?> media;
+  final List<File?> media;
   bool loading;
   bool secondaryLoder;
-
+  bool ismessageSend;
   ChatState({
     this.allChats = const [],
     this.allGroups = const [],
@@ -32,6 +32,7 @@ class ChatState {
     this.media = const [],
     this.loading = false,
     this.secondaryLoder = false,
+    this.ismessageSend = false,
 
   });
 
@@ -49,6 +50,7 @@ class ChatState {
     List<dynamic>? filteredupcomingShedule,
      List<File?>? media,
     bool? loading,
+    bool? ismessageSend,
     bool? secondaryLoder,
 
   }) {
@@ -65,6 +67,9 @@ class ChatState {
       filteredupcomingShedule: filteredupcomingShedule?? this.filteredupcomingShedule,
       media: media ?? this.media,
       loading: loading ?? this.loading,
+      secondaryLoder: secondaryLoder?? this.secondaryLoder,
+      ismessageSend: ismessageSend?? this.ismessageSend
     );
   }
+
 }

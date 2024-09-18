@@ -72,10 +72,10 @@ class ChatsRepository {
   }
 
   Future<dynamic> createMessageWithAttachments(
-      chatid, dynamic data, dynamic file) async {
+      chatid, Map<String, String> data, dynamic file) async {
     try {
       final response = await apiServices.getPostMulitpartApiResponse(
-          '${AppUrl.createChat}/${chatid}', {},
+          '${AppUrl.createChat}/${chatid}', data,
           files: file, withHeader: true, key: "attachments");
       return response;
     } on Exception catch (e) {
@@ -160,7 +160,7 @@ class ChatsRepository {
 
    Future<dynamic> addGroupMembers(dynamic data, chatid) async {
     try {
-      final response = await apiServices.getPatchApiResponse(
+      final response = await apiServices.getPostApiResponse(
         '${AppUrl.removeGroupMembers}/${chatid}/add-members',
         data,
         withHeader: true,
@@ -174,7 +174,7 @@ class ChatsRepository {
      Future<dynamic> editGroup(dynamic data, chatid) async {
     try {
       final response = await apiServices.getPatchApiResponse(
-        '${AppUrl.removeGroupMembers}/${chatid}/add-members',
+        '${AppUrl.removeGroupMembers}/${chatid}',
         data,
         withHeader: true,
       );

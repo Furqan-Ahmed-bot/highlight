@@ -49,6 +49,8 @@ class _BusinessChatFragmentViewState
     updateChat();
   }
 
+  
+
   updateChat() {
     socket.on('updateChat', (data) {
       if (mounted) {
@@ -78,6 +80,7 @@ class _BusinessChatFragmentViewState
         body: TabBarView(
           children: [
             if (chatState.loading) ...[
+              Utils.spinkit,
               Utils.spinkit
             ] else ...[
               buildMessagesUi(context, chatState.allChats),
@@ -143,6 +146,8 @@ class _BusinessChatFragmentViewState
               RouteName.businessGroupChat,
               arguments: MyArguments(
                 data: groupData[i]['id'],
+                otherData: groupData[i]['name']
+                
               ),
             ),
             child: CustomCard.chatCard(

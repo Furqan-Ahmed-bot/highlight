@@ -236,7 +236,7 @@ class Routes {
         ));
       case RouteName.businessGroupChat:
       final MyArguments? args = settings.arguments as MyArguments?;
-        return pushTo( BusinessGroupChatView(chatId: args?.data,));
+        return pushTo( BusinessGroupChatView(chatId: args?.data, groupName : args?.otherData));
       case RouteName.businessGroupMember:
        final MyArguments? args = settings.arguments as MyArguments?;
         return pushTo( BusinessGroupMemberView(chatId  : args?.data));

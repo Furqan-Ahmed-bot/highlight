@@ -71,27 +71,33 @@ class HelperFuctions {
     return days[date.weekday - 1];
   }
 
-  static Future<DateTime?> selectDate(
-    BuildContext context, {
-    int? startYear,
-    int? initialYear,
-    DateTime? lastDate,
-    DateTime? initialDate,
-  }) async {
-    DateTime? selectedDate;
-    final DateTime? picked = await showDatePicker(
-      context: context,
+static Future<DateTime?> selectDate(
+  BuildContext context, {
+  int? startYear,
+  int? initialYear,
+  DateTime? lastDate,
+  DateTime? initialDate,
+  bool restrictPastDates = false, // Added parameter to restrict past dates
+}) async {
+  DateTime? selectedDate;
+  
+  // Set the first date to the current date if restricting past dates
+  DateTime firstDate = restrictPastDates ? DateTime.now() : DateTime(startYear ?? 1900);
 
-      initialDate: initialDate ?? DateTime(initialYear ?? DateTime.now().year),
-      // initialDate: DateTime(DateTime.now().year + 10),
-      firstDate: DateTime(startYear ?? 1900),
-      lastDate: lastDate ?? DateTime.now(),
-    );
-    if (picked != null) {
-      selectedDate = picked;
-    }
-    return selectedDate;
+  final DateTime? picked = await showDatePicker(
+    context: context,
+    initialDate: initialDate ?? DateTime(initialYear ?? DateTime.now().year),
+    firstDate: firstDate,
+    lastDate: lastDate ?? DateTime.now().add(const Duration(days: 365 * 10)), // Default to 10 years from now
+  );
+
+  if (picked != null) {
+    selectedDate = picked;
   }
+
+  return selectedDate;
+}
+
 
   static Future<TimeOfDay?> selectTime(
       BuildContext context, TimeOfDay selectedTime) async {

@@ -21,9 +21,12 @@ class _BusinessEditGroupChatViewState extends ConsumerState<BusinessEditGroupCha
     super.initState();
   }
 
+  final groupNameController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     final chatState = ref.watch(chatsProvider);
+    final chatProvider = ref.watch(chatsProvider.notifier);
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -33,6 +36,7 @@ class _BusinessEditGroupChatViewState extends ConsumerState<BusinessEditGroupCha
       body: Column(
         children: [
           AuthTextField(
+            controller: groupNameController,
             label: AppStrings.groupName,
             hint: AppStrings.enteryourGroupName,
           ).symetricPad(
@@ -86,8 +90,10 @@ class _BusinessEditGroupChatViewState extends ConsumerState<BusinessEditGroupCha
           top: 0.016.sh,
         ),
         child: CustomTextButton(
+          loader: chatState.secondaryLoder? true: false,
           onTap: () {
-            Navigator.pop(context);
+            // Navigator.pop(context);
+          chatProvider.editGroup(groupNameController.text, widget.chatId, context);
           },
           bgColor: context.primary,
           text: AppStrings.save,

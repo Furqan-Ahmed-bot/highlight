@@ -9,8 +9,8 @@ class CreateJobState {
   final TextEditingController salaryController;
   String? sportTag;
   String? sportTagId;
-
   String? jobTypeTag;
+  String? jobTypeTagValue;
   File? image;
   CreateJobState({
     required this.titleController,
@@ -20,6 +20,7 @@ class CreateJobState {
     this.sportTag,
     this.sportTagId,
     this.jobTypeTag,
+    this.jobTypeTagValue,
     this.image,
   });
 
@@ -27,6 +28,7 @@ class CreateJobState {
     String? sportTag,
     String? sportTagId,
     String? jobTypeTag,
+    String? jobTypeTagValue,
     File? image,
   }) {
     return CreateJobState(
@@ -37,6 +39,7 @@ class CreateJobState {
       sportTag: sportTag ?? this.sportTag,
       sportTagId: sportTagId ?? this.sportTagId,
       jobTypeTag: jobTypeTag ?? this.jobTypeTag,
+      jobTypeTagValue: jobTypeTagValue ?? this.jobTypeTagValue,
       image: image ?? this.image,
     );
   }

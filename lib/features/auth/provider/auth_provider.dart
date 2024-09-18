@@ -186,6 +186,22 @@ class AuthStateProvider extends StateNotifier<AuthState> {
     return resStatus;
   }
 
+  Future<void> updateFcm()async{
+    final data ={
+       'fcmToken' : G.fcmToken.toString()
+    };
+    await repo.updateFcm(data).then((res) async{
+       if(res['status']['success'] == true){
+         G.Log('Fcm Updated Successfully');
+       }
+       else{
+         G.Log('message ${res['message']}');
+       }
+       
+    });
+     
+  }
+
   Future<void> verifyOtp(BuildContext context, {required String otp}) async {
     final data = {
       "email": state.email,
@@ -249,7 +265,7 @@ class AuthStateProvider extends StateNotifier<AuthState> {
       "email": email,
       "password": password,
       "loginMethod": type.toStringApiFormat(),
-      "fcmToken" :G.fcmToken
+      // "fcmToken" :G.fcmToken
     };
 
     G.Log(data);
@@ -258,6 +274,8 @@ class AuthStateProvider extends StateNotifier<AuthState> {
       G.Log(res);
 
       await saveToken(res['data']).then((v) async {
+        updateFcm();
+
         G.Log('login success');
         await repo.getProfile().then((userRes) {
           Navigator.pop(context);
@@ -382,9 +400,11 @@ class AuthStateProvider extends StateNotifier<AuthState> {
   ]) async {
     Utils.loader(context);
     await repo.getProfile().then((userRes) {
+      
       Navigator.pop(context);
       AppConfig.userType = (userRes['data']['role'] as String).toUserType();
       if (AppConfig.userType == UserType.athlete) {
+        updateFcm();
         if (!userRes['data']['isProfileComplete']) {
           Navigator.popAndPushNamed(
               context, RouteName.athleteCreateProfilePersonalInfo);
@@ -399,6 +419,7 @@ class AuthStateProvider extends StateNotifier<AuthState> {
               context: context,
               message: "Please complete your profile to continue");
         } else {
+          updateFcm();
           ref
               .read(athleteCreateProfileProvider.notifier)
               .addAtheleteData(userRes['data']);
@@ -407,6 +428,7 @@ class AuthStateProvider extends StateNotifier<AuthState> {
               context, RouteName.athleteMainHome, (route) => false);
         }
       } else if (AppConfig.userType == UserType.business) {
+        updateFcm();
         if (!userRes['data']['isProfileComplete']) {
           Navigator.popAndPushNamed(
               context, RouteName.businessCreateProfilePersonalInfo);
@@ -422,6 +444,7 @@ class AuthStateProvider extends StateNotifier<AuthState> {
               context: context,
               message: "Please complete your profile to continue");
         } else {
+          updateFcm();
           ref.read(businessProfileProvider.notifier).addUser(userRes['data']);
           Navigator.pushNamedAndRemoveUntil(
               context, RouteName.businessMainHome, (route) => false);
@@ -471,7 +494,7 @@ class AuthStateProvider extends StateNotifier<AuthState> {
   Future<GoogleSignInAccount?> signInWithGoogleUser(
       BuildContext context) async {
     try {
-      Utils.spinkit;
+      Utils.loader(context);
       final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
       String? deviceToken = await _firebaseMessaging.getToken();
       String accessToken;
@@ -510,9 +533,65 @@ class AuthStateProvider extends StateNotifier<AuthState> {
 
         await repo.login(data).then((res) async {
           G.Log(res);
+          await saveToken(res['data']).then((v) async {
+            updateFcm();
+            G.Log('login success');
+            await repo.getProfile().then((userRes) {
+              Navigator.pop(context);
+              AppConfig.userType =
+                  (userRes['data']['role'] as String).toUserType();
+              if (AppConfig.userType == UserType.athlete) {
+                if (!userRes['data']['isProfileComplete']) {
+                  Navigator.popAndPushNamed(
+                      context, RouteName.athleteCreateProfilePersonalInfo);
+                } else if (!userRes['data']['hasUpdatedAthleteInfo']) {
+                  Navigator.popAndPushNamed(
+                      context, RouteName.athleteCreateProfileAcademicInfo);
+                } else {
+                  ref
+                      .read(athleteCreateProfileProvider.notifier)
+                      .addAtheleteData(userRes['data']);
+
+                  Navigator.pushNamedAndRemoveUntil(
+                      context, RouteName.athleteMainHome, (route) => false);
+                }
+              } else if (AppConfig.userType == UserType.business) {
+                if (!userRes['data']['isProfileComplete']) {
+                  Navigator.popAndPushNamed(
+                      context, RouteName.businessCreateProfilePersonalInfo);
+                } else if (!userRes['data']['hasUpdatedBusinessInfo']) {
+                  Navigator.popAndPushNamed(
+                      context, RouteName.businessCreateProfileBusinessInfo);
+                } else {
+                  ref
+                      .read(businessProfileProvider.notifier)
+                      .addUser(userRes['data']);
+                  Navigator.pushNamedAndRemoveUntil(
+                      context, RouteName.businessMainHome, (route) => false);
+                }
+              } else {
+                throw Exception();
+              }
+              Utils.successBar(
+                context: context,
+                message: res['message'] ?? AppStrings.loginSuccess,
+              );
+            }).onError((error, stackTrace) {
+              throw Exception(error);
+            });
+          }).onError((error, stackTrace) {
+            throw Exception(error);
+          });
+        }).onError((error, stackTrace) {
+          throw error is AppExceptions ? error : Exception(error);
         });
       }
     } catch (e) {
+      Navigator.pop(context);
+      Utils.successBar(
+        context: context,
+        message: e.toString(),
+      );
       G.Log('Error occurred: $e');
     }
     return null;

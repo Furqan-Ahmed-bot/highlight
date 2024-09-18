@@ -170,7 +170,7 @@ class _BusinessHomeFragmentViewState
                           itemBuilder: (_, i) => CustomCard.athleteSuggestion(
                               context, getAllAthletes.popularAthelete[i]),
                           separatorBuilder: (_, i) => 12.w.horizontalSpace,
-                          itemCount: 5,
+                          itemCount:  getAllAthletes.popularAthelete.length,
                         ),
                       ),
                     ],

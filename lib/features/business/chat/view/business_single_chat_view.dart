@@ -6,77 +6,71 @@ import 'package:highlight/features/athlete/chat/provider/chat_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 
-
 import '../../../athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
+import '../../business_profile/provider/business_profile_provider.dart';
 import 'business_set_schedule_view.dart';
 
 class BusinessSingleChatView extends ConsumerStatefulWidget {
   final atheletid;
-   BusinessSingleChatView({super.key , this.atheletid});
+  BusinessSingleChatView({super.key, this.atheletid});
 
   @override
-  ConsumerState<BusinessSingleChatView> createState() => _BusinessSingleChatViewState();
+  ConsumerState<BusinessSingleChatView> createState() =>
+      _BusinessSingleChatViewState();
 }
 
-class _BusinessSingleChatViewState extends ConsumerState<BusinessSingleChatView> {
-    late IO.Socket socket;
+class _BusinessSingleChatViewState
+    extends ConsumerState<BusinessSingleChatView> {
+  late IO.Socket socket;
 
   @override
   void initState() {
-
-    Future.microtask((){
-        ref.read(chatsProvider.notifier).getAllMessages(widget.atheletid);  
+    Future.microtask(() {
+      ref.read(chatsProvider.notifier).getAllMessages(widget.atheletid);
     });
-   
 
-   _connectToSocket();
-
+    _connectToSocket();
 
     super.initState();
   }
 
-
   void _connectToSocket() {
-  socket = IO.io(
-    '${AppConfig.socketUrl}',
-    IO.OptionBuilder()
-        .setTransports(['websocket']) // for Flutter or Dart VM
-        .setExtraHeaders({
-          'Authorization': 'Bearer ${UserAuth.token}'
-        }) // Add authorization header
-        .disableAutoConnect() // disable auto-connection
-        .build(),
-  );
-  socket.connect();
-     joinChat(); 
-       newMessage();
-}
- 
-    joinChat() {
+    socket = IO.io(
+      '${AppConfig.socketUrl}',
+      IO.OptionBuilder()
+          .setTransports(['websocket']) // for Flutter or Dart VM
+          .setExtraHeaders({
+            'Authorization': 'Bearer ${UserAuth.token}'
+          }) // Add authorization header
+          .disableAutoConnect() // disable auto-connection
+          .build(),
+    );
+    socket.connect();
+    joinChat();
+    newMessage();
+  }
+
+  joinChat() {
     socket.emit("joinChat", widget.atheletid);
   }
 
-   leaveChat() {
+  leaveChat() {
     socket.emit("leaveChat", widget.atheletid);
   }
 
+  void newMessage() {
+    socket.on('newMessage', (data) {
+      if (mounted) {
+        print('Business Data ${json.encode(data)}');
+        ref.read(chatsProvider.notifier).updateNewMessage(json.decode(data));
+      }
+    });
+  }
 
-   void newMessage() {
-  socket.on('newMessage', (data) {
-    if (mounted) {
-      print('Business Data ${json.encode(data)}');
-      ref.read(chatsProvider.notifier).updateNewMessage(json.decode(data));
-    }
-  });
-}
-
-
-
-   @override
+  @override
   void dispose() {
     leaveChat();
-    // socket.disconnect();
-    // TODO: implement dispose
+
     super.dispose();
   }
 
@@ -84,12 +78,14 @@ class _BusinessSingleChatViewState extends ConsumerState<BusinessSingleChatView>
   Widget build(BuildContext context) {
     print('aaa ${widget.atheletid}');
     final chatState = ref.watch(chatsProvider);
+         final business = ref.watch(businessProfileProvider).user;
+      final athelete = ref.watch(athleteCreateProfileProvider).atheletedata;
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
         title: 'Business ABC',
         action: IconButton(
-          onPressed: () => scheduleBottomSheet(context , widget.atheletid),
+          onPressed: () => scheduleBottomSheet(context, widget.atheletid),
           style: IconButton.styleFrom(
             fixedSize: Size(38.w, 38.h),
             backgroundColor: context.onPrimary,
@@ -125,14 +121,11 @@ class _BusinessSingleChatViewState extends ConsumerState<BusinessSingleChatView>
         ),
         child: Column(
           children: [
-
-             if(chatState.loading) ...[
+            if (chatState.loading) ...[
               Utils.spinkit
-             ]
-             else ...[
-                buildMessageUi(context , chatState.allMessages)
-             ]
-            ,
+            ] else ...[
+              buildMessageUi(context, chatState.allMessages , athelete !=null?  athelete.id : business!.id)
+            ],
             sendMessageTile(context),
           ],
         ),
@@ -140,7 +133,7 @@ class _BusinessSingleChatViewState extends ConsumerState<BusinessSingleChatView>
     );
   }
 
-  Widget buildMessageUi(BuildContext context , messageData) {
+  Widget buildMessageUi(BuildContext context, messageData , userid) {
     return Expanded(
       child: ListView.separated(
         padding: EdgeInsets.symmetric(
@@ -152,71 +145,68 @@ class _BusinessSingleChatViewState extends ConsumerState<BusinessSingleChatView>
         itemBuilder: (_, i) =>
             // i == 3
             // ? CustomCard.meetingSchedule(context)
-            // : 
-            
-            CustomCard.message(context, messages: messageData[i]),
+            // :
+
+            CustomCard.message(context, messages: messageData[i] , userid: userid ),
       ),
     );
   }
 
   Widget sendMessageTile(BuildContext context) {
-    return
-     Consumer(builder: (context, WidgetRef ref, child) {
-          final media = ref.watch(chatsProvider).media;
-              final chatState = ref.watch(chatsProvider.notifier);
+    return Consumer(builder: (context, WidgetRef ref, child) {
+      final media = ref.watch(chatsProvider).media;
+      final chatState = ref.watch(chatsProvider.notifier);
+        final business = ref.watch(businessProfileProvider).user;
 
-return
-     Container(
-      width: 1.sw,
-      
-      decoration: BoxDecoration(
-        color: context.onPrimary,
-        boxShadow: [
-          BoxShadow(
-            color: context.surface.withOpacity(0.06),
-            offset: const Offset(0, -6),
-            blurRadius: 20,
-          ),
-        ],
-      ),
-      padding: const EdgeInsets.all(23),
-      child: Column(
-        children: [
-        
-           if(media.isNotEmpty) ...[
-                        SizedBox(
-            height: 0.3.sh,
-            width: 1.sw,
-            child: GridView.builder(
-              padding: EdgeInsets.all(0),
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 3,
-                      crossAxisSpacing: 10,
-                      mainAxisSpacing: 10,
-                      mainAxisExtent: 110),
-                  itemCount: media.length >= 6 ? 6 : media.length,
-                  itemBuilder: (_, i) {
-                 
-                      return CustomImages.imageBox(
-                        context,
-                        onDelete: () => chatState.removeImage(index: i),
-                        image: media[i],
-                      );
-                   
-                  })
-          
-          ),
-           ],
 
-  
-          ChatTextField(chatId: widget.atheletid ,),
-        ],
-      ),
-    );});
+      return Container(
+        width: 1.sw,
+        decoration: BoxDecoration(
+          color: context.onPrimary,
+          boxShadow: [
+            BoxShadow(
+              color: context.surface.withOpacity(0.06),
+              offset: const Offset(0, -6),
+              blurRadius: 20,
+            ),
+          ],
+        ),
+        padding: const EdgeInsets.all(23),
+        child: Column(
+          children: [
+            if (media.isNotEmpty) ...[
+              SizedBox(
+                  height: 0.3.sh,
+                  width: 1.sw,
+                  child: GridView.builder(
+                      padding: EdgeInsets.all(0),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 3,
+                              crossAxisSpacing: 10,
+                              mainAxisSpacing: 10,
+                              mainAxisExtent: 110),
+                      itemCount: media.length >= 6 ? 6 : media.length,
+                      itemBuilder: (_, i) {
+                        return CustomImages.imageBox(
+                          context,
+                          onDelete: () => chatState.removeImage(index: i),
+                          image: media[i],
+                        );
+                      })),
+            ],
+            ChatTextField(
+              chatId: widget.atheletid,
+              userId: business!.id,
+            ),
+          ],
+        ),
+      );
+    });
   }
 
-  dynamic scheduleBottomSheet(BuildContext context , chatid) {
-    return showModalBottomSheet( 
+  dynamic scheduleBottomSheet(BuildContext context, chatid) {
+    return showModalBottomSheet(
       context: context,
       builder: (BuildContext context) {
         return Container(
@@ -290,7 +280,12 @@ return
                         thickness: 1,
                       ),
                       InkWell(
-                        onTap: () => Navigator.push(context , MaterialPageRoute(builder: (context)=> BusinessSetScheduleView(chatid: chatid,))),
+                        onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => BusinessSetScheduleView(
+                                      chatid: chatid,
+                                    ))),
                         child: Row(
                           children: [
                             15.w.horizontalSpace,

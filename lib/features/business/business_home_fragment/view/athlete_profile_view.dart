@@ -116,13 +116,14 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CustomImages.userAvatar(
-                    context,
-                    height: 72.h,
-                    width: 72.w,
-                    borderLinearWidth: 4,
-                    borderWhiteWidth: 2,
-                  ),
+              SizedBox(
+                height: 50,
+                width: 50,
+                child: ClipOval(
+                  child: Image(
+                      image: NetworkImage(data['profilePicture'].toString(),) , fit: BoxFit.cover,),
+                ),
+              ),
                   15.w.horizontalSpace,
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

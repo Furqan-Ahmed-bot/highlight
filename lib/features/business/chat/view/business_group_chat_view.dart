@@ -1,27 +1,71 @@
-// ignore_for_file: unused_local_variable, avoid_print
+// ignore_for_file: unused_local_variable, avoid_print, prefer_const_literals_to_create_immutables, prefer_const_constructors
+
+import 'dart:convert';
 
 import 'package:highlight/features/athlete/chat/state/chat_state.dart';
 import 'package:highlight/resources/basic_export.dart';
-
+import 'package:socket_io_client/socket_io_client.dart' as IO;
 import '../../../athlete/chat/provider/chat_provider.dart';
 import 'business_edit_group_view.dart';
 
 class BusinessGroupChatView extends ConsumerStatefulWidget {
   final chatId;
-  const BusinessGroupChatView({super.key , this.chatId}); 
+  final groupName;
+  const BusinessGroupChatView({super.key , this.chatId , this.groupName}); 
 
   @override
   ConsumerState<BusinessGroupChatView> createState() => _BusinessGroupChatViewState();
 }
 
 class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
-  
+    late IO.Socket socket;
   @override
   void initState() {
      Future.microtask((){
         ref.read(chatsProvider.notifier).getAllMessages(widget.chatId);  
+         _connectToSocket();
     });
     super.initState();
+  }
+
+   void _connectToSocket() {
+    socket = IO.io(
+      '${AppConfig.socketUrl}',
+      IO.OptionBuilder()
+          .setTransports(['websocket']) // for Flutter or Dart VM
+          .setExtraHeaders({
+            'Authorization': 'Bearer ${UserAuth.token}'
+          }) // Add authorization header
+          .disableAutoConnect() // disable auto-connection
+          .build(),
+    );
+    socket.connect();
+    joinChat();
+    newMessage();
+  }
+
+    joinChat() {
+    socket.emit("joinChat", widget.chatId);
+  }
+
+  leaveChat() {
+    socket.emit("leaveChat", widget.chatId);
+  }
+
+  void newMessage() {
+    socket.on('newMessage', (data) {
+      if (mounted) {
+        print('Business Data ${json.encode(data)}');
+        ref.read(chatsProvider.notifier).updateNewMessage(json.decode(data));
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    leaveChat();
+    // TODO: implement dispose
+    super.dispose();
   }
 
   @override
@@ -32,7 +76,7 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
-        title: 'Business ABC Job Group',
+        title: '${widget.groupName}',
         action: IconButton(
           onPressed: () => groupOptionsSheet(context , widget.chatId),
           icon: Icon(
@@ -106,21 +150,13 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
                     data: chatId,
                   ),
                   ),
-                  child: Stack(
+                  child:
+                  
+                   Stack(
                     alignment: Alignment.topRight,
-                    children: List.generate(
-                      5,
-                      (i) => Positioned(
-                        right: 15.w * i,
-                        child: CustomImages.userAvatar(
-                          context,
-                          height: 30.h,
-                          width: 30.w,
-                          borderLinearWidth: 0,
-                          borderWhiteWidth: 2,
-                        ),
-                      ),
-                    ),
+                    children: [
+                      Text('View All')
+                    ]
                   ),
                 ),
               ),

@@ -125,34 +125,34 @@ class AthleteCreateProfileAcademicInfoView extends ConsumerWidget {
               style: context.labelMedium,
             ),
             0.006.sh.verticalSpace,
-            CustomCard.uploadFileWithDottedBorder(
-              context,
-              title: AppStrings.uploadCoverLetter,
-              file: athleteProfileProvider.coverLetter,
-              onTap: () {
-                HelperFuctions.pickFile().then((file) {
-                  if (file != null) {
-                    athleteProfileController.addCoverLetter(file);
-                  }
-                });
-              },
-              onDelete: () => athleteProfileController.removeCoverLetter(),
-            ),
-            0.017.sh.verticalSpace,
-            CustomCard.uploadFileWithDottedBorder(
-              context,
-              title: AppStrings.uploadResume,
-              file: athleteProfileProvider.resume,
-              onTap: () {
-                HelperFuctions.pickFile().then((file) {
-                  if (file != null) {
-                    athleteProfileController.addResume(file);
-                  }
-                });
-              },
-              onDelete: () => athleteProfileController.removeResume(),
-            ),
-            0.017.sh.verticalSpace,
+            // CustomCard.uploadFileWithDottedBorder(
+            //   context,
+            //   title: AppStrings.uploadCoverLetter,
+            //   file: athleteProfileProvider.coverLetter,
+            //   onTap: () {
+            //     HelperFuctions.pickFile().then((file) {
+            //       if (file != null) {
+            //         athleteProfileController.addCoverLetter(file);
+            //       }
+            //     });
+            //   },
+            //   onDelete: () => athleteProfileController.removeCoverLetter(),
+            // ),
+            // 0.017.sh.verticalSpace,
+            // CustomCard.uploadFileWithDottedBorder(
+            //   context,
+            //   title: AppStrings.uploadResume,
+            //   file: athleteProfileProvider.resume,
+            //   onTap: () {
+            //     HelperFuctions.pickFile().then((file) {
+            //       if (file != null) {
+            //         athleteProfileController.addResume(file);
+            //       }
+            //     });
+            //   },
+            //   onDelete: () => athleteProfileController.removeResume(),
+            // ),
+            // 0.017.sh.verticalSpace,
             Text(
               AppStrings.athleticAchievements,
               style: context.labelLarge,

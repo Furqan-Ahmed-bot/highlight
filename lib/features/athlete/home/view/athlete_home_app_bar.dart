@@ -16,7 +16,9 @@ class AthleteHomeAppBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final currentIndex = ref.watch(athleteMainHomeProvider);
-    final notificationCount = ref.watch(notificationProvider);
+    final notificationCount = ref.watch(notificationProvider).notificationcount;
+    G.Log(notificationCount);
+
     return AppBar(
       // toolbarHeight: 78.h,
       automaticallyImplyLeading: false,
@@ -98,43 +100,48 @@ class AthleteHomeAppBar extends ConsumerWidget {
             ),
           ),
         10.w.horizontalSpace,
-        GestureDetector(
-          onTap: () {},
-          child: SizedBox(
-            height: 50,
-            width: 30.w,
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: Align(
-                    alignment: Alignment.topRight,
-                    child: Icon(
-                      Icons.notifications,
-                      color: Colors.blue,
-                    ),
-                  ),
-                ),
-                Positioned(
-                  top: 0.w,
-                  right: 0.5.w,
-                  child: Container(
-                    width: 10,
-                    height: 10,
-                    child: Center(
-                        child: Padding(
-                      padding: const EdgeInsets.all(0.1),
-                      child: Text(
-                        '${notificationCount.notificationcount}',
-                        style: TextStyle(fontSize: 8, color: Colors.white),
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: GestureDetector(
+            onTap: () {
+               Navigator.push(context, MaterialPageRoute(builder: (context) => AthleteNotificationsView()));
+            },
+            child: SizedBox(
+              height: 50,
+              width: 30.w,
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: Align(
+                      alignment: Alignment.topRight,
+                      child: Icon(
+                        Icons.notifications,
+                        color: Color(0XFF172671),
                       ),
-                    )),
-                    decoration: BoxDecoration(
-                      color: Colors.red,
-                      borderRadius: BorderRadius.circular(30.w),
                     ),
                   ),
-                )
-              ],
+                  Positioned(
+                    top: 0.w,
+                    right: 0.5.w,
+                    child: Container(
+                      width: 10,
+                      height: 10,
+                      child: Center(
+                          child: Padding(
+                        padding: const EdgeInsets.all(0.1),
+                        child: Text(
+                          '${notificationCount}',
+                          style: TextStyle(fontSize: 8, color: Colors.white),
+                        ),
+                      )),
+                      decoration: BoxDecoration(
+                        color: Colors.red,
+                        borderRadius: BorderRadius.circular(30.w),
+                      ),
+                    ),
+                  )
+                ],
+              ),
             ),
           ),
         ),

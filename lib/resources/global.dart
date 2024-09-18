@@ -4,8 +4,12 @@ import 'dart:developer';
 
 import 'package:highlight/resources/basic_export.dart';
 
+
+
+
+var notificationCount;
 class G {
- static var notificationCount = 0;
+
  static var fcmToken;
  static var widthdrawbalance;
   static Log(v) => log(v.toString());
