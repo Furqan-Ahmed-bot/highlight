@@ -933,12 +933,15 @@ class CustomCard {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    Text(
+                    if(data['lastMessage'] != null) ...[
+                       Text(
                       '${data['lastMessage']['createdAt'].toString().formatTimestamp()}',
                       style: context.labelSmall.copyWith(
                         color: context.surfaceVariant,
                       ),
                     ),
+                    ],
+                   
                   ],
                 ),
               ),
@@ -947,13 +950,16 @@ class CustomCard {
                 constraints: BoxConstraints(minWidth: 39.w, maxWidth: 270.w),
                 child: Row(
                   children: [
-                    Text(
+                      if(data['lastMessage'] != null) ...[
+                             Text(
                       '${data['lastMessage']['content']}',
                       style: context.titleMedium.copyWith(
                         color: context.surfaceVariant,
                       ),
                       maxLines: 2,
                     ),
+                      ],
+               
                     Spacer(),
                     if (data['unreadMessagesCount'] == 0)
                       ...[]

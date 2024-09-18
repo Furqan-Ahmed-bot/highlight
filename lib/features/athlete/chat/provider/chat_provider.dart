@@ -198,7 +198,7 @@ class ChatProvider extends StateNotifier<ChatState> {
 
         if(media.isNotEmpty){
            List msgs = List.from(state.allMessages)
-          ..add({
+          ..insert( 0,{
             'senderId' : userid,
             'content': 'attachment',
             'attachment': res['data'],
@@ -209,7 +209,7 @@ class ChatProvider extends StateNotifier<ChatState> {
         }
         else{
            List msgs = List.from(state.allMessages)
-          ..add({
+          ..insert(0,{
             "senderId" : userid,
             'content': message,
             'createdAt': DateTime.now(),
@@ -239,11 +239,17 @@ class ChatProvider extends StateNotifier<ChatState> {
     });
   }
 
-  void updateNewMessage(dynamic newMessage) {
-    final updatedChats = [...state.allMessages];
-    updatedChats.add(newMessage);
-    state = state.copyWith(allMessages: updatedChats);
-  }
+void updateNewMessage(dynamic newMessage) {
+  final updatedChats = [...state.allMessages];
+  updatedChats.add(newMessage);
+  
+  // Reverse the updatedChats list and convert it back to a list
+  final reversedUpdatedChats = updatedChats.reversed.toList();
+  
+  // Update the state with the reversed list
+  state = state.copyWith(allMessages: reversedUpdatedChats);
+}
+
 
   Future<dynamic> getAllMessages(chatId) async {
     state = state.copyWith(loading: true);

@@ -136,6 +136,7 @@ class _BusinessSingleChatViewState
   Widget buildMessageUi(BuildContext context, messageData , userid) {
     return Expanded(
       child: ListView.separated(
+       reverse: true,
         padding: EdgeInsets.symmetric(
           horizontal: 0.055.sw,
           vertical: 0.032.sh,

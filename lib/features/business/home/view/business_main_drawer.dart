@@ -2,12 +2,17 @@ import 'package:highlight/features/business/business_profile/provider/business_p
 import 'package:highlight/features/business/home/provider/business_main_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class BusinessHomeDrawer extends StatelessWidget {
+import '../../../others/provider/notification_provider.dart';
+
+class BusinessHomeDrawer extends ConsumerWidget {
   final GlobalKey<ScaffoldState> mainHomeKey;
   const BusinessHomeDrawer({super.key, required this.mainHomeKey});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context , WidgetRef ref) {
+       final notificationCount = ref.watch(notificationProvider).notificationcount;
+    G.Log(notificationCount);
+
     return SafeArea(
       child: Drawer(
         backgroundColor: context.onPrimary,

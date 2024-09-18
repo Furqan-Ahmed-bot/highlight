@@ -99,7 +99,11 @@ class _AthleteChatFragmentViewState
       ),
       itemCount: chatsData.length,
       separatorBuilder: (_, i) => 20.h.verticalSpace,
-      itemBuilder: (_, i) => InkWell(
+      itemBuilder: (_, i) =>
+      
+       chatsData[i]['lastMessage'] == null?
+       Container():
+       InkWell(
           onTap: () => Navigator.pushNamed(
                 context,
                 RouteName.athleteSingleChat,

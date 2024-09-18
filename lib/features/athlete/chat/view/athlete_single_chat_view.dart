@@ -121,6 +121,7 @@ class _AthleteSingleChatViewState extends ConsumerState<AthleteSingleChatView> {
                chatState.loading?
                Utils.spinkit:
                ListView.separated(
+                reverse: true,
                 padding: EdgeInsets.symmetric(
                   horizontal: 0.055.sw,
                   vertical: 0.032.sh,

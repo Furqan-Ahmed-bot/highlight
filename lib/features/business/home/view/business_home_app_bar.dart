@@ -3,6 +3,8 @@
 import 'package:highlight/features/business/home/provider/business_main_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
+import '../../../others/provider/notification_provider.dart';
+
 class BusinessHomeAppBar extends ConsumerStatefulWidget {
   final GlobalKey<ScaffoldState> mainHomeKey;
   const BusinessHomeAppBar({super.key, required this.mainHomeKey});
@@ -20,7 +22,7 @@ class _BusinessHomeAppBarState extends ConsumerState<BusinessHomeAppBar> {
   @override
   Widget build(BuildContext context) {
     final currentIndex = ref.watch(businessMainHomeProvider);
-
+    final notificationCount = ref.watch(notificationProvider).notificationcount;
     return AppBar(
       // toolbarHeight: 78.h,
       automaticallyImplyLeading: false,
@@ -99,7 +101,7 @@ class _BusinessHomeAppBarState extends ConsumerState<BusinessHomeAppBar> {
                           child: Padding(
                         padding: const EdgeInsets.all(0.1),
                         child: Text(
-                          '${notificationCount == null ? '0' : notificationCount}',
+                          '${notificationCount}',
                           style: TextStyle(fontSize: 8, color: Colors.white),
                         ),
                       )),
