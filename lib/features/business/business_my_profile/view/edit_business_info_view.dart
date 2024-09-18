@@ -34,6 +34,7 @@ class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
     phoneNumberController.text = user.businessInfo!.phoneNumber;
     emailController.text = user.businessInfo!.email;
     websiteController.text = user.businessInfo!.website;
+      selectedIndustry = ValueNotifier(user.businessInfo!.industryType);
     //zoomIdController.text = user.businessInfo!.zoomId!;
     //addressController.text = user.businessInfo!.address!;
     
@@ -46,6 +47,7 @@ class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
   Widget build(BuildContext context) {
     final authProvider = ref.watch(businessProfileProvider);
     final authController = ref.read(businessProfileProvider.notifier);
+     final user = ref.read(businessProfileProvider).user;
 
     return Scaffold(
       appBar: CustomAppBar.primary(
@@ -56,6 +58,7 @@ class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
         onActionTap: (){
            var data = {
              'organizationName' : organizationController.text,
+              'industryType' : selectedIndustry.value,
              'founded' :  foundedController.text,
              'overview' : overViewController.text,
              'phoneNumber' : phoneNumberController.text,
@@ -64,7 +67,13 @@ class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
            };
 
             authController.updateBusinessProfile(context, data , true);
-            authController.uploadProfilePicture(context);
+
+             if(authProvider.profilePicture != null){
+
+                authController.uploadProfilePicture(context);
+ 
+             }
+          
         },
       ),
       body: ListView(
@@ -73,6 +82,7 @@ class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
           Center(
             child: ProfilePicture(
               file: authProvider.profilePicture,
+              networkImage: user!.profilePicture,
               onTap: () async {
                 await HelperFuctions.pickImage().then((value) {
                   if (value != null) {

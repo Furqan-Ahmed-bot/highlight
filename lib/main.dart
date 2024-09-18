@@ -54,6 +54,7 @@ class _MyAppState extends ConsumerState<MyApp> {
       // notificationCount +=1; 
       ref.read(notificationProvider.notifier).increaseNotificaionCount();
     });
+    noti.setUpInteractMessage(context);
   }
 
   @override

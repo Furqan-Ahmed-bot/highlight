@@ -57,7 +57,13 @@ class _EditPersonalInfoViewState extends ConsumerState<EditPersonalInfoView> {
               'phoneNumber' : phoneNumberController.text
            };
 
+           if(authProvider.profilePicture != null){
+                authController.uploadProfilePicture(context);
+             
+           }
+
            authController.updateBusinessProfile(context, data , false);
+          
         },
       ),
       body: ListView(

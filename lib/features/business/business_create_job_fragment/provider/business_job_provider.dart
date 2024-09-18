@@ -106,7 +106,7 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
     });
   }
 
-  Future<void> editJob(BuildContext context, jobid ) async {
+  Future<void> editJob(BuildContext context, jobid , isDraft) async {
     Utils.loader(context);
 
     final data = {
@@ -119,12 +119,23 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
         // state.createJobState!.qualificationController.text.trim(),
       ])
     };
+
+    if(isDraft == true) { 
+       data['salary'] = state.createJobState!.salaryController.text.trim();
+    }
     await repo.editjob(data, jobid ,  state.createJobState!.image!).then((res) {
       G.Log(res);
+      if(isDraft == true){
+           Navigator.pop(context);
+       Navigator.pop(context);
+      }
+      else{
+         Navigator.pop(context);
       Navigator.pop(context);
       Navigator.pop(context);
-      Navigator.pop(context);
-      Navigator.pop(context);
+      Navigator.pop(context);   
+      }
+      
       Utils.successBar(context: context, message: 'Jobs Edit Successfully');
     }).onError((error, stackTrace) {
       G.Log(error);

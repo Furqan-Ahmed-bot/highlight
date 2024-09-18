@@ -369,14 +369,14 @@ class BusinessMyProfileView extends ConsumerWidget {
             aboutDetailRow(
               context,
               label: AppStrings.emailAddress,
-              value: '${user!.email}',
+              value: '${user.email}',
             ),
 
             20.h.verticalSpace,
             aboutDetailRow(
               context,
               label: AppStrings.address,
-              value: '${user!.address}',
+              value: '${user.address}',
             ),
           ],
         ),
