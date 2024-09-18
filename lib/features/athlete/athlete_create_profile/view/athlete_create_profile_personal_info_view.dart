@@ -149,7 +149,7 @@ class AthleteCreateProfilePersonalInfoView extends ConsumerWidget {
             AuthTextField(
               hint: AppStrings.enterZoomID,
               label: AppStrings.zoomId,
-              type: TextInputType.number,
+              // type: TextInputType.number,
               icon: AppAssets.svg.profileGrey,
               maxLength: 11,
               controller: zoomIdController,

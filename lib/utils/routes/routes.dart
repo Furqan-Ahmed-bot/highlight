@@ -274,7 +274,7 @@ class Routes {
         return pushTo(BusinessJobsView());
       case RouteName.businessEditPostedJob:
           final MyArguments? args = settings.arguments as MyArguments?;
-        return pushTo(BusinessEditPostedJob(jobdata: args?.data));
+        return pushTo(BusinessEditPostedJob(jobdata: args?.data , jobisDarft: args?.otherData,));
       case RouteName.businessJobDetail:
         final MyArguments? args = settings.arguments as MyArguments?;
         return pushTo(

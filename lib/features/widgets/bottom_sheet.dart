@@ -197,6 +197,7 @@ class CustomBottomSheet {
                         RouteName.businessEditPostedJob,
                         arguments: MyArguments(
                           data: jobdata,
+                          otherData: false
                         ),
                       ),
                       child: Row(

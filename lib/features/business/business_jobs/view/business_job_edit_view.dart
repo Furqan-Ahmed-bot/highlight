@@ -7,7 +7,8 @@ import '../../business_create_job_fragment/provider/get_allsports_provider.dart'
 
 class BusinessEditPostedJob extends ConsumerStatefulWidget {
   final jobdata;
-  BusinessEditPostedJob({super.key, this.jobdata});
+  final jobisDarft;
+  BusinessEditPostedJob({super.key, this.jobdata ,this.jobisDarft});
 
   @override
   ConsumerState<BusinessEditPostedJob> createState() =>
@@ -54,6 +55,7 @@ class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
 
   @override
   Widget build(BuildContext context) {
+    print('Job is Draft ${widget.jobisDarft}');
     final getAllJobsState = ref.watch(getAllSportsProvider);
     final createJobProvider = ref.watch(businessJobProvider).createJobState;
 
@@ -96,7 +98,7 @@ class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
             controller: createJobProvider?.salaryController,
             label: AppStrings.salary,
             hint: '\$100',
-            readOnly: true,
+            readOnly: widget.jobisDarft ? false : true,
           ),
           30.h.verticalSpace,
           Text(

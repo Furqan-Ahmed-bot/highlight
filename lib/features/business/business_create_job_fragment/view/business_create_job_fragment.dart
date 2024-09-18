@@ -197,7 +197,7 @@ class _BusinessCreateJobFragmentState
 
                   }
                   else{
-                     controller.validation(context);
+                     controller.validation(context , is_draft: true);
                   }
                   }
              

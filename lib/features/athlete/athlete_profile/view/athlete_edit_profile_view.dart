@@ -1,4 +1,4 @@
-// ignore_for_file: unused_local_variable, prefer_const_constructors_in_immutables, library_private_types_in_public_api, non_constant_identifier_names
+// ignore_for_file: unused_local_variable, prefer_const_constructors_in_immutables, library_private_types_in_public_api, non_constant_identifier_names, prefer_const_constructors
 
 import 'dart:io';
 
@@ -308,7 +308,7 @@ class _AthleteEditProfileViewState
                 ),
                 Consumer(builder: (_, ref, c) {
                   final media = ref.watch(athleteCreateProfileProvider).media;
-                   final authProvider = ref.watch(athleteCreateProfileProvider);
+                  final authProvider = ref.watch(athleteCreateProfileProvider);
                   return Text(
                     '${authProvider.imageList.length}/6',
                     style: context.bodySmall?.copyWith(
@@ -323,10 +323,10 @@ class _AthleteEditProfileViewState
               final media = ref.watch(athleteCreateProfileProvider).media;
               final authController =
                   ref.read(athleteCreateProfileProvider.notifier);
-                  final authProvider = ref.watch(athleteCreateProfileProvider);
+              final authProvider = ref.watch(athleteCreateProfileProvider);
               return GridView.builder(
                 physics: NeverScrollableScrollPhysics(),
-                itemCount:  authProvider.imageList.length  + 1,
+                itemCount: authProvider.imageList.length + 1,
                 shrinkWrap: true,
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -334,7 +334,8 @@ class _AthleteEditProfileViewState
                   mainAxisSpacing: 10,
                   crossAxisCount: 3,
                 ),
-                itemBuilder: (context, index) => index == authProvider.imageList.length
+                itemBuilder: (context, index) => index ==
+                        authProvider.imageList.length
                     ? GestureDetector(
                         onTap: () {
                           HelperFuctions.pickImages().then((value) {
@@ -356,11 +357,12 @@ class _AthleteEditProfileViewState
                                     borderRadius:
                                         BorderRadius.all(Radius.circular(10))),
                                 child: Center(
-                                    child:  Icon(
-                    Icons.add_circle,
-                    color: context.outline,
-                    size: 30,
-                  ),))),
+                                  child: Icon(
+                                    Icons.add_circle,
+                                    color: context.outline,
+                                    size: 30,
+                                  ),
+                                ))),
                       )
                     : Stack(
                         children: [
@@ -368,7 +370,8 @@ class _AthleteEditProfileViewState
                             children: [
                               Container(
                                 decoration: BoxDecoration(
-                                    image:  authProvider.imageList[index].contains('http')
+                                    image: authProvider.imageList[index]
+                                            .contains('http')
                                         ? DecorationImage(
                                             image: NetworkImage(
                                               authProvider.imageList[index],
@@ -378,7 +381,8 @@ class _AthleteEditProfileViewState
                                             // ),
                                             fit: BoxFit.cover)
                                         : DecorationImage(
-                                            image: FileImage(File(authProvider.imageList[index])),
+                                            image: FileImage(File(
+                                                authProvider.imageList[index])),
                                             fit: BoxFit.cover,
                                           ),
                                     borderRadius: BorderRadius.all(
@@ -389,17 +393,13 @@ class _AthleteEditProfileViewState
                                 top: 1,
                                 child: GestureDetector(
                                   onTap: () {
-
                                     authController.removeImage(index: index);
-                                    // if (imageFileList[index].contains('http')) {
-                                    //   deletedImagesData
-                                    //       .add(imageFileList[index]);
-                                    // }
-                                    // print('Deleted data ${deletedImagesData}');
-
-                                    // removeImage(index);
+                       
                                   },
-                                  child: Icon(Icons.cancel , color: Colors.red,),
+                                  child: Icon(
+                                    Icons.cancel,
+                                    color: Colors.red,
+                                  ),
                                 ),
                               )
                             ],

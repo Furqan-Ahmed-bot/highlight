@@ -1640,8 +1640,8 @@ class CustomCard {
     ];
   }
 
-  static Widget draftJob(BuildContext context, {JobModel? job, String? id}) {
-    job ??= JobModel.fromMap(G.demoJob(id: id));
+  static Widget draftJob(BuildContext context,  jobData) {
+  
     return Container(
       padding: EdgeInsets.all(10.h),
       decoration: G.cardDecoration1(context),
@@ -1653,9 +1653,10 @@ class CustomCard {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(7.r),
-                  child: Image.asset(job.image.isNotEmpty
-                          ? job.image
-                          : AppAssets.images.athlete1
+                  child: Image.network(jobData['bannerImage'].isNotEmpty
+                          ? jobData['bannerImage']
+                          : AppAssets.images.athlete1,
+                          fit: BoxFit.fill,
                       // job?.image ?? AppAssets.images.athlete1
 
                       ),
@@ -1664,12 +1665,17 @@ class CustomCard {
                   top: 0,
                   right: 0,
                   child: IconButton(
-                    onPressed: () => Navigator.pushNamed(
-                      context,
-                      RouteName.businessEditUnpostedJob,
-                    ),
+                    onPressed: () => Navigator.popAndPushNamed(
+                        context,
+                        RouteName.businessEditPostedJob,
+                        arguments: MyArguments(
+                          data: jobData,
+                          otherData: true
+                        ),
+                      ),
                     icon: SvgPicture.asset(
                       AppAssets.svg.editWhite,
+                      color: Colors.black,
                     ),
                   ),
                 ),
@@ -1678,7 +1684,7 @@ class CustomCard {
           ),
           12.h.verticalSpace,
           Text(
-            job.imageCaption,
+           "${jobData['description']}",
             style: context.bodySmall.copyWith(
               color: context.outline,
             ),

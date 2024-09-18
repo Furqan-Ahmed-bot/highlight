@@ -8,7 +8,7 @@ class BusinessJobsView extends ConsumerWidget {
 
   final List<String> tabs = [
     'All',
-    'Draft',
+    // 'Draft',
     'Open',
     'Filled',
     'Closed',
@@ -85,7 +85,7 @@ class BusinessJobsView extends ConsumerWidget {
         vertical: 20.h,
       ),
       itemBuilder: (_, i) => status == 'drafts'
-          ? CustomCard.draftJob(context)
+          ? CustomCard.draftJob(context , '')
           : CustomCard.businessMyJob(context,
               id: i.toString(),
               status: status == 'all'
