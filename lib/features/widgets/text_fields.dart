@@ -668,16 +668,15 @@ class SearchFilterField extends StatelessWidget {
   final void Function(String)? onChanged;
   final Widget? suffix;
 
-  SearchFilterField({
-    super.key,
-    required this.hint,
-    this.type,
-    this.readOnly = false,
-    this.controller,
-    this.onTap,
-    this.suffix,
-    this.onChanged
-  });
+  SearchFilterField(
+      {super.key,
+      required this.hint,
+      this.type,
+      this.readOnly = false,
+      this.controller,
+      this.onTap,
+      this.suffix,
+      this.onChanged});
 
   final FocusNode focus = FocusNode();
 
@@ -775,163 +774,156 @@ class SearchFilterField extends StatelessWidget {
   }
 }
 
-class ChatTextField extends StatelessWidget { 
+class ChatTextField extends StatelessWidget {
   final chatId;
   final userId;
-   ChatTextField({super.key , this.chatId , this.userId});
+  ChatTextField({super.key, this.chatId, this.userId});
   final messageController = TextEditingController();
   @override
   Widget build(BuildContext context) {
-    return
-         Consumer(builder: (context, WidgetRef ref, child) {
-     final chatProviders = ref.watch(chatsProvider.notifier);
-     final chatState = ref.watch(chatsProvider);
-      final authController =
-                  ref.read(athleteCreateProfileProvider.notifier);
-     return
-     Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(7.r),
-        boxShadow: [
-          BoxShadow(
-            color: context.shadow.withOpacity(
-              0.16,
+    return Consumer(builder: (context, WidgetRef ref, child) {
+      final chatProviders = ref.watch(chatsProvider.notifier);
+      final chatState = ref.watch(chatsProvider);
+      final authController = ref.read(athleteCreateProfileProvider.notifier);
+      return Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(7.r),
+          boxShadow: [
+            BoxShadow(
+              color: context.shadow.withOpacity(
+                0.16,
+              ),
+              offset: const Offset(
+                0,
+                12,
+              ),
+              blurRadius: 18,
             ),
-            offset: const Offset(
-              0,
-              12,
+          ],
+        ),
+        child: TextFormField(
+          style: context.titleMedium,
+          controller: messageController,
+          decoration: InputDecoration(
+            fillColor: const Color(0xffFDFDFD),
+            filled: true,
+            hintText: AppStrings.typeMessage,
+            hintStyle: context.labelSmall!.copyWith(
+              color: const Color(0xff667080),
+              fontWeight: FontWeight.w300,
+              fontStyle: FontStyle.italic,
             ),
-            blurRadius: 18,
-          ),
-        ],
-      ),
-      child: TextFormField(
-        style: context.titleMedium,
-         controller: messageController,
-        decoration: InputDecoration(
-          fillColor: const Color(0xffFDFDFD),
-          filled: true,
-          hintText: AppStrings.typeMessage,
-          hintStyle: context.labelSmall!.copyWith(
-            color: const Color(0xff667080),
-            fontWeight: FontWeight.w300,
-            fontStyle: FontStyle.italic,
-          ),
-          suffixIcon: SizedBox(
-            width: 86.w,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                InkWell(
-                  onTap: (){
-                              HelperFuctions.pickImages().then((value) {
-                          if (value.isNotEmpty) {
-                            
-                            chatProviders.addImages(files: value);
-                          }
-                        }).catchError((e) => G.Log(e));
-                  },
-                  child: SvgPicture.asset(
-                    AppAssets.svg.attachment,
-                  ),
-                ),
-
-                chatState.ismessageSend?
-                Container():
-                InkWell(
-                   onTap: (){
-                  
-                    if(chatState.media.isNotEmpty){
-                        chatProviders.createChatwithMessages(chatId,  'dummy', context , userId);
-                    }
-                    else{
-                      chatProviders.createChatwithMessages(chatId,  messageController.text, context , userId);
-
-                    }
-                     //chatProviders.createChat(chatId, messageController.text, context);
-                    
-                      // messageController.clear();
-                     
-                   },
-                  child: Container(
-                    margin: EdgeInsets.only(
-                      top: 5.h,
-                      bottom: 5.h,
-                      right: 5.w,
-                    ),
-                    padding: const EdgeInsets.all(8),
-                    height: 46.h,
-                    width: 46.w,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(4.r),
-                      color: context.secondary,
-                      border: Border.all(
-                        color: context.secondary.withOpacity(0.5),
-                        width: 2,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: context.secondary.withOpacity(
-                            0.2,
-                          ),
-                          offset: const Offset(
-                            0,
-                            6,
-                          ),
-                          blurRadius: 20,
-                        ),
-                      ],
-                    ),
+            suffixIcon: SizedBox(
+              width: 86.w,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  InkWell(
+                    onTap: () {
+                      HelperFuctions.pickImages().then((value) {
+                        if (value.isNotEmpty) {
+                          chatProviders.addImages(files: value);
+                        }
+                      }).catchError((e) => G.Log(e));
+                    },
                     child: SvgPicture.asset(
-                      AppAssets.svg.sendMessage,
+                      AppAssets.svg.attachment,
                     ),
                   ),
-                )
-                ,
-              ],
+                  chatState.ismessageSend
+                      ? Container()
+                      : InkWell(
+                          onTap: () {
+                            if (chatState.media.isNotEmpty) {
+                              chatProviders.createChatwithMessages(
+                                  chatId, 'dummy', context, userId);
+                            } else {
+                              chatProviders.createChatwithMessages(chatId,
+                                  messageController.text, context, userId);
+                            }
+                            //chatProviders.createChat(chatId, messageController.text, context);
+
+                            // messageController.clear();
+                          },
+                          child: Container(
+                            margin: EdgeInsets.only(
+                              top: 5.h,
+                              bottom: 5.h,
+                              right: 5.w,
+                            ),
+                            padding: const EdgeInsets.all(8),
+                            height: 46.h,
+                            width: 46.w,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(4.r),
+                              color: context.secondary,
+                              border: Border.all(
+                                color: context.secondary.withOpacity(0.5),
+                                width: 2,
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: context.secondary.withOpacity(
+                                    0.2,
+                                  ),
+                                  offset: const Offset(
+                                    0,
+                                    6,
+                                  ),
+                                  blurRadius: 20,
+                                ),
+                              ],
+                            ),
+                            child: SvgPicture.asset(
+                              AppAssets.svg.sendMessage,
+                            ),
+                          ),
+                        ),
+                ],
+              ),
             ),
-          ),
-          contentPadding: EdgeInsets.symmetric(
-            horizontal: 20.w,
-          ),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(7.r),
-            borderSide: BorderSide(
-              color: context.primary.withOpacity(0.3),
+            contentPadding: EdgeInsets.symmetric(
+              horizontal: 20.w,
             ),
-          ),
-          errorBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(7.r),
-            borderSide: BorderSide(
-              color: context.primary.withOpacity(0.3),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(7.r),
+              borderSide: BorderSide(
+                color: context.primary.withOpacity(0.3),
+              ),
             ),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(7.r),
-            borderSide: BorderSide(
-              color: context.primary.withOpacity(0.3),
+            errorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(7.r),
+              borderSide: BorderSide(
+                color: context.primary.withOpacity(0.3),
+              ),
             ),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(7.r),
-            borderSide: BorderSide(
-              color: context.primary.withOpacity(0.3),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(7.r),
+              borderSide: BorderSide(
+                color: context.primary.withOpacity(0.3),
+              ),
             ),
-          ),
-          disabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(7.r),
-            borderSide: BorderSide(
-              color: context.primary.withOpacity(0.3),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(7.r),
+              borderSide: BorderSide(
+                color: context.primary.withOpacity(0.3),
+              ),
             ),
-          ),
-          focusedErrorBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(7.r),
-            borderSide: BorderSide(
-              color: context.primary.withOpacity(0.3),
+            disabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(7.r),
+              borderSide: BorderSide(
+                color: context.primary.withOpacity(0.3),
+              ),
+            ),
+            focusedErrorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(7.r),
+              borderSide: BorderSide(
+                color: context.primary.withOpacity(0.3),
+              ),
             ),
           ),
         ),
-      ),
-    );});
+      );
+    });
   }
 }
