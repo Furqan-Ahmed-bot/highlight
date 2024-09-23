@@ -27,8 +27,8 @@ class _AthleteSchedulesFragmentViewState
   }
 
   final List<String> tabs = [
-    'Upcoming Dates',
-    'Past Dates',
+    'Upcoming',
+    'Past',
   ];
 
   @override

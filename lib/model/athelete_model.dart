@@ -1,342 +1,348 @@
-import 'dart:convert';
+// ignore_for_file: unnecessary_this, unnecessary_new, prefer_collection_literals
 
-// Define the main model class
 class AthleteModel {
-  final int id;
-  final String fullName;
-  final String? profilePicture;
-  final DateTime dateOfBirth;
-  final String gender;
-  final String address;
-  final String phoneNumber;
-  final String? instagramUsername;
-  final int? instagramFollowersCount;
-  final String zoomId;
-  final String role;
-  final String loginMethod;
-  final String? socialToken;
-  final String email;
-  final String stripeCustomerId;
-  final String stripeAccountId;
-  final bool isEmailVerified;
-  final bool isStripeVerified;
-  final bool isProfileComplete;
-  final bool hasUpdatedAthleteInfo;
-  final bool hasUpdatedBusinessInfo;
-  final String? fcmToken;
-  final DateTime createdAt;
-  final DateTime updatedAt;
-  final AthleteInfo athleteInfo;
-  final BusinessInfo? businessInfo;
-  final List<UserAthleticAchievement> userAthleticAchievements;
-  final List<UserGalleryItem> userGallery;
-  final int age;
-  final double averageReceivedRating;  // New field added
+  int? id;
+  String? fullName;
+  String? profilePicture;
+  String? dateOfBirth;
+  String? gender;
+  String? address;
+  String? phoneNumber;
+  String? zoomId;
+  String? role;
+  String? loginMethod;
+  String? socialToken;
+  String? email;
+  String? stripeCustomerId;
+  String? stripeAccountId;
+  bool? isEmailVerified;
+  bool? isStripeVerified;
+  bool? isProfileComplete;
+  bool? hasUpdatedAthleteInfo;
+  bool? hasUpdatedBusinessInfo;
+  String? fcmToken;
+  String? createdAt;
+  String? updatedAt;
+  AthleteInfo? athleteInfo;
+  dynamic businessInfo;
+  List<UserAthleticAchievements>? userAthleticAchievements;
+  List<UserGallery>? userGallery;
+  int? age;
+  int? averageReceivedRating;
 
-  AthleteModel({
-    required this.id,
-    required this.fullName,
-    this.profilePicture,
-    required this.dateOfBirth,
-    required this.gender,
-    required this.address,
-    required this.phoneNumber,
-    this.instagramUsername,
-    this.instagramFollowersCount,
-    required this.zoomId,
-    required this.role,
-    required this.loginMethod,
-    this.socialToken,
-    required this.email,
-    required this.stripeCustomerId,
-    required this.stripeAccountId,
-    required this.isEmailVerified,
-    required this.isStripeVerified,
-    required this.isProfileComplete,
-    required this.hasUpdatedAthleteInfo,
-    required this.hasUpdatedBusinessInfo,
-    this.fcmToken,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.athleteInfo,
-    this.businessInfo,
-    required this.userAthleticAchievements,
-    required this.userGallery,
-    required this.age,
-    required this.averageReceivedRating,  // Ensure this is required if present in every API response
-  });
+  AthleteModel(
+      {this.id,
+      this.fullName,
+      this.profilePicture,
+      this.dateOfBirth,
+      this.gender,
+      this.address,
+      this.phoneNumber,
+      this.zoomId,
+      this.role,
+      this.loginMethod,
+      this.socialToken,
+      this.email,
+      this.stripeCustomerId,
+      this.stripeAccountId,
+      this.isEmailVerified,
+      this.isStripeVerified,
+      this.isProfileComplete,
+      this.hasUpdatedAthleteInfo,
+      this.hasUpdatedBusinessInfo,
+      this.fcmToken,
+      this.createdAt,
+      this.updatedAt,
+      this.athleteInfo,
+      this.businessInfo,
+      this.userAthleticAchievements,
+      this.userGallery,
+      this.age,
+      this.averageReceivedRating});
 
-  // Create a factory constructor to parse JSON into an AthleteModel object
-  factory AthleteModel.fromJson(Map<String, dynamic> json) {
-    return AthleteModel(
-      id: json['id'],
-      fullName: json['fullName'],
-      profilePicture: json['profilePicture'],
-      dateOfBirth: DateTime.parse(json['dateOfBirth']),
-      gender: json['gender'],
-      address: json['address'],
-      phoneNumber: json['phoneNumber'],
-      instagramUsername: json['instagramUsername'],
-      instagramFollowersCount: json['instagramFollowersCount'],
-      zoomId: json['zoomId'],
-      role: json['role'],
-      loginMethod: json['loginMethod'],
-      socialToken: json['socialToken'],
-      email: json['email'],
-      stripeCustomerId: json['stripeCustomerId'],
-      stripeAccountId: json['stripeAccountId'],
-      isEmailVerified: json['isEmailVerified'],
-      isStripeVerified: json['isStripeVerified'],
-      isProfileComplete: json['isProfileComplete'],
-      hasUpdatedAthleteInfo: json['hasUpdatedAthleteInfo'],
-      hasUpdatedBusinessInfo: json['hasUpdatedBusinessInfo'],
-      fcmToken: json['fcmToken'],
-      createdAt: DateTime.parse(json['createdAt']),
-      updatedAt: DateTime.parse(json['updatedAt']),
-      athleteInfo: AthleteInfo.fromJson(json['AthleteInfo']),
-      businessInfo: json['BusinessInfo'] != null ? BusinessInfo.fromJson(json['BusinessInfo']) : null,
-      userAthleticAchievements: (json['UserAthleticAchievements'] as List<dynamic>)
-          .map((achievementJson) => UserAthleticAchievement.fromJson(achievementJson))
-          .toList(),
-      userGallery: (json['UserGallery'] as List<dynamic>)
-          .map((galleryJson) => UserGalleryItem.fromJson(galleryJson))
-          .toList(),
-      age: json['age'],
-      averageReceivedRating: (json['averageReceivedRating'] as num).toDouble(),  // Parse the new field
-    );
+  AthleteModel.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    fullName = json['fullName'];
+    profilePicture = json['profilePicture'];
+    dateOfBirth = json['dateOfBirth'];
+    gender = json['gender'];
+    address = json['address'];
+    phoneNumber = json['phoneNumber'];
+    zoomId = json['zoomId'];
+    role = json['role'];
+    loginMethod = json['loginMethod'];
+    socialToken = json['socialToken'];
+    email = json['email'];
+    stripeCustomerId = json['stripeCustomerId'];
+    stripeAccountId = json['stripeAccountId'];
+    isEmailVerified = json['isEmailVerified'];
+    isStripeVerified = json['isStripeVerified'];
+    isProfileComplete = json['isProfileComplete'];
+    hasUpdatedAthleteInfo = json['hasUpdatedAthleteInfo'];
+    hasUpdatedBusinessInfo = json['hasUpdatedBusinessInfo'];
+    fcmToken = json['fcmToken'];
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
+    athleteInfo = json['AthleteInfo'] != null
+        ? new AthleteInfo.fromJson(json['AthleteInfo'])
+        : null;
+    businessInfo = json['BusinessInfo'];
+    if (json['UserAthleticAchievements'] != null) {
+      userAthleticAchievements = <UserAthleticAchievements>[];
+      json['UserAthleticAchievements'].forEach((v) {
+        userAthleticAchievements!.add(new UserAthleticAchievements.fromJson(v));
+      });
+    }
+    if (json['UserGallery'] != null) {
+      userGallery = <UserGallery>[];
+      json['UserGallery'].forEach((v) {
+        userGallery!.add(new UserGallery.fromJson(v));
+      });
+    }
+    age = json['age'];
+    averageReceivedRating = json['averageReceivedRating'];
   }
 
-  // Convert the AthleteModel object to JSON
   Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'fullName': fullName,
-      'profilePicture': profilePicture,
-      'dateOfBirth': dateOfBirth.toIso8601String(),
-      'gender': gender,
-      'address': address,
-      'phoneNumber': phoneNumber,
-      'instagramUsername': instagramUsername,
-      'instagramFollowersCount': instagramFollowersCount,
-      'zoomId': zoomId,
-      'role': role,
-      'loginMethod': loginMethod,
-      'socialToken': socialToken,
-      'email': email,
-      'stripeCustomerId': stripeCustomerId,
-      'stripeAccountId': stripeAccountId,
-      'isEmailVerified': isEmailVerified,
-      'isStripeVerified': isStripeVerified,
-      'isProfileComplete': isProfileComplete,
-      'hasUpdatedAthleteInfo': hasUpdatedAthleteInfo,
-      'hasUpdatedBusinessInfo': hasUpdatedBusinessInfo,
-      'fcmToken': fcmToken,
-      'createdAt': createdAt.toIso8601String(),
-      'updatedAt': updatedAt.toIso8601String(),
-      'AthleteInfo': athleteInfo.toJson(),
-      'BusinessInfo': businessInfo?.toJson(),
-      'UserAthleticAchievements': userAthleticAchievements.map((e) => e.toJson()).toList(),
-      'UserGallery': userGallery.map((e) => e.toJson()).toList(),
-      'age': age,
-      'averageReceivedRating': averageReceivedRating,  // Add new field to JSON
-    };
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['fullName'] = this.fullName;
+    data['profilePicture'] = this.profilePicture;
+    data['dateOfBirth'] = this.dateOfBirth;
+    data['gender'] = this.gender;
+    data['address'] = this.address;
+    data['phoneNumber'] = this.phoneNumber;
+    data['zoomId'] = this.zoomId;
+    data['role'] = this.role;
+    data['loginMethod'] = this.loginMethod;
+    data['socialToken'] = this.socialToken;
+    data['email'] = this.email;
+    data['stripeCustomerId'] = this.stripeCustomerId;
+    data['stripeAccountId'] = this.stripeAccountId;
+    data['isEmailVerified'] = this.isEmailVerified;
+    data['isStripeVerified'] = this.isStripeVerified;
+    data['isProfileComplete'] = this.isProfileComplete;
+    data['hasUpdatedAthleteInfo'] = this.hasUpdatedAthleteInfo;
+    data['hasUpdatedBusinessInfo'] = this.hasUpdatedBusinessInfo;
+    data['fcmToken'] = this.fcmToken;
+    data['createdAt'] = this.createdAt;
+    data['updatedAt'] = this.updatedAt;
+    if (this.athleteInfo != null) {
+      data['AthleteInfo'] = this.athleteInfo!.toJson();
+    }
+    data['BusinessInfo'] = this.businessInfo;
+    if (this.userAthleticAchievements != null) {
+      data['UserAthleticAchievements'] =
+          this.userAthleticAchievements!.map((v) => v.toJson()).toList();
+    }
+    if (this.userGallery != null) {
+      data['UserGallery'] = this.userGallery!.map((v) => v.toJson()).toList();
+    }
+    data['age'] = this.age;
+    data['averageReceivedRating'] = this.averageReceivedRating;
+    return data;
   }
 }
 
-// Define the AthleteInfo class
 class AthleteInfo {
-  final int id;
-  final int userId;
-  final String instagramUsername;
-  final String experience;
-  final String schoolName;
-  final String universityName;
-  final int sportId;
-  final String position;
-  final String? attachment;
-  final String? bio;
-  final DateTime createdAt;
-  final DateTime updatedAt;
-  final Sport sport;
+  int? id;
+  int? userId;
+  String? instagramUsername;
+  int? instagramFollowersCount;
+  String? experience;
+  String? schoolName;
+  String? universityName;
+  int? sportSubCategoryId;
+  String? position;
+  String? attachment;
+  String? bio;
+  String? createdAt;
+  String? updatedAt;
+  SportSubCategory? sportSubCategory;
 
-  AthleteInfo({
-    required this.id,
-    required this.userId,
-    required this.instagramUsername,
-    required this.experience,
-    required this.schoolName,
-    required this.universityName,
-    required this.sportId,
-    required this.position,
-    this.attachment,
-    this.bio,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.sport,
-  });
+  AthleteInfo(
+      {this.id,
+      this.userId,
+      this.instagramUsername,
+      this.instagramFollowersCount,
+      this.experience,
+      this.schoolName,
+      this.universityName,
+      this.sportSubCategoryId,
+      this.position,
+      this.attachment,
+      this.bio,
+      this.createdAt,
+      this.updatedAt,
+      this.sportSubCategory});
 
-  // Create a factory constructor to parse JSON into an AthleteInfo object
-  factory AthleteInfo.fromJson(Map<String, dynamic> json) {
-    return AthleteInfo(
-      id: json['id'],
-      userId: json['userId'],
-      instagramUsername: json['instagramUsername'],
-      experience: json['experience'],
-      schoolName: json['schoolName'],
-      universityName: json['universityName'],
-      sportId: json['sportId'],
-      position: json['position'],
-      attachment: json['attachment'],
-      bio: json['bio'],
-      createdAt: DateTime.parse(json['createdAt']),
-      updatedAt: DateTime.parse(json['updatedAt']),
-       sport: Sport.fromJson(json['Sport']),
-    );
+  AthleteInfo.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    userId = json['userId'];
+    instagramUsername = json['instagramUsername'];
+    instagramFollowersCount = json['instagramFollowersCount'];
+    experience = json['experience'];
+    schoolName = json['schoolName'];
+    universityName = json['universityName'];
+    sportSubCategoryId = json['sportSubCategoryId'];
+    position = json['position'];
+    attachment = json['attachment'];
+    bio = json['bio'];
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
+    sportSubCategory = json['SportSubCategory'] != null
+        ? new SportSubCategory.fromJson(json['SportSubCategory'])
+        : null;
   }
 
-  // Convert the AthleteInfo object to JSON
   Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'userId': userId,
-      'instagramUsername': instagramUsername,
-      'experience': experience,
-      'schoolName': schoolName,
-      'universityName': universityName,
-      'sportId': sportId,
-      'position': position,
-      'attachment': attachment,
-      'bio': bio,
-      'createdAt': createdAt.toIso8601String(),
-      'updatedAt': updatedAt.toIso8601String(),
-       'Sport': sport.toJson(),
-    };
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['userId'] = this.userId;
+    data['instagramUsername'] = this.instagramUsername;
+    data['instagramFollowersCount'] = this.instagramFollowersCount;
+    data['experience'] = this.experience;
+    data['schoolName'] = this.schoolName;
+    data['universityName'] = this.universityName;
+    data['sportSubCategoryId'] = this.sportSubCategoryId;
+    data['position'] = this.position;
+    data['attachment'] = this.attachment;
+    data['bio'] = this.bio;
+    data['createdAt'] = this.createdAt;
+    data['updatedAt'] = this.updatedAt;
+    if (this.sportSubCategory != null) {
+      data['SportSubCategory'] = this.sportSubCategory!.toJson();
+    }
+    return data;
+  }
+}
+
+class SportSubCategory {
+  int? id;
+  int? sportId;
+  String? name;
+  String? createdAt;
+  String? updatedAt;
+  Sport? sport;
+
+  SportSubCategory(
+      {this.id,
+      this.sportId,
+      this.name,
+      this.createdAt,
+      this.updatedAt,
+      this.sport});
+
+  SportSubCategory.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    sportId = json['sportId'];
+    name = json['name'];
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
+    sport = json['Sport'] != null ? new Sport.fromJson(json['Sport']) : null;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['sportId'] = this.sportId;
+    data['name'] = this.name;
+    data['createdAt'] = this.createdAt;
+    data['updatedAt'] = this.updatedAt;
+    if (this.sport != null) {
+      data['Sport'] = this.sport!.toJson();
+    }
+    return data;
   }
 }
 
 class Sport {
-  final int id;
-  final String name;
-  final DateTime createdAt;
-  final DateTime updatedAt;
+  int? id;
+  String? name;
+  String? createdAt;
+  String? updatedAt;
 
-  Sport({
-    required this.id,
-    required this.name,
-    required this.createdAt,
-    required this.updatedAt,
-  });
+  Sport({this.id, this.name, this.createdAt, this.updatedAt});
 
-  // Create a factory constructor to parse JSON into a Sport object
-  factory Sport.fromJson(Map<String, dynamic> json) {
-    return Sport(
-      id: json['id'],
-      name: json['name'],
-      createdAt: DateTime.parse(json['createdAt']),
-      updatedAt: DateTime.parse(json['updatedAt']),
-    );
+  Sport.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    name = json['name'];
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
   }
 
-  // Convert the Sport object to JSON
   Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'name': name,
-      'createdAt': createdAt.toIso8601String(),
-      'updatedAt': updatedAt.toIso8601String(),
-    };
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['name'] = this.name;
+    data['createdAt'] = this.createdAt;
+    data['updatedAt'] = this.updatedAt;
+    return data;
   }
 }
 
-// Define the BusinessInfo class
-class BusinessInfo {
-  BusinessInfo();
+class UserAthleticAchievements {
+  int? id;
+  int? userId;
+  String? gameName;
+  int? medalCount;
+  String? createdAt;
+  String? updatedAt;
 
-  // Create a factory constructor to parse JSON into a BusinessInfo object
-  factory BusinessInfo.fromJson(Map<String, dynamic> json) {
-    return BusinessInfo();
+  UserAthleticAchievements(
+      {this.id,
+      this.userId,
+      this.gameName,
+      this.medalCount,
+      this.createdAt,
+      this.updatedAt});
+
+  UserAthleticAchievements.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    userId = json['userId'];
+    gameName = json['gameName'];
+    medalCount = json['medalCount'];
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
   }
 
-  // Convert the BusinessInfo object to JSON
   Map<String, dynamic> toJson() {
-    return {};
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['userId'] = this.userId;
+    data['gameName'] = this.gameName;
+    data['medalCount'] = this.medalCount;
+    data['createdAt'] = this.createdAt;
+    data['updatedAt'] = this.updatedAt;
+    return data;
   }
 }
 
-// Define the UserAthleticAchievement class
-class UserAthleticAchievement {
-  final int id;
-  final int userId;
-  final String gameName;
-  final int medalCount;
-  final DateTime createdAt;
-  final DateTime updatedAt;
+class UserGallery {
+  int? id;
+  int? userId;
+  String? path;
+  String? createdAt;
+  String? updatedAt;
 
-  UserAthleticAchievement({
-    required this.id,
-    required this.userId,
-    required this.gameName,
-    required this.medalCount,
-    required this.createdAt,
-    required this.updatedAt,
-  });
+  UserGallery(
+      {this.id, this.userId, this.path, this.createdAt, this.updatedAt});
 
-  factory UserAthleticAchievement.fromJson(Map<String, dynamic> json) {
-    return UserAthleticAchievement(
-      id: json['id'],
-      userId: json['userId'],
-      gameName: json['gameName'],
-      medalCount: json['medalCount'],
-      createdAt: DateTime.parse(json['createdAt']),
-      updatedAt: DateTime.parse(json['updatedAt']),
-    );
+  UserGallery.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    userId = json['userId'];
+    path = json['path'];
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'userId': userId,
-      'gameName': gameName,
-      'medalCount': medalCount,
-      'createdAt': createdAt.toIso8601String(),
-      'updatedAt': updatedAt.toIso8601String(),
-    };
-  }
-}
-
-// Define the UserGalleryItem class
-class UserGalleryItem {
-  final int id;
-  final int userId;
-  final String path;
-  final DateTime createdAt;
-  final DateTime updatedAt;
-
-  UserGalleryItem({
-    required this.id,
-    required this.userId,
-    required this.path,
-    required this.createdAt,
-    required this.updatedAt,
-  });
-
-  factory UserGalleryItem.fromJson(Map<String, dynamic> json) {
-    return UserGalleryItem(
-      id: json['id'],
-      userId: json['userId'],
-      path: json['path'],
-      createdAt: DateTime.parse(json['createdAt']),
-      updatedAt: DateTime.parse(json['updatedAt']),
-    );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'userId': userId,
-      'path': path,
-      'createdAt': createdAt.toIso8601String(),
-      'updatedAt': updatedAt.toIso8601String(),
-    };
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['userId'] = this.userId;
+    data['path'] = this.path;
+    data['createdAt'] = this.createdAt;
+    data['updatedAt'] = this.updatedAt;
+    return data;
   }
 }

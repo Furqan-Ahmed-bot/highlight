@@ -182,10 +182,11 @@ class Routes {
        final MyArguments? args = settings.arguments as MyArguments?;
         return pushTo( AthleteSingleChatView(
           chatId :  args?.data ?? '',
+          username: args?.otherData,
         ));
       case RouteName.athleteGroupChat:
        final MyArguments? args = settings.arguments as MyArguments?;
-        return pushTo( AthleteGroupChatView(chatId: args?.data));
+        return pushTo( AthleteGroupChatView(chatId: args?.data , groupName: args?.otherData,));
       case RouteName.athleteGroupMember:
         return pushTo(const AthleteGroupMemberView());
 
@@ -285,7 +286,11 @@ class Routes {
       case RouteName.businessJobEmployees:
         return pushTo(BusinessJobEmployeesView());
       case RouteName.businessEmployeeDetail:
-        return pushTo(EmployeeDetailView());
+      final MyArguments? args = settings.arguments as MyArguments?;
+        return pushTo(EmployeeDetailView(
+          athleteid: args?.athleteid,
+           jobstatus: args?.otherData,
+        ));
 
       // > Business My Profile
       case RouteName.businessMyProfle:

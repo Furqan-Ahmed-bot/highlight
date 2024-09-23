@@ -59,15 +59,28 @@ class _BusinessJobEmployeesViewState extends ConsumerState<BusinessJobEmployeesV
 
    Widget jobEmployeeCard(BuildContext context, String subTitle , athleteData) {
     return InkWell(
-      onTap: subTitle.toLowerCase().trim().contains('pending')
-          ? () {}
-          : () => Navigator.pushNamed(
+      onTap:  
+           (){
+            athleteData['Job']['hasCompletedByAthlete'] == true?
+            Navigator.pushNamed(
+                context,
+                RouteName.businessEmployeeDetail,
+                   arguments: MyArguments(
+                      athleteid: athleteData['User']['id'],
+                      otherData:  athleteData['Job']['id']
+                    ),
+              ):
+               Navigator.pushNamed(
                     context,
                     RouteName.athleteProfile,
                     arguments: MyArguments(
                       athleteid: athleteData['User']['id'],
                     ),
-                  ),
+                  );
+
+             
+          } ,
+
       child: Container(
         decoration: G.cardDecoration1(context),
         padding: 20.0.allPad(),
@@ -84,7 +97,7 @@ class _BusinessJobEmployeesViewState extends ConsumerState<BusinessJobEmployeesV
                 width: 40,
                 child: ClipOval(
                   child: Image(
-                      image: NetworkImage(athleteData['User']['profilePicture'])),
+                      image: NetworkImage(athleteData['User']['profilePicture']) , fit: BoxFit.fill,),
                 ),
               ),
                   12.w.horizontalSpace,
@@ -100,12 +113,19 @@ class _BusinessJobEmployeesViewState extends ConsumerState<BusinessJobEmployeesV
                           ),
                         ),
                         5.h.verticalSpace,
+                         athleteData['Job']['hasCompletedByAthlete'] == true?
                         Text(
-                          athleteData['User']['email'],
+                          'Job Completed',
                           style: context.bodySmall.copyWith(
-                            color: context.primary
+                            color: Color(0XFF00C21F)
                           ),
-                        ),
+                        ):
+                       Text(
+                          'Job Pending',
+                          style: context.bodySmall.copyWith(
+                            color: Color(0XFFDF2623)
+                          ),
+                        )
                       ],
                     ),
                   ),

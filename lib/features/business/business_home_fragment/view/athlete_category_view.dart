@@ -16,13 +16,13 @@ class _AthleteCategoryViewState extends ConsumerState<AthleteCategoryView> {
   void initState() {
     Future.microtask(() {
       if (widget.category == 'All') {
-        ref.read(businessHomeProvider.notifier).getAllAthleteData();
+        ref.read(businessHomeProvider.notifier).getAllAthleteData(true);
       } else if (widget.category == 'New') {
-        ref.read(businessHomeProvider.notifier).getNewAthleteData();
+        ref.read(businessHomeProvider.notifier).getNewAthleteData(true);
       } else if (widget.category == 'Popular') {
-        ref.read(businessHomeProvider.notifier).getPopularAthleteData();
+        ref.read(businessHomeProvider.notifier).getPopularAthleteData(true);
       } else if (widget.category == 'Regional') {
-        ref.read(businessHomeProvider.notifier).getRegionalAthleteData();
+        ref.read(businessHomeProvider.notifier).getRegionalAthleteData(true);
       }
     });
 
@@ -40,6 +40,7 @@ class _AthleteCategoryViewState extends ConsumerState<AthleteCategoryView> {
       body: Column(
         children: [
           CustomTiles.searchTile(
+            
             context,
             onFilterTap: () => CustomBottomSheet.filterSheetforBusiness(
               context,

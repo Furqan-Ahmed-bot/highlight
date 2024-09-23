@@ -11,7 +11,8 @@ import '../provider/chat_provider.dart';
 
 class AthleteSingleChatView extends ConsumerStatefulWidget {
   final chatId;
-  const AthleteSingleChatView({super.key , this.chatId});
+  final username;
+  const AthleteSingleChatView({super.key , this.chatId ,this.username});
 
   @override
   ConsumerState<AthleteSingleChatView> createState() => _AthleteSingleChatViewState();
@@ -94,7 +95,7 @@ class _AthleteSingleChatViewState extends ConsumerState<AthleteSingleChatView> {
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
-        title: 'Business ABC',
+        title: '${widget.username}',
         titleColor: context.primary,
       ),
       body: Container(

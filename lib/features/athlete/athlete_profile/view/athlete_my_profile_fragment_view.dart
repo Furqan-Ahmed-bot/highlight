@@ -24,7 +24,7 @@ class AthleteMyProfileView extends StatelessWidget {
         secondaryDetailBox(context),
         20.h.verticalSpace,
 
-        if(user!.userGallery.isNotEmpty) ...[
+        if(user!.userGallery!.isNotEmpty) ...[
                Text(
           AppStrings.photosVideos,
           style: context.labelLarge.copyWith(
@@ -42,7 +42,7 @@ class AthleteMyProfileView extends StatelessWidget {
                 crossAxisSpacing: 15,
                 mainAxisSpacing: 15,
                 mainAxisExtent: 117),
-            itemCount: user!.userGallery.length,
+            itemCount: user.userGallery!.length,
             itemBuilder: (_, i) {
               return Container(
                 height: 117.h,
@@ -51,7 +51,7 @@ class AthleteMyProfileView extends StatelessWidget {
                   color: context.primary,
                   borderRadius: BorderRadius.circular(7.r),
                   image: DecorationImage(
-                    image: NetworkImage(user.userGallery[i].path),
+                    image: NetworkImage(user.userGallery![i].path.toString()),
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -66,9 +66,14 @@ class AthleteMyProfileView extends StatelessWidget {
   }
 
   Widget mainDetailBox(BuildContext context) {
+    
     return
       Consumer(builder: (context, WidgetRef ref, child) {
       final user = ref.watch(athleteCreateProfileProvider).atheletedata;
+       
+    int totalMedalCount = user!.userAthleticAchievements!.fold(0, (previousValue, element) {
+  return previousValue + (element.medalCount as int? ?? 0);
+});
       return
 
      Container(
@@ -142,7 +147,7 @@ class AthleteMyProfileView extends StatelessWidget {
               detailCountBox(
                 context,
                 AppAssets.svg.footBall,
-                '${user.athleteInfo.sport.name}',
+                '${user.athleteInfo!.sportSubCategory!.name}',
                 // AppStrings.football,
               ),
               SizedBox(
@@ -156,7 +161,7 @@ class AthleteMyProfileView extends StatelessWidget {
               detailCountBox(
                 context,
                 AppAssets.svg.medal,
-                "Achievments",
+                 totalMedalCount.toString(),
               ),
               SizedBox(
                 height: 46.h,
@@ -194,7 +199,7 @@ class AthleteMyProfileView extends StatelessWidget {
           aboutDetailRow(
             context,
             label: AppStrings.school,
-            value: '${user!.athleteInfo.schoolName}',
+            value: '${user!.athleteInfo!.schoolName}',
           ),
           24.h.verticalSpace,
           aboutDetailRow(
@@ -206,13 +211,13 @@ class AthleteMyProfileView extends StatelessWidget {
           aboutDetailRow(
             context,
             label: 'Experience',
-            value: '${user.athleteInfo.experience}',
+            value: '${user.athleteInfo!.experience}',
           ),
           24.h.verticalSpace,
           aboutDetailRow(
             context,
             label: AppStrings.sport,
-            value: '${user.athleteInfo.sport.name}',
+            value:  '${user.athleteInfo!.sportSubCategory!.name}',
           ),
           24.h.verticalSpace,
           aboutDetailRow(
@@ -224,7 +229,7 @@ class AthleteMyProfileView extends StatelessWidget {
           aboutDetailRow(
             context,
             label: AppStrings.position,
-            value: '${user.athleteInfo.position}',
+            value: '${user.athleteInfo!.position}',
           ),
           24.h.verticalSpace,
           // socialMediaBar(context),
@@ -233,7 +238,7 @@ class AthleteMyProfileView extends StatelessWidget {
             context,
             label: AppStrings.biography,
             value:
-                '${user.athleteInfo.bio}',
+                '${user.athleteInfo!.bio}',
           ),
         ],
       ),

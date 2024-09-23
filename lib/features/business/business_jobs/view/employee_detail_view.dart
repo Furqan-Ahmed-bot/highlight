@@ -1,10 +1,39 @@
+// ignore_for_file: unused_local_variable
+
+import 'package:highlight/features/business/business_jobs/view/employe_rating_view.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class EmployeeDetailView extends StatelessWidget {
-  const EmployeeDetailView({super.key});
+import '../../../athlete/chat/provider/chat_provider.dart';
+import '../../business_home_fragment/provder/business_home_provider.dart';
+import '../../business_job_alert_fragment/provider/job_alert_fragment_provider.dart';
+
+class EmployeeDetailView extends ConsumerStatefulWidget {
+  final athleteid;
+  final jobstatus;
+  const EmployeeDetailView({super.key, this.athleteid, this.jobstatus});
+
+  @override
+  ConsumerState<EmployeeDetailView> createState() => _EmployeeDetailViewState();
+}
+
+class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() {
+      ref
+          .read(businessHomeProvider.notifier)
+          .getSingleAthleteData(widget.athleteid);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    print('Athlete  id ${widget.athleteid}');
+    final getSingleAthleteData = ref.watch(businessHomeProvider);
+    final jobsalertController = ref.read(businessJobProviderr.notifier);
+        final jobsalertState = ref.watch(businessJobProviderr);
+
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -17,52 +46,58 @@ class EmployeeDetailView extends StatelessWidget {
           ),
         ),
       ),
-      body: ListView(
-        padding: EdgeInsets.symmetric(
-          horizontal: 0.055.sw,
-          vertical: 30.h,
-        ),
-        children: [
-          mainDetailBox(context),
-          20.h.verticalSpace,
-          secondaryDetailBox(context),
-          20.h.verticalSpace,
-          Text(
-            AppStrings.photosVideos,
-            style: context.labelLarge.copyWith(
-              fontWeight: FontWeight.w900,
-            ),
-          ),
-          16.h.verticalSpace,
-          SizedBox(
-            height: 0.3.sh,
-            width: 1.sw,
-            child: GridView.builder(
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  crossAxisSpacing: 15,
-                  mainAxisSpacing: 15,
-                  mainAxisExtent: 117),
-              itemCount: 6,
-              itemBuilder: (_, i) {
-                return Container(
-                  height: 117.h,
-                  width: 117.w,
-                  decoration: BoxDecoration(
-                    color: context.primary,
-                    borderRadius: BorderRadius.circular(7.r),
-                    image: DecorationImage(
-                      image: AssetImage(AppAssets.images.athlete1),
-                      fit: BoxFit.cover,
-                    ),
+      body: getSingleAthleteData.loading
+          ? Utils.spinkit
+          : ListView(
+              padding: EdgeInsets.symmetric(
+                horizontal: 0.055.sw,
+                vertical: 30.h,
+              ),
+              children: [
+                mainDetailBox(context, getSingleAthleteData.singleAthelete),
+                20.h.verticalSpace,
+                secondaryDetailBox(
+                    context, getSingleAthleteData.singleAthelete),
+                20.h.verticalSpace,
+                Text(
+                  AppStrings.photosVideos,
+                  style: context.labelLarge.copyWith(
+                    fontWeight: FontWeight.w900,
                   ),
-                );
-              },
+                ),
+                16.h.verticalSpace,
+                SizedBox(
+                  height: 0.3.sh,
+                  width: 1.sw,
+                  child: GridView.builder(
+                    physics: const NeverScrollableScrollPhysics(),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 3,
+                            crossAxisSpacing: 15,
+                            mainAxisSpacing: 15,
+                            mainAxisExtent: 117),
+                    itemCount: getSingleAthleteData .singleAthelete['UserGallery']
+                       .length,
+                    itemBuilder: (_, i) {
+                      return Container(
+                        height: 117.h,
+                        width: 117.w,
+                        decoration: BoxDecoration(
+                          color: context.primary,
+                          borderRadius: BorderRadius.circular(7.r),
+                          image: DecorationImage(
+                            image: NetworkImage(getSingleAthleteData
+                                .singleAthelete['UserGallery'][i]['path']),
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
             ),
-          ),
-        ],
-      ),
       bottomNavigationBar: Padding(
         padding: EdgeInsets.only(
           left: 0.055.sw,
@@ -71,7 +106,17 @@ class EmployeeDetailView extends StatelessWidget {
           top: 0.016.sh,
         ),
         child: CustomTextButton(
-          onTap: () => jobDoneDialog(context),
+          loader: jobsalertState.loading? true : false,
+          onTap: () {
+             jobDoneDialog(context ,  data:  getSingleAthleteData .singleAthelete);
+            // var data = {'status': 'COMPLETED'};
+
+            // jobsalertController
+            //     .changeApplicationStatus(data, widget.jobstatus)
+            //     .then((value) {
+            //   jobDoneDialog(context);
+            // });
+          },
           bgColor: context.primary,
           text: AppStrings.jobDone,
         ),
@@ -85,6 +130,7 @@ class EmployeeDetailView extends StatelessWidget {
     String buttonText = '',
     VoidCallback? onTap,
     double? buttonRadius,
+    final data
   }) {
     return showDialog(
       context: context,
@@ -121,21 +167,40 @@ class EmployeeDetailView extends StatelessWidget {
                       fontWeight: FontWeight.w900,
                     ),
                   ),
-                  12.h.verticalSpace,
-                  Text(
-                    'Payment has been deducted from\nyour wallet',
-                    style: context.titleMedium,
-                    textAlign: TextAlign.center,
-                  ),
+                  // 12.h.verticalSpace,
+                  // Text(
+                  //   'Payment has been deducted from\nyour wallet',
+                  //   style: context.titleMedium,
+                  //   textAlign: TextAlign.center,
+                  // ),
                   24.h.verticalSpace,
-                  CustomTextButton(
-                    onTap: () {
-                      Navigator.pop(context);
-                      Navigator.pop(context);
-                    },
-                    text: AppStrings.okay,
-                    bgColor: context.primary,
-                    fixedSize: Size(181.w, 44.h),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      CustomTextButton(
+                        onTap: () {
+                          Navigator.pop(context);
+                          Navigator.pop(context);
+                        },
+                        text: AppStrings.okay,
+                        bgColor: context.primary,
+                        fixedSize: Size(160.w, 44.h),
+                      ),
+
+                         CustomTextButton(
+                        onTap: () {
+                        Navigator.push(context, MaterialPageRoute(builder: (context)=> EmployeRatingView(
+                          profile: data['profilePicture'],
+                          name: data['fullName'],
+                          address: data['address'],
+                        )));
+                          // Navigator.pop(context);
+                        },
+                        text: 'Reveiw',
+                        bgColor: context.primary,
+                        fixedSize: Size(160.w, 44.h),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -146,110 +211,146 @@ class EmployeeDetailView extends StatelessWidget {
     );
   }
 
-  Widget mainDetailBox(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: G.cardDecoration1(context),
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CustomImages.userAvatar(
-                    context,
-                    height: 72.h,
-                    width: 72.w,
-                    borderLinearWidth: 4,
-                    borderWhiteWidth: 2,
+  Widget mainDetailBox(BuildContext context, data) {
+    return Consumer(builder: (context, WidgetRef ref, child) {
+      final chatProvider = ref.watch(chatsProvider.notifier);
+      return Container(
+        padding: const EdgeInsets.all(20),
+        decoration: G.cardDecoration1(context),
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      height: 50,
+                      width: 50,
+                      child: ClipOval(
+                        child: Image(
+                          image: NetworkImage(
+                            data['profilePicture'].toString(),
+                          ),
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                    15.w.horizontalSpace,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          '${data['fullName']}',
+                          style: context.labelLarge?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        7.h.verticalSpace,
+                        Text(
+                          'Athletics',
+                          style: context.bodySmall?.copyWith(
+                            color: context.secondary,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        7.h.verticalSpace,
+                        Text(
+                          '${data['address']}',
+                          style: context.bodySmall?.copyWith(
+                            color: context.outline,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                InkWell(
+                  onTap: () {
+                    chatProvider.createChatRoom(data['id'], context);
+
+                    //       Navigator.pushNamed(
+                    //   context,
+                    //   RouteName.businessSingleChat,
+                    //      arguments: MyArguments(
+                    //                   data:data['id'],
+                    //                 ),
+                    // );
+                    //     CustomDialog.premiumSubscriptionAlert(
+                    //   context,
+                    //   onCancel: () => Navigator.pop(context),
+                    //   onConfirm: () => CustomDialog.buyPremiumConfirmation(
+                    //     context,
+                    //     onCancel: () {
+                    //       Navigator.pop(context);
+                    //       Navigator.pop(context);
+                    //     },
+                    //     onConfirm: () {
+                    //       Navigator.pop(context);
+                    //       Navigator.pop(context);
+                    //       Navigator.pushNamed(
+                    //         context,
+                    //         RouteName.businessBuyPremiumView,
+                    //       );
+                    //     },
+                    //   ),
+                    // );
+                  },
+                  child: SvgPicture.asset(
+                    AppAssets.svg.chatBlue,
                   ),
-                  15.w.horizontalSpace,
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        'Jhon Smith',
-                        style: context.labelLarge.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      7.h.verticalSpace,
-                      Text(
-                        'Athletics',
-                        style: context.bodySmall.copyWith(
-                          color: context.secondary,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                      7.h.verticalSpace,
-                      Text(
-                        '23, Male, New York, USA',
-                        style: context.bodySmall.copyWith(
-                          color: context.outline,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
+                ),
+              ],
+            ),
+            G.divider(context, h: 38.h),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                detailCountBox(
+                  context,
+                  AppAssets.svg.footBall,
+                  AppStrings.football,
+                ),
+                SizedBox(
+                  height: 46.h,
+                  child: VerticalDivider(
+                    thickness: 1,
+                    width: 78.w,
+                    color: context.outline,
                   ),
-                ],
-              ),
-              InkWell(
-                onTap: () =>
-                    Navigator.pushNamed(context, RouteName.businessSingleChat),
-                child: SvgPicture.asset(
-                  AppAssets.svg.chatBlue,
                 ),
-              ),
-            ],
-          ),
-          G.divider(context, h: 38.h),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              detailCountBox(
-                context,
-                AppAssets.svg.footBall,
-                AppStrings.football,
-              ),
-              SizedBox(
-                height: 46.h,
-                child: VerticalDivider(
-                  thickness: 1,
-                  width: 78.w,
-                  color: context.outline,
+                detailCountBox(
+                  context,
+                  AppAssets.svg.medal,
+                  AppStrings.position,
                 ),
-              ),
-              detailCountBox(
-                context,
-                AppAssets.svg.medal,
-                AppStrings.position,
-              ),
-              SizedBox(
-                height: 46.h,
-                child: VerticalDivider(
-                  thickness: 1,
-                  width: 78.w,
-                  color: context.outline,
+                SizedBox(
+                  height: 46.h,
+                  child: VerticalDivider(
+                    thickness: 1,
+                    width: 78.w,
+                    color: context.outline,
+                  ),
                 ),
-              ),
-              detailCountBox(
-                context,
-                '4.5',
-                AppStrings.rating,
-              ),
-            ],
-          )
-        ],
-      ),
-    );
+                detailCountBox(
+                  context,
+                  '${data['averageReceivedRating'] == null ? 0 : data['averageReceivedRating']}',
+                  AppStrings.rating,
+                ),
+              ],
+            )
+          ],
+        ),
+      );
+    });
   }
 
-  Widget secondaryDetailBox(BuildContext context) {
+  Widget secondaryDetailBox(BuildContext context, data) {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 20.w),
       decoration: G.cardDecoration1(context),
@@ -259,19 +360,21 @@ class EmployeeDetailView extends StatelessWidget {
           aboutDetailRow(
             context,
             label: AppStrings.school,
-            value: 'School Name ABC',
+            value:
+                '${data.isNotEmpty ? data['AthleteInfo']['schoolName'] : ''}',
           ),
           24.h.verticalSpace,
           aboutDetailRow(
             context,
             label: AppStrings.age,
-            value: '20 years old',
+            value: '${data['age']}',
           ),
           24.h.verticalSpace,
           aboutDetailRow(
             context,
-            label: AppStrings.years,
-            value: 'Intermediate',
+            label: 'Experience',
+            value:
+                '${data.isNotEmpty ? data['AthleteInfo']['experience'] : ''}',
           ),
           24.h.verticalSpace,
           aboutDetailRow(
@@ -283,13 +386,13 @@ class EmployeeDetailView extends StatelessWidget {
           aboutDetailRow(
             context,
             label: AppStrings.zoomId,
-            value: '000-000-0000',
+            value: '${data['zoomId']}',
           ),
           24.h.verticalSpace,
           aboutDetailRow(
             context,
             label: AppStrings.position,
-            value: '4.5',
+            value: '${data.isNotEmpty ? data['AthleteInfo']['position'] : ''}',
           ),
           24.h.verticalSpace,
           socialMediaBar(context),
@@ -297,8 +400,7 @@ class EmployeeDetailView extends StatelessWidget {
           ...aboutDetailColumn(
             context,
             label: AppStrings.biography,
-            value:
-                'The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections 1.10.32 and 1.10.33 from "de Finibus Bonorum et Malorum" by Cicero are also reproduced in their exact original form,The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections 1.10.32 and 1.10.33 from "de Finibus Bonorum et Malorum" by Cicero are also reproduced in their exact original form,',
+            value: '${data['AthleteInfo']['bio']}',
           ),
         ],
       ),

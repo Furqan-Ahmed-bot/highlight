@@ -26,6 +26,12 @@ class NotificationProvider extends StateNotifier<NotificationState> {
      
   }
 
+
+  makecountzero(){
+    count = 0;
+     state = state.copyWith(notificationcount: 0);
+  }
+
   Future<dynamic> getNotifications() async {
      state = state.copyWith(loading: true);
     await repo.getAllNotification().then((res) {

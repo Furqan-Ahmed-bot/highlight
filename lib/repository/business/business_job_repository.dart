@@ -127,4 +127,18 @@ class BuisnessJobRepository {
       rethrow;
     }
   }
+
+    Future<dynamic> giveRating(data, id) async {
+    try {
+      final response = await apiServices.getPostApiResponse(
+        "${AppUrl.AllAthletes}/${id}/rate",
+        data,
+        withHeader: true,
+      );
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
 }

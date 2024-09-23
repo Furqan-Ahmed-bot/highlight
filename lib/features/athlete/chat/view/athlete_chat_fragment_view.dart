@@ -109,6 +109,8 @@ class _AthleteChatFragmentViewState
                 RouteName.athleteSingleChat,
                 arguments: MyArguments(
                   data: chatsData[i]['id'],
+                  otherData: chatsData[i]['name']
+
                 ),
               ),
           child: CustomCard.chatCard(context, chatsData[i])),
@@ -128,6 +130,7 @@ class _AthleteChatFragmentViewState
           RouteName.athleteGroupChat,
            arguments: MyArguments(
                 data: groupsData[i]['id'],
+                otherData: groupsData[i]['name']
               ),
         ),
         child: CustomCard.chatCard(

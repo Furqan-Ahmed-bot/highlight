@@ -81,6 +81,7 @@ class _SignInViewState extends ConsumerState<SignInView> {
       child: Column(
         children: [
           AuthTextField(
+            maxLine: 1,
             label: AppStrings.emaiID,
             hint: AppStrings.enterEmail,
             icon: AppAssets.svg.email,
@@ -97,6 +98,7 @@ class _SignInViewState extends ConsumerState<SignInView> {
           ),
           0.017.sh.verticalSpace,
           AuthTextField(
+            maxLine: 1,
             label: AppStrings.password,
             hint: AppStrings.enterPassword,
             icon: AppAssets.svg.lockGrey,
@@ -179,6 +181,7 @@ class _SignInViewState extends ConsumerState<SignInView> {
       child: Column(
         children: [
           AuthTextField(
+            maxLine: 1,
             label: AppStrings.emaiID,
             hint: AppStrings.enterEmail,
             icon: AppAssets.svg.email,
@@ -195,6 +198,7 @@ class _SignInViewState extends ConsumerState<SignInView> {
           ),
           0.017.sh.verticalSpace,
           AuthTextField(
+            maxLine: 1,
             label: AppStrings.password,
             hint: AppStrings.enterPassword,
             icon: AppAssets.svg.lockGrey,
@@ -210,6 +214,7 @@ class _SignInViewState extends ConsumerState<SignInView> {
           ),
           0.017.sh.verticalSpace,
           AuthTextField(
+            maxLine: 1,
             label: AppStrings.confirmPassword,
             hint: AppStrings.enterPassword,
             icon: AppAssets.svg.lockGrey,

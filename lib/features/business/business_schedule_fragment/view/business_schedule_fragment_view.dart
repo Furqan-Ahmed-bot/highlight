@@ -17,8 +17,8 @@ class BusinessScheduleFragmentView extends ConsumerStatefulWidget {
 class _BusinessScheduleFragmentViewState
     extends ConsumerState<BusinessScheduleFragmentView> {
   final List<String> tabs = [
-    'Upcoming Dates',
-    'Past Dates',
+    'Upcoming',
+    'Past',
   ];
 
   @override

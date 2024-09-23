@@ -34,25 +34,32 @@ class _AthleteEditProfileViewState
     Future.microtask(() {
       final user = ref.watch(athleteCreateProfileProvider).atheletedata;
       final authController = ref.read(athleteCreateProfileProvider.notifier);
-      nameController.text = user!.fullName;
-      addressController.text = user.address;
-      phoneNoController.text = user.phoneNumber;
-      zoomIdController.text = user.zoomId;
-      instagramUserController.text = user.athleteInfo.instagramUsername;
-      schoolNameController.text = user.athleteInfo.schoolName;
-      genderController.text = user.gender;
+      
+      nameController.text = user!.fullName!;
+      addressController.text = user.address!;
+      phoneNoController.text = user.phoneNumber!;
+      zoomIdController.text = user.zoomId ?? '';
+      instagramUserController.text = user.athleteInfo?.instagramUsername ?? '';
+      schoolNameController.text = user.athleteInfo!.schoolName ?? '';
+      genderController.text = user.gender!;
       dobController.text = user.dateOfBirth.toString();
-      positionController.text = user.athleteInfo.position;
-      bioController.text = user.athleteInfo.bio!;
+      positionController.text = user.athleteInfo!.position!;
+      bioController.text = user.athleteInfo!.bio!;
       // authController.setSport(val);
-      authController.setSkillLevel(user.athleteInfo.experience);
+      authController.setSkillLevel(user.athleteInfo!.experience);
 
-      if (user.userGallery.isNotEmpty) {
-        for (var i = 0; i < user.userGallery.length; i++) {
-          ImageList.add(user.userGallery[i].path);
+      if (user.userGallery!.isNotEmpty) {
+        for (var i = 0; i < user.userGallery!.length; i++) {
+          ImageList.add(user.userGallery![i].path);
         }
       }
       authController.addUserProfileImages(ImageList);
+      authController.getAllSportCategories().then((value){
+        
+               authController.setSport(user.athleteInfo!.sportSubCategory!.name);
+
+         
+      });
     });
 
     super.initState();
@@ -88,12 +95,29 @@ class _AthleteEditProfileViewState
         appBar: CustomAppBar.primary(context,
             title: AppStrings.editProfile,
             actionStr: AppStrings.save, onLeadingTap: () {
-          authController.uploadProfilePicture(context);
           if (!canPop) {
-            CustomDialog.backWithoutSaveDialog(context);
+            Navigator.pop(context);
+            // CustomDialog.backWithoutSaveDialog(context);
           }
         }, onActionTap: () {
-          // authController.uploadProfilePicture(context);
+          var data = {
+            'sportId': 1,
+            'experience': authProvider.selectedSkillLevel,
+            'position': positionController.text
+          };
+          if (instagramUserController.text.isNotEmpty) {
+            data['instagramUsername'] = instagramUserController.text;
+          }
+          if (schoolNameController.text.isNotEmpty) {
+            data['schoolName'] = schoolNameController.text;
+          }
+
+          if (bioController.text.isNotEmpty) {
+            data['bio'] = bioController.text;
+          }
+
+          authController.updateAthleteProfile(context, data);
+          authController.uploadProfilePicture(context);
           Navigator.pop(context);
         }),
         body: ListView(
@@ -188,7 +212,7 @@ class _AthleteEditProfileViewState
             ),
             0.016.sh.verticalSpace,
             AuthDropdown(
-              options: AppStrings.sports,
+              options: authProvider.allSportNames,
               label: AppStrings.sport,
               hint: AppStrings.selectSport,
               selectedOption: authProvider.selectedSport,
@@ -394,7 +418,6 @@ class _AthleteEditProfileViewState
                                 child: GestureDetector(
                                   onTap: () {
                                     authController.removeImage(index: index);
-                       
                                   },
                                   child: Icon(
                                     Icons.cancel,

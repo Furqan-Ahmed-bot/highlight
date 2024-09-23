@@ -23,6 +23,7 @@ class _BusinessHomeAppBarState extends ConsumerState<BusinessHomeAppBar> {
   Widget build(BuildContext context) {
     final currentIndex = ref.watch(businessMainHomeProvider);
     final notificationCount = ref.watch(notificationProvider).notificationcount;
+     final notificationprovider = ref.watch(notificationProvider.notifier);
     return AppBar(
       // toolbarHeight: 78.h,
       automaticallyImplyLeading: false,
@@ -72,6 +73,7 @@ class _BusinessHomeAppBarState extends ConsumerState<BusinessHomeAppBar> {
 
         GestureDetector(
             onTap: () {
+               notificationprovider.makecountzero();
                Navigator.pushNamed(
               context,
               RouteName.notifications,

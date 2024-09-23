@@ -84,10 +84,10 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
       "salary": state.createJobState!.salaryController.text.trim(),
       "sportId": state.createJobState!.sportTagId.toString(),
       "type": state.createJobState!.jobTypeTagValue.toString(),
-      'requiredQualification': json.encode([
-        state.createJobState!.qualificationController.text.trim(),
+      // 'requiredQualification': json.encode([
+      //   state.createJobState!.qualificationController.text.trim(),
     
-      ])
+      // ])
     };
     await repo
         .createjob(data, state.createJobState!.image!, is_draft: is_draft)

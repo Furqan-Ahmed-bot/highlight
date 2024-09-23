@@ -27,6 +27,7 @@ class _AthleteHomeFragmentViewState
      
       if(ref.read(athleteCreateProfileProvider).atheletedata == null){
          ref.read(athleteCreateProfileProvider.notifier).getUserProfile();
+           ref.read(authStateProvider.notifier).updateFcm();
       }
 
       ref.read(athleteHomeProviderNotifier.notifier).getAllJobs();
@@ -65,7 +66,11 @@ class _AthleteHomeFragmentViewState
         38.h.verticalSpace,
         filterTile(
           context,
-          onTap: () => CustomBottomSheet.filterSheetforAthlete(context),
+          onTap: () {
+              ref.read(athleteHomeProviderNotifier.notifier).initSearchFilter();
+             CustomBottomSheet.filterSheetforAthlete(context);
+          
+          },
         ),
         15.h.verticalSpace,
         

@@ -53,6 +53,7 @@ class AthleteCreateProfilePersonalInfoView extends ConsumerWidget {
             )),
             50.h.verticalSpace,
             AuthTextField(
+              maxLine: 1,
               hint: AppStrings.enterFullName,
               label: AppStrings.fullName,
               icon: AppAssets.svg.profileGrey,
@@ -117,6 +118,7 @@ class AthleteCreateProfilePersonalInfoView extends ConsumerWidget {
             ),
             0.016.sh.verticalSpace,
             AuthTextField(
+              maxLine: 1,
               hint: AppStrings.enterAddress,
               label: AppStrings.address,
               controller: addressController,
@@ -129,6 +131,7 @@ class AthleteCreateProfilePersonalInfoView extends ConsumerWidget {
             ),
             0.016.sh.verticalSpace,
             AuthTextField(
+              maxLine: 1,
               hint: AppStrings.enterPhone,
               label: AppStrings.phoneNum,
               icon: AppAssets.svg.phoneGrey,
@@ -147,20 +150,21 @@ class AthleteCreateProfilePersonalInfoView extends ConsumerWidget {
             ),
             0.016.sh.verticalSpace,
             AuthTextField(
+              maxLine: 1,
               hint: AppStrings.enterZoomID,
               label: AppStrings.zoomId,
               // type: TextInputType.number,
               icon: AppAssets.svg.profileGrey,
               maxLength: 11,
               controller: zoomIdController,
-              validation: (v) {
-                if (v == null || v.isEmpty) {
-                  return AppStrings.pleaseEnterYourZoomId;
-                } else if (v.trim().length < 10) {
-                  return AppStrings.pleaseEnterValidZoomId;
-                }
-                return null;
-              },
+              // validation: (v) {
+              //   if (v == null || v.isEmpty) {
+              //     return AppStrings.pleaseEnterYourZoomId;
+              //   } else if (v.trim().length < 10) {
+              //     return AppStrings.pleaseEnterValidZoomId;
+              //   }
+              //   return null;
+              // },
             ),
             0.016.sh.verticalSpace,
             // AuthTextField(
@@ -190,6 +194,8 @@ class AthleteCreateProfilePersonalInfoView extends ConsumerWidget {
                   };
 
                   athleteProfileController.createProfile(context, data);
+
+                  athleteProfileController.getAllSportCategories();
                 }
                 // Navigator.pushNamed(
                 //     context, RouteName.athleteCreateProfileAcademicInfo);

@@ -48,6 +48,7 @@ class AuthStateProvider extends StateNotifier<AuthState> {
       await Future.wait([
         UserAuth(map: data).save(),
         UserAuth().init(),
+      
       ]);
       return;
     } on Exception catch (e) {
@@ -72,6 +73,7 @@ class AuthStateProvider extends StateNotifier<AuthState> {
     G.Log(data);
     Utils.loader(context);
     await repo.register(data).then((res) {
+     
       G.Log(res);
       setOtpFor(OTPFor.signUp);
       setOtpAndEmail(

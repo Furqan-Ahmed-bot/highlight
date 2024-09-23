@@ -3,6 +3,7 @@
 import 'package:highlight/features/business/business_create_job_fragment/provider/get_allsports_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
+import '../../../auth/provider/auth_provider.dart';
 import '../../business_profile/provider/business_profile_provider.dart';
 import '../provder/business_home_provider.dart';
 
@@ -31,7 +32,9 @@ class _BusinessHomeFragmentViewState
       
          
       if(ref.read(businessProfileProvider).user == null){
+
          ref.read(businessProfileProvider.notifier).getBussinessProfile();
+         ref.read(authStateProvider.notifier).updateFcm();
       }
 
       ref.read(businessHomeProvider.notifier).getAllAthletes();

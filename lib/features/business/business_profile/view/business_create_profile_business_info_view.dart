@@ -5,6 +5,8 @@ class BusinessCreateProfileBusinessInfoView extends ConsumerWidget {
   BusinessCreateProfileBusinessInfoView({super.key});
   final TextEditingController organizationNameController =
       TextEditingController();
+       final TextEditingController industryTypeController =
+      TextEditingController();
   final TextEditingController foundedController = TextEditingController();
   final TextEditingController companyOverviewController =
       TextEditingController();
@@ -57,18 +59,30 @@ class BusinessCreateProfileBusinessInfoView extends ConsumerWidget {
               },
             ),
             0.016.sh.verticalSpace,
-            AuthDropdown(
-              label: AppStrings.industryType,
-              hint: AppStrings.selectIndustryType,
-              options: AppStrings.industryTypes,
-              selectedOption: provider.selectedIndustry,
-              onChanged: (newVal) => controller.setIndustry(newVal ?? ''),
-              validation: (v) {
-                if (v == null || v.isEmpty) {
-                  return AppStrings.pleaseSelectIndustry;
-                }
-                return null;
-              },
+            // AuthDropdown(
+            //   label: AppStrings.industryType,
+            //   hint: AppStrings.selectIndustryType,
+            //   options: AppStrings.industryTypes,
+            //   selectedOption: provider.selectedIndustry,
+            //   onChanged: (newVal) => controller.setIndustry(newVal ?? ''),
+            //   validation: (v) {
+            //     if (v == null || v.isEmpty) {
+            //       return AppStrings.pleaseSelectIndustry;
+            //     }
+            //     return null;
+            //   },
+            // ),
+             AuthTextField(
+              hint: AppStrings.industryType,
+              label: AppStrings.selectIndustryType,
+              controller: industryTypeController,
+              // validation: (v) {
+              //   if (v == null || v.isEmpty) {
+              //     return AppStrings.pleaseEnter(
+              //         AppStrings.organizationName.toLowerCase());
+              //   }
+              //   return null;
+              // },
             ),
             0.016.sh.verticalSpace,
             AuthTextField(
@@ -153,14 +167,14 @@ class BusinessCreateProfileBusinessInfoView extends ConsumerWidget {
               controller: zoomIdController,
               type: TextInputType.number,
               maxLength: 11,
-              validation: (v) {
-                if (v == null || v.isEmpty) {
-                  return AppStrings.pleaseEnterYourZoomId;
-                } else if (v.trim().length < 10) {
-                  return AppStrings.pleaseEnterValidZoomId;
-                }
-                return null;
-              },
+              // validation: (v) {
+              //   if (v == null || v.isEmpty) {
+              //     return AppStrings.pleaseEnterYourZoomId;
+              //   } else if (v.trim().length < 10) {
+              //     return AppStrings.pleaseEnterValidZoomId;
+              //   }
+              //   return null;
+              // },
             ),
             0.016.sh.verticalSpace,
             AuthTextField(
@@ -191,7 +205,7 @@ class BusinessCreateProfileBusinessInfoView extends ConsumerWidget {
             if (formKey.currentState?.validate() ?? false) {
               final data = {
                 'organizationName': organizationNameController.text.trim(),
-                'industryType': provider.selectedIndustry,
+                'industryType': industryTypeController.text.trim(),
                 'founded': foundedController.text.trim(),
                 'overview': companyOverviewController.text.trim(),
                 'phoneNumber': businessPhoneController.text.trim(),

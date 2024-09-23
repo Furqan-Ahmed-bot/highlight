@@ -241,13 +241,13 @@ class ChatProvider extends StateNotifier<ChatState> {
 
 void updateNewMessage(dynamic newMessage) {
   final updatedChats = [...state.allMessages];
-  updatedChats.add(newMessage);
+  updatedChats.insert( 0 ,newMessage);
   
   // Reverse the updatedChats list and convert it back to a list
-  final reversedUpdatedChats = updatedChats.reversed.toList();
+  // final reversedUpdatedChats = updatedChats.reversed.toList();
   
   // Update the state with the reversed list
-  state = state.copyWith(allMessages: reversedUpdatedChats);
+  state = state.copyWith(allMessages: updatedChats);
 }
 
 

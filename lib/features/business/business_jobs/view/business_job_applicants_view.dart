@@ -64,7 +64,7 @@ class _BusinessJobApplicantsViewState
                   style: context.titleMedium,
                 ),
                 Text(
-                  "1 day",
+                  "${jobsAlertData['createdAt'].toString().formatTimestamp()}",
                   style: context.labelSmall.copyWith(
                     color: context.outline,
                     fontWeight: FontWeight.w400,
@@ -123,8 +123,8 @@ class _BusinessJobApplicantsViewState
                                     .changeApplicationStatus(
                                         data, jobsAlertData['id'])
                                     .then((value) {
-                                  jobsalertController
-                                      .getJobsAlert('WAIT_LISTED');
+                                  // jobsalertController
+                                  //     .getJobsAlert('WAIT_LISTED');
 
                                   ref
                                       .read(businessMainHomeProvider.notifier)
@@ -173,7 +173,7 @@ class _BusinessJobApplicantsViewState
                                     .changeApplicationStatus(
                                         data, jobsAlertData['id'])
                                     .then((value) {
-                                  jobsalertController.getJobsAlert('HIRED');
+                                  // jobsalertController.getJobsAlert('HIRED');
                                   ref
                                       .read(businessMainHomeProvider.notifier)
                                       .setIndex(1);

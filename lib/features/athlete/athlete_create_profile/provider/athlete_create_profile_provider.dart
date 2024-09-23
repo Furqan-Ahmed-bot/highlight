@@ -1,4 +1,4 @@
-// ignore_for_file: no_leading_underscores_for_local_identifiers, unnecessary_brace_in_string_interps, avoid_print
+// ignore_for_file: no_leading_underscores_for_local_identifiers, unnecessary_brace_in_string_interps, avoid_print, non_constant_identifier_names
 
 import 'dart:io';
 import 'package:highlight/features/athlete/athlete_create_profile/state/athlete_create_profile_state.dart';
@@ -20,6 +20,23 @@ class AthleteCreateProfileProvider
 
   void clearState() {
     state = AthleteCreateProfileState();
+  }
+
+  void setAchievments() {
+    if (state.atheletedata?.userAthleticAchievements?.isNotEmpty ?? false) {
+      state = state.copyWith(
+        achievements: state.atheletedata!.userAthleticAchievements!
+            .map(
+              (e) => AthleticAchievment(
+                medals: e.medalCount.toString(),
+                name: e.gameName.toString(),
+              ),
+            )
+            .toList(),
+      );
+    } else {
+      state = state.copyWith(achievements: []);
+    }
   }
 
   void setLoading(bool value) {
@@ -55,7 +72,13 @@ class AthleteCreateProfileProvider
 
   void setSport(String? selectedSport) {
     if (selectedSport != null) {
-      state = state.copyWith(selectedSport: selectedSport);
+      for (var i = 0; i < state.allSports.length; i++) {
+        if (state.allSports[i]['name'] == selectedSport) {
+          state = state.copyWith(selectedSportId: state.allSports[i]['id']);
+          state = state.copyWith(selectedSport: state.allSports[i]['name']);
+        }
+      }
+      print('sports value ${state.selectedSportId}'); 
     }
   }
 
@@ -75,8 +98,6 @@ class AthleteCreateProfileProvider
     );
     state = state.copyWith(achievements: _achievement);
   }
-
-
 
   void removeAchievement(int index) {
     List<AthleticAchievment> _achievement = [...state.achievements];
@@ -107,9 +128,8 @@ class AthleteCreateProfileProvider
       coverLetter: 'null',
     );
   }
-  
-   Future<dynamic> uploadProfilePicture(context) async {
-    
+
+  Future<dynamic> uploadProfilePicture(context) async {
     try {
       final response = await apiServices.getPostMulitpartApiResponse(
         AppUrl.uploadProfilePicture,
@@ -118,68 +138,80 @@ class AthleteCreateProfileProvider
         withHeader: true,
       );
 
-      if (response['status']['success'] == true) {
-        
-      }
+      if (response['status']['success'] == true) {}
       return response;
     } on Exception catch (e) {
       G.Log(e);
       rethrow;
     }
   }
-  List<File?> currentImages = [];
-  void addImages({
-    required List<File?> files,
-  }) {
-    currentImages = [...state.media];
-    // List<File?> _files = [...state.media];
 
-    currentImages.addAll(files);
-    List<String> paths = currentImages.map((image) => image!.path).toList();
-    state = state.copyWith(media: currentImages);
-    List images = [];
-    if(state.imageList.isNotEmpty){
-       images = [...state.imageList];
+  
 
-       if(images.contains(paths)){
-        
-       }
-       else{
-          images.addAll(paths);
-       }
-       
-      //  images = [...paths];
-           state = state.copyWith(imageList: images);
-     
-    }
-    else{
-       state = state.copyWith(imageList: paths);
-    }
-     print('Images ${images}');
+List<File?> currentImages = [];
+void addImages({
+  required List<File?> files,
+}) {
+  // Update currentImages with existing media files
+  currentImages = [...state.media];
+
+  // Add the new files to the currentImages list
+  currentImages.addAll(files);
+
+  // Convert the File objects to their paths
+  List<String> paths = currentImages.map((image) => image!.path).toList();
+
+  // Update the state with the new media list
+  state = state.copyWith(media: currentImages);
+
+  // Initialize the imageList
+  List images = [...state.imageList];
+
+  // Get the last path from the list of paths
+  String lastPath = paths.last;
+
+  // Check if imageList already contains the last path
+  if (!images.contains(lastPath)) {
+    // Add the last path to imageList
+    images.add(lastPath);
   }
 
-  void removeImage({
-    int? index,
-  }) {
-    if (index != null) {
-      print(state.imageList);
-      List<File?> _media = [...state.media];
-      List images = [...state.imageList];
-      if(_media.isNotEmpty){
-          _media.removeAt(index);
-      }
-      if(images.isNotEmpty){
-          images.removeAt(index);
-      }
-      if(currentImages.isNotEmpty){
-           currentImages.removeAt(index);
-      }
-    
-      state = state.copyWith(media: _media);
-      state  = state.copyWith(imageList: images);
-      print('Images ${currentImages}');
+  // Update the state with the new imageList
+  state = state.copyWith(imageList: images);
+
+  print('Images $images');
+}
+
+
+void removeImage({
+  int? index,
+}) {
+  if (index != null) {
+    // Clone media and image list from the state
+    List<File?> _media = [...state.media];
+    List images = [...state.imageList];
+
+    // Check if media is not empty and index is within bounds
+    if (_media.isNotEmpty && index < _media.length) {
+      _media.removeAt(index);
     }
+
+    // Check if image list is not empty and index is within bounds
+    if (images.isNotEmpty && index < images.length) {
+      images.removeAt(index);
+    }
+
+    // Update currentImages if it's not empty and index is valid
+    if (currentImages.isNotEmpty && index < currentImages.length) {
+      currentImages.removeAt(index);
+    }
+
+    // Update the state with the modified media and imageList
+    state = state.copyWith(media: _media, imageList: images);
+
+    print('Updated Images: $currentImages');
   }
+}
 
   Future<void> uploadImagesSequentially(context) async {
     Utils.loader(context);
@@ -221,13 +253,10 @@ class AthleteCreateProfileProvider
     }
   }
 
-  addUserProfileImages(Images){
+  addUserProfileImages(Images) {
+    state = state.copyWith(imageList: Images);
 
-     state = state.copyWith(imageList: Images);
-
-
-     print('Images ${state.imageList}');
-     
+    print('Images ${state.imageList}');
   }
 
   // Api Calling Functions
@@ -248,6 +277,23 @@ class AthleteCreateProfileProvider
         context: context,
         message: AppStrings.profileUpdatedSuccess,
       );
+    }).onError((error, stackTrace) {
+      G.Log(error);
+      Navigator.pop(context);
+      Utils.errorSnack(
+        context: context,
+        message: error.toString(),
+      );
+    });
+  }
+
+  
+   updateAthleteProfile(
+      BuildContext context, data) async {
+    Utils.loader(context);
+    await repo.editProfile(data).then((value) {
+      G.Log(value);
+   getUserProfile();
     }).onError((error, stackTrace) {
       G.Log(error);
       Navigator.pop(context);
@@ -349,6 +395,25 @@ class AthleteCreateProfileProvider
       final data = res["data"];
 
       addAtheleteData(data);
+      G.Log(data);
+    }).onError((error, stackTrace) {
+      G.Log(error);
+      throw error ?? Exception(AppStrings.somethingWentWrong);
+    });
+  }
+
+  Future<void> getAllSportCategories() async {
+    await repo.getAllSportCategories().then((res) {
+      List<String> allSportName = [];
+      final data = res["data"];
+
+      for (var i = 0; i < data.length; i++) {
+        allSportName.add(data[i]['name']);
+      }
+
+      state = state.copyWith(allSports: res['data']);
+      state = state.copyWith(allSportNames: allSportName);
+
       G.Log(data);
     }).onError((error, stackTrace) {
       G.Log(error);

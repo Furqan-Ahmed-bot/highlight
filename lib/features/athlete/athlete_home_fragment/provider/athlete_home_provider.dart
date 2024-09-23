@@ -19,6 +19,16 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
   final AllJobsRepository repo;
 
   AthleteHomeProvider({required this.repo}) : super(AthleteHomeState());
+  
+
+    void initSearchFilter() {
+    state = AthleteHomeState(
+       filterSports:[],
+       filterJobType: '',
+       filterDuration: '',
+       filterCompensation: ''
+    );
+  }
 
   void setSportFilter({String? sport}) {
     List data = [
@@ -174,6 +184,31 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
       throw error ?? Exception(AppStrings.somethingWentWrong);
     });
   }
+
+    Future<void> MarkAsComplete(context, jobid) async {
+    // final data = {
+    //   "jobId": jobid,
+    // };
+    await repo.markascomplete(jobid).then((res) {
+      G.Log(res);
+      CustomDialog.successDialog(
+                      context,
+                      buttonText: AppStrings.goBack,
+                      onTap: () {
+                        Navigator.pop(context);
+                        Navigator.pop(context);
+                      },
+                    );
+    }).onError((error, stackTrace) {
+      G.Log(error);
+
+      Utils.errorSnack(
+        context: context,
+        message: AppStrings.somethingWentWrong,
+      );
+    });
+  }
+
 
   validation(context) {
     if (state.filterJobType.isEmpty &&

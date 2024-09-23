@@ -10,16 +10,20 @@ class AthleteCreateProfileState {
   final DateTime? dob;
   final String? gender;
   final String? selectedSport;
+  final int? selectedSportId;
   final String? selectedSkillLevel;
   final List<AthleticAchievment> achievements;
   final List<File?> media;
   List<dynamic> imageList;
+  List<dynamic> allSports;
+  List<String> allSportNames;
 
   AthleteModel? atheletedata;
 
   AthleteCreateProfileState({
     this.dob,
     this.selectedSport,
+    this.selectedSportId,
     this.selectedSkillLevel,
     this.profilePicture,
     this.resume,
@@ -29,6 +33,8 @@ class AthleteCreateProfileState {
     this.achievements = const [],
     this.atheletedata,
     this.imageList = const [],
+    this.allSports = const [],
+    this.allSportNames = const [],
   });
 
   AthleteCreateProfileState copyWith(
@@ -36,18 +42,23 @@ class AthleteCreateProfileState {
       dynamic resume,
       dynamic coverLetter,
       String? selectedSport,
+      int? selectedSportId,
       String? gender,
       String? selectedSkillLevel,
       DateTime? dob,
       List<AthleticAchievment>? achievements,
       List<File?>? media,
       AthleteModel? atheletedata,
-      List<dynamic>? imageList}) {
+      List<dynamic>? imageList,
+      List<dynamic>? allSports,
+      List<String>? allSportNames,
+      }) {
     return AthleteCreateProfileState(
         profilePicture: profilePicture ?? this.profilePicture,
         dob: dob ?? this.dob,
         gender: gender ?? this.gender,
         selectedSport: selectedSport ?? this.selectedSport,
+        selectedSportId: selectedSportId ?? this.selectedSportId,
         selectedSkillLevel: selectedSkillLevel ?? this.selectedSkillLevel,
         achievements: achievements ?? this.achievements,
         media: media ?? this.media,
@@ -55,7 +66,9 @@ class AthleteCreateProfileState {
         coverLetter:
             coverLetter == 'null' ? null : coverLetter ?? this.coverLetter,
         atheletedata: atheletedata ?? this.atheletedata,
-        imageList: imageList ?? this.imageList
+        imageList: imageList ?? this.imageList,
+        allSports: allSports ?? this.allSports,
+        allSportNames: allSportNames ?? this.allSportNames,
         );
   }
 }

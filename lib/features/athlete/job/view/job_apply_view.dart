@@ -107,7 +107,7 @@ class JobApplyView extends StatelessWidget {
                     detailCountBox(
                       context,
                       AppAssets.svg.footBall,
-                      '${user.athleteInfo.sport.name}',
+                      'Sport Name',
                     ),
                     SizedBox(
                       height: 46.h,
@@ -120,7 +120,7 @@ class JobApplyView extends StatelessWidget {
                     detailCountBox(
                       context,
                       AppAssets.svg.medal,
-                      '${user.athleteInfo.position}',
+                      '${user.athleteInfo!.position}',
                     ),
                     SizedBox(
                       height: 46.h,
@@ -155,7 +155,7 @@ class JobApplyView extends StatelessWidget {
                 ),
                 15.h.verticalSpace,
                 Text(
-                 user.athleteInfo.bio.toString(),
+                 user.athleteInfo!.bio.toString(),
                   style: context.bodySmall.copyWith(
                     color: context.outline,
                   ),
@@ -169,13 +169,13 @@ class JobApplyView extends StatelessWidget {
                 detailRow(
                   context,
                   AppStrings.school,
-                  '${user.athleteInfo.schoolName}',
+                  '${user.athleteInfo!.schoolName}',
                 ),
                 18.h.verticalSpace,
                 detailRow(
                   context,
                   AppStrings.sport,
-                  '${user.athleteInfo.sport.name}',
+                  'Sport Name',
                 ),
                 // 18.h.verticalSpace,
                 // detailRow(

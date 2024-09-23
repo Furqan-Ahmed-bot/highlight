@@ -62,7 +62,7 @@ class BusinessJobDetailView extends ConsumerWidget {
                   ),
                 ],
               ),
-              if (job != null && job['status']== 'CLOSED')
+              if (job != null && job['status']== 'COMPLETED')
                 Text(
                   'Job Closed',
                   style: context.titleMedium.copyWith(

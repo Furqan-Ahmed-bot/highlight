@@ -619,11 +619,11 @@ class AppStrings {
 
   static List jobTypes = [
     {
-      'name': 'SOCIAL MEDIA',
+      'name': 'Social Media',
       'value' : 'SOCIAL_MEDIA',
     },
     {
-      'name': 'MEET AND GREET',
+      'name': 'Meet and Greet',
       'value' : 'MEET_AND_GREET',
     },
     {
@@ -633,6 +633,10 @@ class AppStrings {
     {
       'name': 'Photoshoots',
       'value' : 'PHOTO_SHOOTS'
+    },
+       {
+      'name': 'Guest Appearance',
+      'value' : 'GUEST_APPEARANCE'
     },
     {
       'name': 'Others',

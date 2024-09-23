@@ -94,15 +94,91 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
                 ),
               ],
             ),
+     
+    );
+  }
+
+    static dynamic jobDoneDialog(
+    BuildContext context, {
+    String subTitle = '',
+    String buttonText = '',
+    VoidCallback? onTap,
+    double? buttonRadius,
+  }) {
+    return showDialog(
+      context: context,
+      builder: (context) => Material(
+        color: Colors.transparent,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              width: 382.w,
+              padding: EdgeInsets.symmetric(vertical: 30.h),
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(30.r),
+                  color: context.onPrimary,
+                  boxShadow: [
+                    BoxShadow(
+                      color: context.onPrimary.withOpacity(0.2),
+                      blurRadius: 25,
+                    )
+                  ]),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  SvgPicture.asset(
+                    AppAssets.svg.walletOrange,
+                    height: 104.h,
+                    width: 104.w,
+                  ),
+                  24.h.verticalSpace,
+                  Text(
+                    AppStrings.jobDone,
+                    style: context.headlineLarge.copyWith(
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  12.h.verticalSpace,
+                  Text(
+                    'Payment has been deducted from\nyour wallet',
+                    style: context.titleMedium,
+                    textAlign: TextAlign.center,
+                  ),
+                  24.h.verticalSpace,
+                  CustomTextButton(
+                    onTap: () {
+                      Navigator.pop(context);
+                      Navigator.pop(context);
+                    },
+                    text: AppStrings.okay,
+                    bgColor: context.primary,
+                    fixedSize: Size(181.w, 44.h),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
   Widget mainDetailBox(BuildContext context, data) {
+    
+    List<dynamic> achievements = data['UserAthleticAchievements'];
+
+int totalMedalCount = achievements.fold(0, (previousValue, element) {
+  return previousValue + (element['medalCount'] as int? ?? 0);
+});
+ 
+     
     return
       Consumer(builder: (context, WidgetRef ref, child) {
     final chatProvider = ref.watch(chatsProvider.notifier);
       return
-     
+      
     
      Container(
       padding: const EdgeInsets.all(20),
@@ -202,7 +278,7 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
               detailCountBox(
                 context,
                 AppAssets.svg.footBall,
-                AppStrings.football,
+                "${data['AthleteInfo']['SportSubCategory']['name']}",
               ),
               SizedBox(
                 height: 46.h,
@@ -215,7 +291,7 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
               detailCountBox(
                 context,
                 AppAssets.svg.medal,
-                AppStrings.position,
+                '${totalMedalCount}',
               ),
               SizedBox(
                 height: 46.h,
@@ -267,7 +343,7 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
           aboutDetailRow(
             context,
             label: AppStrings.sport,
-            value: 'Basketball',
+            value: '${data['AthleteInfo']['SportSubCategory']['name']}',
           ),
           24.h.verticalSpace,
           aboutDetailRow(
@@ -282,7 +358,7 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
             value: '${data.isNotEmpty ? data['AthleteInfo']['position'] : ''}',
           ),
           24.h.verticalSpace,
-          socialMediaBar(context),
+          socialMediaBar(context , data),
           24.h.verticalSpace,
           ...aboutDetailColumn(
             context,
@@ -324,7 +400,7 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
     );
   }
 
-  Widget socialMediaBar(BuildContext context) {
+  Widget socialMediaBar(BuildContext context , data) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -348,7 +424,7 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
         SvgPicture.asset(AppAssets.svg.instagramIcon),
         7.w.horizontalSpace,
         Text(
-          '2.5k',
+          '${ data['AthleteInfo']['instagramFollowersCount'] == null? '0' : data['AthleteInfo']['instagramFollowersCount']}',
           style: context.titleMedium?.copyWith(
             color: context.outline,
           ),

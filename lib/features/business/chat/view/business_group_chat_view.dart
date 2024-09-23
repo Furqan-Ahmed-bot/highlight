@@ -6,6 +6,7 @@ import 'package:highlight/features/athlete/chat/state/chat_state.dart';
 import 'package:highlight/resources/basic_export.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import '../../../athlete/chat/provider/chat_provider.dart';
+import '../../business_profile/provider/business_profile_provider.dart';
 import 'business_edit_group_view.dart';
 
 class BusinessGroupChatView extends ConsumerStatefulWidget {
@@ -64,6 +65,7 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
   @override
   void dispose() {
     leaveChat();
+    
     // TODO: implement dispose
     super.dispose();
   }
@@ -72,10 +74,16 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
   Widget build(BuildContext context) {
     print('chat id ${widget.chatId}');
          final chatState = ref.watch(chatsProvider);
+          final business = ref.watch(businessProfileProvider).user;
 
     return Scaffold(
       appBar: CustomAppBar.primary(
+
         context,
+        onLeadingTap: () {
+            final media = ref.watch(chatsProvider).media.clear();
+            Navigator.pop(context);
+        },
         title: '${widget.groupName}',
         action: IconButton(
           onPressed: () => groupOptionsSheet(context , widget.chatId),
@@ -108,12 +116,12 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
                Utils.spinkit
             ]
             else ...[
-              builMessagesUi(context , chatState.allMessages),
+              builMessagesUi(context , chatState.allMessages , business!.id),
  
             ],
 
             
-            sendMessageBar(context),
+            sendMessageBar(context , business!.id),
           ],
         ),
       ),
@@ -172,24 +180,27 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
     ).symetricPad(20.h, 24.w);
   }
 
-  Widget builMessagesUi(BuildContext context , messagesData) {
+  Widget builMessagesUi(BuildContext context , messagesData , businessid) {
     return Expanded(
       child: ListView.separated(
+        reverse: true,
         padding: EdgeInsets.symmetric(
           horizontal: 0.055.sw,
           vertical: 0.016.sh,
         ),
         itemCount: messagesData.length,
         separatorBuilder: (_, i) => 16.h.verticalSpace,
-        itemBuilder: (_, i) => CustomCard.message(context, isMe: i > 1 , messages: messagesData[i]),
+        itemBuilder: (_, i) => CustomCard.message(context, isMe: i > 1 , messages: messagesData[i] , userid:  businessid),
       ),
     );
   }
 
-  Widget sendMessageBar(BuildContext context) {
+  Widget sendMessageBar(BuildContext context , businessid) {
+     final media = ref.watch(chatsProvider).media;
+     final chatState = ref.watch(chatsProvider.notifier);
     return Container(
       width: 1.sw,
-      height: 103.h,
+      // height: 103.h,
       decoration: BoxDecoration(
         color: context.onPrimary,
         boxShadow: [
@@ -201,7 +212,32 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
         ],
       ),
       padding: const EdgeInsets.all(23),
-      child: ChatTextField( chatId:  widget.chatId),
+      child: Column(
+        children: [
+                    if (media.isNotEmpty) ...[
+              SizedBox(
+                  height: 0.3.sh,
+                  width: 1.sw,
+                  child: GridView.builder(
+                      padding: EdgeInsets.all(0),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 3,
+                              crossAxisSpacing: 10,
+                              mainAxisSpacing: 10,
+                              mainAxisExtent: 110),
+                      itemCount: media.length >= 6 ? 6 : media.length,
+                      itemBuilder: (_, i) {
+                        return CustomImages.imageBox(
+                          context,
+                          onDelete: () => chatState.removeImage(index: i),
+                          image: media[i],
+                        );
+                      })),
+            ],
+          ChatTextField( chatId:  widget.chatId , userId: businessid,),
+        ],
+      ),
     );
   }
 

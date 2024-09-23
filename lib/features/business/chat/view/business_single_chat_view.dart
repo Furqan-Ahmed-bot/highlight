@@ -25,7 +25,9 @@ class _BusinessSingleChatViewState
 
   @override
   void initState() {
+     
     Future.microtask(() {
+       final media = ref.watch(chatsProvider).media.clear();
       ref.read(chatsProvider.notifier).getAllMessages(widget.atheletid);
     });
 

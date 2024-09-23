@@ -58,9 +58,9 @@ class _SearchAthleteViewState extends ConsumerState<SearchAthleteView> {
                 ? Center(child: Utils.spinkit)
                 : ListView.separated(
                     padding: 24.w.horizontalPad(),
-                    itemCount: getFilteredAthletes.allAthelete.length,
+                    itemCount: getFilteredAthletes.filteredAthletes.length,
                     itemBuilder: (_, i) => CustomTiles.athleteSuggestion(
-                        context, getFilteredAthletes.allAthelete[i]),
+                        context, getFilteredAthletes.filteredAthletes[i]),
                     separatorBuilder: (_, i) => G.divider(
                       context,
                       h: 32.h,

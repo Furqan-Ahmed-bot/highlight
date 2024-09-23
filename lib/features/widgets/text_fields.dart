@@ -52,7 +52,7 @@ class AuthTextField extends StatelessWidget {
     this.suffixIcon,
     this.radius,
     this.minLine,
-    this.maxLine,
+    this.maxLine = 1,
     this.textStyle,
     this.padding,
   });

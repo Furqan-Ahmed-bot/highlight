@@ -1,14 +1,16 @@
-// ignore_for_file: prefer_const_constructors
+// ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
 
 import 'dart:convert';
 
 import 'package:highlight/resources/basic_export.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
+import '../../athlete_create_profile/provider/athlete_create_profile_provider.dart';
 import '../provider/chat_provider.dart';
 
 class AthleteGroupChatView extends ConsumerStatefulWidget {
   final chatId;
-  const AthleteGroupChatView({super.key , this.chatId});
+  final groupName;
+  const AthleteGroupChatView({super.key , this.chatId , this.groupName});
 
   @override
   ConsumerState<AthleteGroupChatView> createState() => _AthleteGroupChatViewState();
@@ -69,12 +71,19 @@ class _AthleteGroupChatViewState extends ConsumerState<AthleteGroupChatView> {
   @override
   Widget build(BuildContext context) {
     final chatState = ref.watch(chatsProvider);
+          final athelete = ref.watch(athleteCreateProfileProvider).atheletedata;
+           final media = ref.watch(chatsProvider).media;
+     final chatProvider = ref.watch(chatsProvider.notifier);
 
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
-        title: 'Business ABC Job Group',
+        title: '${widget.groupName}',
         titleColor: context.primary,
+        onLeadingTap: (){
+              final media = ref.watch(chatsProvider).media.clear();
+               Navigator.pop(context);
+        }
       ),
       body: Container(
         margin: EdgeInsets.only(top: 30.h),
@@ -128,19 +137,9 @@ class _AthleteGroupChatViewState extends ConsumerState<AthleteGroupChatView> {
                             ),
                             child: Stack(
                               alignment: Alignment.topRight,
-                              children: List.generate(
-                                5,
-                                (i) => Positioned(
-                                  right: 15.w * i,
-                                  child: CustomImages.userAvatar(
-                                    context,
-                                    height: 30.h,
-                                    width: 30.w,
-                                    borderLinearWidth: 0,
-                                    borderWhiteWidth: 2,
-                                  ),
-                                ),
-                              ),
+                               children: [
+                      Text('View All')
+                    ]
                             ),
                           ),
                         ),
@@ -161,18 +160,19 @@ class _AthleteGroupChatViewState extends ConsumerState<AthleteGroupChatView> {
             Utils.spinkit:
             Expanded(
               child: ListView.separated(
+                reverse: true,
                 padding: EdgeInsets.symmetric(
                   horizontal: 0.055.sw,
                   vertical: 0.016.sh,
                 ),
                 itemCount:  chatState.allMessages.length,
                 separatorBuilder: (_, i) => 16.h.verticalSpace,
-                itemBuilder: (_, i) => CustomCard.message(context, isMe: i > 1 , messages: chatState.allMessages[i]),
+                itemBuilder: (_, i) => CustomCard.message(context, isMe: i > 1 , messages: chatState.allMessages[i] , userid: athelete!.id ),
               ),
             ),
             Container(
               width: 1.sw,
-              height: 103.h,
+              // height: 103.h,
               decoration: BoxDecoration(
                 color: context.onPrimary,
                 boxShadow: [
@@ -184,7 +184,32 @@ class _AthleteGroupChatViewState extends ConsumerState<AthleteGroupChatView> {
                 ],
               ),
               padding:  EdgeInsets.all(23),
-              child: ChatTextField(chatId:  widget.chatId)
+              child: Column(
+                children: [
+                    if (media.isNotEmpty) ...[
+              SizedBox(
+                  height: 0.3.sh,
+                  width: 1.sw,
+                  child: GridView.builder(
+                      padding: EdgeInsets.all(0),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 3,
+                              crossAxisSpacing: 10,
+                              mainAxisSpacing: 10,
+                              mainAxisExtent: 110),
+                      itemCount: media.length >= 6 ? 6 : media.length,
+                      itemBuilder: (_, i) {
+                        return CustomImages.imageBox(
+                          context,
+                          onDelete: () => chatProvider.removeImage(index: i),
+                          image: media[i],
+                        );
+                      })),
+            ],
+                  ChatTextField(chatId:  widget.chatId , userId:  athelete!.id,),
+                ],
+              )
             ),
           ],
         ),

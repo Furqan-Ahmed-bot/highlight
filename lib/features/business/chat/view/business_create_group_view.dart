@@ -22,7 +22,7 @@ class _BusinessCreateGroupChatViewState
     super.initState();
     Future.microtask(() {
       ref.read(chatsProvider).addAndRemoveMembers.clear();
-      ref.read(businessHomeProvider.notifier).getAllAthleteData();
+      ref.read(businessHomeProvider.notifier).getAllAthleteData(true);
     });
   }
 

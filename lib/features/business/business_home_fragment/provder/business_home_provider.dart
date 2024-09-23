@@ -19,6 +19,7 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
       popularAthelete: state.popularAthelete,
       regionalAthelete: state.regionalAthelete,
       singleAthelete: state.singleAthelete,
+      
     );
 
     sportIds = [];
@@ -56,10 +57,10 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
       state = state.copyWith(loading: true);
 
       final results = await Future.wait([
-        repo.getAllAthletes(),
-        repo.getNewAthletes(),
-        repo.getPopularAthletes(),
-        repo.getRegionalAthletes()
+        repo.getAllAthletes(isAllVisible: false),
+        repo.getNewAthletes(isAllVisible: false),
+        repo.getPopularAthletes(isAllVisible: false),
+        repo.getRegionalAthletes(isAllVisible: false)
       ]);
       state = state.copyWith(
         allAthelete: results[0]['data'],
@@ -74,9 +75,9 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
     }
   }
 
-  Future<dynamic> getAllAthleteData() async {
+  Future<dynamic> getAllAthleteData(isVisible) async {
     state = state.copyWith(loading: true);
-    await repo.getAllAthletes().then((res) {
+    await repo.getAllAthletes(isAllVisible: isVisible).then((res) {
       G.Log(res);
 
       final data = res["data"];
@@ -94,9 +95,9 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
     });
   }
 
-  Future<dynamic> getNewAthleteData() async {
+  Future<dynamic> getNewAthleteData(isVisible) async {
     state = state.copyWith(loading: true);
-    await repo.getNewAthletes().then((res) {
+    await repo.getNewAthletes(isAllVisible: isVisible).then((res) {
       G.Log(res);
 
       final data = res["data"];
@@ -114,9 +115,9 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
     });
   }
 
-  Future<dynamic> getPopularAthleteData() async {
+  Future<dynamic> getPopularAthleteData(isVisible) async {
     state = state.copyWith(loading: true);
-    await repo.getPopularAthletes().then((res) {
+    await repo.getPopularAthletes(isAllVisible: isVisible).then((res) {
       G.Log(res);
 
       final data = res["data"];
@@ -134,9 +135,9 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
     });
   }
 
-  Future<dynamic> getRegionalAthleteData() async {
+  Future<dynamic> getRegionalAthleteData(isVisible) async {
     state = state.copyWith(loading: true);
-    await repo.getRegionalAthletes().then((res) {
+    await repo.getRegionalAthletes(isAllVisible: isVisible).then((res) {
       G.Log(res);
 
       final data = res["data"];

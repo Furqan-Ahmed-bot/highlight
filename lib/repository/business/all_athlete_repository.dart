@@ -7,9 +7,12 @@ import 'package:highlight/resources/basic_export.dart';
 class AllAthleteRepository {
   BaseApiServices apiServices = NetworkApiService();
 
-  Future<dynamic> getAllAthletes() async {
+  Future<dynamic> getAllAthletes({isAllVisible}) async {
     try {
-      final response = await apiServices.getGetApiResponse(AppUrl.geAllAthletes,
+      final response = await apiServices.getGetApiResponse(
+        isAllVisible == true?
+            AppUrl.AllAthletes:
+        AppUrl.geAllAthletes,
           withToken: true);
       return response;
     } on Exception catch (e) {
@@ -18,10 +21,13 @@ class AllAthleteRepository {
     }
   }
 
-  Future<dynamic> getPopularAthletes() async {
+  Future<dynamic> getPopularAthletes({isAllVisible}) async {
     try {
       final response = await apiServices
-          .getGetApiResponse(AppUrl.getPopularAthletes, withToken: true);
+          .getGetApiResponse(
+            isAllVisible == true?
+            AppUrl.AllPopularAthletes:
+            AppUrl.getPopularAthletes, withToken: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -29,10 +35,13 @@ class AllAthleteRepository {
     }
   }
 
-  Future<dynamic> getNewAthletes() async {
+  Future<dynamic> getNewAthletes({isAllVisible}) async {
     try {
       final response = await apiServices
-          .getGetApiResponse(AppUrl.getNewAthletes, withToken: true);
+          .getGetApiResponse(
+            isAllVisible == true?
+            AppUrl.AllNewAthletes:
+            AppUrl.getNewAthletes, withToken: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -40,10 +49,13 @@ class AllAthleteRepository {
     }
   }
 
-  Future<dynamic> getRegionalAthletes() async {
+  Future<dynamic> getRegionalAthletes({isAllVisible}) async {
     try {
       final response = await apiServices
-          .getGetApiResponse(AppUrl.getRegionalAthletes, withToken: true);
+          .getGetApiResponse(
+            isAllVisible?
+              AppUrl.AllRegionalAthletes:
+            AppUrl.getRegionalAthletes, withToken: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);

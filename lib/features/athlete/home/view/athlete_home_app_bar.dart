@@ -17,6 +17,7 @@ class AthleteHomeAppBar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final currentIndex = ref.watch(athleteMainHomeProvider);
     final notificationCount = ref.watch(notificationProvider).notificationcount;
+    final notificationprovider = ref.watch(notificationProvider.notifier);
     G.Log(notificationCount);
 
     return AppBar(
@@ -65,24 +66,24 @@ class AthleteHomeAppBar extends ConsumerWidget {
               ),
             ),
       actions: [
-        if (currentIndex == 0)
-          // SizedBox.fromSize(
-          //   size: Size(28.w, 28.h),
-          //   child: IconButton(
-          //     onPressed: () => Navigator.pushNamed(
-          //       context,
-          //       RouteName.athleteHomeSearch,
-          //     ),
-          //     style: IconButton.styleFrom(
-          //       fixedSize: Size(24.w, 24.h),
-          //       padding: EdgeInsets.zero,
-          //     ),
-          //     icon: SvgPicture.asset(
-          //       AppAssets.svg.search,
-          //     ),
-          //   ),
-          // ),
-          // if (currentIndex == 4)
+        // if (currentIndex == 0)
+        // SizedBox.fromSize(
+        //   size: Size(28.w, 28.h),
+        //   child: IconButton(
+        //     onPressed: () => Navigator.pushNamed(
+        //       context,
+        //       RouteName.athleteHomeSearch,
+        //     ),
+        //     style: IconButton.styleFrom(
+        //       fixedSize: Size(24.w, 24.h),
+        //       padding: EdgeInsets.zero,
+        //     ),
+        //     icon: SvgPicture.asset(
+        //       AppAssets.svg.search,
+        //     ),
+        //   ),
+        // ),
+        if (currentIndex == 4)
           SizedBox.fromSize(
             size: Size(28.w, 28.h),
             child: IconButton(
@@ -104,7 +105,11 @@ class AthleteHomeAppBar extends ConsumerWidget {
           padding: const EdgeInsets.only(top: 8),
           child: GestureDetector(
             onTap: () {
-               Navigator.push(context, MaterialPageRoute(builder: (context) => AthleteNotificationsView()));
+               notificationprovider.makecountzero();
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => AthleteNotificationsView()));
             },
             child: SizedBox(
               height: 50,

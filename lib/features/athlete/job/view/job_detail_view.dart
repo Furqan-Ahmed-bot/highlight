@@ -1,5 +1,6 @@
 // ignore_for_file: prefer_const_constructors_in_immutables
 
+import 'package:highlight/features/athlete/athlete_jobs/provider/athelete_job_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 import '../../athlete_home_fragment/provider/athlete_home_provider.dart';
@@ -338,26 +339,52 @@ class _JobDetailViewState extends ConsumerState<JobDetailView> {
                 ],
               ),
         bottomNavigationBar: getSingleJob.singleJob['UserSavedJobs'] != null
-            ? Padding(
+            ? 
+            Padding(
                 padding: EdgeInsets.only(
                   left: 0.055.sw,
                   right: 0.055.sw,
                   bottom: 0.035.sh,
                   top: 0.016.sh,
                 ),
-                child: CustomTextButton(
-                  onTap: () => getSingleJob.singleJob['JobApplications'].isEmpty
-                      ? Navigator.pushNamed(
+                child:
+                
+                   getSingleJob.singleJob['status'] == 'COMPLETED'?
+                   CustomTextButton(
+                     onTap: (){
+                       
+                     },
+                     bgColor: context.primary,
+                     text: 'Completed',
+                   ):
+                
+                 CustomTextButton(
+                 
+                
+                  onTap: () {
+                   
+                    if(getSingleJob.singleJob['JobApplications'].isEmpty){
+                      Navigator.pushNamed(
                           context,
                           RouteName.jobApply,
                           arguments:
                               MyArguments(data: getSingleJob.singleJob['id']),
-                        )
-                      : (),
+                        );
+                    }
+                    else if(getSingleJob.singleJob['status'] == 'FILLED'){
+                        jobProvider.MarkAsComplete(context,  getSingleJob.singleJob['id']);
+                    }
+      
+
+                  } ,
+                   
                   bgColor: context.primary,
-                  text: getSingleJob.singleJob['JobApplications'].isEmpty
-                      ? AppStrings.applyNow
-                      : 'Applied',
+                  text: getSingleJob.singleJob['status'] == 'FILLED'
+                      ? 'Mark as Complete': 
+                       getSingleJob.singleJob['JobApplications'].isNotEmpty?
+                        'Applied':
+                      AppStrings.applyNow
+                      ,
                 ),
               )
             : null);

@@ -59,6 +59,22 @@ class AllJobsRepository {
     }
   }
 
+    Future<dynamic> markascomplete(jobid) async {
+    try {
+      final response = await apiServices.getPatchApiResponse(
+        '${AppUrl.getongoing}/$jobid/complete',
+        {},
+        withHeader: true,
+      );
+
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+
+
   Future<dynamic> getSavedJobs() async {
     try {
       final response = await apiServices.getGetApiResponse(AppUrl.getsavedJobs,

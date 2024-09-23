@@ -59,16 +59,37 @@ class JobAlertProvider extends StateNotifier<JobAlertState> {
   }
 
   Future<void> changeApplicationStatus(data, id) async {
+     state = state.copyWith(loading: true);
     await repo.changeJobApplicationStatus(data, id).then((res) {
       G.Log(res);
 
       if (data['status'] == 'REJECTED') {
         removeJobById(id);
       }
+
+       state = state.copyWith(loading: false);
       // Navigator.pop(context);
       // Navigator.pop(context);
       return res;
     }).onError((error, stackTrace) {
+       state = state.copyWith(loading: false);
+      G.Log(error);
+      
+    });
+  }
+
+  Future<void> giveRating(data , athleteid) async {
+     state = state.copyWith(loading: true);
+    await repo.giveRating(data , athleteid).then((res) {
+      G.Log(res);
+
+  
+
+       state = state.copyWith(loading: false);
+
+      return res;
+    }).onError((error, stackTrace) {
+       state = state.copyWith(loading: false);
       G.Log(error);
       
     });

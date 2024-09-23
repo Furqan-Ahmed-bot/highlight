@@ -75,4 +75,30 @@ class AthleteProfileRepository {
       rethrow;
     }
   }
+   Future<dynamic> getAllSportCategories() async {
+    try {
+      final response = await apiServices.getGetApiResponse(
+        AppUrl.getAllSportCategories,
+       
+      );
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+
+    Future<dynamic> editProfile(data) async {
+    try {
+      final response = await apiServices.getPatchApiResponse(
+        AppUrl.uploadAcademicsInfo,
+        data,
+        withHeader: true
+      );
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
 }

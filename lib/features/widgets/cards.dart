@@ -1070,35 +1070,38 @@ class CustomCard {
                 ),
                 child: messages['content'] == 'attachment'
                     ? messages['attachment'].runtimeType == List
-                        ? Wrap(
+                        ? 
+                        messages['attachment'].length < 2?
+                        
+                        Wrap(
                             children: List.generate(
                               messages['attachment'].length,
                               (i) => Container(
                                 child: Image.network(
                                   messages['attachment'][i],
                                   height: 150.h,
-                                  width: 150.w,
+                                  width: 350.w,
                                 ),
                               ),
                             ),
-                          )
+                          ):
 
-                        // GridView.builder(
-                        //     itemCount: messages['attachment'].length,
-                        //     shrinkWrap: true,
-                        //     gridDelegate:
-                        //         SliverGridDelegateWithMaxCrossAxisExtent(
-                        //       maxCrossAxisExtent: 100, // Number of columns
+                        GridView.builder(
+                            itemCount: messages['attachment'].length,
+                            shrinkWrap: true,
+                            gridDelegate:
+                                SliverGridDelegateWithMaxCrossAxisExtent(
+                              maxCrossAxisExtent: 100, // Number of columns
 
-                        //       crossAxisSpacing: 1, // Spacing between columns
-                        //       mainAxisSpacing: 3, // Spacing between rows
-                        //       childAspectRatio: 0.75,
-                        //     ),
-                        //     itemBuilder: (BuildContext context, int index) {
-                        //       return Container(
-                        //           child: Image.network(
-                        //               messages['attachment'][index]));
-                        //     })
+                              crossAxisSpacing: 1, // Spacing between columns
+                              mainAxisSpacing: 3, // Spacing between rows
+                              childAspectRatio: 0.75,
+                            ),
+                            itemBuilder: (BuildContext context, int index) {
+                              return Container(
+                                  child: Image.network(
+                                      messages['attachment'][index]));
+                            })
                         : Image(
                             image: NetworkImage('${messages['attachment']}'))
                     : Text(
@@ -1205,7 +1208,13 @@ class CustomCard {
           if (notificationsData['notificationType'] == 'PRIVATE_CHAT') {
             Navigator.pop(context);
             ref.read(athleteMainHomeProvider.notifier).setIndex(2);
-          } else if (notificationsData['notificationType'] ==
+          } 
+          else if(notificationsData['notificationType'] == 'GROUP_CHAT'){
+              Navigator.pop(context);
+            ref.read(athleteMainHomeProvider.notifier).setIndex(2);
+          }
+          
+          else if (notificationsData['notificationType'] ==
               'APPLICATION_WAIT_LISTED') {
             Navigator.pop(context);
 

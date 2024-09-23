@@ -8,6 +8,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'features/others/provider/notification_count_provider.dart';
 import 'features/others/provider/notification_provider.dart';
 import 'services/notificationServices.dart';
+import 'services/notificationservice.dart';
 
 //abc
 @pragma("vm:entry-point")
@@ -16,6 +17,10 @@ Future<void> handleBackgroundMessage(RemoteMessage message) async {
   G.Log("From Main Notitfication Title ${message.notification!.title}");
   G.Log("From Main Notitfication Body ${message.notification!.body}");
   G.Log("From Main Notitfication Payload ${message.data}");
+}
+
+class StaticData {
+  static GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 }
 
 void main() async {
@@ -64,6 +69,7 @@ class _MyAppState extends ConsumerState<MyApp> {
       designSize: const Size(430, 932),
       builder: (_, c) {
         return MaterialApp(
+            navigatorKey: StaticData.navigatorKey,   
           theme: AppTheme.themeData,
           title: 'Highlight',
           onGenerateRoute: (settings) => Routes.onGenerateRoute(settings),

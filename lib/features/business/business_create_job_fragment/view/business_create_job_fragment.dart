@@ -93,24 +93,24 @@ class _BusinessCreateJobFragmentState
                   return null;
                 },
               ),
-              16.h.verticalSpace,
-              AuthTextField(
-                controller: createJobProvider?.qualificationController,
-                label: AppStrings.requiredQualification,
-                hint: '',
-                validation: (val) {
-                  if (val == null || val.isEmpty) {
-                    return AppStrings.pleaseEnter(
-                        AppStrings.requiredQualification);
-                  }
-                  return null;
-                },
-              ),
+              // 16.h.verticalSpace,
+              // AuthTextField(
+              //   controller: createJobProvider?.qualificationController,
+              //   label: AppStrings.requiredQualification,
+              //   hint: '',
+              //   validation: (val) {
+              //     if (val == null || val.isEmpty) {
+              //       return AppStrings.pleaseEnter(
+              //           AppStrings.requiredQualification);
+              //     }
+              //     return null;
+              //   },
+              // ),
               16.h.verticalSpace,
               AuthTextField(
                 controller: createJobProvider?.salaryController,
                 label: AppStrings.salary,
-                hint: '\$100',
+                hint: '\$25 (Minimum)',
                 validation: (val) {
                   if (val == null || val.isEmpty) {
                     return AppStrings.pleaseEnter(AppStrings.salary);

@@ -14,7 +14,7 @@ class _BusinessStartNewChatViewState extends ConsumerState<BusinessStartNewChatV
    @override
   void initState() {
     Future.microtask(() {
-      ref.read(businessHomeProvider.notifier).getAllAthleteData();
+      ref.read(businessHomeProvider.notifier).getAllAthleteData(true);
     });
     super.initState();
   }
