@@ -188,20 +188,15 @@ class AuthStateProvider extends StateNotifier<AuthState> {
     return resStatus;
   }
 
-  Future<void> updateFcm()async{
-    final data ={
-       'fcmToken' : G.fcmToken.toString()
-    };
-    await repo.updateFcm(data).then((res) async{
-       if(res['status']['success'] == true){
-         G.Log('Fcm Updated Successfully');
-       }
-       else{
-         G.Log('message ${res['message']}');
-       }
-       
+  Future<void> updateFcm() async {
+    final data = {'fcmToken': G.fcmToken.toString()};
+    await repo.updateFcm(data).then((res) async {
+      if (res['status']['success'] == true) {
+        G.Log('Fcm Updated Successfully');
+      } else {
+        G.Log('message ${res['message']}');
+      }
     });
-     
   }
 
   Future<void> verifyOtp(BuildContext context, {required String otp}) async {
@@ -402,7 +397,6 @@ class AuthStateProvider extends StateNotifier<AuthState> {
   ]) async {
     Utils.loader(context);
     await repo.getProfile().then((userRes) {
-      
       Navigator.pop(context);
       AppConfig.userType = (userRes['data']['role'] as String).toUserType();
       if (AppConfig.userType == UserType.athlete) {

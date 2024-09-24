@@ -61,12 +61,14 @@ class AppUrl {
       '${AppConfig.baseUrl}feedbacks/upload-picture';
   static const String createfeedback = '${AppConfig.baseUrl}feedbacks';
 
+
   // static const String geSingleAthlete = '${AppConfig.baseUrl}athletes/${27}}';
   static const String addFunds = '${AppConfig.baseUrl}users/wallet/deposit';
   static const String getFunds = '${AppConfig.baseUrl}users/wallet';
   static const String getJobs = '${AppConfig.baseUrl}jobs';
   static const String saveJob = '${AppConfig.baseUrl}athletes/saved-jobs';
   static const String deleteJob = '${AppConfig.baseUrl}jobs';
+
 
   static const String reportJob = '${AppConfig.baseUrl}jobs/report';
 
@@ -75,6 +77,7 @@ class AppUrl {
   static const String getsavedJobs = '${AppConfig.baseUrl}athletes/saved-jobs';
   static const String getappliedJobs =
       '${AppConfig.baseUrl}athletes/applications';
+
   static const String getongoing = '${AppConfig.baseUrl}athletes/ongoing-jobs';
   static const String getclosedJobs =
       '${AppConfig.baseUrl}athletes/closed-jobs';
@@ -85,14 +88,18 @@ class AppUrl {
   static const String changeApplicationStatus =
       '${AppConfig.baseUrl}businesses/applications';
 
+
+
   //Stripe And Bank
 
   static const String stripeConnect =
       '${AppConfig.baseUrl}users/me/stripe/onboard';
+
   static const String addBank = '${AppConfig.baseUrl}users/banks';
   static const String getAllBanks = '${AppConfig.baseUrl}users/banks';
   static const String withdrawAmount =
       '${AppConfig.baseUrl}users/wallet/withdraw';
+
 
 //Chats
 
@@ -105,12 +112,18 @@ class AppUrl {
   static const String createChatRoom = '${AppConfig.baseUrl}chats/private';
   static const String createShedule = '${AppConfig.baseUrl}chats/schedules';
 
+
+
   //Notifications
 
   static const String allNotifications =
       '${AppConfig.baseUrl}users/notifications';
+  //Notifications
+
+
 
   //Tax
 
   static const String uploadTax = '${AppConfig.baseUrl}users/tax/verification';
 }
+
