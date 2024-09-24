@@ -108,7 +108,7 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
         child: CustomTextButton(
           loader: jobsalertState.loading? true : false,
           onTap: () {
-             jobDoneDialog(context ,  data:  getSingleAthleteData .singleAthelete);
+             jobDoneDialog(context ,  data:  getSingleAthleteData .singleAthelete , athleteid: widget.athleteid , jobid: widget.jobstatus);
             // var data = {'status': 'COMPLETED'};
 
             // jobsalertController
@@ -130,7 +130,9 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
     String buttonText = '',
     VoidCallback? onTap,
     double? buttonRadius,
-    final data
+    final data,
+    final athleteid,
+    final jobid
   }) {
     return showDialog(
       context: context,
@@ -193,6 +195,8 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
                           profile: data['profilePicture'],
                           name: data['fullName'],
                           address: data['address'],
+                          athleteid: athleteid,
+                          jobid: jobid,
                         )));
                           // Navigator.pop(context);
                         },
@@ -313,8 +317,10 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
               children: [
                 detailCountBox(
                   context,
-                  AppAssets.svg.footBall,
-                  AppStrings.football,
+                                    AppAssets.svg.footBall,
+
+                 '${data['AthleteInfo']['SportSubCategory']['name']}',
+                 
                 ),
                 SizedBox(
                   height: 46.h,
@@ -395,7 +401,7 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
             value: '${data.isNotEmpty ? data['AthleteInfo']['position'] : ''}',
           ),
           24.h.verticalSpace,
-          socialMediaBar(context),
+          socialMediaBar(context , data),
           24.h.verticalSpace,
           ...aboutDetailColumn(
             context,
@@ -436,7 +442,7 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
     );
   }
 
-  Widget socialMediaBar(BuildContext context) {
+  Widget socialMediaBar(BuildContext context , data) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -448,19 +454,12 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
           ),
         ),
         12.w.horizontalSpace,
-        SvgPicture.asset(AppAssets.svg.facbookIcon),
-        7.w.horizontalSpace,
-        Text(
-          '2.3k',
-          style: context.titleMedium.copyWith(
-            color: context.outline,
-          ),
-        ),
+  
         12.w.horizontalSpace,
         SvgPicture.asset(AppAssets.svg.instagramIcon),
         7.w.horizontalSpace,
         Text(
-          '2.5k',
+          '${data['AthleteInfo']['instagramFollowersCount'] ?? ''}',
           style: context.titleMedium.copyWith(
             color: context.outline,
           ),

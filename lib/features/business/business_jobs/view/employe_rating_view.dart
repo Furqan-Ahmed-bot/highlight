@@ -11,7 +11,9 @@ class EmployeRatingView extends ConsumerStatefulWidget {
   final profile;
   final name;
   final address;
-  EmployeRatingView({super.key, this.profile, this.name, this.address});
+  final athleteid;
+  final jobid;
+  EmployeRatingView({super.key, this.profile, this.name, this.address , this.athleteid , this.jobid});
 
   @override
   ConsumerState<EmployeRatingView> createState() => _EmployeRatingViewState();
@@ -19,7 +21,7 @@ class EmployeRatingView extends ConsumerStatefulWidget {
 
 class _EmployeRatingViewState extends ConsumerState<EmployeRatingView> {
 
-
+ 
   @override
   void initState() {
     super.initState();
@@ -29,6 +31,7 @@ class _EmployeRatingViewState extends ConsumerState<EmployeRatingView> {
   Widget build(BuildContext context) {
     final jobsalertProvider = ref.watch(businessJobProviderr);
     final jobsalertController = ref.read(businessJobProviderr.notifier);
+    var athleteratings;
 
     return Scaffold(
         appBar: CustomAppBar.primary(
@@ -69,6 +72,7 @@ class _EmployeRatingViewState extends ConsumerState<EmployeRatingView> {
                         itemBuilder: (context, _) => Image.asset(
                             "assets/images/Icon ionic-ios-star.png"),
                         onRatingUpdate: (rating) {
+                          athleteratings = rating;
                           // ignore: avoid_print
                           print(rating);
                         },
@@ -77,7 +81,19 @@ class _EmployeRatingViewState extends ConsumerState<EmployeRatingView> {
                   )),
               30.verticalSpace,
               CustomTextButton(
-                onTap: () {},
+                onTap: () {
+                  if(athleteratings == null){
+                    Utils.warningBar(context: context, message: 'Please Give Rating');
+                     
+                  }
+                  else{
+                    var data = {
+                      'jobId' : widget.jobid,
+                      'rating' : athleteratings
+                    };
+                     jobsalertController.giveRating(data, widget.athleteid);
+                  }
+                },
                 bgColor: context.primary,
                 text: 'Submit',
               ),
