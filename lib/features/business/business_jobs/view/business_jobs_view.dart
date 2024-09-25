@@ -8,7 +8,7 @@ class BusinessJobsView extends ConsumerWidget {
 
   final List<String> tabs = [
     'All',
-    // 'Draft',
+     'Draft',
     'Open',
     'Filled',
     'Closed',

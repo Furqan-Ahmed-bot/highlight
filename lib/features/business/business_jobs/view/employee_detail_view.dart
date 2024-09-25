@@ -1,4 +1,4 @@
-// ignore_for_file: unused_local_variable
+// ignore_for_file: unused_local_variable, unused_element
 
 import 'package:highlight/features/business/business_jobs/view/employe_rating_view.dart';
 import 'package:highlight/resources/basic_export.dart';
@@ -108,14 +108,14 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
         child: CustomTextButton(
           loader: jobsalertState.loading? true : false,
           onTap: () {
-             jobDoneDialog(context ,  data:  getSingleAthleteData .singleAthelete , athleteid: widget.athleteid , jobid: widget.jobstatus);
-            // var data = {'status': 'COMPLETED'};
+            
+            var data = {'status': 'COMPLETED'};
 
-            // jobsalertController
-            //     .changeApplicationStatus(data, widget.jobstatus)
-            //     .then((value) {
-            //   jobDoneDialog(context);
-            // });
+            jobsalertController
+                .changeApplicationStatus(data, widget.jobstatus)
+                .then((value) {
+               jobDoneDialog(context ,  data:  getSingleAthleteData .singleAthelete , athleteid: widget.athleteid , jobid: widget.jobstatus);
+            });
           },
           bgColor: context.primary,
           text: AppStrings.jobDone,

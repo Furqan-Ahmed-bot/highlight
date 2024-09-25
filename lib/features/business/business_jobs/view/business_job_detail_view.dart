@@ -77,6 +77,7 @@ class BusinessJobDetailView extends ConsumerWidget {
                     CustomBottomSheet.businessjobOptionsSheet(
                       context,
                       jobdata: job,
+                      isDarft: job['hasPaid'],
                       onDelete: (job != null)
                           ? () {
                              CustomDialog.delete(
@@ -200,8 +201,9 @@ class BusinessJobDetailView extends ConsumerWidget {
           ),
           10.h.verticalSpace,
           G.divider(context, h: 20.h),
-
-          if (job != null && job['status'] == 'OPEN')
+           if(job['hasPaid'] == false) ...[]
+           else ...[
+                  if (job != null && job['status'] == 'OPEN')
             CustomTextButton(
               text: AppStrings.viewApplicants,
               bgColor: context.primary,
@@ -210,6 +212,8 @@ class BusinessJobDetailView extends ConsumerWidget {
                  Navigator.push(context, MaterialPageRoute(builder: (context) => BusinessJobApplicantsView(jobid: job['id'],)));
               }
             ),
+           ],
+    
           // Align(
           //   alignment: Alignment.centerLeft,
           //   child: CustomTextButton(
@@ -324,54 +328,54 @@ class BusinessJobDetailView extends ConsumerWidget {
               color: context.outline,
             ),
           ),
-          20.h.verticalSpace,
-          Text(
-            AppStrings.requirements,
-            style: context.labelLarge.copyWith(
-              fontWeight: FontWeight.w900,
-            ),
-          ),
-          15.h.verticalSpace,
-          ...List.generate(
-    job['JobRequiredQualifications'].length,
-            (i) => Column(
-              children: [
-                Container(
-                  padding: EdgeInsets.only(bottom: 10.h),
-                  decoration: BoxDecoration(
-                    border: Border(
-                      bottom: BorderSide(
-                        color: context.outline,
-                      ),
-                    ),
-                  ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.only(top: 8.h),
-                        child: CircleAvatar(
-                          backgroundColor: context.outline,
-                          radius: 5,
-                        ),
-                      ),
-                      11.w.horizontalSpace,
-                      SizedBox(
-                        width: 361.w,
-                        child: Text(
-                          '${job['JobRequiredQualifications'][i]['description']}',
-                          style: context.bodySmall.copyWith(
-                            color: context.outline,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                20.h.verticalSpace,
-              ],
-            ),
-          ),
+          // 20.h.verticalSpace,
+    //       Text(
+    //         AppStrings.requirements,
+    //         style: context.labelLarge.copyWith(
+    //           fontWeight: FontWeight.w900,
+    //         ),
+    //       ),
+    //       15.h.verticalSpace,
+    //       ...List.generate(
+    // job['JobRequiredQualifications'].length,
+    //         (i) => Column(
+    //           children: [
+    //             Container(
+    //               padding: EdgeInsets.only(bottom: 10.h),
+    //               decoration: BoxDecoration(
+    //                 border: Border(
+    //                   bottom: BorderSide(
+    //                     color: context.outline,
+    //                   ),
+    //                 ),
+    //               ),
+    //               child: Row(
+    //                 crossAxisAlignment: CrossAxisAlignment.start,
+    //                 children: [
+    //                   Padding(
+    //                     padding: EdgeInsets.only(top: 8.h),
+    //                     child: CircleAvatar(
+    //                       backgroundColor: context.outline,
+    //                       radius: 5,
+    //                     ),
+    //                   ),
+    //                   11.w.horizontalSpace,
+    //                   SizedBox(
+    //                     width: 361.w,
+    //                     child: Text(
+    //                       '${job['JobRequiredQualifications'][i]['description']}',
+    //                       style: context.bodySmall.copyWith(
+    //                         color: context.outline,
+    //                       ),
+    //                     ),
+    //                   ),
+    //                 ],
+    //               ),
+    //             ),
+    //             20.h.verticalSpace,
+    //           ],
+    //         ),
+    //       ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [

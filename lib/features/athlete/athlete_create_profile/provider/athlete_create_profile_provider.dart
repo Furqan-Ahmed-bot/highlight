@@ -129,7 +129,7 @@ class AthleteCreateProfileProvider
     );
   }
 
-  Future<dynamic> uploadProfilePicture(context) async {
+  Future<dynamic> uploadProfilePicture(context , {isEditProfile}) async {
     try {
       final response = await apiServices.getPostMulitpartApiResponse(
         AppUrl.uploadProfilePicture,
@@ -138,7 +138,13 @@ class AthleteCreateProfileProvider
         withHeader: true,
       );
 
-      if (response['status']['success'] == true) {}
+      if (response['status']['success'] == true) {
+
+        if(isEditProfile){
+          getUserProfile();
+           
+        }
+      }
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -265,7 +271,7 @@ void removeImage({
     Utils.loader(context);
     List<Future<void>> futures = [repo.uploadProfileInfo(data)];
     if (state.profilePicture != null) {
-      futures.add(uploadProfilePicture(context));
+      futures.add(uploadProfilePicture(context ,isEditProfile: false));
     }
 
     await Future.wait(futures).then((value) {
@@ -288,12 +294,14 @@ void removeImage({
   }
 
   
-   updateAthleteProfile(
+  Future updateAthleteProfile(
       BuildContext context, data) async {
     Utils.loader(context);
     await repo.editProfile(data).then((value) {
       G.Log(value);
-   getUserProfile();
+
+  //  getUserProfile();
+  //  Navigator.pop(context);
     }).onError((error, stackTrace) {
       G.Log(error);
       Navigator.pop(context);
@@ -303,6 +311,26 @@ void removeImage({
       );
     });
   }
+ 
+  updateAthleteInfo(
+      BuildContext context, data) async {
+    // Utils.loader(context);
+    await repo.editInfo(data).then((value) {
+      G.Log(value);
+
+   getUserProfile();
+   Navigator.pop(context);
+    Navigator.pop(context);
+    }).onError((error, stackTrace) {
+      G.Log(error);
+      Navigator.pop(context);
+      Utils.errorSnack(
+        context: context,
+        message: error.toString(),
+      );
+    });
+  }
+
 
   Future<void> uploadAcademicsInfo(BuildContext context, data) async {
     Utils.loader(context);

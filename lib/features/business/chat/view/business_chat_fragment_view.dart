@@ -107,6 +107,7 @@ class _BusinessChatFragmentViewState
               RouteName.businessSingleChat,
               arguments: MyArguments(
                 data: chatData[i]['id'],
+                otherData: chatData[i]['name']
               ),
             ),
             child: CustomCard.chatCard(

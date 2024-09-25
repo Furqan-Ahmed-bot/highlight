@@ -908,13 +908,16 @@ class CustomCard {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CustomImages.userAvatar(
-            context,
-            height: 60.h,
-            width: 60.w,
-            borderLinearWidth: 1.5,
-            borderWhiteWidth: 1.5,
+          if(data['icon'] != null) ...[
+            SizedBox(
+            height: 40,
+            width: 40,
+            child: ClipOval(
+              child: Image.network(data['icon']),
+            ),
           ),
+          ],
+          
           16.w.horizontalSpace,
           Column(
             mainAxisAlignment: MainAxisAlignment.start,
@@ -933,15 +936,14 @@ class CustomCard {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    if(data['lastMessage'] != null) ...[
-                       Text(
-                      '${data['lastMessage']['createdAt'].toString().formatTimestamp()}',
-                      style: context.labelSmall.copyWith(
-                        color: context.surfaceVariant,
+                    if (data['lastMessage'] != null) ...[
+                      Text(
+                        '${data['lastMessage']['createdAt'].toString().formatTimestamp()}',
+                        style: context.labelSmall.copyWith(
+                          color: context.surfaceVariant,
+                        ),
                       ),
-                    ),
                     ],
-                   
                   ],
                 ),
               ),
@@ -950,16 +952,15 @@ class CustomCard {
                 constraints: BoxConstraints(minWidth: 39.w, maxWidth: 270.w),
                 child: Row(
                   children: [
-                      if(data['lastMessage'] != null) ...[
-                             Text(
-                      '${data['lastMessage']['content']}',
-                      style: context.titleMedium.copyWith(
-                        color: context.surfaceVariant,
+                    if (data['lastMessage'] != null) ...[
+                      Text(
+                        '${data['lastMessage']['content']}',
+                        style: context.titleMedium.copyWith(
+                          color: context.surfaceVariant,
+                        ),
+                        maxLines: 2,
                       ),
-                      maxLines: 2,
-                    ),
-                      ],
-               
+                    ],
                     Spacer(),
                     if (data['unreadMessagesCount'] == 0)
                       ...[]
@@ -986,12 +987,8 @@ class CustomCard {
     );
   }
 
-  static Widget message(
-    BuildContext context, {
-    bool isMe = false,
-    final messages,
-    final userid
-  }) {
+  static Widget message(BuildContext context,
+      {bool isMe = false, final messages, final userid}) {
     return Consumer(builder: (context, WidgetRef ref, child) {
       final athleteBusinessProvider =
           ref.watch(athleteSearchBusinessProvider.notifier);
@@ -1008,50 +1005,55 @@ class CustomCard {
       // }
 
       return Row(
-        mainAxisAlignment:
-             messages['senderId'] == userid ? MainAxisAlignment.end : MainAxisAlignment.start,
+        mainAxisAlignment: messages['senderId'] == userid
+            ? MainAxisAlignment.end
+            : MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (messages['senderId'] == userid) 56.w.horizontalSpace,
           if (messages['senderId'] != userid) ...[
-            CustomImages.userAvatar(
-              context,
-              height: 40.h,
-              width: 40.w,
-              borderWhiteWidth: 0,
-              borderLinearWidth: 2,
-            ),
+             SizedBox(
+                                height: 30,
+                                width: 30,
+                                child: ClipOval(
+                                  child: Image.network(
+                                      messages["User"]['profilePicture']),
+                                ),
+                              ),
             16.w.horizontalSpace,
           ],
           Column(
-            crossAxisAlignment:
-                messages['senderId'] == userid ? CrossAxisAlignment.start : CrossAxisAlignment.end,
+            crossAxisAlignment: messages['senderId'] == userid
+                ? CrossAxisAlignment.start
+                : CrossAxisAlignment.end,
             children: [
               20.h.verticalSpace,
-            
-            
-             Container(
+              Container(
                 constraints: BoxConstraints(maxWidth: 0.6.sw),
                 padding: EdgeInsets.only(
                     top: 10.h,
-                    left:  messages['senderId'] == userid ? 20.w : 10.w,
-                    right:  messages['senderId'] != userid ? 20.w : 10.w,
+                    left: messages['senderId'] == userid ? 20.w : 10.w,
+                    right: messages['senderId'] != userid ? 20.w : 10.w,
                     bottom: 20.h),
                 decoration: BoxDecoration(
-                  color:  messages['senderId'] == userid ? context.onPrimary : context.primary,
+                  color: messages['senderId'] == userid
+                      ? context.onPrimary
+                      : context.primary,
                   border: Border.all(
-                    color:  messages['senderId'] == userid
+                    color: messages['senderId'] == userid
                         ? context.onInverseSurface.withOpacity(0.1)
                         : context.onPrimary.withOpacity(0.1),
                   ),
                   borderRadius: BorderRadius.only(
                     bottomLeft: Radius.circular(7.r),
                     bottomRight: Radius.circular(7.r),
-                    topRight: Radius.circular( messages['senderId'] != userid ? 7.r : 0.r),
-                    topLeft: Radius.circular( messages['senderId'] == userid ? 7.r : 0.r),
+                    topRight: Radius.circular(
+                        messages['senderId'] != userid ? 7.r : 0.r),
+                    topLeft: Radius.circular(
+                        messages['senderId'] == userid ? 7.r : 0.r),
                   ),
                   boxShadow: [
-                     messages['senderId'] == userid
+                    messages['senderId'] == userid
                         ? BoxShadow(
                             color: context.surface.withOpacity(
                               0.06,
@@ -1070,45 +1072,44 @@ class CustomCard {
                 ),
                 child: messages['content'] == 'attachment'
                     ? messages['attachment'].runtimeType == List
-                        ? 
-                        messages['attachment'].length < 2?
-                        
-                        Wrap(
-                            children: List.generate(
-                              messages['attachment'].length,
-                              (i) => Container(
-                                child: Image.network(
-                                  messages['attachment'][i],
-                                  height: 150.h,
-                                  width: 350.w,
+                        ? messages['attachment'].length < 2
+                            ? Wrap(
+                                children: List.generate(
+                                  messages['attachment'].length,
+                                  (i) => Container(
+                                    child: Image.network(
+                                      messages['attachment'][i],
+                                      height: 150.h,
+                                      width: 350.w,
+                                    ),
+                                  ),
                                 ),
-                              ),
-                            ),
-                          ):
+                              )
+                            : GridView.builder(
+                                itemCount: messages['attachment'].length,
+                                shrinkWrap: true,
+                                gridDelegate:
+                                    SliverGridDelegateWithMaxCrossAxisExtent(
+                                  maxCrossAxisExtent: 100, // Number of columns
 
-                        GridView.builder(
-                            itemCount: messages['attachment'].length,
-                            shrinkWrap: true,
-                            gridDelegate:
-                                SliverGridDelegateWithMaxCrossAxisExtent(
-                              maxCrossAxisExtent: 100, // Number of columns
-
-                              crossAxisSpacing: 1, // Spacing between columns
-                              mainAxisSpacing: 3, // Spacing between rows
-                              childAspectRatio: 0.75,
-                            ),
-                            itemBuilder: (BuildContext context, int index) {
-                              return Container(
-                                  child: Image.network(
-                                      messages['attachment'][index]));
-                            })
+                                  crossAxisSpacing:
+                                      1, // Spacing between columns
+                                  mainAxisSpacing: 3, // Spacing between rows
+                                  childAspectRatio: 0.75,
+                                ),
+                                itemBuilder: (BuildContext context, int index) {
+                                  return Container(
+                                      child: Image.network(
+                                          messages['attachment'][index]));
+                                })
                         : Image(
                             image: NetworkImage('${messages['attachment']}'))
                     : Text(
                         messages['content'] != null ? messages['content'] : '',
                         style: context.titleMedium.copyWith(
-                          color:
-                               messages['senderId'] == userid ? context.surfaceVariant : context.onPrimary,
+                          color: messages['senderId'] == userid
+                              ? context.surfaceVariant
+                              : context.onPrimary,
                           fontWeight: FontWeight.w300,
                         ),
                       ),
@@ -1208,13 +1209,10 @@ class CustomCard {
           if (notificationsData['notificationType'] == 'PRIVATE_CHAT') {
             Navigator.pop(context);
             ref.read(athleteMainHomeProvider.notifier).setIndex(2);
-          } 
-          else if(notificationsData['notificationType'] == 'GROUP_CHAT'){
-              Navigator.pop(context);
+          } else if (notificationsData['notificationType'] == 'GROUP_CHAT') {
+            Navigator.pop(context);
             ref.read(athleteMainHomeProvider.notifier).setIndex(2);
-          }
-          
-          else if (notificationsData['notificationType'] ==
+          } else if (notificationsData['notificationType'] ==
               'APPLICATION_WAIT_LISTED') {
             Navigator.pop(context);
 
@@ -1400,7 +1398,11 @@ class CustomCard {
                 width: 40,
                 child: ClipOval(
                   child: Image(
-                      image: NetworkImage(data['profilePicture'].toString(),) , fit: BoxFit.fill,),
+                    image: NetworkImage(
+                      data['profilePicture'].toString(),
+                    ),
+                    fit: BoxFit.fill,
+                  ),
                 ),
               ),
             ),
@@ -1655,8 +1657,7 @@ class CustomCard {
     ];
   }
 
-  static Widget draftJob(BuildContext context,  jobData) {
-  
+  static Widget draftJob(BuildContext context, jobData) {
     return Container(
       padding: EdgeInsets.all(10.h),
       decoration: G.cardDecoration1(context),
@@ -1668,26 +1669,23 @@ class CustomCard {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(7.r),
-                  child: Image.network(jobData['bannerImage'].isNotEmpty
-                          ? jobData['bannerImage']
-                          : AppAssets.images.athlete1,
-                          fit: BoxFit.fill,
-                      // job?.image ?? AppAssets.images.athlete1
-
-                      ),
+                  child: Image.network(
+                    jobData['bannerImage'].isNotEmpty
+                        ? jobData['bannerImage']
+                        : AppAssets.images.athlete1,
+                    fit: BoxFit.fill,
+                    // job?.image ?? AppAssets.images.athlete1
+                  ),
                 ),
                 Positioned(
                   top: 0,
                   right: 0,
                   child: IconButton(
                     onPressed: () => Navigator.popAndPushNamed(
-                        context,
-                        RouteName.businessEditPostedJob,
-                        arguments: MyArguments(
-                          data: jobData,
-                          otherData: true
-                        ),
-                      ),
+                      context,
+                      RouteName.businessEditPostedJob,
+                      arguments: MyArguments(data: jobData, otherData: true),
+                    ),
                     icon: SvgPicture.asset(
                       AppAssets.svg.editWhite,
                       color: Colors.black,
@@ -1699,7 +1697,7 @@ class CustomCard {
           ),
           12.h.verticalSpace,
           Text(
-           "${jobData['description']}",
+            "${jobData['description']}",
             style: context.bodySmall.copyWith(
               color: context.outline,
             ),

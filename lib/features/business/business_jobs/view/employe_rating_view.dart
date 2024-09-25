@@ -91,7 +91,7 @@ class _EmployeRatingViewState extends ConsumerState<EmployeRatingView> {
                       'jobId' : widget.jobid,
                       'rating' : athleteratings
                     };
-                     jobsalertController.giveRating(data, widget.athleteid);
+                     jobsalertController.giveRating(data, widget.athleteid , context);
                   }
                 },
                 bgColor: context.primary,

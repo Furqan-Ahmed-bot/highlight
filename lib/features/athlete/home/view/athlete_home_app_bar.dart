@@ -128,13 +128,18 @@ class AthleteHomeAppBar extends ConsumerWidget {
                   Positioned(
                     top: 0.w,
                     right: 0.5.w,
-                    child: Container(
+                    child: 
+                     notificationCount == 0 ?
+                     Container():
+                    Container(
                       width: 10,
                       height: 10,
                       child: Center(
                           child: Padding(
                         padding: const EdgeInsets.all(0.1),
-                        child: Text(
+                        child: 
+                       
+                        Text(
                           '${notificationCount}',
                           style: TextStyle(fontSize: 8, color: Colors.white),
                         ),
@@ -143,7 +148,7 @@ class AthleteHomeAppBar extends ConsumerWidget {
                         color: Colors.red,
                         borderRadius: BorderRadius.circular(30.w),
                       ),
-                    ),
+                    )
                   )
                 ],
               ),

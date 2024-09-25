@@ -25,7 +25,7 @@ class BuisnessJobRepository {
     }
   }
 
-  Future<dynamic> editjob(dynamic data, jobId, File file) async {
+  Future<dynamic> editjob(dynamic data, jobId,  file) async {
     try {
       if (file != null) {
         final response = await apiServices.getPatchMulitpartApiResponse(

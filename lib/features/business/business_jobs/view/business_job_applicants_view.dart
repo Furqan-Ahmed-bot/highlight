@@ -121,8 +121,8 @@ class _BusinessJobApplicantsViewState
 
                                 jobsalertController
                                     .changeApplicationStatus(
-                                        data, jobsAlertData['id'])
-                                    .then((value) {
+                                        data, jobsAlertData['id']);
+                                    
                                   // jobsalertController
                                   //     .getJobsAlert('WAIT_LISTED');
 
@@ -137,7 +137,7 @@ class _BusinessJobApplicantsViewState
                                       context,
                                       RouteName.businessMainHome,
                                       (route) => false);
-                                });
+                         
                               },
                               child: Text(
                                 AppStrings.waitList,
@@ -167,9 +167,27 @@ class _BusinessJobApplicantsViewState
                             ),
                             30.w.horizontalSpace,
                             InkWell(
-                              onTap: () {
-                                var data = {'status': 'HIRED'};
-                                jobsalertController
+                              onTap: () async {
+                                 ref
+                                    .read(businessMainHomeProvider.notifier)
+                                    .setIndex(1);
+
+                                ref.read(jobAlerProvider.notifier).update(
+                                      (state) => state = 2,
+                                    );
+                                Navigator.pushNamedAndRemoveUntil(
+                                    context,
+                                    RouteName.businessMainHome,
+                                    (route) => false);
+                                final dynamic data = {'status': 'HIRED'};
+                                await jobsalertController
+                                    .changeApplicationStatus(
+                                  data,
+                                  jobsAlertData['id'],
+                                );
+                               
+                                /*  var data = {'status': 'HIRED'};
+                                await jobsalertController
                                     .changeApplicationStatus(
                                         data, jobsAlertData['id'])
                                     .then((value) {
@@ -185,7 +203,7 @@ class _BusinessJobApplicantsViewState
                                       context,
                                       RouteName.businessMainHome,
                                       (route) => false);
-                                });
+                                });*/
                               },
                               child: Text(
                                 AppStrings.accept,

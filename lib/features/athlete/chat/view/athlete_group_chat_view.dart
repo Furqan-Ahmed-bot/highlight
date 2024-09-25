@@ -81,7 +81,7 @@ class _AthleteGroupChatViewState extends ConsumerState<AthleteGroupChatView> {
         title: '${widget.groupName}',
         titleColor: context.primary,
         onLeadingTap: (){
-              final media = ref.watch(chatsProvider).media.clear();
+            // media.clear();
                Navigator.pop(context);
         }
       ),

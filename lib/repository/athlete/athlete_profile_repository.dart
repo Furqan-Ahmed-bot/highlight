@@ -91,6 +91,21 @@ class AthleteProfileRepository {
     Future<dynamic> editProfile(data) async {
     try {
       final response = await apiServices.getPatchApiResponse(
+        AppUrl.myProfile,
+        data,
+        withHeader: true
+      );
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+
+  
+    Future<dynamic> editInfo(data) async {
+    try {
+      final response = await apiServices.getPatchApiResponse(
         AppUrl.uploadAcademicsInfo,
         data,
         withHeader: true

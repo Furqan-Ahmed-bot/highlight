@@ -233,7 +233,8 @@ class Routes {
       case RouteName.businessSingleChat:
        final MyArguments? args = settings.arguments as MyArguments?;
         return pushTo( BusinessSingleChatView(
-            atheletid :  args?.data
+            atheletid :  args?.data,
+            username: args?.otherData,
         ));
       case RouteName.businessGroupChat:
       final MyArguments? args = settings.arguments as MyArguments?;

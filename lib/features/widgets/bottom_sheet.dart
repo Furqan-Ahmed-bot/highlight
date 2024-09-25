@@ -140,6 +140,7 @@ class CustomBottomSheet {
     BuildContext context, {
     VoidCallback? onDelete,
     dynamic jobdata,
+    dynamic isDarft
   }) {
     return showModalBottomSheet(
       context: context,
@@ -197,7 +198,7 @@ class CustomBottomSheet {
                         RouteName.businessEditPostedJob,
                         arguments: MyArguments(
                           data: jobdata,
-                          otherData: false
+                          otherData:isDarft == false ? true : false
                         ),
                       ),
                       child: Row(

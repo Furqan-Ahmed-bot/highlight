@@ -35,8 +35,7 @@ class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
       ref.read(businessJobProvider.notifier).initCreateState(
           title: widget.jobdata['title'],
           desc: widget.jobdata['description'],
-          qualification: widget.jobdata['JobRequiredQualifications'][0]
-              ['description'],
+          
           salary: widget.jobdata['salary'].toString());
       ref.read(getAllSportsProvider.notifier).getAllsports();
       ref

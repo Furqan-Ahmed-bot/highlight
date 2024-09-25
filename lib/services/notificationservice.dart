@@ -78,20 +78,7 @@ class NotificationServices {
       iOS: darwinNotificationDetails,
       android: androidNotificationDetails,
     );
-    // if (message.data['type'].toString() == "chat" && G.isChatOpened ||
-    //     message.data['type'].toString() == "friend_request" && G.isNotiOpened) {
-    //   G.Log(message);
-    // } else {
-    //   Future.delayed(
-    //     Duration.zero,
-    //     () => _flutterLocalNotificationsPlugin.show(
-    //       0,
-    //       message.notification?.title.toString(),
-    //       message.notification?.body.toString(),
-    //       notificationDetails,
-    //     ),
-    //   );handle
-    // }
+  
     Future.delayed(
       Duration.zero,
       () => _flutterLocalNotificationsPlugin.show(

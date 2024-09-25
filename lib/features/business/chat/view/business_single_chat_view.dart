@@ -12,7 +12,8 @@ import 'business_set_schedule_view.dart';
 
 class BusinessSingleChatView extends ConsumerStatefulWidget {
   final atheletid;
-  BusinessSingleChatView({super.key, this.atheletid});
+  final username; 
+  BusinessSingleChatView({super.key, this.atheletid , this.username});
 
   @override
   ConsumerState<BusinessSingleChatView> createState() =>
@@ -85,7 +86,7 @@ class _BusinessSingleChatViewState
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
-        title: 'Business ABC',
+        title: '${widget.username}',
         action: IconButton(
           onPressed: () => scheduleBottomSheet(context, widget.atheletid),
           style: IconButton.styleFrom(

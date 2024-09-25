@@ -150,6 +150,7 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
       CustomDialog.successDialog(
         context,
         onTap: () {
+          getAllJobs();
           Navigator.popUntil(context, (route) => route.isFirst);
         },
         buttonText: AppStrings.goBack,
@@ -195,6 +196,7 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
                       context,
                       buttonText: AppStrings.goBack,
                       onTap: () {
+                        Navigator.pop(context);
                         Navigator.pop(context);
                         Navigator.pop(context);
                       },

@@ -81,7 +81,7 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
 
         context,
         onLeadingTap: () {
-            final media = ref.watch(chatsProvider).media.clear();
+            // final media = ref.watch(chatsProvider).media.clear();
             Navigator.pop(context);
         },
         title: '${widget.groupName}',

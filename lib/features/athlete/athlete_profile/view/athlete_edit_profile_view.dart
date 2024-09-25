@@ -43,10 +43,14 @@ class _AthleteEditProfileViewState
       schoolNameController.text = user.athleteInfo!.schoolName ?? '';
       genderController.text = user.gender!;
       dobController.text = user.dateOfBirth.toString();
+      dobController.text =
+                          HelperFuctions.getFormattedDate(DateTime.parse(user.dateOfBirth.toString()));
+                            authController.setDob(DateTime.parse(user.dateOfBirth.toString()));
       positionController.text = user.athleteInfo!.position!;
       bioController.text = user.athleteInfo!.bio!;
       // authController.setSport(val);
       authController.setSkillLevel(user.athleteInfo!.experience);
+      authController.setAchievments();
 
       if (user.userGallery!.isNotEmpty) {
         for (var i = 0; i < user.userGallery!.length; i++) {
@@ -100,25 +104,47 @@ class _AthleteEditProfileViewState
             // CustomDialog.backWithoutSaveDialog(context);
           }
         }, onActionTap: () {
+
           var data = {
-            'sportId': 1,
+            'fullName' : nameController.text,
+            'dateOfBirth' :   authProvider.dob!.toUtc().toIso8601String(),
+             'gender' : genderController.text,
+             'address' : addressController.text,
+             'phoneNumber' : phoneNoController.text,
+             'zoomId' : zoomIdController.text
+          };
+          
+          var data2 = {
+            // 'sportId': 1,
             'experience': authProvider.selectedSkillLevel,
             'position': positionController.text
           };
           if (instagramUserController.text.isNotEmpty) {
-            data['instagramUsername'] = instagramUserController.text;
+            data2['instagramUsername'] = instagramUserController.text;
           }
           if (schoolNameController.text.isNotEmpty) {
-            data['schoolName'] = schoolNameController.text;
+            data2['universityName'] = schoolNameController.text;
           }
 
           if (bioController.text.isNotEmpty) {
-            data['bio'] = bioController.text;
+            data2['bio'] = bioController.text;
           }
 
-          authController.updateAthleteProfile(context, data);
-          authController.uploadProfilePicture(context);
-          Navigator.pop(context);
+          
+           authController.updateAthleteProfile(context, data).then((value){
+               authController.updateAthleteInfo(context, data2);
+           });
+ 
+            
+               if(authProvider.profilePicture != null){
+                authController.uploadProfilePicture(context);
+             
+           }
+        
+
+         
+          // authController.uploadProfilePicture(context , isEditProfile: true);
+          // Navigator.pop(context);
         }),
         body: ListView(
           padding: EdgeInsets.symmetric(horizontal: 0.055.sw, vertical: 34.h),

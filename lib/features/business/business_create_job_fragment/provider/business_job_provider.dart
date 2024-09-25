@@ -113,17 +113,18 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
       "title": state.createJobState!.titleController.text.trim(),
       "description": state.createJobState!.descriptionController.text.trim(),
       "sportId": state.createJobState!.sportTagId.toString(),
-      "type": state.createJobState!.jobTypeTag.toString(),
-      'requiredQualification': json.encode([
-        state.createJobState!.qualificationController.text.trim(),
-        // state.createJobState!.qualificationController.text.trim(),
-      ])
+      "type": state.createJobState!.jobTypeTagValue.toString(),
+
+      // 'requiredQualification': json.encode([
+      //   state.createJobState!.qualificationController.text.trim(),
+      //   // state.createJobState!.qualificationController.text.trim(),
+      // ])
     };
 
     if(isDraft == true) { 
        data['salary'] = state.createJobState!.salaryController.text.trim();
     }
-    await repo.editjob(data, jobid ,  state.createJobState!.image!).then((res) {
+    await repo.editjob(data, jobid ,  state.createJobState!.image == null ? null : state.createJobState!.image!).then((res) {
       G.Log(res);
       if(isDraft == true){
            Navigator.pop(context);

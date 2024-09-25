@@ -78,15 +78,17 @@ class JobAlertProvider extends StateNotifier<JobAlertState> {
     });
   }
 
-  Future<void> giveRating(data , athleteid) async {
+  Future<void> giveRating(data , athleteid , context) async {
      state = state.copyWith(loading: true);
     await repo.giveRating(data , athleteid).then((res) {
       G.Log(res);
 
-  
-
+        
        state = state.copyWith(loading: false);
-
+       Navigator.pop(context);
+       Navigator.pop(context);
+       Navigator.pop(context);
+     Utils.successBar(context: context, message: 'Reviewd Successfully');
       return res;
     }).onError((error, stackTrace) {
        state = state.copyWith(loading: false);
