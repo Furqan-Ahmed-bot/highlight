@@ -230,12 +230,12 @@ class _AthleteEditProfileViewState
               hint: 'Enter your instagram username',
               icon: AppAssets.svg.profileGrey,
             ),
-            0.016.sh.verticalSpace,
-            AuthTextField(
-              controller: schoolNameController,
-              label: AppStrings.schoolName,
-              hint: AppStrings.typeSchoolName,
-            ),
+            // 0.016.sh.verticalSpace,
+            // AuthTextField(
+            //   controller: schoolNameController,
+            //   label: AppStrings.schoolName,
+            //   hint: AppStrings.typeSchoolName,
+            // ),
             0.016.sh.verticalSpace,
             AuthDropdown(
               options: authProvider.allSportNames,
