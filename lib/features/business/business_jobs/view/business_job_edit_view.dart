@@ -47,6 +47,15 @@ class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
 
 
           bannerimage = widget.jobdata['bannerImage'];
+
+          for (var i = 0; i < AppStrings.jobTypes.length; i++) {
+              
+              if( AppStrings.jobTypes[i]['value'] == widget.jobdata['type']){
+                ref.read(businessJobProvider.notifier).updateJobTypeTag(AppStrings.jobTypes[i]['name'], AppStrings.jobTypes[i]['value']);
+              }
+
+            
+          }
     });
 
     super.initState();
@@ -86,12 +95,12 @@ class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
             minLine: 5,
             maxLine: 5,
           ),
-          16.h.verticalSpace,
-          AuthTextField(
-            controller: createJobProvider?.qualificationController,
-            label: AppStrings.requirements,
-            hint: '',
-          ),
+          // 16.h.verticalSpace,
+          // AuthTextField(
+          //   controller: createJobProvider?.qualificationController,
+          //   label: AppStrings.requirements,
+          //   hint: '',
+          // ),
           16.h.verticalSpace,
           AuthTextField(
             controller: createJobProvider?.salaryController,

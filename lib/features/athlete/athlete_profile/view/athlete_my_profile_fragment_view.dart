@@ -196,11 +196,11 @@ class AthleteMyProfileView extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          aboutDetailRow(
-            context,
-            label: AppStrings.school,
-            value: '${user!.athleteInfo!.schoolName}',
-          ),
+          // aboutDetailRow(
+          //   context,
+          //   label: AppStrings.school,
+          //   value: '${user!.athleteInfo!.schoolName}',
+          // ),
           24.h.verticalSpace,
           aboutDetailRow(
             context,
@@ -232,7 +232,7 @@ class AthleteMyProfileView extends StatelessWidget {
             value: '${user.athleteInfo!.position}',
           ),
           24.h.verticalSpace,
-          // socialMediaBar(context),
+          socialMediaBar(context , user.athleteInfo!.instagramFollowersCount),
           // 24.h.verticalSpace,
           ...aboutDetailColumn(
             context,
@@ -274,7 +274,7 @@ class AthleteMyProfileView extends StatelessWidget {
     );
   }
 
-  Widget socialMediaBar(BuildContext context) {
+  Widget socialMediaBar(BuildContext context , count) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -296,13 +296,13 @@ class AthleteMyProfileView extends StatelessWidget {
         // ),
         12.w.horizontalSpace,
         SvgPicture.asset(AppAssets.svg.instagramIcon),
-        // 7.w.horizontalSpace,
-        // Text(
-        //   '2.5k',
-        //   style: context.titleMedium.copyWith(
-        //     color: context.outline,
-        //   ),
-        // ),
+        7.w.horizontalSpace,
+        Text(
+          '${count}',
+          style: context.titleMedium.copyWith(
+            color: context.outline,
+          ),
+        ),
       ],
     );
   }

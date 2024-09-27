@@ -81,7 +81,7 @@ class NetworkApiService extends BaseApiServices {
     try {
       if (withHeader) {
         G.Log("api Url $url");
-        G.Log("headers ${header(t:   AppUrl.tempApiToken(UserAuth.token))}");
+        G.Log("headers ${header(t:  UserAuth.token.isNotEmpty ? AppUrl.tempApiToken(UserAuth.token) :  AppUrl.tempApiToken(authToken))}");
 
         http.Response response = await http.patch(Uri.parse(url),
             body: jsonEncode(data),

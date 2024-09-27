@@ -12,24 +12,25 @@ import 'business_edit_group_view.dart';
 class BusinessGroupChatView extends ConsumerStatefulWidget {
   final chatId;
   final groupName;
-  const BusinessGroupChatView({super.key , this.chatId , this.groupName}); 
+  const BusinessGroupChatView({super.key, this.chatId, this.groupName});
 
   @override
-  ConsumerState<BusinessGroupChatView> createState() => _BusinessGroupChatViewState();
+  ConsumerState<BusinessGroupChatView> createState() =>
+      _BusinessGroupChatViewState();
 }
 
 class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
-    late IO.Socket socket;
+  late IO.Socket socket;
   @override
   void initState() {
-     Future.microtask((){
-        ref.read(chatsProvider.notifier).getAllMessages(widget.chatId);  
-         _connectToSocket();
+    Future.microtask(() {
+      ref.read(chatsProvider.notifier).getAllMessages(widget.chatId);
+      _connectToSocket();
     });
     super.initState();
   }
 
-   void _connectToSocket() {
+  void _connectToSocket() {
     socket = IO.io(
       '${AppConfig.socketUrl}',
       IO.OptionBuilder()
@@ -45,7 +46,7 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
     newMessage();
   }
 
-    joinChat() {
+  joinChat() {
     socket.emit("joinChat", widget.chatId);
   }
 
@@ -65,7 +66,7 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
   @override
   void dispose() {
     leaveChat();
-    
+
     // TODO: implement dispose
     super.dispose();
   }
@@ -73,20 +74,19 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
   @override
   Widget build(BuildContext context) {
     print('chat id ${widget.chatId}');
-         final chatState = ref.watch(chatsProvider);
-          final business = ref.watch(businessProfileProvider).user;
+    final chatState = ref.watch(chatsProvider);
+    final business = ref.watch(businessProfileProvider).user;
 
     return Scaffold(
       appBar: CustomAppBar.primary(
-
         context,
         onLeadingTap: () {
-            // final media = ref.watch(chatsProvider).media.clear();
-            Navigator.pop(context);
+          // final media = ref.watch(chatsProvider).media.clear();
+          Navigator.pop(context);
         },
         title: '${widget.groupName}',
         action: IconButton(
-          onPressed: () => groupOptionsSheet(context , widget.chatId),
+          onPressed: () => groupOptionsSheet(context, widget.chatId),
           icon: Icon(
             Icons.more_vert,
             color: context.tertiary,
@@ -109,26 +109,20 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
             )
           ],
         ),
-        child: Column(
-          children: [
-            groupBar(context , widget.chatId),
-            if(chatState.loading) ...[
-               Utils.spinkit
-            ]
-            else ...[
-              builMessagesUi(context , chatState.allMessages , business!.id),
- 
-            ],
-
-            
-            sendMessageBar(context , business!.id),
-          ],
-        ),
+        child: chatState.loading
+            ? Utils.spinkit
+            : Column(
+                children: [
+                  groupBar(context, widget.chatId),
+                  builMessagesUi(context, chatState.allMessages, business!.id),
+                  sendMessageBar(context, business!.id),
+                ],
+              ),
       ),
     );
   }
 
-  Widget groupBar(BuildContext context , chatId) {
+  Widget groupBar(BuildContext context, chatId) {
     return Column(
       children: [
         SizedBox(
@@ -154,18 +148,13 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
                   onTap: () => Navigator.pushNamed(
                     context,
                     RouteName.businessGroupMember,
-                      arguments: MyArguments(
-                    data: chatId,
+                    arguments: MyArguments(
+                      data: chatId,
+                    ),
                   ),
-                  ),
-                  child:
-                  
-                   Stack(
-                    alignment: Alignment.topRight,
-                    children: [
-                      Text('View All')
-                    ]
-                  ),
+                  child: Stack(
+                      alignment: Alignment.topRight,
+                      children: [Text('View All')]),
                 ),
               ),
             ],
@@ -180,7 +169,7 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
     ).symetricPad(20.h, 24.w);
   }
 
-  Widget builMessagesUi(BuildContext context , messagesData , businessid) {
+  Widget builMessagesUi(BuildContext context, messagesData, businessid) {
     return Expanded(
       child: ListView.separated(
         reverse: true,
@@ -190,14 +179,15 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
         ),
         itemCount: messagesData.length,
         separatorBuilder: (_, i) => 16.h.verticalSpace,
-        itemBuilder: (_, i) => CustomCard.message(context, isMe: i > 1 , messages: messagesData[i] , userid:  businessid),
+        itemBuilder: (_, i) => CustomCard.message(context,
+            isMe: i > 1, messages: messagesData[i], userid: businessid),
       ),
     );
   }
 
-  Widget sendMessageBar(BuildContext context , businessid) {
-     final media = ref.watch(chatsProvider).media;
-     final chatState = ref.watch(chatsProvider.notifier);
+  Widget sendMessageBar(BuildContext context, businessid) {
+    final media = ref.watch(chatsProvider).media;
+    final chatState = ref.watch(chatsProvider.notifier);
     return Container(
       width: 1.sw,
       // height: 103.h,
@@ -214,34 +204,37 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
       padding: const EdgeInsets.all(23),
       child: Column(
         children: [
-                    if (media.isNotEmpty) ...[
-              SizedBox(
-                  height: 0.3.sh,
-                  width: 1.sw,
-                  child: GridView.builder(
-                      padding: EdgeInsets.all(0),
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 3,
-                              crossAxisSpacing: 10,
-                              mainAxisSpacing: 10,
-                              mainAxisExtent: 110),
-                      itemCount: media.length >= 6 ? 6 : media.length,
-                      itemBuilder: (_, i) {
-                        return CustomImages.imageBox(
-                          context,
-                          onDelete: () => chatState.removeImage(index: i),
-                          image: media[i],
-                        );
-                      })),
-            ],
-          ChatTextField( chatId:  widget.chatId , userId: businessid,),
+          if (media.isNotEmpty) ...[
+            SizedBox(
+                height: 0.3.sh,
+                width: 1.sw,
+                child: GridView.builder(
+                    padding: EdgeInsets.all(0),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 3,
+                            crossAxisSpacing: 10,
+                            mainAxisSpacing: 10,
+                            mainAxisExtent: 110),
+                    itemCount: media.length >= 6 ? 6 : media.length,
+                    itemBuilder: (_, i) {
+                      return CustomImages.imageBox(
+                        context,
+                        onDelete: () => chatState.removeImage(index: i),
+                        image: media[i],
+                      );
+                    })),
+          ],
+          ChatTextField(
+            chatId: widget.chatId,
+            userId: businessid,
+          ),
         ],
       ),
     );
   }
 
-  dynamic groupOptionsSheet(BuildContext context , chatId) {
+  dynamic groupOptionsSheet(BuildContext context, chatId) {
     return showModalBottomSheet(
       context: context,
       builder: (BuildContext context) {
@@ -295,7 +288,12 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
                     children: [
                       17.h.verticalSpace,
                       InkWell(
-                        onTap: () => Navigator.push(context , MaterialPageRoute(builder: (context) => BusinessEditGroupChatView(chatId: chatId,))),
+                        onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => BusinessEditGroupChatView(
+                                      chatId: chatId,
+                                    ))),
                         child: Row(
                           children: [
                             15.w.horizontalSpace,

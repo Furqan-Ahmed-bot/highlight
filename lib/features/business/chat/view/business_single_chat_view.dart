@@ -122,13 +122,14 @@ class _BusinessSingleChatViewState
             )
           ],
         ),
-        child: Column(
+        child:
+        chatState.loading?
+         Utils.spinkit:
+         Column(
           children: [
-            if (chatState.loading) ...[
-              Utils.spinkit
-            ] else ...[
-              buildMessageUi(context, chatState.allMessages , athelete !=null?  athelete.id : business!.id)
-            ],
+       
+              buildMessageUi(context, chatState.allMessages , athelete !=null?  athelete.id : business!.id),
+           
             sendMessageTile(context),
           ],
         ),

@@ -1,4 +1,4 @@
-// ignore_for_file: prefer_const_constructors, prefer_if_null_operators, sort_child_properties_last
+// ignore_for_file: prefer_const_constructors, prefer_if_null_operators, sort_child_properties_last, unnecessary_brace_in_string_interps
 
 import 'package:highlight/features/business/home/provider/business_main_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
@@ -93,6 +93,8 @@ class _BusinessHomeAppBarState extends ConsumerState<BusinessHomeAppBar> {
                       ),
                     ),
                   ),
+                  notificationCount == 0 ?
+                     Container():
                   Positioned(
                     top: 0.w,
                     right: 0.5.w,

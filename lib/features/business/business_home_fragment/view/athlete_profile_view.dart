@@ -320,12 +320,12 @@ int totalMedalCount = achievements.fold(0, (previousValue, element) {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          aboutDetailRow(
-            context,
-            label: AppStrings.school,
-            value:
-                '${data.isNotEmpty ? data['AthleteInfo']['schoolName'] : ''}',
-          ),
+          // aboutDetailRow(
+          //   context,
+          //   label: AppStrings.school,
+          //   value:
+          //       '${data.isNotEmpty ? data['AthleteInfo']['schoolName'] : ''}',
+          // ),
           24.h.verticalSpace,
           aboutDetailRow(
             context,
