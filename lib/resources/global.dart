@@ -8,6 +8,8 @@ import 'package:highlight/resources/basic_export.dart';
 
 
 var notificationCount;
+
+var authToken;
 class G {
 
  static var fcmToken;

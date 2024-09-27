@@ -18,8 +18,12 @@ class NetworkApiService extends BaseApiServices {
   @override
   Future getGetApiResponse(String url, {bool withToken = false}) async {
     dynamic responseJson;
-    var headers =
-        header(t: withToken ? AppUrl.tempApiToken(UserAuth.token) : null);
+    var headers = header(
+        t: withToken
+            ? UserAuth.token.isNotEmpty
+                ? AppUrl.tempApiToken(UserAuth.token)
+                : AppUrl.tempApiToken(authToken)
+            : null);
     G.Log("api Url $url");
     G.Log("headers $headers");
     try {
@@ -77,7 +81,7 @@ class NetworkApiService extends BaseApiServices {
     try {
       if (withHeader) {
         G.Log("api Url $url");
-        G.Log("headers ${header(t: AppUrl.tempApiToken(UserAuth.token))}");
+        G.Log("headers ${header(t:   AppUrl.tempApiToken(UserAuth.token))}");
 
         http.Response response = await http.patch(Uri.parse(url),
             body: jsonEncode(data),
@@ -157,7 +161,7 @@ class NetworkApiService extends BaseApiServices {
     return responseJson;
   }
 
-    @override
+  @override
   Future getPatchMulitpartApiResponse(String url, Map<String, String> data,
       {List<File>? files, String key = 'profile', withHeader = false}) async {
     dynamic responseJson;

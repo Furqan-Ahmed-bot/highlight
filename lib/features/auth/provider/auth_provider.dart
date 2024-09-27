@@ -48,7 +48,6 @@ class AuthStateProvider extends StateNotifier<AuthState> {
       await Future.wait([
         UserAuth(map: data).save(),
         UserAuth().init(),
-      
       ]);
       return;
     } on Exception catch (e) {
@@ -73,7 +72,6 @@ class AuthStateProvider extends StateNotifier<AuthState> {
     G.Log(data);
     Utils.loader(context);
     await repo.register(data).then((res) {
-     
       G.Log(res);
       setOtpFor(OTPFor.signUp);
       setOtpAndEmail(
@@ -268,13 +266,13 @@ class AuthStateProvider extends StateNotifier<AuthState> {
     G.Log(data);
     Utils.loader(context);
     await repo.login(data).then((res) async {
+      authToken = res['data']['token'];
       G.Log(res);
-
+      print(res);
       await saveToken(res['data']).then((v) async {
-        updateFcm();
-
         G.Log('login success');
         await repo.getProfile().then((userRes) {
+          updateFcm();
           Navigator.pop(context);
           AppConfig.userType = (userRes['data']['role'] as String).toUserType();
           if (AppConfig.userType == UserType.athlete) {
