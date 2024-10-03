@@ -208,6 +208,7 @@ class AuthStateProvider extends StateNotifier<AuthState> {
     await repo.verifyOtp(data).then((res) async {
       G.Log(res);
       Navigator.pop(context);
+      await AuthPreferences.saveAuthTokenAndRole(res['data']['token']);
       await saveToken(res['data']).then((value) {
         if (state.otpFor == OTPFor.forgot) {
           Navigator.popAndPushNamed(
@@ -269,6 +270,7 @@ class AuthStateProvider extends StateNotifier<AuthState> {
       authToken = res['data']['token'];
       G.Log(res);
       print(res);
+      await AuthPreferences.saveAuthTokenAndRole(res['data']['token']);
       await saveToken(res['data']).then((v) async {
         G.Log('login success');
         await repo.getProfile().then((userRes) {
@@ -527,6 +529,7 @@ class AuthStateProvider extends StateNotifier<AuthState> {
 
         await repo.login(data).then((res) async {
           G.Log(res);
+          await AuthPreferences.saveAuthTokenAndRole(res['data']['token']);
           await saveToken(res['data']).then((v) async {
             updateFcm();
             G.Log('login success');

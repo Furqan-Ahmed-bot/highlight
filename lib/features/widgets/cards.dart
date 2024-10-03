@@ -908,16 +908,15 @@ class CustomCard {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if(data['icon'] != null) ...[
+          if (data['icon'] != null) ...[
             SizedBox(
-            height: 40,
-            width: 40,
-            child: ClipOval(
-              child: Image.network(data['icon']),
+              height: 40,
+              width: 40,
+              child: ClipOval(
+                child: Image.network(data['icon']),
+              ),
             ),
-          ),
           ],
-          
           16.w.horizontalSpace,
           Column(
             mainAxisAlignment: MainAxisAlignment.start,
@@ -953,12 +952,15 @@ class CustomCard {
                 child: Row(
                   children: [
                     if (data['lastMessage'] != null) ...[
-                      Text(
-                        '${data['lastMessage']['content']}',
-                        style: context.titleMedium.copyWith(
-                          color: context.surfaceVariant,
+                      Container(
+                        width: 245,
+                        child: Text(
+                          '${data['lastMessage']['content']}',
+                          style: context.titleMedium.copyWith(
+                            color: context.surfaceVariant,
+                          ),
+                          maxLines: 2,
                         ),
-                        maxLines: 2,
                       ),
                     ],
                     Spacer(),
@@ -1012,14 +1014,13 @@ class CustomCard {
         children: [
           if (messages['senderId'] == userid) 56.w.horizontalSpace,
           if (messages['senderId'] != userid) ...[
-             SizedBox(
-                                height: 30,
-                                width: 30,
-                                child: ClipOval(
-                                  child: Image.network(
-                                      messages["User"]['profilePicture']),
-                                ),
-                              ),
+            SizedBox(
+              height: 30,
+              width: 30,
+              child: ClipOval(
+                child: Image.network(messages["User"]['profilePicture']),
+              ),
+            ),
             16.w.horizontalSpace,
           ],
           Column(

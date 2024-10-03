@@ -12,8 +12,8 @@ import 'business_set_schedule_view.dart';
 
 class BusinessSingleChatView extends ConsumerStatefulWidget {
   final atheletid;
-  final username; 
-  BusinessSingleChatView({super.key, this.atheletid , this.username});
+  final username;
+  BusinessSingleChatView({super.key, this.atheletid, this.username});
 
   @override
   ConsumerState<BusinessSingleChatView> createState() =>
@@ -26,9 +26,8 @@ class _BusinessSingleChatViewState
 
   @override
   void initState() {
-     
     Future.microtask(() {
-       final media = ref.watch(chatsProvider).media.clear();
+      final media = ref.watch(chatsProvider).media.clear();
       ref.read(chatsProvider.notifier).getAllMessages(widget.atheletid);
     });
 
@@ -81,8 +80,8 @@ class _BusinessSingleChatViewState
   Widget build(BuildContext context) {
     print('aaa ${widget.atheletid}');
     final chatState = ref.watch(chatsProvider);
-         final business = ref.watch(businessProfileProvider).user;
-      final athelete = ref.watch(athleteCreateProfileProvider).atheletedata;
+    final business = ref.watch(businessProfileProvider).user;
+    final athelete = ref.watch(athleteCreateProfileProvider).atheletedata;
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -122,25 +121,23 @@ class _BusinessSingleChatViewState
             )
           ],
         ),
-        child:
-        chatState.loading?
-         Utils.spinkit:
-         Column(
-          children: [
-       
-              buildMessageUi(context, chatState.allMessages , athelete !=null?  athelete.id : business!.id),
-           
-            sendMessageTile(context),
-          ],
-        ),
+        child: chatState.loading
+            ? Utils.spinkit
+            : Column(
+                children: [
+                  buildMessageUi(context, chatState.allMessages,
+                      athelete != null ? athelete.id : business!.id),
+                  sendMessageTile(context),
+                ],
+              ),
       ),
     );
   }
 
-  Widget buildMessageUi(BuildContext context, messageData , userid) {
+  Widget buildMessageUi(BuildContext context, messageData, userid) {
     return Expanded(
       child: ListView.separated(
-       reverse: true,
+        reverse: true,
         padding: EdgeInsets.symmetric(
           horizontal: 0.055.sw,
           vertical: 0.032.sh,
@@ -152,7 +149,8 @@ class _BusinessSingleChatViewState
             // ? CustomCard.meetingSchedule(context)
             // :
 
-            CustomCard.message(context, messages: messageData[i] , userid: userid ),
+            CustomCard.message(context,
+                messages: messageData[i], userid: userid),
       ),
     );
   }
@@ -161,8 +159,7 @@ class _BusinessSingleChatViewState
     return Consumer(builder: (context, WidgetRef ref, child) {
       final media = ref.watch(chatsProvider).media;
       final chatState = ref.watch(chatsProvider.notifier);
-        final business = ref.watch(businessProfileProvider).user;
-
+      final business = ref.watch(businessProfileProvider).user;
 
       return Container(
         width: 1.sw,

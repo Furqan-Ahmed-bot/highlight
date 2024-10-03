@@ -802,9 +802,12 @@ class ChatTextField extends StatelessWidget {
           ],
         ),
         child: TextFormField(
+          
           style: context.titleMedium,
           controller: messageController,
           decoration: InputDecoration(
+            
+            
             fillColor: const Color(0xffFDFDFD),
             filled: true,
             hintText: AppStrings.typeMessage,
