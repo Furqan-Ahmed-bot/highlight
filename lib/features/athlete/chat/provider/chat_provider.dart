@@ -137,6 +137,8 @@ class ChatProvider extends StateNotifier<ChatState> {
           RouteName.businessSingleChat,
           arguments: MyArguments(
             data: res['data']['id'],
+              
+
           ),
         );
       } else {

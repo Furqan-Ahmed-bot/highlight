@@ -19,15 +19,13 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
   final AllJobsRepository repo;
 
   AthleteHomeProvider({required this.repo}) : super(AthleteHomeState());
-  
 
-    void initSearchFilter() {
+  void initSearchFilter() {
     state = AthleteHomeState(
-       filterSports:[],
-       filterJobType: '',
-       filterDuration: '',
-       filterCompensation: ''
-    );
+        filterSports: [],
+        filterJobType: '',
+        filterDuration: '',
+        filterCompensation: '');
   }
 
   void setSportFilter({String? sport}) {
@@ -186,21 +184,21 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
     });
   }
 
-    Future<void> MarkAsComplete(context, jobid) async {
+  Future<void> MarkAsComplete(context, jobid) async {
     // final data = {
     //   "jobId": jobid,
     // };
     await repo.markascomplete(jobid).then((res) {
       G.Log(res);
       CustomDialog.successDialog(
-                      context,
-                      buttonText: AppStrings.goBack,
-                      onTap: () {
-                        Navigator.pop(context);
-                        Navigator.pop(context);
-                        Navigator.pop(context);
-                      },
-                    );
+        context,
+        buttonText: AppStrings.goBack,
+        onTap: () {
+          Navigator.pop(context);
+          Navigator.pop(context);
+          Navigator.pop(context);
+        },
+      );
     }).onError((error, stackTrace) {
       G.Log(error);
 
@@ -210,7 +208,6 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
       );
     });
   }
-
 
   validation(context) {
     if (state.filterJobType.isEmpty &&
@@ -241,7 +238,7 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
       final data = res["data"];
 
       state = state.copyWith(
-        filteredJobs : data,
+        filteredJobs: data,
         AllfilteredJobs: data,
         loading: false,
       );
@@ -255,19 +252,17 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
     });
   }
 
-
-
-    searchFilteredJobs(query) {
+  searchFilteredJobs(query) {
     state.filteredJobs = state.AllfilteredJobs;
     if (query.isEmpty) {
       state = state.copyWith(filteredJobs: state.AllfilteredJobs);
-     
     } else {
-      state = state.copyWith(filteredJobs: state.AllfilteredJobs.where((item) => (item['description'].toLowerCase()).contains(query)).toList());
-    
+      state = state.copyWith(
+          filteredJobs: state.AllfilteredJobs.where(
+                  (item) => (item['description'].toLowerCase()).contains(query))
+              .toList());
     }
   }
-
 
   addToSaveList(id, saved) {
     if (saved == 'yess') {
@@ -301,23 +296,21 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
     });
   }
 
-
-    Future<void> UploadTaxData(context, data) async {
+  Future<void> UploadTaxData(context, data) async {
     state = state.copyWith(loading: true);
-
 
     await repo.uploadTaxData(data).then((res) {
       G.Log(res);
       state = state.copyWith(loading: false);
-           CustomDialog.successDialog(
-              context,
-              buttonText: AppStrings.goBack,
-              subTitle: AppStrings.taxInfoSubmittedSubtitle,
-              onTap: () {
-                Navigator.pop(context);
-                Navigator.pop(context);
-              },
-            );
+      CustomDialog.successDialog(
+        context,
+        buttonText: AppStrings.goBack,
+        subTitle: AppStrings.taxInfoSubmittedSubtitle,
+        onTap: () {
+          Navigator.pop(context);
+          Navigator.pop(context);
+        },
+      );
     }).onError((error, stackTrace) {
       G.Log(error);
       state = state.copyWith(loading: false);
@@ -327,8 +320,7 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
       );
     });
   }
- 
-  
+
   //    getTaxData() async {
   //   state = state.copyWith(loading: true);
   //   await repo.getTaxData().then((res) {
@@ -338,7 +330,7 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
 
   //     state = state.copyWith(
   //       taxData: data['userTaxVerification'],
-  //       loading: false, 
+  //       loading: false,
   //     );
   //     G.Log(data);
   //     return data;
@@ -349,7 +341,7 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
   //   });
   // }
 
-    Future<dynamic> getTaxData() async => await repo.getTaxData().then((res) {
+  Future<dynamic> getTaxData() async => await repo.getTaxData().then((res) {
         G.Log(res);
         // Navigator.pop(context);
         final data = res["data"] as Map<String, dynamic>;
@@ -360,16 +352,18 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
         throw error ?? Exception(AppStrings.somethingWentWrong);
       });
 
-void removeJobById( id) {
-  print('ID to remove: $id');
-  print('Jobs before removal: ${state.allJobs.map((job) => job['id']).toList()}');
+  void removeJobById(id) {
+    print('ID to remove: $id');
+    print(
+        'Jobs before removal: ${state.allJobs.map((job) => job['id']).toList()}');
 
-  final updatedJobs = state.allJobs.where((job) => job['id'] != id).toList();
+    final updatedJobs = state.allJobs.where((job) => job['id'] != id).toList();
 
-  state = state.copyWith(allJobs: updatedJobs);
+    state = state.copyWith(allJobs: updatedJobs);
 
-  print('Jobs after removal: ${state.allJobs.map((job) => job['id']).toList()}');
-}
+    print(
+        'Jobs after removal: ${state.allJobs.map((job) => job['id']).toList()}');
+  }
 }
 
 final AutoDisposeStateNotifierProvider<AthleteHomeProvider, AthleteHomeState>
@@ -377,7 +371,6 @@ final AutoDisposeStateNotifierProvider<AthleteHomeProvider, AthleteHomeState>
     AutoDisposeStateNotifierProvider<AthleteHomeProvider, AthleteHomeState>(
         (ref) => AthleteHomeProvider(repo: AllJobsRepository()));
 
-        
 final AutoDisposeFutureProvider<dynamic> taxFutureProvider =
     AutoDisposeFutureProvider<dynamic>(
         (ref) => ref.read(athleteHomeProviderNotifier.notifier).getTaxData());
