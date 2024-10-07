@@ -4,6 +4,8 @@ import 'package:highlight/features/business/business_home_fragment/state/busines
 import 'package:highlight/repository/business/all_athlete_repository.dart';
 import 'package:highlight/resources/basic_export.dart';
 
+import '../../../athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
+
 class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
   final AllAthleteRepository repo;
 
@@ -19,7 +21,6 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
       popularAthelete: state.popularAthelete,
       regionalAthelete: state.regionalAthelete,
       singleAthelete: state.singleAthelete,
-      
     );
 
     sportIds = [];
@@ -30,7 +31,8 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
         state.filterRating == null &&
         state.filterFollowersValue == null &&
         state.filterDistance == null &&
-        sportIds.isEmpty) {
+        sportIds.isEmpty &&
+        UniversitieIds.isEmpty) {
       Utils.warningBar(context: context, message: 'No Filter Applied');
 
       print('No Filter');
@@ -60,13 +62,15 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
         repo.getAllAthletes(isAllVisible: false),
         repo.getNewAthletes(isAllVisible: false),
         repo.getPopularAthletes(isAllVisible: false),
-        repo.getRegionalAthletes(isAllVisible: false)
+        repo.getRegionalAthletes(isAllVisible: false),
+        repo.getUniversityAthletes(isAllVisible: false)
       ]);
       state = state.copyWith(
         allAthelete: results[0]['data'],
         newAthelete: results[1]['data'],
         popularAthelete: results[2]['data'],
         regionalAthelete: results[3]['data'],
+        universityAthelete: results[4]['data'],
         loading: false,
       );
     } catch (e) {
@@ -135,6 +139,26 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
     });
   }
 
+  Future<dynamic> getUniversityAthleteData(isVisible) async {
+    state = state.copyWith(loading: true);
+    await repo.getUniversityAthletes(isAllVisible: isVisible).then((res) {
+      G.Log(res);
+
+      final data = res["data"];
+
+      state = state.copyWith(
+        allAthelete: data,
+        loading: false,
+      );
+      G.Log(data);
+      return data;
+    }).onError((error, stackTrace) {
+      state = state.copyWith(loading: false);
+      G.Log(error);
+      throw error ?? Exception(AppStrings.somethingWentWrong);
+    });
+  }
+
   Future<dynamic> getRegionalAthleteData(isVisible) async {
     state = state.copyWith(loading: true);
     await repo.getRegionalAthletes(isAllVisible: isVisible).then((res) {
@@ -181,6 +205,7 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
       'type': state.filterCategory,
       'rating': state.filterRating,
       'sportIds': sportIds.join(','),
+      'universityIds': UniversitieIds.join(','),
       'instagramFollowersGreaterThan': state.filterFollowersValue,
       'distance': state.filterDistance
     };
@@ -203,14 +228,15 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
     });
   }
 
-   searchFilteredAthlete(query) {
+  searchFilteredAthlete(query) {
     state.allAthelete = state.filteredAthletes;
     if (query.isEmpty) {
       state = state.copyWith(allAthelete: state.filteredAthletes);
-     
     } else {
-      state = state.copyWith(allAthelete: state.filteredAthletes.where((item) => (item['fullName'].toLowerCase()).contains(query)).toList());
-    
+      state = state.copyWith(
+          allAthelete: state.filteredAthletes
+              .where((item) => (item['fullName'].toLowerCase()).contains(query))
+              .toList());
     }
   }
 

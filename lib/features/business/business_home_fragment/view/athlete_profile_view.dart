@@ -14,9 +14,6 @@ class AthleteProfileView extends ConsumerStatefulWidget {
 }
 
 class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
-
-  
-  
   @override
   void initState() {
     super.initState();
@@ -29,8 +26,7 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
 
   @override
   Widget build(BuildContext context) {
-
-     print('wdad ${widget.athleteid}');
+    print('wdad ${widget.athleteid}');
     final getSingleAthleteData = ref.watch(businessHomeProvider);
     return Scaffold(
       appBar: CustomAppBar.primary(
@@ -64,41 +60,38 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
                   ),
                 ),
                 16.h.verticalSpace,
-                SizedBox(
-                  height: 0.3.sh,
-                  width: 1.sw,
-                  child: GridView.builder(
-                    physics: const NeverScrollableScrollPhysics(),
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 3,
-                            crossAxisSpacing: 15,
-                            mainAxisSpacing: 15,
-                            mainAxisExtent: 117),
-                    itemCount:  getSingleAthleteData.singleAthelete['UserGallery'].length,
-                    itemBuilder: (_, i) {
-                      return Container(
-                        height: 117.h,
-                        width: 117.w,
-                        decoration: BoxDecoration(
-                          color: context.primary,
-                          borderRadius: BorderRadius.circular(7.r),
-                          image: DecorationImage(
-                            image: NetworkImage(getSingleAthleteData.singleAthelete['UserGallery'][i]['path']),
-                            fit: BoxFit.cover,
-                          ),
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 3,
+                      crossAxisSpacing: 15,
+                      mainAxisSpacing: 15,
+                      mainAxisExtent: 117),
+                  itemCount:
+                      getSingleAthleteData.singleAthelete['UserGallery'].length,
+                  itemBuilder: (_, i) {
+                    return Container(
+                      height: 117.h,
+                      width: 117.w,
+                      decoration: BoxDecoration(
+                        color: context.primary,
+                        borderRadius: BorderRadius.circular(7.r),
+                        image: DecorationImage(
+                          image: NetworkImage(getSingleAthleteData
+                              .singleAthelete['UserGallery'][i]['path']),
+                          fit: BoxFit.cover,
                         ),
-                      );
-                    },
-                  ),
+                      ),
+                    );
+                  },
                 ),
               ],
             ),
-     
     );
   }
 
-    static dynamic jobDoneDialog(
+  static dynamic jobDoneDialog(
     BuildContext context, {
     String subTitle = '',
     String buttonText = '',
@@ -166,151 +159,151 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
   }
 
   Widget mainDetailBox(BuildContext context, data) {
-    
     List<dynamic> achievements = data['UserAthleticAchievements'];
 
-int totalMedalCount = achievements.fold(0, (previousValue, element) {
-  return previousValue + (element['medalCount'] as int? ?? 0);
-});
- 
-     
-    return
-      Consumer(builder: (context, WidgetRef ref, child) {
-    final chatProvider = ref.watch(chatsProvider.notifier);
-      return
-      
-    
-     Container(
-      padding: const EdgeInsets.all(20),
-      decoration: G.cardDecoration1(context),
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-              SizedBox(
-                height: 50,
-                width: 50,
-                child: ClipOval(
-                  child: Image(
-                      image: NetworkImage(data['profilePicture'].toString(),) , fit: BoxFit.cover,),
-                ),
-              ),
-                  15.w.horizontalSpace,
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        '${data['fullName']}',
-                        style: context.labelLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      7.h.verticalSpace,
-                      Text(
-                        'Athletics',
-                        style: context.bodySmall?.copyWith(
-                          color: context.secondary,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                      7.h.verticalSpace,
-                      Text(
-                        '${data['address']}',
-                        style: context.bodySmall?.copyWith(
-                          color: context.outline,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              InkWell(
-                onTap: (){
-                  chatProvider.createChatRoom(data['id'], context);
+    int totalMedalCount = achievements.fold(0, (previousValue, element) {
+      return previousValue + (element['medalCount'] as int? ?? 0);
+    });
 
-            //       Navigator.pushNamed(
-            //   context,
-            //   RouteName.businessSingleChat,
-            //      arguments: MyArguments(
-            //                   data:data['id'],
-            //                 ),
-            // );
-                //     CustomDialog.premiumSubscriptionAlert(
-                //   context,
-                //   onCancel: () => Navigator.pop(context),
-                //   onConfirm: () => CustomDialog.buyPremiumConfirmation(
-                //     context,
-                //     onCancel: () {
-                //       Navigator.pop(context);
-                //       Navigator.pop(context);
-                //     },
-                //     onConfirm: () {
-                //       Navigator.pop(context);
-                //       Navigator.pop(context);
-                //       Navigator.pushNamed(
-                //         context,
-                //         RouteName.businessBuyPremiumView,
-                //       );
-                //     },
-                //   ),
-                // ); 
-                },
-                
-                
-                child: SvgPicture.asset(
-                  AppAssets.svg.chatBlue,
+    return Consumer(builder: (context, WidgetRef ref, child) {
+      final chatProvider = ref.watch(chatsProvider.notifier);
+      return Container(
+        padding: const EdgeInsets.all(20),
+        decoration: G.cardDecoration1(context),
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      height: 50,
+                      width: 50,
+                      child: ClipOval(
+                        child: Image(
+                          image: NetworkImage(
+                            data['profilePicture'].toString(),
+                          ),
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                    15.w.horizontalSpace,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          '${data['fullName']}',
+                          style: context.labelLarge?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        7.h.verticalSpace,
+                        Text(
+                          'Athletics',
+                          style: context.bodySmall?.copyWith(
+                            color: context.secondary,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        7.h.verticalSpace,
+                        Container(
+                          width: 0.52.sw,
+                          child: Text(
+                            '${data['address']}',
+                            style: context.bodySmall?.copyWith(
+                              color: context.outline,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
-              ),
-            ],
-          ),
-          G.divider(context, h: 38.h),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              detailCountBox(
-                context,
-                AppAssets.svg.footBall,
-                "${data['AthleteInfo']['SportSubCategory']['name']}",
-              ),
-              SizedBox(
-                height: 46.h,
-                child: VerticalDivider(
-                  thickness: 1,
-                  width: 78.w,
-                  color: context.outline,
+                InkWell(
+                  onTap: () {
+                    chatProvider.createChatRoom(data['id'], context);
+
+                    //       Navigator.pushNamed(
+                    //   context,
+                    //   RouteName.businessSingleChat,
+                    //      arguments: MyArguments(
+                    //                   data:data['id'],
+                    //                 ),
+                    // );
+                    //     CustomDialog.premiumSubscriptionAlert(
+                    //   context,
+                    //   onCancel: () => Navigator.pop(context),
+                    //   onConfirm: () => CustomDialog.buyPremiumConfirmation(
+                    //     context,
+                    //     onCancel: () {
+                    //       Navigator.pop(context);
+                    //       Navigator.pop(context);
+                    //     },
+                    //     onConfirm: () {
+                    //       Navigator.pop(context);
+                    //       Navigator.pop(context);
+                    //       Navigator.pushNamed(
+                    //         context,
+                    //         RouteName.businessBuyPremiumView,
+                    //       );
+                    //     },
+                    //   ),
+                    // );
+                  },
+                  child: SvgPicture.asset(
+                    AppAssets.svg.chatBlue,
+                  ),
                 ),
-              ),
-              detailCountBox(
-                context,
-                AppAssets.svg.medal,
-                '${totalMedalCount}',
-              ),
-              SizedBox(
-                height: 46.h,
-                child: VerticalDivider(
-                  thickness: 1,
-                  width: 78.w,
-                  color: context.outline,
+              ],
+            ),
+            G.divider(context, h: 38.h),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                detailCountBox(
+                  context,
+                  AppAssets.svg.footBall,
+                  "${data['AthleteInfo']['SportSubCategory']['name']}",
                 ),
-              ),
-              detailCountBox(
-                context,
-                '${data['averageReceivedRating'] == null ? 0 : data['averageReceivedRating']}',
-                AppStrings.rating,
-              ),
-            ],
-          )
-        ],
-      ),
-    );});
+                SizedBox(
+                  height: 46.h,
+                  child: VerticalDivider(
+                    thickness: 1,
+                    width: 78.w,
+                    color: context.outline,
+                  ),
+                ),
+                detailCountBox(
+                  context,
+                  AppAssets.svg.medal,
+                  '${totalMedalCount}',
+                ),
+                SizedBox(
+                  height: 46.h,
+                  child: VerticalDivider(
+                    thickness: 1,
+                    width: 78.w,
+                    color: context.outline,
+                  ),
+                ),
+                detailCountBox(
+                  context,
+                  '${data['averageReceivedRating'] == null ? 0 : data['averageReceivedRating']}',
+                  AppStrings.rating,
+                ),
+              ],
+            )
+          ],
+        ),
+      );
+    });
   }
 
   Widget secondaryDetailBox(BuildContext context, data) {
@@ -358,13 +351,12 @@ int totalMedalCount = achievements.fold(0, (previousValue, element) {
             value: '${data.isNotEmpty ? data['AthleteInfo']['position'] : ''}',
           ),
           24.h.verticalSpace,
-          socialMediaBar(context , data),
+          socialMediaBar(context, data),
           24.h.verticalSpace,
           ...aboutDetailColumn(
             context,
             label: AppStrings.biography,
-            value:
-                '${ data['AthleteInfo']['bio']}',
+            value: '${data['AthleteInfo']['bio']}',
           ),
         ],
       ),
@@ -400,7 +392,7 @@ int totalMedalCount = achievements.fold(0, (previousValue, element) {
     );
   }
 
-  Widget socialMediaBar(BuildContext context , data) {
+  Widget socialMediaBar(BuildContext context, data) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -424,7 +416,7 @@ int totalMedalCount = achievements.fold(0, (previousValue, element) {
         SvgPicture.asset(AppAssets.svg.instagramIcon),
         7.w.horizontalSpace,
         Text(
-          '${ data['AthleteInfo']['instagramFollowersCount'] == null? '0' : data['AthleteInfo']['instagramFollowersCount']}',
+          '${data['AthleteInfo']['instagramFollowersCount'] == null ? '0' : data['AthleteInfo']['instagramFollowersCount']}',
           style: context.titleMedium?.copyWith(
             color: context.outline,
           ),

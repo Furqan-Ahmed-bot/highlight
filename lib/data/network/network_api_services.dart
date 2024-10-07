@@ -51,11 +51,11 @@ class NetworkApiService extends BaseApiServices {
     try {
       if (withHeader) {
         G.Log("api Url $url");
-        G.Log("headers ${header(t: AppUrl.tempApiToken(UserAuth.token))}");
+        G.Log("headers ${header(t: AppUrl.tempApiToken(authToken))}");
 
         http.Response response = await http.post(Uri.parse(url),
             body: jsonEncode(data),
-            headers: header(t: AppUrl.tempApiToken(UserAuth.token)));
+            headers: header(t: AppUrl.tempApiToken(authToken)));
         responseJson = returnResponse(response);
         G.Log("response statusCode ${response.statusCode}");
         // G.Log(response.statusCode);
@@ -86,7 +86,7 @@ class NetworkApiService extends BaseApiServices {
 
         http.Response response = await http.patch(Uri.parse(url),
             body: jsonEncode(data),
-            headers: header(t: AppUrl.tempApiToken(UserAuth.token)));
+            headers: header(t: AppUrl.tempApiToken(authToken)));
         responseJson = returnResponse(response);
         G.Log("response statusCode ${response.statusCode}");
         // G.Log(response.statusCode);
@@ -113,7 +113,7 @@ class NetworkApiService extends BaseApiServices {
       if (withHeader) {
         http.Response response = await http.delete(Uri.parse(url),
             // body: data,
-            headers: header(t: AppUrl.tempApiToken(UserAuth.token)));
+            headers: header(t: AppUrl.tempApiToken(authToken)));
         responseJson = returnResponse(response);
       } else {
         http.Response response = await http.post(Uri.parse(url), body: data);
@@ -130,10 +130,7 @@ class NetworkApiService extends BaseApiServices {
   Future getPostMulitpartApiResponse(String url, Map<String, String> data,
       {List<File>? files, String key = 'profile', withHeader = false}) async {
     dynamic responseJson;
-    var headers = header(
-        t: withHeader
-            ? AppUrl.tempApiToken(AuthPreferences.getAuthToken())
-            : null);
+    var headers = header(t: withHeader ? AppUrl.tempApiToken(authToken) : null);
 
     G.Log("api Url $url");
     G.Log("api headers $headers");
@@ -168,8 +165,7 @@ class NetworkApiService extends BaseApiServices {
   Future getPatchMulitpartApiResponse(String url, Map<String, String> data,
       {List<File>? files, String key = 'profile', withHeader = false}) async {
     dynamic responseJson;
-    var headers =
-        header(t: withHeader ? AppUrl.tempApiToken(UserAuth.token) : null);
+    var headers = header(t: withHeader ? AppUrl.tempApiToken(authToken) : null);
 
     G.Log("api Url $url");
     G.Log("api headers $headers");

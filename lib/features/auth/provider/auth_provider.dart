@@ -13,6 +13,7 @@ import 'package:highlight/repository/auth_repository.dart';
 import 'package:highlight/resources/basic_export.dart';
 import 'package:highlight/resources/extensions/login_type_extension.dart';
 import 'package:highlight/resources/extensions/user_type_extension.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 import '../../athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
@@ -208,7 +209,7 @@ class AuthStateProvider extends StateNotifier<AuthState> {
     await repo.verifyOtp(data).then((res) async {
       G.Log(res);
       Navigator.pop(context);
-      await AuthPreferences.saveAuthTokenAndRole(res['data']['token']);
+      saveUserToken(authToken);
       await saveToken(res['data']).then((value) {
         if (state.otpFor == OTPFor.forgot) {
           Navigator.popAndPushNamed(
@@ -270,7 +271,7 @@ class AuthStateProvider extends StateNotifier<AuthState> {
       authToken = res['data']['token'];
       G.Log(res);
       print(res);
-      await AuthPreferences.saveAuthTokenAndRole(res['data']['token']);
+      saveUserToken(authToken);
       await saveToken(res['data']).then((v) async {
         G.Log('login success');
         await repo.getProfile().then((userRes) {
@@ -340,8 +341,11 @@ class AuthStateProvider extends StateNotifier<AuthState> {
       await LocalStorage.deletePreviousStorage();
     }
     await UserAuth().init();
+    SharedPreferences spPref = await SharedPreferences.getInstance();
+    String token = spPref.getString('authtoken').toString();
+    getToken(token);
     try {
-      if (UserAuth.token.isNotEmpty) {
+      if (token.isNotEmpty) {
         await repo.getProfile().then((userRes) {
           G.Log(userRes);
           AppConfig.userType = (userRes['data']['role'] as String).toUserType();
@@ -529,7 +533,7 @@ class AuthStateProvider extends StateNotifier<AuthState> {
 
         await repo.login(data).then((res) async {
           G.Log(res);
-          await AuthPreferences.saveAuthTokenAndRole(res['data']['token']);
+          saveUserToken(authToken);
           await saveToken(res['data']).then((v) async {
             updateFcm();
             G.Log('login success');

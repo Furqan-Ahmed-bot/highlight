@@ -30,7 +30,11 @@ class AppUrl {
       '${AppConfig.baseUrl}users/me/business-info';
   static const String getAllSportCategories =
       '${AppConfig.baseUrl}sports/sub-categories';
+
+  static const String getAllUniversities = '${AppConfig.baseUrl}universities';
+
   static const String uploadProfileImages = '${AppConfig.baseUrl}users/gallery';
+
   //busines
 
   static const String businessJob = '${AppConfig.baseUrl}jobs';
@@ -43,8 +47,13 @@ class AppUrl {
       '${AppConfig.baseUrl}athletes?type=Popular&take=3';
   static const String getRegionalAthletes =
       '${AppConfig.baseUrl}athletes?type=Regional&take=3';
+  static const String getUniversityAthletes =
+      '${AppConfig.baseUrl}athletes?isUniversityAthlete=true&take=3';
   static const String AllAthletes = '${AppConfig.baseUrl}athletes';
   static const String AllNewAthletes = '${AppConfig.baseUrl}athletes?type=New';
+  static const String AllUniversityAthletes =
+      '${AppConfig.baseUrl}athletes?isUniversityAthlete=true';
+
   static const String AllPopularAthletes =
       '${AppConfig.baseUrl}athletes?type=Popular';
   static const String AllRegionalAthletes =

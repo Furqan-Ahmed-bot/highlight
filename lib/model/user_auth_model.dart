@@ -21,24 +21,11 @@ class UserAuth extends LocalStorage {
   }
 }
 
-class AuthPreferences {
-  static const String _authTokenKey = 'authToken';
-  static const String _userRoleKey = 'userRole';
-  static const String _isProfileCompleteKey = 'isProfileComplete';
-  static Future<void> saveAuthTokenAndRole(String token) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_authTokenKey, token);
-  }
+saveUserToken(token) async {
+  authToken = token;
+  SharedPreferences spPref = await SharedPreferences.getInstance();
 
-  static Future<String?> getAuthToken() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getString(_authTokenKey);
-  }
+  spPref.setString("authtoken", token);
 
-  static Future<void> clearAuthData() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_authTokenKey);
-    await prefs.remove(_userRoleKey);
-    await prefs.remove(_isProfileCompleteKey);
-  }
+  print('Token Saved');
 }

@@ -10,9 +10,7 @@ class AllAthleteRepository {
   Future<dynamic> getAllAthletes({isAllVisible}) async {
     try {
       final response = await apiServices.getGetApiResponse(
-        isAllVisible == true?
-            AppUrl.AllAthletes:
-        AppUrl.geAllAthletes,
+          isAllVisible == true ? AppUrl.AllAthletes : AppUrl.geAllAthletes,
           withToken: true);
       return response;
     } on Exception catch (e) {
@@ -23,11 +21,11 @@ class AllAthleteRepository {
 
   Future<dynamic> getPopularAthletes({isAllVisible}) async {
     try {
-      final response = await apiServices
-          .getGetApiResponse(
-            isAllVisible == true?
-            AppUrl.AllPopularAthletes:
-            AppUrl.getPopularAthletes, withToken: true);
+      final response = await apiServices.getGetApiResponse(
+          isAllVisible == true
+              ? AppUrl.AllPopularAthletes
+              : AppUrl.getPopularAthletes,
+          withToken: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -37,11 +35,23 @@ class AllAthleteRepository {
 
   Future<dynamic> getNewAthletes({isAllVisible}) async {
     try {
-      final response = await apiServices
-          .getGetApiResponse(
-            isAllVisible == true?
-            AppUrl.AllNewAthletes:
-            AppUrl.getNewAthletes, withToken: true);
+      final response = await apiServices.getGetApiResponse(
+          isAllVisible == true ? AppUrl.AllNewAthletes : AppUrl.getNewAthletes,
+          withToken: true);
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+
+  Future<dynamic> getUniversityAthletes({isAllVisible}) async {
+    try {
+      final response = await apiServices.getGetApiResponse(
+          isAllVisible == true
+              ? AppUrl.AllUniversityAthletes
+              : AppUrl.getUniversityAthletes,
+          withToken: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -51,11 +61,11 @@ class AllAthleteRepository {
 
   Future<dynamic> getRegionalAthletes({isAllVisible}) async {
     try {
-      final response = await apiServices
-          .getGetApiResponse(
-            isAllVisible?
-              AppUrl.AllRegionalAthletes:
-            AppUrl.getRegionalAthletes, withToken: true);
+      final response = await apiServices.getGetApiResponse(
+          isAllVisible
+              ? AppUrl.AllRegionalAthletes
+              : AppUrl.getRegionalAthletes,
+          withToken: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -87,6 +97,9 @@ class AllAthleteRepository {
     }
     if (params['sportIds'].isNotEmpty) {
       queryParams.add('sportIds=${params['sportIds']}');
+    }
+    if (params['universityIds'].isNotEmpty) {
+      queryParams.add('universityIds=${params['universityIds']}');
     }
     if (params['instagramFollowersGreaterThan'] != null) {
       queryParams.add(

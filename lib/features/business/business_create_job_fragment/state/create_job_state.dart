@@ -7,6 +7,7 @@ class CreateJobState {
   final TextEditingController descriptionController;
   final TextEditingController qualificationController;
   final TextEditingController salaryController;
+  bool isUniversityAthlete;
   String? sportTag;
   String? sportTagId;
   String? jobTypeTag;
@@ -17,6 +18,7 @@ class CreateJobState {
     required this.descriptionController,
     required this.qualificationController,
     required this.salaryController,
+    this.isUniversityAthlete = false,
     this.sportTag,
     this.sportTagId,
     this.jobTypeTag,
@@ -29,6 +31,7 @@ class CreateJobState {
     String? sportTagId,
     String? jobTypeTag,
     String? jobTypeTagValue,
+    bool? isUniversityAthlete,
     File? image,
   }) {
     return CreateJobState(
@@ -40,6 +43,7 @@ class CreateJobState {
       sportTagId: sportTagId ?? this.sportTagId,
       jobTypeTag: jobTypeTag ?? this.jobTypeTag,
       jobTypeTagValue: jobTypeTagValue ?? this.jobTypeTagValue,
+      isUniversityAthlete: isUniversityAthlete ?? this.isUniversityAthlete,
       image: image ?? this.image,
     );
   }

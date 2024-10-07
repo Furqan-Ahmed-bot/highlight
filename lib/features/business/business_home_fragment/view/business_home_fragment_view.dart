@@ -24,24 +24,18 @@ class BusinessHomeFragmentView extends ConsumerStatefulWidget {
 
 class _BusinessHomeFragmentViewState
     extends ConsumerState<BusinessHomeFragmentView> {
-
   @override
   void initState() {
     super.initState();
     Future.microtask(() {
-      
-         
-      if(ref.read(businessProfileProvider).user == null){
-
-         ref.read(businessProfileProvider.notifier).getBussinessProfile();
-         ref.read(authStateProvider.notifier).updateFcm();
+      if (ref.read(businessProfileProvider).user == null) {
+        ref.read(businessProfileProvider.notifier).getBussinessProfile();
+        ref.read(authStateProvider.notifier).updateFcm();
       }
 
       ref.read(businessHomeProvider.notifier).getAllAthletes();
     });
   }
-
-   
 
   @override
   Widget build(BuildContext context) {
@@ -51,21 +45,18 @@ class _BusinessHomeFragmentViewState
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           10.verticalSpace,
-            filterTile(
-          context,
-          onTap: () {  
-            
-              ref.read(businessHomeProvider.notifier).initSearchFilter();
-               ref.read(getAllSportsProvider.notifier).getAllsports();
+          filterTile(context, onTap: () {
+            ref.read(businessHomeProvider.notifier).initSearchFilter();
+            ref.read(getAllSportsProvider.notifier).getAllsports();
             CustomBottomSheet.filterSheetforBusiness(
+              context,
+              onApply: () => Navigator.popAndPushNamed(
                 context,
-                onApply: () => Navigator.popAndPushNamed(
-                  context,
-                  RouteName.searchAthlete,
-                ),
-              );}
-        ),
-                  10.verticalSpace,
+                RouteName.searchAthlete,
+              ),
+            );
+          }),
+          10.verticalSpace,
 
           // CustomTiles.searchTile(
           //   context,
@@ -173,7 +164,7 @@ class _BusinessHomeFragmentViewState
                           itemBuilder: (_, i) => CustomCard.athleteSuggestion(
                               context, getAllAthletes.popularAthelete[i]),
                           separatorBuilder: (_, i) => 12.w.horizontalSpace,
-                          itemCount:  getAllAthletes.popularAthelete.length,
+                          itemCount: getAllAthletes.popularAthelete.length,
                         ),
                       ),
                     ],
@@ -209,27 +200,41 @@ class _BusinessHomeFragmentViewState
                       ),
                     ],
                   ),
+            getAllAthletes.universityAthelete.isEmpty
+                ? Container()
+                : Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(left: 20, right: 20),
+                        child: G.viewAllBar(
+                          context,
+                          label: 'University Athletes',
+                          onTap: () => Navigator.pushNamed(
+                            context,
+                            RouteName.athleteCategory,
+                            arguments: MyArguments(
+                              data: 'University',
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        height: 250.h,
+                        child: ListView.separated(
+                          padding: [20.h, 24.w].symetricPad(),
+                          scrollDirection: Axis.horizontal,
+                          itemBuilder: (_, i) => CustomCard.athleteSuggestion(
+                              context, getAllAthletes.universityAthelete[i]),
+                          separatorBuilder: (_, i) => 12.w.horizontalSpace,
+                          itemCount: getAllAthletes.universityAthelete.length,
+                        ),
+                      ),
+                    ],
+                  ),
           ]
-
-          // Expanded(
-          //   child: getAllAthletes.loading
-          //       ? Utils.spinkit
-          //       : ListView.separated(
-          //           itemCount:
-          //               BusinessHomeFragmentView.athleticsCategories.length,
-          //           itemBuilder: (_, i) => showAthletesByCategories(
-          //             _,
-          //             BusinessHomeFragmentView.athleticsCategories[i],
-          //           ),
-          //           separatorBuilder: (_, i) => 10.h.verticalSpace,
-          //         ),
-          // ),
         ],
       ),
     );
-
-
-    
   }
 
   // Widget showAthletesByCategories(BuildContext context, String category) {
@@ -263,7 +268,7 @@ class _BusinessHomeFragmentViewState
   //   );
   // }
 
-    Widget filterTile(BuildContext context, {VoidCallback? onTap}) {
+  Widget filterTile(BuildContext context, {VoidCallback? onTap}) {
     return InkWell(
       onTap: onTap,
       child: Container(

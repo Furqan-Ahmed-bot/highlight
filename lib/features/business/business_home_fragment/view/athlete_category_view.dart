@@ -23,6 +23,8 @@ class _AthleteCategoryViewState extends ConsumerState<AthleteCategoryView> {
         ref.read(businessHomeProvider.notifier).getPopularAthleteData(true);
       } else if (widget.category == 'Regional') {
         ref.read(businessHomeProvider.notifier).getRegionalAthleteData(true);
+      } else if (widget.category == 'University') {
+        ref.read(businessHomeProvider.notifier).getUniversityAthleteData(true);
       }
     });
 
@@ -40,7 +42,6 @@ class _AthleteCategoryViewState extends ConsumerState<AthleteCategoryView> {
       body: Column(
         children: [
           CustomTiles.searchTile(
-            
             context,
             onFilterTap: () => CustomBottomSheet.filterSheetforBusiness(
               context,

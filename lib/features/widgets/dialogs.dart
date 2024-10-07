@@ -1,6 +1,7 @@
 import 'package:highlight/features/athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
 import 'package:highlight/features/business/business_profile/provider/business_profile_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class CustomDialog {
   static dynamic successDialog(
@@ -235,6 +236,10 @@ class CustomDialog {
                                   .read(athleteCreateProfileProvider.notifier)
                                   .clearState();
                             }
+                            SharedPreferences preferences =
+                                await SharedPreferences.getInstance();
+                            await preferences.remove('authtoken');
+
                             Navigator.pushNamedAndRemoveUntil(context,
                                 RouteName.selectUser, (route) => false);
                             await UserAuth().clear();

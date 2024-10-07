@@ -1,21 +1,20 @@
-// ignore_for_file: prefer_typing_uninitialized_variables
+// ignore_for_file: prefer_typing_uninitialized_variables, non_constant_identifier_names
 
 import 'dart:developer';
 
 import 'package:highlight/resources/basic_export.dart';
 
-
-
-
 var notificationCount;
-
 var authToken;
+
+getToken(token) {
+  authToken = token;
+}
+
 class G {
-
- static var fcmToken;
- static var widthdrawbalance;
+  static var fcmToken;
+  static var widthdrawbalance;
   static Log(v) => log(v.toString());
-
 
   static Widget divider(BuildContext context,
       {double? h, Color? color, double? thickness}) {
@@ -60,8 +59,10 @@ class G {
     );
   }
 
-  static BoxDecoration cardDecoration1(BuildContext context) => BoxDecoration(
-        color: context.onPrimary,
+  static BoxDecoration cardDecoration1(BuildContext context,
+          {isSelected = false}) =>
+      BoxDecoration(
+        color: isSelected ? Color(0XFFF6530F) : context.onPrimary,
         borderRadius: BorderRadius.circular(15.r),
         border: Border.all(
           color: context.primary.withOpacity(0.1),

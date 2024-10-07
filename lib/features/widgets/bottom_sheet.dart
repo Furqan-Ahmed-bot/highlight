@@ -2,6 +2,7 @@
 
 import 'package:highlight/features/athlete/athlete_home_fragment/provider/athlete_home_provider.dart';
 import 'package:highlight/features/business/business_home_fragment/provder/business_home_provider.dart';
+import 'package:highlight/features/business/business_home_fragment/view/search_universities_view.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 import '../athlete/athlete_business_profile/view/athlete_search_business_view.dart';
@@ -136,12 +137,8 @@ class CustomBottomSheet {
     );
   }
 
-  static dynamic businessjobOptionsSheet(
-    BuildContext context, {
-    VoidCallback? onDelete,
-    dynamic jobdata,
-    dynamic isDarft
-  }) {
+  static dynamic businessjobOptionsSheet(BuildContext context,
+      {VoidCallback? onDelete, dynamic jobdata, dynamic isDarft}) {
     return showModalBottomSheet(
       context: context,
       builder: (BuildContext context) {
@@ -197,9 +194,8 @@ class CustomBottomSheet {
                         context,
                         RouteName.businessEditPostedJob,
                         arguments: MyArguments(
-                          data: jobdata,
-                          otherData:isDarft == false ? true : false
-                        ),
+                            data: jobdata,
+                            otherData: isDarft == false ? true : false),
                       ),
                       child: Row(
                         children: [
@@ -386,29 +382,32 @@ class CustomBottomSheet {
     final TextEditingController lastnameController = TextEditingController();
     final TextEditingController addressController = TextEditingController();
     final TextEditingController ssnController = TextEditingController();
-  bool iseditable = false;
+    bool iseditable = false;
     return Consumer(builder: (context, WidgetRef ref, child) {
       final getAllJobs = ref.watch(athleteHomeProviderNotifier.notifier);
       final taxProvider = ref.watch(taxFutureProvider);
       return Expanded(
           child: taxProvider.when(
-         loading: () => Center(child: Utils.spinkit),
+        loading: () => Center(child: Utils.spinkit),
         error: (error, stackTrace) => Center(
           child: Text('Error $error'),
         ),
         data: (data) {
-
-           firsnameController.text = data['userTaxVerification']['firstName'] ?? '';
-            lastnameController.text = data['userTaxVerification']['lastName'] ?? '';
-            dobController.text = HelperFuctions.getFormattedDate(DateTime.parse(data['userTaxVerification']['dateOfBirth']));
-            dobformattedController.text = "${DateTime.parse(data['userTaxVerification']['dateOfBirth']).toIso8601String()}Z";
-            addressController.text = data['userTaxVerification']['address'] ?? '';
-            ssnController.text = data['userTaxVerification']['SSN'] ?? '';
+          firsnameController.text =
+              data['userTaxVerification']['firstName'] ?? '';
+          lastnameController.text =
+              data['userTaxVerification']['lastName'] ?? '';
+          dobController.text = HelperFuctions.getFormattedDate(
+              DateTime.parse(data['userTaxVerification']['dateOfBirth']));
+          dobformattedController.text =
+              "${DateTime.parse(data['userTaxVerification']['dateOfBirth']).toIso8601String()}Z";
+          addressController.text = data['userTaxVerification']['address'] ?? '';
+          ssnController.text = data['userTaxVerification']['SSN'] ?? '';
 
           print('data ${data['userTaxVerification']}');
 
-          if(data['userTaxVerification'] != null){
-             iseditable  = true;
+          if (data['userTaxVerification'] != null) {
+            iseditable = true;
           }
 
           return ListView(
@@ -485,45 +484,31 @@ class CustomBottomSheet {
                 ),
               ),
               75.h.verticalSpace,
-              if(iseditable == true) ...[]
+              if (iseditable == true)
+                ...[]
               else ...[
-                    CustomTextButton(
-                onTap: () {
-               
-                  if(firsnameController.text.isEmpty){ 
+                CustomTextButton(
+                  onTap: () {
+                    if (firsnameController.text.isEmpty) {
+                    } else if (lastnameController.text.isEmpty) {
+                    } else if (lastnameController.text.isEmpty) {
+                    } else if (lastnameController.text.isEmpty) {
+                    } else if (lastnameController.text.isEmpty) {}
 
-                  }
-                  else if(lastnameController.text.isEmpty){
-                     
-                  }
-                   else if(lastnameController.text.isEmpty){
-                     
-                  }
-                   else if(lastnameController.text.isEmpty){
-                     
-                  }
-                   else if(lastnameController.text.isEmpty){
-                     
-                  }
+                    var data = {
+                      'firstName': firsnameController.text,
+                      'lastName': lastnameController.text,
+                      'dateOfBirth': dobformattedController.text,
+                      'address': addressController.text,
+                      'SSN': ssnController.text
+                    };
 
-                 
-                 
-
-                  var data = {
-                    'firstName': firsnameController.text,
-                    'lastName': lastnameController.text,
-                    'dateOfBirth': dobformattedController.text,
-                    'address': addressController.text,
-                    'SSN': ssnController.text
-                  };
-
-                  getAllJobs.UploadTaxData(context, data);
-                },
-                text: AppStrings.submit,
-                bgColor: context.primary,
-              ),
+                    getAllJobs.UploadTaxData(context, data);
+                  },
+                  text: AppStrings.submit,
+                  bgColor: context.primary,
+                ),
               ],
-          
               200.h.verticalSpace,
             ],
           );
@@ -792,6 +777,22 @@ class CustomBottomSheet {
                       //   onTap: (val) =>
                       //       controller.setSportFilter(sport: val['name']),
                       // ),
+                      30.h.verticalSpace,
+                      InkWell(
+                        onTap: () {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) =>
+                                      FilterUniversitiesView()));
+                        },
+                        child: Text(
+                          'University Athletes',
+                          style: context.labelLarge.copyWith(
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      ),
                       30.h.verticalSpace,
                       ...selectableTagBox(
                         context,

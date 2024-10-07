@@ -45,12 +45,10 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
     );
   }
 
-  updateJobTypeTag(String? jobTypeTag , String? jobTypeTagValue) {
+  updateJobTypeTag(String? jobTypeTag, String? jobTypeTagValue) {
     state = state.copyWith(
-      createJobState: state.createJobState?.copyWith(
-        jobTypeTag: jobTypeTag,
-        jobTypeTagValue: jobTypeTagValue
-      ),
+      createJobState: state.createJobState
+          ?.copyWith(jobTypeTag: jobTypeTag, jobTypeTagValue: jobTypeTagValue),
     );
   }
 
@@ -60,6 +58,12 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
         image: image,
       ),
     );
+  }
+
+  void setChecked(bool value) {
+    state = state.copyWith(
+        createJobState:
+            state.createJobState!.copyWith(isUniversityAthlete: value));
   }
 
   validation(context, {is_draft}) {
@@ -84,9 +88,11 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
       "salary": state.createJobState!.salaryController.text.trim(),
       "sportId": state.createJobState!.sportTagId.toString(),
       "type": state.createJobState!.jobTypeTagValue.toString(),
+      "isUniversityAthleteOnly":
+          state.createJobState!.isUniversityAthlete.toString()
       // 'requiredQualification': json.encode([
       //   state.createJobState!.qualificationController.text.trim(),
-    
+
       // ])
     };
     await repo
@@ -106,7 +112,7 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
     });
   }
 
-  Future<void> editJob(BuildContext context, jobid , isDraft) async {
+  Future<void> editJob(BuildContext context, jobid, isDraft) async {
     Utils.loader(context);
 
     final data = {
@@ -121,22 +127,28 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
       // ])
     };
 
-    if(isDraft == true) { 
-       data['salary'] = state.createJobState!.salaryController.text.trim();
+    if (isDraft == true) {
+      data['salary'] = state.createJobState!.salaryController.text.trim();
     }
-    await repo.editjob(data, jobid ,  state.createJobState!.image == null ? null : state.createJobState!.image!).then((res) {
+    await repo
+        .editjob(
+            data,
+            jobid,
+            state.createJobState!.image == null
+                ? null
+                : state.createJobState!.image!)
+        .then((res) {
       G.Log(res);
-      if(isDraft == true){
-           Navigator.pop(context);
-       Navigator.pop(context);
+      if (isDraft == true) {
+        Navigator.pop(context);
+        Navigator.pop(context);
+      } else {
+        Navigator.pop(context);
+        Navigator.pop(context);
+        Navigator.pop(context);
+        Navigator.pop(context);
       }
-      else{
-         Navigator.pop(context);
-      Navigator.pop(context);
-      Navigator.pop(context);
-      Navigator.pop(context);   
-      }
-      
+
       Utils.successBar(context: context, message: 'Jobs Edit Successfully');
     }).onError((error, stackTrace) {
       G.Log(error);

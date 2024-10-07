@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_const_constructors
+
 import 'package:highlight/features/athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
@@ -14,19 +16,20 @@ class _AthleteCreateProfileAcademicInfoViewState
   final TextEditingController dobController = TextEditingController();
   final TextEditingController schoolNameController = TextEditingController();
   final TextEditingController uniNameController = TextEditingController();
+  final TextEditingController searchUniNameController = TextEditingController();
+
   final TextEditingController instgramUserNameController =
       TextEditingController();
   final TextEditingController positionController = TextEditingController();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
-
   @override
   void initState() {
-     
-     Future.microtask((){
-        ref.read(athleteCreateProfileProvider.notifier).getAllSportCategories();
-     });
-   
+    Future.microtask(() {
+      ref.read(athleteCreateProfileProvider.notifier).getAllSportCategories();
+      ref.read(athleteCreateProfileProvider.notifier).getAllUniversities();
+    });
+
     super.initState();
   }
 
@@ -59,14 +62,12 @@ class _AthleteCreateProfileAcademicInfoViewState
         child: ListView(
           padding: EdgeInsets.symmetric(horizontal: 0.055.sw, vertical: 34.h),
           children: [
-   
             AuthTextField(
               maxLine: 1,
               label: AppStrings.instgramUserName,
               hint: AppStrings.enterYourInstgramUserName,
               icon: AppAssets.svg.profileGrey,
               controller: instgramUserNameController,
-            
             ),
             0.017.sh.verticalSpace,
             // AuthTextField(
@@ -75,13 +76,83 @@ class _AthleteCreateProfileAcademicInfoViewState
             //   hint: AppStrings.typeSchoolName,
             //   controller: schoolNameController,
             // ),
+
             0.017.sh.verticalSpace,
-            AuthTextField(
-              maxLine: 1,
-              label: AppStrings.universityName,
-              hint: AppStrings.typeUniversityName,
-              controller: uniNameController,
+            InkWell(
+              onTap: () {
+                showDialog(
+                  context: context,
+                  builder: (context) {
+                    return Consumer(
+                      // Use Consumer to watch the provider
+                      builder: (context, ref, _) {
+                        final athleteProfileProvider =
+                            ref.watch(athleteCreateProfileProvider);
+
+                        return AlertDialog(
+                          title: TextField(
+                            style: const TextStyle(color: Colors.black),
+                            controller: searchUniNameController,
+                            decoration: const InputDecoration(
+                              labelText: 'Search',
+                              prefixIcon: Icon(Icons.search),
+                            ),
+                            onChanged: (value) {
+                              if (value.isNotEmpty) {
+                                athleteProfileController
+                                    .selectUniversity(value);
+                              }
+                            },
+                          ),
+                          content: SizedBox(
+                            height: 300,
+                            width: 300,
+                            child: ListView.builder(
+                              itemCount: athleteProfileProvider
+                                  .filteredUniversityData.length,
+                              shrinkWrap: true,
+                              itemBuilder: (context, index) {
+                                return ListTile(
+                                  title: Text(
+                                    athleteProfileProvider
+                                        .filteredUniversityData[index],
+                                    style: const TextStyle(color: Colors.black),
+                                  ),
+                                  onTap: () {
+                                    athleteProfileController
+                                        .selectUniversityName(
+                                            athleteProfileProvider
+                                                .filteredUniversityData[index]);
+                                    Navigator.pop(
+                                        context,
+                                        athleteProfileProvider
+                                            .filteredUniversityData[index]);
+                                  },
+                                );
+                              },
+                            ),
+                          ),
+                        );
+                      },
+                    );
+                  },
+                );
+              },
+              child: AuthDropdown(
+                options: athleteProfileProvider.allUniversitiesNames,
+                label: 'University',
+                hint: 'Select university',
+                selectedOption: athleteProfileProvider.selectedUniversity,
+                // onChanged: (val) => athleteProfileController.setSport(val),
+                validation: (v) {
+                  if (v == null || v.isEmpty) {
+                    return 'Please Select University';
+                  }
+                  return null;
+                },
+              ),
             ),
+
             0.017.sh.verticalSpace,
             AuthDropdown(
               options: athleteProfileProvider.allSportNames,
@@ -102,8 +173,7 @@ class _AthleteCreateProfileAcademicInfoViewState
               label: 'Experience',
               hint: 'Please select experience',
               selectedOption: athleteProfileProvider.selectedSkillLevel,
-              onChanged: (val) =>
-                  athleteProfileController.setSkillLevel(val),
+              onChanged: (val) => athleteProfileController.setSkillLevel(val),
               validation: (v) {
                 if (v == null || v.isEmpty) {
                   return AppStrings.pleaseSelectExperience;
@@ -139,14 +209,14 @@ class _AthleteCreateProfileAcademicInfoViewState
               children: [
                 Text(
                   AppStrings.medals,
-                  style: context.labelMedium
-                      .copyWith(fontWeight: FontWeight.w700),
+                  style:
+                      context.labelMedium.copyWith(fontWeight: FontWeight.w700),
                 ),
                 0.106.sw.horizontalSpace,
                 Text(
                   AppStrings.gameChampionship,
-                  style: context.labelMedium
-                      .copyWith(fontWeight: FontWeight.w700),
+                  style:
+                      context.labelMedium.copyWith(fontWeight: FontWeight.w700),
                 ),
               ],
             ),
@@ -177,22 +247,24 @@ class _AthleteCreateProfileAcademicInfoViewState
               onTap: () {
                 if (formKey.currentState?.validate() ?? false) {
                   final data = {
-                    "instagramUsername": instgramUserNameController.text.trim().isEmpty ? null : instgramUserNameController.text.trim(),
-                    "sportSubCategoryId": athleteProfileProvider.selectedSportId,
+                    "instagramUsername":
+                        instgramUserNameController.text.trim().isEmpty
+                            ? null
+                            : instgramUserNameController.text.trim(),
+                    "sportSubCategoryId":
+                        athleteProfileProvider.selectedSportId,
+                    "universityId": athleteProfileProvider.selectedUniversityId,
                     "position": positionController.text.trim(),
                     "experience": athleteProfileProvider.selectedSkillLevel!,
                   };
                   if (schoolNameController.text.trim().isNotEmpty) {
-                    data["schoolName"] =
-                        schoolNameController.text.trim();
+                    data["schoolName"] = schoolNameController.text.trim();
                   }
                   if (uniNameController.text.trim().isNotEmpty) {
-                    data["universityName"] =
-                        uniNameController.text.trim();
+                    data["universityName"] = uniNameController.text.trim();
                   }
                   G.Log(data);
-                  athleteProfileController.uploadAcademicsInfo(
-                      context, data);
+                  athleteProfileController.uploadAcademicsInfo(context, data);
                 }
               },
               text: AppStrings.continueStr,
@@ -245,24 +317,21 @@ class _AthleteCreateProfileAcademicInfoViewState
                     0.021.sh.verticalSpace,
                     CustomTextButton(
                       onTap: () {
-                         if(nameController.text.isEmpty){
-                           Utils.warningBar(context: context, message: 'Add Game/Championship');
-                         }
-                         else if(medalController.text.isEmpty){
-                            
-                             Utils.warningBar(context: context, message: 'Add Medal Count');
-                           
-                         }
-                         else{
-                           ref
-                            .read(athleteCreateProfileProvider.notifier)
-                            .addAchievement(
-                                name: nameController.text.trim(),
-                                medals: medalController.text.trim());
-                        Navigator.pop(context);
-                           
-                         }
-                       
+                        if (nameController.text.isEmpty) {
+                          Utils.warningBar(
+                              context: context,
+                              message: 'Add Game/Championship');
+                        } else if (medalController.text.isEmpty) {
+                          Utils.warningBar(
+                              context: context, message: 'Add Medal Count');
+                        } else {
+                          ref
+                              .read(athleteCreateProfileProvider.notifier)
+                              .addAchievement(
+                                  name: nameController.text.trim(),
+                                  medals: medalController.text.trim());
+                          Navigator.pop(context);
+                        }
                       },
                       text: AppStrings.add,
                     ),
@@ -276,10 +345,3 @@ class _AthleteCreateProfileAcademicInfoViewState
     );
   }
 }
-
-
-
-
-
-
-

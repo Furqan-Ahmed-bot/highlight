@@ -78,7 +78,7 @@ class NotificationServices {
       iOS: darwinNotificationDetails,
       android: androidNotificationDetails,
     );
-  
+
     Future.delayed(
       Duration.zero,
       () => _flutterLocalNotificationsPlugin.show(
@@ -131,16 +131,15 @@ class NotificationServices {
     G.Log("Notitfication Body ${message?.notification?.body}");
     G.Log("Notitfication Payload ${message?.data}");
     try {
-         if (AppConfig.userType == UserType.athlete) {
-      Navigator.push(StaticData.navigatorKey.currentState!.context,
-          MaterialPageRoute(builder: (context) => AthleteNotificationsView()));
-    }
-    else{
+      if (AppConfig.userType == UserType.athlete) {
+        Navigator.push(
+            StaticData.navigatorKey.currentState!.context,
+            MaterialPageRoute(
+                builder: (context) => AthleteNotificationsView()));
+      } else {
         Navigator.push(StaticData.navigatorKey.currentState!.context,
-          MaterialPageRoute(builder: (context) => NotificationsView()));
-           
-    }
-     
+            MaterialPageRoute(builder: (context) => NotificationsView()));
+      }
     } on Exception catch (e) {
       // TODO
       G.Log(e);
@@ -160,8 +159,8 @@ class NotificationServices {
     // when app is in background
     FirebaseMessaging.onMessageOpenedApp.listen((event) {
       //    if (AppConfig.userType == UserType.athlete) {
-        Navigator.push(context,
-            MaterialPageRoute(builder: (context) => AthleteNotificationsView()));
+      Navigator.push(context,
+          MaterialPageRoute(builder: (context) => AthleteNotificationsView()));
       // }
       G.Log("when in background");
       handleMessage(context);

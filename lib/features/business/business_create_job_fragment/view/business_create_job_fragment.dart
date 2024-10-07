@@ -1,4 +1,4 @@
-// ignore_for_file: unused_local_variable
+// ignore_for_file: unused_local_variable, prefer_const_constructors
 
 import 'dart:io';
 
@@ -24,7 +24,7 @@ class _BusinessCreateJobFragmentState
     Future.microtask(() {
       ref.read(businessJobProvider.notifier).initCreateState();
       ref.read(getAllSportsProvider.notifier).getAllsports();
-        ref.read(addFundProvider.notifier).getfunds();
+      ref.read(addFundProvider.notifier).getfunds();
     });
   }
 
@@ -36,13 +36,14 @@ class _BusinessCreateJobFragmentState
     final controller = ref.read(businessJobProvider.notifier);
     final getAllJobController = ref.read(getAllSportsProvider.notifier);
     final getAllJobs = ref.watch(getAllSportsProvider);
-    
+    bool _isChecked = true;
+
     return PopScope(
       canPop: false,
       onPopInvoked: (didPop) {
         if (!didPop) {
           // CustomDialog.backWithoutSaveDialog(context);
-              Navigator.pop(context);
+          Navigator.pop(context);
         }
       },
       child: Scaffold(
@@ -51,7 +52,7 @@ class _BusinessCreateJobFragmentState
           title: AppStrings.createJob,
           onLeadingTap: () {
             // CustomDialog.backWithoutSaveDialog(context);
-             Navigator.pop(context);
+            Navigator.pop(context);
           },
           action: IconButton(
             onPressed: () {
@@ -93,6 +94,27 @@ class _BusinessCreateJobFragmentState
                   return null;
                 },
               ),
+              10.verticalSpace,
+              Row(
+                children: [
+                  Transform.scale(
+                    scale: 1.4,
+                    child: Checkbox(
+                      value: createJobProvider == null
+                          ? false
+                          : createJobProvider.isUniversityAthlete,
+                      onChanged: (value) {
+                        controller.setChecked(value ?? false);
+                      },
+                    ),
+                  ),
+                  Text(
+                    'For University Athletes',
+                    style: TextStyle(fontSize: 16),
+                  )
+                ],
+              ),
+
               // 16.h.verticalSpace,
               // AuthTextField(
               //   controller: createJobProvider?.qualificationController,
@@ -139,7 +161,6 @@ class _BusinessCreateJobFragmentState
                       isMultiple: true,
                       value: createJobProvider?.sportTag, onTap: (p0) {
                     controller.updateSportTag(p0['name'], p0['id'].toString());
-             
                   }),
                 )
               ],
@@ -152,7 +173,8 @@ class _BusinessCreateJobFragmentState
                   options: AppStrings.jobTypes,
                   isMultiple: true,
                   value: createJobProvider?.jobTypeTag,
-                  onTap: (p0) => controller.updateJobTypeTag(p0['name'] , p0['value']),
+                  onTap: (p0) =>
+                      controller.updateJobTypeTag(p0['name'], p0['value']),
                 ),
               ),
               30.h.verticalSpace,
@@ -180,27 +202,21 @@ class _BusinessCreateJobFragmentState
             children: [
               CustomTextButton(
                 onTap: () {
-                  
-                     
                   if (formKey.currentState?.validate() ?? false) {
-                    
-                    
-                  if(G.widthdrawbalance <  int.parse(createJobProvider!.salaryController.text) ){
-                          CustomDialog.businessFundsAlert(
-                    context,
-                    onCancel: () => Navigator.pop(context),
-                    onConfirm: () => Navigator.popAndPushNamed( 
-                      context,
-                      RouteName.businessAddFund,
-                    ),
-                  );
-
+                    if (G.widthdrawbalance <
+                        int.parse(createJobProvider!.salaryController.text)) {
+                      CustomDialog.businessFundsAlert(
+                        context,
+                        onCancel: () => Navigator.pop(context),
+                        onConfirm: () => Navigator.popAndPushNamed(
+                          context,
+                          RouteName.businessAddFund,
+                        ),
+                      );
+                    } else {
+                      controller.validation(context, is_draft: true);
+                    }
                   }
-                  else{
-                     controller.validation(context , is_draft: true);
-                  }
-                  }
-             
                 },
                 fixedSize: Size(
                   182.w,
@@ -213,27 +229,21 @@ class _BusinessCreateJobFragmentState
               ),
               CustomTextButton(
                 onTap: () {
-                    
-                    
                   if (formKey.currentState?.validate() ?? false) {
-                    
-                    
-                  if(G.widthdrawbalance <  int.parse(createJobProvider!.salaryController.text) ){
-                          CustomDialog.businessFundsAlert(
-                    context,
-                    onCancel: () => Navigator.pop(context),
-                    onConfirm: () => Navigator.popAndPushNamed( 
-                      context,
-                      RouteName.businessAddFund,
-                    ),
-                  );
-
+                    if (G.widthdrawbalance <
+                        int.parse(createJobProvider!.salaryController.text)) {
+                      CustomDialog.businessFundsAlert(
+                        context,
+                        onCancel: () => Navigator.pop(context),
+                        onConfirm: () => Navigator.popAndPushNamed(
+                          context,
+                          RouteName.businessAddFund,
+                        ),
+                      );
+                    } else {
+                      controller.validation(context);
+                    }
                   }
-                  else{
-                     controller.validation(context);
-                  }
-                  }
- 
                 },
                 fixedSize: Size(
                   182.w,

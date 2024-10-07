@@ -1,4 +1,4 @@
-// ignore_for_file: no_leading_underscores_for_local_identifiers, unnecessary_brace_in_string_interps, avoid_print, non_constant_identifier_names
+// ignore_for_file: no_leading_underscores_for_local_identifiers, unnecessary_brace_in_string_interps, avoid_print, non_constant_identifier_names, unused_local_variable
 
 import 'dart:io';
 import 'package:highlight/features/athlete/athlete_create_profile/state/athlete_create_profile_state.dart';
@@ -6,6 +6,8 @@ import 'package:highlight/model/athelete_model.dart';
 import 'package:highlight/model/athletic_achievement_model.dart';
 import 'package:highlight/repository/athlete/athlete_profile_repository.dart';
 import 'package:highlight/resources/basic_export.dart';
+
+List UniversitieIds = [];
 
 class AthleteCreateProfileProvider
     extends StateNotifier<AthleteCreateProfileState> {
@@ -78,8 +80,39 @@ class AthleteCreateProfileProvider
           state = state.copyWith(selectedSport: state.allSports[i]['name']);
         }
       }
-      print('sports value ${state.selectedSportId}'); 
+      print('sports value ${state.selectedSportId}');
     }
+  }
+
+  void selectUniversity(university) {
+    if (university.isNotEmpty) {
+      List<String> filtereddata = state.allUniversitiesNames
+          .where(
+              (item) => item.toLowerCase().contains(university.toLowerCase()))
+          .toList();
+
+      state = state.copyWith(filteredUniversityData: filtereddata);
+    } else {
+      // state.filteredUniversityData = state.allUniversitiesNames;
+      state =
+          state.copyWith(filteredUniversityData: state.allUniversitiesNames);
+    }
+    print('sports value ${state.filteredUniversityData}');
+  }
+
+  void selectUniversityName(name) {
+    state = state.copyWith(selectedUniversity: name);
+
+    if (name != null) {
+      for (var i = 0; i < state.allUniversities.length; i++) {
+        if (state.allUniversities[i]['name'] == name) {
+          state = state.copyWith(
+              selectedUniversityId: state.allUniversities[i]['id']);
+        }
+      }
+    }
+
+    print('sports value ${state.selectedUniversityId}');
   }
 
   void setSkillLevel(String? selectedSkillLevel) {
@@ -129,7 +162,7 @@ class AthleteCreateProfileProvider
     );
   }
 
-  Future<dynamic> uploadProfilePicture(context , {isEditProfile}) async {
+  Future<dynamic> uploadProfilePicture(context, {isEditProfile}) async {
     try {
       final response = await apiServices.getPostMulitpartApiResponse(
         AppUrl.uploadProfilePicture,
@@ -139,10 +172,8 @@ class AthleteCreateProfileProvider
       );
 
       if (response['status']['success'] == true) {
-
-        if(isEditProfile){
+        if (isEditProfile) {
           getUserProfile();
-           
         }
       }
       return response;
@@ -152,73 +183,69 @@ class AthleteCreateProfileProvider
     }
   }
 
-  
+  List<File?> currentImages = [];
+  void addImages({
+    required List<File?> files,
+  }) {
+    // Update currentImages with existing media files
+    currentImages = [...state.media];
 
-List<File?> currentImages = [];
-void addImages({
-  required List<File?> files,
-}) {
-  // Update currentImages with existing media files
-  currentImages = [...state.media];
+    // Add the new files to the currentImages list
+    currentImages.addAll(files);
 
-  // Add the new files to the currentImages list
-  currentImages.addAll(files);
+    // Convert the File objects to their paths
+    List<String> paths = currentImages.map((image) => image!.path).toList();
 
-  // Convert the File objects to their paths
-  List<String> paths = currentImages.map((image) => image!.path).toList();
+    // Update the state with the new media list
+    state = state.copyWith(media: currentImages);
 
-  // Update the state with the new media list
-  state = state.copyWith(media: currentImages);
-
-  // Initialize the imageList
-  List images = [...state.imageList];
-
-  // Get the last path from the list of paths
-  String lastPath = paths.last;
-
-  // Check if imageList already contains the last path
-  if (!images.contains(lastPath)) {
-    // Add the last path to imageList
-    images.add(lastPath);
-  }
-
-  // Update the state with the new imageList
-  state = state.copyWith(imageList: images);
-
-  print('Images $images');
-  
-}
-
-
-void removeImage({
-  int? index,
-}) {
-  if (index != null) {
-    // Clone media and image list from the state
-    List<File?> _media = [...state.media];
+    // Initialize the imageList
     List images = [...state.imageList];
 
-    // Check if media is not empty and index is within bounds
-    if (_media.isNotEmpty && index < _media.length) {
-      _media.removeAt(index);
+    // Get the last path from the list of paths
+    String lastPath = paths.last;
+
+    // Check if imageList already contains the last path
+    if (!images.contains(lastPath)) {
+      // Add the last path to imageList
+      images.add(lastPath);
     }
 
-    // Check if image list is not empty and index is within bounds
-    if (images.isNotEmpty && index < images.length) {
-      images.removeAt(index);
-    }
+    // Update the state with the new imageList
+    state = state.copyWith(imageList: images);
 
-    // Update currentImages if it's not empty and index is valid
-    if (currentImages.isNotEmpty && index < currentImages.length) {
-      currentImages.removeAt(index);
-    }
-
-    // Update the state with the modified media and imageList
-    state = state.copyWith(media: _media, imageList: images);
-
-    print('Updated Images: $currentImages');
+    print('Images $images');
   }
-}
+
+  void removeImage({
+    int? index,
+  }) {
+    if (index != null) {
+      // Clone media and image list from the state
+      List<File?> _media = [...state.media];
+      List images = [...state.imageList];
+
+      // Check if media is not empty and index is within bounds
+      if (_media.isNotEmpty && index < _media.length) {
+        _media.removeAt(index);
+      }
+
+      // Check if image list is not empty and index is within bounds
+      if (images.isNotEmpty && index < images.length) {
+        images.removeAt(index);
+      }
+
+      // Update currentImages if it's not empty and index is valid
+      if (currentImages.isNotEmpty && index < currentImages.length) {
+        currentImages.removeAt(index);
+      }
+
+      // Update the state with the modified media and imageList
+      state = state.copyWith(media: _media, imageList: images);
+
+      print('Updated Images: $currentImages');
+    }
+  }
 
   Future<void> uploadImagesSequentially(context) async {
     Utils.loader(context);
@@ -272,7 +299,7 @@ void removeImage({
     Utils.loader(context);
     List<Future<void>> futures = [repo.uploadProfileInfo(data)];
     if (state.profilePicture != null) {
-      futures.add(uploadProfilePicture(context ,isEditProfile: false));
+      futures.add(uploadProfilePicture(context, isEditProfile: false));
     }
 
     await Future.wait(futures).then((value) {
@@ -294,15 +321,13 @@ void removeImage({
     });
   }
 
-  
-  Future updateAthleteProfile(
-      BuildContext context, data) async {
+  Future updateAthleteProfile(BuildContext context, data) async {
     Utils.loader(context);
     await repo.editProfile(data).then((value) {
       G.Log(value);
 
-  //  getUserProfile();
-  //  Navigator.pop(context);
+      //  getUserProfile();
+      //  Navigator.pop(context);
     }).onError((error, stackTrace) {
       G.Log(error);
       Navigator.pop(context);
@@ -312,16 +337,15 @@ void removeImage({
       );
     });
   }
- 
-  updateAthleteInfo(
-      BuildContext context, data) async {
+
+  updateAthleteInfo(BuildContext context, data) async {
     // Utils.loader(context);
     await repo.editInfo(data).then((value) {
       G.Log(value);
 
-   getUserProfile();
-   Navigator.pop(context);
-    Navigator.pop(context);
+      getUserProfile();
+      Navigator.pop(context);
+      Navigator.pop(context);
     }).onError((error, stackTrace) {
       G.Log(error);
       Navigator.pop(context);
@@ -331,7 +355,6 @@ void removeImage({
       );
     });
   }
-
 
   Future<void> uploadAcademicsInfo(BuildContext context, data) async {
     Utils.loader(context);
@@ -448,6 +471,40 @@ void removeImage({
       G.Log(error);
       throw error ?? Exception(AppStrings.somethingWentWrong);
     });
+  }
+
+  Future<void> getAllUniversities() async {
+    state = state.copyWith(loading: true);
+    await repo.getAllUniversities().then((res) {
+      List<String> allUniversitytName = [];
+      final data = res["data"];
+
+      for (var i = 0; i < data.length; i++) {
+        allUniversitytName.add(data[i]['name']);
+      }
+
+      state = state.copyWith(allUniversities: res['data']);
+      state = state.copyWith(allUniversitiesNames: allUniversitytName);
+      state = state.copyWith(filteredUniversityData: allUniversitytName);
+
+      state = state.copyWith(loading: false);
+
+      G.Log(data);
+    }).onError((error, stackTrace) {
+      state = state.copyWith(loading: false);
+      G.Log(error);
+      throw error ?? Exception(AppStrings.somethingWentWrong);
+    });
+  }
+
+  selectedUniversities(value) {
+    if (UniversitieIds.contains(value)) {
+      UniversitieIds.remove(value);
+      state = state.copyWith(selectedUniversities: UniversitieIds);
+    } else {
+      UniversitieIds.add(value);
+      state = state.copyWith(selectedUniversities: UniversitieIds);
+    }
   }
 }
 

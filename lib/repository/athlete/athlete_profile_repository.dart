@@ -63,7 +63,7 @@ class AthleteProfileRepository {
     }
   }
 
-    Future<dynamic> getProfile() async {
+  Future<dynamic> getProfile() async {
     try {
       final response = await apiServices.getGetApiResponse(
         AppUrl.myProfile,
@@ -75,11 +75,11 @@ class AthleteProfileRepository {
       rethrow;
     }
   }
-   Future<dynamic> getAllSportCategories() async {
+
+  Future<dynamic> getAllSportCategories() async {
     try {
       final response = await apiServices.getGetApiResponse(
         AppUrl.getAllSportCategories,
-       
       );
       return response;
     } on Exception catch (e) {
@@ -88,12 +88,10 @@ class AthleteProfileRepository {
     }
   }
 
-    Future<dynamic> editProfile(data) async {
+  Future<dynamic> getAllUniversities() async {
     try {
-      final response = await apiServices.getPatchApiResponse(
-        AppUrl.myProfile,
-        data,
-        withHeader: true
+      final response = await apiServices.getGetApiResponse(
+        AppUrl.getAllUniversities,
       );
       return response;
     } on Exception catch (e) {
@@ -102,14 +100,22 @@ class AthleteProfileRepository {
     }
   }
 
-  
-    Future<dynamic> editInfo(data) async {
+  Future<dynamic> editProfile(data) async {
+    try {
+      final response = await apiServices
+          .getPatchApiResponse(AppUrl.myProfile, data, withHeader: true);
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+
+  Future<dynamic> editInfo(data) async {
     try {
       final response = await apiServices.getPatchApiResponse(
-        AppUrl.uploadAcademicsInfo,
-        data,
-        withHeader: true
-      );
+          AppUrl.uploadAcademicsInfo, data,
+          withHeader: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);
