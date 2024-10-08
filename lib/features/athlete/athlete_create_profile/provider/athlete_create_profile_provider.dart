@@ -108,6 +108,13 @@ class AthleteCreateProfileProvider
     print('sports value ${state.selectedUniversityId}');
   }
 
+  void EditUniversityName(value) {
+    state = state.copyWith(selectedUniversity: value.name);
+    state = state.copyWith(selectedUniversityId: value.id);
+
+    print('sports value ${state.selectedUniversityId}');
+  }
+
   void setSkillLevel(String? selectedSkillLevel) {
     if (selectedSkillLevel != null) {
       state = state.copyWith(selectedSkillLevel: selectedSkillLevel);

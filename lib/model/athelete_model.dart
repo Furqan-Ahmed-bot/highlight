@@ -1,5 +1,3 @@
-// ignore_for_file: unnecessary_this, unnecessary_new, prefer_collection_literals
-
 class AthleteModel {
   int? id;
   String? fullName;
@@ -147,17 +145,19 @@ class AthleteModel {
 class AthleteInfo {
   int? id;
   int? userId;
-  String? instagramUsername;
-  int? instagramFollowersCount;
+  Null? instagramUsername;
+  Null? instagramFollowersCount;
+  int? universityId;
   String? experience;
-  String? schoolName;
-  String? universityName;
+  Null? schoolName;
+  Null? universityName;
   int? sportSubCategoryId;
   String? position;
-  String? attachment;
+  Null? attachment;
   String? bio;
   String? createdAt;
   String? updatedAt;
+  University? university;
   SportSubCategory? sportSubCategory;
 
   AthleteInfo(
@@ -165,6 +165,7 @@ class AthleteInfo {
       this.userId,
       this.instagramUsername,
       this.instagramFollowersCount,
+      this.universityId,
       this.experience,
       this.schoolName,
       this.universityName,
@@ -174,6 +175,7 @@ class AthleteInfo {
       this.bio,
       this.createdAt,
       this.updatedAt,
+      this.university,
       this.sportSubCategory});
 
   AthleteInfo.fromJson(Map<String, dynamic> json) {
@@ -181,6 +183,7 @@ class AthleteInfo {
     userId = json['userId'];
     instagramUsername = json['instagramUsername'];
     instagramFollowersCount = json['instagramFollowersCount'];
+    universityId = json['universityId'];
     experience = json['experience'];
     schoolName = json['schoolName'];
     universityName = json['universityName'];
@@ -190,6 +193,9 @@ class AthleteInfo {
     bio = json['bio'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
+    university = json['University'] != null
+        ? new University.fromJson(json['University'])
+        : null;
     sportSubCategory = json['SportSubCategory'] != null
         ? new SportSubCategory.fromJson(json['SportSubCategory'])
         : null;
@@ -201,6 +207,7 @@ class AthleteInfo {
     data['userId'] = this.userId;
     data['instagramUsername'] = this.instagramUsername;
     data['instagramFollowersCount'] = this.instagramFollowersCount;
+    data['universityId'] = this.universityId;
     data['experience'] = this.experience;
     data['schoolName'] = this.schoolName;
     data['universityName'] = this.universityName;
@@ -210,9 +217,34 @@ class AthleteInfo {
     data['bio'] = this.bio;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
+    if (this.university != null) {
+      data['University'] = this.university!.toJson();
+    }
     if (this.sportSubCategory != null) {
       data['SportSubCategory'] = this.sportSubCategory!.toJson();
     }
+    return data;
+  }
+}
+
+class University {
+  int? id;
+  String? name;
+  String? createdAt;
+
+  University({this.id, this.name, this.createdAt});
+
+  University.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    name = json['name'];
+    createdAt = json['createdAt'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['name'] = this.name;
+    data['createdAt'] = this.createdAt;
     return data;
   }
 }

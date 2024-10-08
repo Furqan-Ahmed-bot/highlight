@@ -148,12 +148,12 @@ class _AthleteCreateProfileAcademicInfoViewState
                 hint: 'Select university',
                 selectedOption: athleteProfileProvider.selectedUniversity,
                 // onChanged: (val) => athleteProfileController.setSport(val),
-                validation: (v) {
-                  if (v == null || v.isEmpty) {
-                    return 'Please Select University';
-                  }
-                  return null;
-                },
+                // validation: (v) {
+                //   if (v == null || v.isEmpty) {
+                //     return 'Please Select University';
+                //   }
+                //   return null;
+                // },
               ),
             ),
 
@@ -257,10 +257,13 @@ class _AthleteCreateProfileAcademicInfoViewState
                             : instgramUserNameController.text.trim(),
                     "sportSubCategoryId":
                         athleteProfileProvider.selectedSportId,
-                    "universityId": athleteProfileProvider.selectedUniversityId,
                     "position": positionController.text.trim(),
                     "experience": athleteProfileProvider.selectedSkillLevel!,
                   };
+                  if (athleteProfileProvider.selectedUniversityId != null) {
+                    data['universityId'] =
+                        athleteProfileProvider.selectedUniversityId;
+                  }
                   if (schoolNameController.text.trim().isNotEmpty) {
                     data["schoolName"] = schoolNameController.text.trim();
                   }

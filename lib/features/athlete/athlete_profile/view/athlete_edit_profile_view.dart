@@ -26,6 +26,7 @@ class _AthleteEditProfileViewState
   final genderController = TextEditingController();
   final positionController = TextEditingController();
   final bioController = TextEditingController();
+  final TextEditingController searchUniNameController = TextEditingController();
 
   List ImageList = [];
 
@@ -34,7 +35,8 @@ class _AthleteEditProfileViewState
     Future.microtask(() {
       final user = ref.watch(athleteCreateProfileProvider).atheletedata;
       final authController = ref.read(athleteCreateProfileProvider.notifier);
-      
+      ref.read(athleteCreateProfileProvider.notifier).getAllUniversities();
+
       nameController.text = user!.fullName!;
       addressController.text = user.address!;
       phoneNoController.text = user.phoneNumber!;
@@ -43,14 +45,15 @@ class _AthleteEditProfileViewState
       schoolNameController.text = user.athleteInfo!.schoolName ?? '';
       genderController.text = user.gender!;
       dobController.text = user.dateOfBirth.toString();
-      dobController.text =
-                          HelperFuctions.getFormattedDate(DateTime.parse(user.dateOfBirth.toString()));
-                            authController.setDob(DateTime.parse(user.dateOfBirth.toString()));
+      dobController.text = HelperFuctions.getFormattedDate(
+          DateTime.parse(user.dateOfBirth.toString()));
+      authController.setDob(DateTime.parse(user.dateOfBirth.toString()));
       positionController.text = user.athleteInfo!.position!;
       bioController.text = user.athleteInfo!.bio!;
       // authController.setSport(val);
       authController.setSkillLevel(user.athleteInfo!.experience);
       authController.setAchievments();
+      authController.EditUniversityName(user.athleteInfo!.university);
 
       if (user.userGallery!.isNotEmpty) {
         for (var i = 0; i < user.userGallery!.length; i++) {
@@ -58,11 +61,8 @@ class _AthleteEditProfileViewState
         }
       }
       authController.addUserProfileImages(ImageList);
-      authController.getAllSportCategories().then((value){
-        
-               authController.setSport(user.athleteInfo!.sportSubCategory!.name);
-
-         
+      authController.getAllSportCategories().then((value) {
+        authController.setSport(user.athleteInfo!.sportSubCategory!.name);
       });
     });
 
@@ -104,17 +104,16 @@ class _AthleteEditProfileViewState
             // CustomDialog.backWithoutSaveDialog(context);
           }
         }, onActionTap: () {
-
           var data = {
-            'fullName' : nameController.text,
-            'dateOfBirth' :   authProvider.dob!.toUtc().toIso8601String(),
-             'gender' : genderController.text,
-             'address' : addressController.text,
-             'phoneNumber' : phoneNoController.text,
-             'zoomId' : zoomIdController.text
+            'fullName': nameController.text,
+            'dateOfBirth': authProvider.dob!.toUtc().toIso8601String(),
+            'gender': genderController.text,
+            'address': addressController.text,
+            'phoneNumber': phoneNoController.text,
+            'zoomId': zoomIdController.text
           };
-          
-          var data2 = {
+
+          Map<String, Object?> data2 = {
             // 'sportId': 1,
             'experience': authProvider.selectedSkillLevel,
             'position': positionController.text
@@ -130,19 +129,18 @@ class _AthleteEditProfileViewState
             data2['bio'] = bioController.text;
           }
 
-          
-           authController.updateAthleteProfile(context, data).then((value){
-               authController.updateAthleteInfo(context, data2);
-           });
- 
-            
-               if(authProvider.profilePicture != null){
-                authController.uploadProfilePicture(context);
-             
-           }
-        
+          if (authProvider.selectedUniversityId != null) {
+            data2['universityId'] = authProvider.selectedUniversityId;
+          }
 
-         
+          authController.updateAthleteProfile(context, data).then((value) {
+            authController.updateAthleteInfo(context, data2);
+          });
+
+          if (authProvider.profilePicture != null) {
+            authController.uploadProfilePicture(context);
+          }
+
           // authController.uploadProfilePicture(context , isEditProfile: true);
           // Navigator.pop(context);
         }),
@@ -230,12 +228,89 @@ class _AthleteEditProfileViewState
               hint: 'Enter your instagram username',
               icon: AppAssets.svg.profileGrey,
             ),
-            // 0.016.sh.verticalSpace,
+            0.016.sh.verticalSpace,
             // AuthTextField(
             //   controller: schoolNameController,
             //   label: AppStrings.schoolName,
             //   hint: AppStrings.typeSchoolName,
             // ),
+            InkWell(
+              onTap: () {
+                showDialog(
+                  context: context,
+                  builder: (context) {
+                    return Consumer(
+                      // Use Consumer to watch the provider
+                      builder: (context, ref, _) {
+                        final athleteProfileProvider =
+                            ref.watch(athleteCreateProfileProvider);
+
+                        return AlertDialog(
+                          title: TextField(
+                            style: const TextStyle(color: Colors.black),
+                            controller: searchUniNameController,
+                            decoration: const InputDecoration(
+                              labelText: 'Search',
+                              labelStyle: TextStyle(color: Colors.black),
+                              prefixIcon: Icon(
+                                Icons.search,
+                                color: Colors.black,
+                              ),
+                            ),
+                            onChanged: (value) {
+                              if (value.isNotEmpty) {
+                                authController.selectUniversity(value);
+                              }
+                            },
+                          ),
+                          content: SizedBox(
+                            height: 300,
+                            width: 300,
+                            child: ListView.builder(
+                              itemCount: athleteProfileProvider
+                                  .filteredUniversityData.length,
+                              shrinkWrap: true,
+                              itemBuilder: (context, index) {
+                                return ListTile(
+                                  title: Text(
+                                    athleteProfileProvider
+                                        .filteredUniversityData[index]['name'],
+                                    style: const TextStyle(color: Colors.black),
+                                  ),
+                                  onTap: () {
+                                    authController.selectUniversityName(
+                                        athleteProfileProvider
+                                            .filteredUniversityData[index]);
+                                    Navigator.pop(
+                                        context,
+                                        athleteProfileProvider
+                                            .filteredUniversityData[index]);
+                                  },
+                                );
+                              },
+                            ),
+                          ),
+                        );
+                      },
+                    );
+                  },
+                );
+              },
+              child: AuthDropdown(
+                options: authProvider.allUniversitiesNames,
+                label: 'University',
+                hint: 'Select university',
+                selectedOption: authProvider.selectedUniversity,
+                // onChanged: (val) => athleteProfileController.setSport(val),
+                // validation: (v) {
+                //   if (v == null || v.isEmpty) {
+                //     return 'Please Select University';
+                //   }
+                //   return null;
+                // },
+              ),
+            ),
+
             0.016.sh.verticalSpace,
             AuthDropdown(
               options: authProvider.allSportNames,

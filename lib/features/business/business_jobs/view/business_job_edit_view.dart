@@ -8,7 +8,7 @@ import '../../business_create_job_fragment/provider/get_allsports_provider.dart'
 class BusinessEditPostedJob extends ConsumerStatefulWidget {
   final jobdata;
   final jobisDarft;
-  BusinessEditPostedJob({super.key, this.jobdata ,this.jobisDarft});
+  BusinessEditPostedJob({super.key, this.jobdata, this.jobisDarft});
 
   @override
   ConsumerState<BusinessEditPostedJob> createState() =>
@@ -35,27 +35,27 @@ class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
       ref.read(businessJobProvider.notifier).initCreateState(
           title: widget.jobdata['title'],
           desc: widget.jobdata['description'],
-          
           salary: widget.jobdata['salary'].toString());
       ref.read(getAllSportsProvider.notifier).getAllsports();
       ref
           .read(businessJobProvider.notifier)
-          .updateJobTypeTag(widget.jobdata['type'] , widget.jobdata['type']);
+          .updateJobTypeTag(widget.jobdata['type'], widget.jobdata['type']);
+
+      ref
+          .read(businessJobProvider.notifier)
+          .setChecked(widget.jobdata['isUniversityAthleteOnly']);
       ref.read(businessJobProvider.notifier).updateSportTag(
           widget.jobdata['Sport']['name'],
           widget.jobdata['Sport']['id'].toString());
 
+      bannerimage = widget.jobdata['bannerImage'];
 
-          bannerimage = widget.jobdata['bannerImage'];
-
-          for (var i = 0; i < AppStrings.jobTypes.length; i++) {
-              
-              if( AppStrings.jobTypes[i]['value'] == widget.jobdata['type']){
-                ref.read(businessJobProvider.notifier).updateJobTypeTag(AppStrings.jobTypes[i]['name'], AppStrings.jobTypes[i]['value']);
-              }
-
-            
-          }
+      for (var i = 0; i < AppStrings.jobTypes.length; i++) {
+        if (AppStrings.jobTypes[i]['value'] == widget.jobdata['type']) {
+          ref.read(businessJobProvider.notifier).updateJobTypeTag(
+              AppStrings.jobTypes[i]['name'], AppStrings.jobTypes[i]['value']);
+        }
+      }
     });
 
     super.initState();
@@ -63,7 +63,6 @@ class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
 
   @override
   Widget build(BuildContext context) {
-    print('Job is Draft ${widget.jobisDarft}');
     final getAllJobsState = ref.watch(getAllSportsProvider);
     final createJobProvider = ref.watch(businessJobProvider).createJobState;
 
@@ -75,7 +74,7 @@ class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
         title: AppStrings.editJob,
         actionStr: AppStrings.save,
         onActionTap: () {
-          controller.editJob(context, widget.jobdata['id'] , widget.jobisDarft);
+          controller.editJob(context, widget.jobdata['id'], widget.jobisDarft);
         },
       ),
       body: ListView(
@@ -107,6 +106,27 @@ class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
             label: AppStrings.salary,
             hint: '\$100',
             readOnly: widget.jobisDarft ? false : true,
+          ),
+          16.h.verticalSpace,
+          Row(
+            children: [
+              Transform.scale(
+                scale: 1.3,
+                child: Checkbox(
+                  side: BorderSide(color: Color(0XFFF6530F)),
+                  value: createJobProvider == null
+                      ? false
+                      : createJobProvider.isUniversityAthlete,
+                  onChanged: (value) {
+                    controller.setChecked(value ?? false);
+                  },
+                ),
+              ),
+              Text(
+                'For University Athletes',
+                style: TextStyle(fontSize: 16),
+              )
+            ],
           ),
           30.h.verticalSpace,
           Text(
@@ -141,7 +161,7 @@ class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
                 options: AppStrings.jobTypes,
                 isMultiple: true,
                 value: createJobProvider?.jobTypeTag, onTap: (p0) {
-              controller.updateJobTypeTag(p0['name'] , p0['value']);
+              controller.updateJobTypeTag(p0['name'], p0['value']);
             }),
           ),
           // 30.h.verticalSpace,
