@@ -211,12 +211,17 @@ class CustomTiles {
             ),
             child: Row(
               children: [
-                CustomImages.userAvatar(
-                  context,
-                  height: 72.h,
-                  width: 72.w,
-                  borderLinearWidth: 3.5,
-                  borderWhiteWidth: 3,
+                SizedBox(
+                  height: 60,
+                  width: 60,
+                  child: ClipOval(
+                    child: Image(
+                      image: NetworkImage(
+                        data['profilePicture'].toString(),
+                      ),
+                      fit: BoxFit.fill,
+                    ),
+                  ),
                 ),
                 12.w.horizontalSpace,
                 Column(

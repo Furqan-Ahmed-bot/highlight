@@ -98,8 +98,9 @@ class _BusinessCreateJobFragmentState
               Row(
                 children: [
                   Transform.scale(
-                    scale: 1.4,
+                    scale: 1.3,
                     child: Checkbox(
+                      side: BorderSide(color: Color(0XFFF6530F)),
                       value: createJobProvider == null
                           ? false
                           : createJobProvider.isUniversityAthlete,

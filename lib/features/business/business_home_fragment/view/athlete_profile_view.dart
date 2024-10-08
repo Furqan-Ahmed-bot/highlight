@@ -227,7 +227,8 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
                 ),
                 InkWell(
                   onTap: () {
-                    chatProvider.createChatRoom(data['id'], context);
+                    chatProvider.createChatRoom(data['id'], context,
+                        name: data['fullName']);
 
                     //       Navigator.pushNamed(
                     //   context,
@@ -475,7 +476,7 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
       builder: (BuildContext context) {
         return Container(
           width: 1.sw,
-          height: 221.h,
+          height: 150.h,
           decoration: BoxDecoration(
             color: context.onPrimary,
             borderRadius: BorderRadius.only(
@@ -543,20 +544,20 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
                     const Divider(
                       color: Color(0XFF9BA8BB),
                     ),
-                    16.h.verticalSpace,
-                    Row(
-                      children: [
-                        15.w.horizontalSpace,
-                        SvgPicture.asset(AppAssets.svg.copy),
-                        28.w.horizontalSpace,
-                        Text(
-                          AppStrings.copyLink,
-                          style: context.titleLarge?.copyWith(
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                      ],
-                    ),
+                    // 16.h.verticalSpace,
+                    // Row(
+                    //   children: [
+                    //     15.w.horizontalSpace,
+                    //     SvgPicture.asset(AppAssets.svg.copy),
+                    //     28.w.horizontalSpace,
+                    //     Text(
+                    //       AppStrings.copyLink,
+                    //       style: context.titleLarge?.copyWith(
+                    //         fontWeight: FontWeight.w400,
+                    //       ),
+                    //     ),
+                    //   ],
+                    // ),
                   ],
                 ),
               )

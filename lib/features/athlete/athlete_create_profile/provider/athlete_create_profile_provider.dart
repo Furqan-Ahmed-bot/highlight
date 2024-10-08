@@ -7,7 +7,8 @@ import 'package:highlight/model/athletic_achievement_model.dart';
 import 'package:highlight/repository/athlete/athlete_profile_repository.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-List UniversitieIds = [];
+List UniversitieName = [];
+List UniversityIds = [];
 
 class AthleteCreateProfileProvider
     extends StateNotifier<AthleteCreateProfileState> {
@@ -86,9 +87,9 @@ class AthleteCreateProfileProvider
 
   void selectUniversity(university) {
     if (university.isNotEmpty) {
-      List<String> filtereddata = state.allUniversitiesNames
-          .where(
-              (item) => item.toLowerCase().contains(university.toLowerCase()))
+      List<dynamic> filtereddata = state.allUniversities
+          .where((item) =>
+              item['name'].toLowerCase().contains(university.toLowerCase()))
           .toList();
 
       state = state.copyWith(filteredUniversityData: filtereddata);
@@ -100,17 +101,9 @@ class AthleteCreateProfileProvider
     print('sports value ${state.filteredUniversityData}');
   }
 
-  void selectUniversityName(name) {
-    state = state.copyWith(selectedUniversity: name);
-
-    if (name != null) {
-      for (var i = 0; i < state.allUniversities.length; i++) {
-        if (state.allUniversities[i]['name'] == name) {
-          state = state.copyWith(
-              selectedUniversityId: state.allUniversities[i]['id']);
-        }
-      }
-    }
+  void selectUniversityName(value) {
+    state = state.copyWith(selectedUniversity: value['name']);
+    state = state.copyWith(selectedUniversityId: value['id']);
 
     print('sports value ${state.selectedUniversityId}');
   }
@@ -485,7 +478,7 @@ class AthleteCreateProfileProvider
 
       state = state.copyWith(allUniversities: res['data']);
       state = state.copyWith(allUniversitiesNames: allUniversitytName);
-      state = state.copyWith(filteredUniversityData: allUniversitytName);
+      state = state.copyWith(filteredUniversityData: res['data']);
 
       state = state.copyWith(loading: false);
 
@@ -498,13 +491,21 @@ class AthleteCreateProfileProvider
   }
 
   selectedUniversities(value) {
-    if (UniversitieIds.contains(value)) {
-      UniversitieIds.remove(value);
-      state = state.copyWith(selectedUniversities: UniversitieIds);
+    if (UniversitieName.contains(value)) {
+      UniversitieName.remove(value);
+      UniversityIds.remove(value['id']);
+      state = state.copyWith(selectedUniversities: UniversitieName);
     } else {
-      UniversitieIds.add(value);
-      state = state.copyWith(selectedUniversities: UniversitieIds);
+      UniversitieName.add(value);
+      UniversityIds.add(value['id']);
+      state = state.copyWith(selectedUniversities: UniversitieName);
     }
+  }
+
+  clearList() {
+    UniversitieName.clear();
+    UniversityIds.clear();
+    state = state.copyWith(selectedUniversities: []);
   }
 }
 

@@ -32,7 +32,7 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
         state.filterFollowersValue == null &&
         state.filterDistance == null &&
         sportIds.isEmpty &&
-        UniversitieIds.isEmpty) {
+        UniversityIds.isEmpty) {
       Utils.warningBar(context: context, message: 'No Filter Applied');
 
       print('No Filter');
@@ -108,6 +108,7 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
 
       state = state.copyWith(
         allAthelete: data,
+        AllFilteredAthletes: data,
         loading: false,
       );
       G.Log(data);
@@ -128,6 +129,7 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
 
       state = state.copyWith(
         allAthelete: data,
+        AllFilteredAthletes: data,
         loading: false,
       );
       G.Log(data);
@@ -148,6 +150,7 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
 
       state = state.copyWith(
         allAthelete: data,
+        AllFilteredAthletes: data,
         loading: false,
       );
       G.Log(data);
@@ -168,6 +171,7 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
 
       state = state.copyWith(
         allAthelete: data,
+        AllFilteredAthletes: data,
         loading: false,
       );
       G.Log(data);
@@ -205,7 +209,7 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
       'type': state.filterCategory,
       'rating': state.filterRating,
       'sportIds': sportIds.join(','),
-      'universityIds': UniversitieIds.join(','),
+      'universityIds': UniversityIds.join(','),
       'instagramFollowersGreaterThan': state.filterFollowersValue,
       'distance': state.filterDistance
     };
@@ -216,6 +220,7 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
 
       state = state.copyWith(
         filteredAthletes: data,
+        allAthelete: data,
         loading: false,
       );
 
@@ -236,6 +241,18 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
       state = state.copyWith(
           allAthelete: state.filteredAthletes
               .where((item) => (item['fullName'].toLowerCase()).contains(query))
+              .toList());
+    }
+  }
+
+  searchAllAthlete(query) {
+    state.allAthelete = state.AllFilteredAthletes;
+    if (query.isEmpty) {
+      state = state.copyWith(allAthelete: state.AllFilteredAthletes);
+    } else {
+      state = state.copyWith(
+          allAthelete: state.AllFilteredAthletes.where(
+                  (item) => (item['fullName'].toLowerCase()).contains(query))
               .toList());
     }
   }

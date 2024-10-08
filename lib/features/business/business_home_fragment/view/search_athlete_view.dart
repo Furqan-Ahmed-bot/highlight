@@ -1,4 +1,4 @@
-// ignore_for_file: must_be_immutable, prefer_const_constructors, prefer_const_constructors_in_immutables
+// ignore_for_file: must_be_immutable, prefer_const_constructors, prefer_const_constructors_in_immutables, non_constant_identifier_names
 
 import 'package:highlight/resources/basic_export.dart';
 
@@ -20,13 +20,15 @@ class SearchAthleteView extends ConsumerStatefulWidget {
 }
 
 class _SearchAthleteViewState extends ConsumerState<SearchAthleteView> {
+  final TextEditingController searchController = TextEditingController();
+
   ValueNotifier<String?> currentTab = ValueNotifier('All');
+  final FocusNode focus = FocusNode();
 
   @override
   Widget build(BuildContext context) {
     final getFilteredAthletes = ref.watch(businessHomeProvider);
-      final FilteredAthletesController = ref.read(businessHomeProvider.notifier);
-    final searchController = TextEditingController();
+    final FilteredAthletesController = ref.read(businessHomeProvider.notifier);
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -34,21 +36,23 @@ class _SearchAthleteViewState extends ConsumerState<SearchAthleteView> {
       ),
       body: Column(
         children: [
-
           30.h.verticalSpace,
           // CustomTiles.searchTile(context,
           //     padding: 24.w.horizontalPad(), onFilterTap: () {}),
 
-                 Padding(
+          Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: 24.w,
               ),
               child: SearchFilterField(
+                focueNode: focus,
                 controller: searchController,
-                hint: AppStrings.searchHint , onChanged: (value){
-                  FilteredAthletesController.searchFilteredAthlete(searchController.text);
-
-              },)),
+                hint: AppStrings.searchHint,
+                onChanged: (value) {
+                  FilteredAthletesController.searchFilteredAthlete(
+                      searchController.text);
+                },
+              )),
           // tabBar(context),
           SizedBox(
             height: 20,
@@ -58,9 +62,9 @@ class _SearchAthleteViewState extends ConsumerState<SearchAthleteView> {
                 ? Center(child: Utils.spinkit)
                 : ListView.separated(
                     padding: 24.w.horizontalPad(),
-                    itemCount: getFilteredAthletes.filteredAthletes.length,
+                    itemCount: getFilteredAthletes.allAthelete.length,
                     itemBuilder: (_, i) => CustomTiles.athleteSuggestion(
-                        context, getFilteredAthletes.filteredAthletes[i]),
+                        context, getFilteredAthletes.allAthelete[i]),
                     separatorBuilder: (_, i) => G.divider(
                       context,
                       h: 32.h,

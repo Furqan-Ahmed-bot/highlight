@@ -953,7 +953,7 @@ class CustomCard {
                   children: [
                     if (data['lastMessage'] != null) ...[
                       Container(
-                        width: 0.6.sw,
+                        width: 0.55.sw,
                         child: Text(
                           '${data['lastMessage']['content']}',
                           style: context.titleMedium.copyWith(

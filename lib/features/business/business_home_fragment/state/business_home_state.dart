@@ -12,6 +12,8 @@ class BusinessHomeState {
   List<dynamic> regionalAthelete;
   List<dynamic> universityAthelete;
   List<dynamic> filteredAthletes;
+  List<dynamic> AllFilteredAthletes;
+
   Map singleAthelete;
   String? sportTag;
   String? sportTagId;
@@ -31,6 +33,7 @@ class BusinessHomeState {
     this.regionalAthelete = const [],
     this.universityAthelete = const [],
     this.filteredAthletes = const [],
+    this.AllFilteredAthletes = const [],
     this.singleAthelete = const {},
     this.loading = false,
     this.sportTag,
@@ -51,6 +54,7 @@ class BusinessHomeState {
     List<dynamic>? regionalAthelete,
     List<dynamic>? universityAthelete,
     List<dynamic>? filteredAthletes,
+    List<dynamic>? AllFilteredAthletes,
     Map? singleAthelete,
     bool? loading,
     String? sportTag,
@@ -72,6 +76,7 @@ class BusinessHomeState {
       regionalAthelete: regionalAthelete ?? this.regionalAthelete,
       universityAthelete: universityAthelete ?? this.universityAthelete,
       filteredAthletes: filteredAthletes ?? this.filteredAthletes,
+      AllFilteredAthletes: AllFilteredAthletes ?? this.AllFilteredAthletes,
       singleAthelete: singleAthelete ?? this.singleAthelete,
       sportTagIds: sportTagIds ?? this.sportTagIds,
       loading: loading ?? this.loading,

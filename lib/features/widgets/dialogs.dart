@@ -227,6 +227,14 @@ class CustomDialog {
                       Consumer(builder: (_, ref, c) {
                         return ElevatedButton(
                           onPressed: () async {
+                            SharedPreferences preferences =
+                                await SharedPreferences.getInstance();
+                            await preferences.remove('authtoken');
+
+                            Navigator.pushNamedAndRemoveUntil(context,
+                                RouteName.selectUser, (route) => false);
+                            await UserAuth().clear();
+
                             if (AppConfig.userType == UserType.business) {
                               ref
                                   .read(businessProfileProvider.notifier)
@@ -236,13 +244,6 @@ class CustomDialog {
                                   .read(athleteCreateProfileProvider.notifier)
                                   .clearState();
                             }
-                            SharedPreferences preferences =
-                                await SharedPreferences.getInstance();
-                            await preferences.remove('authtoken');
-
-                            Navigator.pushNamedAndRemoveUntil(context,
-                                RouteName.selectUser, (route) => false);
-                            await UserAuth().clear();
                           },
                           // onPressed: () => Navigator.pushNamedAndRemoveUntil(
                           //     context, RouteName.selectUser, (route) => false),

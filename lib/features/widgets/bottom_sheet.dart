@@ -1,11 +1,13 @@
-// ignore_for_file: prefer_const_constructors
+// ignore_for_file: prefer_const_constructors, prefer_is_empty
 
+import 'package:flutter/material.dart';
 import 'package:highlight/features/athlete/athlete_home_fragment/provider/athlete_home_provider.dart';
 import 'package:highlight/features/business/business_home_fragment/provder/business_home_provider.dart';
 import 'package:highlight/features/business/business_home_fragment/view/search_universities_view.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 import '../athlete/athlete_business_profile/view/athlete_search_business_view.dart';
+import '../athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
 import '../athlete/athlete_home_fragment/view/search_job_view.dart';
 import '../business/business_create_job_fragment/provider/get_allsports_provider.dart';
 
@@ -677,7 +679,10 @@ class CustomBottomSheet {
           final provider = ref.watch(businessHomeProvider);
           final controller = ref.read(businessHomeProvider.notifier);
           final getAllJobs = ref.watch(getAllSportsProvider);
-
+          final athleteProfileProvider =
+              ref.watch(athleteCreateProfileProvider);
+          final athleteProfileController =
+              ref.read(athleteCreateProfileProvider.notifier);
           return Container(
             width: 1.sw,
             height: 872.h,
@@ -709,7 +714,10 @@ class CustomBottomSheet {
                       Align(
                         alignment: Alignment.topRight,
                         child: InkWell(
-                          onTap: () => Navigator.pop(context),
+                          onTap: () {
+                            Navigator.pop(context);
+                            athleteProfileController.clearList();
+                          },
                           child: Container(
                             height: 53.h,
                             width: 63.w,
@@ -793,6 +801,146 @@ class CustomBottomSheet {
                           ),
                         ),
                       ),
+                      10.verticalSpace,
+                      InkWell(
+                        onTap: () {
+                          showDialog(
+                            context: context,
+                            builder: (context) {
+                              return Consumer(
+                                // Use Consumer to watch the provider
+                                builder: (context, ref, _) {
+                                  final athleteProfileProvider =
+                                      ref.watch(athleteCreateProfileProvider);
+
+                                  return AlertDialog(
+                                    title: TextFormField(
+                                      style:
+                                          const TextStyle(color: Colors.black),
+                                      decoration: const InputDecoration(
+                                        labelText: 'Search',
+                                        prefixIcon: Icon(
+                                          Icons.search,
+                                          color: Colors.black,
+                                        ),
+                                      ),
+                                      onChanged: (value) {
+                                        if (value.isNotEmpty) {
+                                          athleteProfileController
+                                              .selectUniversity(value);
+                                        }
+                                      },
+                                    ),
+                                    content: SizedBox(
+                                      height: 300,
+                                      width: 300,
+                                      child: ListView.builder(
+                                        itemCount: athleteProfileProvider
+                                            .filteredUniversityData.length,
+                                        shrinkWrap: true,
+                                        itemBuilder: (context, index) {
+                                          return ListTile(
+                                            title: Text(
+                                              athleteProfileProvider
+                                                      .filteredUniversityData[
+                                                  index]['name'],
+                                              style: const TextStyle(
+                                                  color: Colors.black),
+                                            ),
+                                            onTap: () {
+                                              athleteProfileController
+                                                  .selectedUniversities(
+                                                      athleteProfileProvider
+                                                              .filteredUniversityData[
+                                                          index]);
+                                              Navigator.pop(
+                                                  context,
+                                                  athleteProfileProvider
+                                                          .filteredUniversityData[
+                                                      index]);
+                                            },
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                  );
+                                },
+                              );
+                            },
+                          );
+                        },
+                        child: AuthDropdown(
+                          options: athleteProfileProvider.allUniversitiesNames,
+
+                          hint: 'Select university',
+                          selectedOption:
+                              athleteProfileProvider.selectedUniversity,
+                          // onChanged: (val) => athleteProfileController.setSport(val),
+                          validation: (v) {
+                            if (v == null || v.isEmpty) {
+                              return 'Please Select University';
+                            }
+                            return null;
+                          },
+                        ),
+                      ),
+                      if (athleteProfileProvider.selectedUniversities.length >
+                          0) ...[
+                        10.verticalSpace,
+                        SizedBox(
+                          height: 50,
+                          child: ListView.builder(
+                              scrollDirection: Axis.horizontal,
+                              physics: ScrollPhysics(),
+                              shrinkWrap: true,
+                              itemCount: athleteProfileProvider
+                                  .selectedUniversities.length,
+                              padding: EdgeInsets.symmetric(
+                                  vertical: 0, horizontal: 0),
+                              itemBuilder: (context, index) {
+                                return Padding(
+                                  padding: const EdgeInsets.all(3.5),
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      color: Color(0XFFF6530F),
+                                      borderRadius:
+                                          BorderRadius.all(Radius.circular(10)),
+                                    ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Row(
+                                        children: [
+                                          Text(
+                                            '${athleteProfileProvider.selectedUniversities[index]['name']}',
+                                            style: TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 13),
+                                          ),
+                                          10.horizontalSpace,
+                                          InkWell(
+                                              onTap: () {
+                                                athleteProfileController
+                                                    .selectedUniversities(
+                                                        athleteProfileProvider
+                                                                .selectedUniversities[
+                                                            index]);
+                                                // setState(() {
+                                                //   widget.TagList.removeAt(index);
+                                                // });
+                                              },
+                                              child: Icon(
+                                                Icons.cancel,
+                                                color: Colors.white,
+                                              ))
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              }),
+                        ),
+                      ],
+
                       30.h.verticalSpace,
                       ...selectableTagBox(
                         context,

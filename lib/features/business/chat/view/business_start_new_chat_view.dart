@@ -6,12 +6,13 @@ class BusinessStartNewChatView extends ConsumerStatefulWidget {
   const BusinessStartNewChatView({super.key});
 
   @override
-  ConsumerState<BusinessStartNewChatView> createState() => _BusinessStartNewChatViewState();
+  ConsumerState<BusinessStartNewChatView> createState() =>
+      _BusinessStartNewChatViewState();
 }
 
-class _BusinessStartNewChatViewState extends ConsumerState<BusinessStartNewChatView> {
- 
-   @override
+class _BusinessStartNewChatViewState
+    extends ConsumerState<BusinessStartNewChatView> {
+  @override
   void initState() {
     Future.microtask(() {
       ref.read(businessHomeProvider.notifier).getAllAthleteData(true);
@@ -21,7 +22,7 @@ class _BusinessStartNewChatViewState extends ConsumerState<BusinessStartNewChatV
 
   @override
   Widget build(BuildContext context) {
-        final getAllAthletes = ref.watch(businessHomeProvider);
+    final getAllAthletes = ref.watch(businessHomeProvider);
 
     return Scaffold(
       appBar: CustomAppBar.primary(
@@ -29,33 +30,30 @@ class _BusinessStartNewChatViewState extends ConsumerState<BusinessStartNewChatV
         title: AppStrings.startNewChat,
         titleColor: context.primary,
       ),
-      body:
-       getAllAthletes.loading?
-       Utils.spinkit:
-        
-       ListView.separated(
-        padding: EdgeInsets.symmetric(
-          horizontal: 0.055.sw,
-          vertical: 30.h,
-        ),
-        itemCount: getAllAthletes.allAthelete.length,
-        separatorBuilder: (_, i) => Divider(
-          color: const Color(0xff9BA8BB),
-          height: 20.h,
-        ),
-        itemBuilder: (_, i) => contactTile(context , getAllAthletes.allAthelete[i]),
-      ),
+      body: getAllAthletes.loading
+          ? Utils.spinkit
+          : ListView.separated(
+              padding: EdgeInsets.symmetric(
+                horizontal: 0.055.sw,
+                vertical: 30.h,
+              ),
+              itemCount: getAllAthletes.allAthelete.length,
+              separatorBuilder: (_, i) => Divider(
+                color: const Color(0xff9BA8BB),
+                height: 20.h,
+              ),
+              itemBuilder: (_, i) =>
+                  contactTile(context, getAllAthletes.allAthelete[i]),
+            ),
     );
   }
 
-  Widget contactTile(BuildContext context , data) {
+  Widget contactTile(BuildContext context, data) {
     return InkWell(
       onTap: () => Navigator.popAndPushNamed(
         context,
         RouteName.businessSingleChat,
-          arguments: MyArguments(
-                              data: data['id'],
-                            ),
+        arguments: MyArguments(data: data['id'], otherData: data['fullName']),
       ),
       child: Row(
         children: [

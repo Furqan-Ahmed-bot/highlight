@@ -24,7 +24,7 @@ class AthleteCreateProfileState {
   List<String> allSportNames;
   List<dynamic> allUniversities;
   List<String> allUniversitiesNames;
-  List<String> filteredUniversityData;
+  List<dynamic> filteredUniversityData;
   List selectedUniversities;
   AthleteModel? atheletedata;
 
@@ -71,7 +71,7 @@ class AthleteCreateProfileState {
       List<String>? allSportNames,
       List<dynamic>? allUniversities,
       List<String>? allUniversitiesNames,
-      List<String>? filteredUniversityData,
+      List<dynamic>? filteredUniversityData,
       List? selectedUniversities}) {
     return AthleteCreateProfileState(
         loading: loading ?? this.loading,

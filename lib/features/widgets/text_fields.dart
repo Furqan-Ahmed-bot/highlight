@@ -665,18 +665,21 @@ class SearchFilterField extends StatelessWidget {
   final bool readOnly;
   final TextEditingController? controller;
   final VoidCallback? onTap;
+  final FocusNode? focueNode;
   final void Function(String)? onChanged;
   final Widget? suffix;
 
-  SearchFilterField(
-      {super.key,
-      required this.hint,
-      this.type,
-      this.readOnly = false,
-      this.controller,
-      this.onTap,
-      this.suffix,
-      this.onChanged});
+  SearchFilterField({
+    super.key,
+    required this.hint,
+    this.type,
+    this.readOnly = false,
+    this.controller,
+    this.onTap,
+    this.suffix,
+    this.focueNode,
+    this.onChanged,
+  });
 
   final FocusNode focus = FocusNode();
 
@@ -700,8 +703,9 @@ class SearchFilterField extends StatelessWidget {
         readOnly: readOnly,
         onTap: onTap,
         keyboardType: type,
-        onTapOutside: (event) => focus.unfocus(),
-        focusNode: focus,
+        onTapOutside: (_) =>
+            focueNode != null ? focueNode?.unfocus() : focus.unfocus(),
+        focusNode: focueNode ?? focus,
         autovalidateMode: AutovalidateMode.onUserInteraction,
         decoration: InputDecoration(
           hintText: hint,
@@ -802,6 +806,7 @@ class ChatTextField extends StatelessWidget {
           ],
         ),
         child: TextFormField(
+          maxLines: null,
           style: context.titleMedium,
           controller: messageController,
           decoration: InputDecoration(

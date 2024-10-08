@@ -95,7 +95,11 @@ class _AthleteCreateProfileAcademicInfoViewState
                             controller: searchUniNameController,
                             decoration: const InputDecoration(
                               labelText: 'Search',
-                              prefixIcon: Icon(Icons.search),
+                              labelStyle: TextStyle(color: Colors.black),
+                              prefixIcon: Icon(
+                                Icons.search,
+                                color: Colors.black,
+                              ),
                             ),
                             onChanged: (value) {
                               if (value.isNotEmpty) {
@@ -115,7 +119,7 @@ class _AthleteCreateProfileAcademicInfoViewState
                                 return ListTile(
                                   title: Text(
                                     athleteProfileProvider
-                                        .filteredUniversityData[index],
+                                        .filteredUniversityData[index]['name'],
                                     style: const TextStyle(color: Colors.black),
                                   ),
                                   onTap: () {

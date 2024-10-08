@@ -31,9 +31,14 @@ class _AthleteCategoryViewState extends ConsumerState<AthleteCategoryView> {
     super.initState();
   }
 
+  final searchController = TextEditingController();
+  final FocusNode focus = FocusNode();
+
   @override
   Widget build(BuildContext context) {
     final getAllAthletes = ref.watch(businessHomeProvider);
+    final getAllAthletesController = ref.read(businessHomeProvider.notifier);
+
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -41,10 +46,18 @@ class _AthleteCategoryViewState extends ConsumerState<AthleteCategoryView> {
       ),
       body: Column(
         children: [
-          CustomTiles.searchTile(
-            context,
-            onFilterTap: () => CustomBottomSheet.filterSheetforBusiness(
-              context,
+          Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: 24.w,
+            ),
+            child: SearchFilterField(
+              controller: searchController,
+              hint: AppStrings.searchHint,
+              focueNode: focus,
+              onChanged: (value) {
+                getAllAthletesController
+                    .searchAllAthlete(searchController.text);
+              },
             ),
           ),
           getAllAthletes.loading

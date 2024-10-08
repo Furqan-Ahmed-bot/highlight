@@ -5,26 +5,26 @@ import 'package:highlight/resources/basic_export.dart';
 import '../provider/athlete_search_business_provider.dart';
 
 class BusinessProfileView extends ConsumerStatefulWidget {
-  final  bussinessinfo;
-  BusinessProfileView({super.key , this.bussinessinfo});
+  final bussinessinfo;
+  BusinessProfileView({super.key, this.bussinessinfo});
 
   @override
-  ConsumerState<BusinessProfileView> createState() => _BusinessProfileViewState();
+  ConsumerState<BusinessProfileView> createState() =>
+      _BusinessProfileViewState();
 }
 
 class _BusinessProfileViewState extends ConsumerState<BusinessProfileView> {
-
-  
-   @override
+  @override
   void initState() {
     print('Business Info ${widget.bussinessinfo}');
-          Future.microtask(() {
-       ref.read(athleteSearchBusinessProvider.notifier).getSpecificBusinessJobs(widget.bussinessinfo['id']);
+    Future.microtask(() {
+      ref
+          .read(athleteSearchBusinessProvider.notifier)
+          .getSpecificBusinessJobs(widget.bussinessinfo['id']);
     });
-    
+
     super.initState();
   }
-
 
   final List<String> tabs = [
     "Jobs",
@@ -50,7 +50,8 @@ class _BusinessProfileViewState extends ConsumerState<BusinessProfileView> {
               vertical: 10.h,
               horizontal: 0.055.sw,
             ),
-            child: CustomCard.businessProfileSuggestion(context , bussinessinfo: widget.bussinessinfo),
+            child: CustomCard.businessProfileSuggestion(context,
+                bussinessinfo: widget.bussinessinfo),
           ),
           Padding(
             padding: EdgeInsets.symmetric(
@@ -73,41 +74,44 @@ class _BusinessProfileViewState extends ConsumerState<BusinessProfileView> {
           //   padding: const EdgeInsets.only(top: 150),
           //   child: CircularProgressIndicator(),
           // )
-          getAllBusinessJob.loading?
-            Center(child: Utils.spinkit):
-          Expanded(
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                vertical: 10.h,
-                horizontal: 0.055.sw,
-              ),
-              child: ValueListenableBuilder(
-                valueListenable: currentTabIndex,
-                builder: (_, v, c) {
-                  return v == 0 ? jobTabUI(context , getAllBusinessJob.specificBusinessJobs) : aboutTabUI(context , );
-                },
-              ),
-            ),
-          ),
+          getAllBusinessJob.loading
+              ? Center(child: Utils.spinkit)
+              : Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      vertical: 10.h,
+                      horizontal: 0.055.sw,
+                    ),
+                    child: ValueListenableBuilder(
+                      valueListenable: currentTabIndex,
+                      builder: (_, v, c) {
+                        return v == 0
+                            ? jobTabUI(
+                                context, getAllBusinessJob.specificBusinessJobs)
+                            : aboutTabUI(
+                                context,
+                              );
+                      },
+                    ),
+                  ),
+                ),
         ],
       ),
     );
   }
 
-  Widget jobTabUI(BuildContext context , jobData) {
+  Widget jobTabUI(BuildContext context, jobData) {
     return ListView.separated(
-      itemBuilder: (_, i) => CustomCard.postJob(
-        context,
-        id: '$i',
-        routeToBusiness: false,
-        jobData: jobData[i]
-      ),
+      itemBuilder: (_, i) => CustomCard.postJob(context,
+          id: '$i', routeToBusiness: false, jobData: jobData[i]),
       separatorBuilder: (_, i) => G.divider(context, h: 40.h),
       itemCount: jobData.length,
     );
   }
 
-  Widget aboutTabUI(BuildContext context , ) {
+  Widget aboutTabUI(
+    BuildContext context,
+  ) {
     return SingleChildScrollView(
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 30.h, horizontal: 20.w),
@@ -118,26 +122,27 @@ class _BusinessProfileViewState extends ConsumerState<BusinessProfileView> {
             aboutDetailRow(
               context,
               label: AppStrings.organizationName,
-              value: 'School Name ABC',
+              value:
+                  '${widget.bussinessinfo['BusinessInfo']['organizationName']}',
             ),
             20.h.verticalSpace,
             aboutDetailRow(
               context,
               label: AppStrings.selectIndustryType,
-              value: 'IT Services',
+              value: '${widget.bussinessinfo['BusinessInfo']['industryType']}',
             ),
             20.h.verticalSpace,
             aboutDetailRow(
               context,
               label: AppStrings.founded,
-              value: '2005',
+              value: '${widget.bussinessinfo['BusinessInfo']['founded']}',
             ),
-            20.h.verticalSpace,
-            ...aboutDetailColumn(
-              context,
-              label: AppStrings.overview,
-              value: AppStrings.dummyContent,
-            ),
+            // 20.h.verticalSpace,
+            // ...aboutDetailColumn(
+            //   context,
+            //   label: AppStrings.overview,
+            //   value: AppStrings.dummyContent,
+            // ),
             20.h.verticalSpace,
             aboutDetailRow(
               context,
@@ -150,17 +155,17 @@ class _BusinessProfileViewState extends ConsumerState<BusinessProfileView> {
               label: AppStrings.emailAddress,
               value: '${widget.bussinessinfo['email']}',
             ),
-            20.h.verticalSpace,
-            aboutDetailRow(
-              context,
-              label: AppStrings.website,
-              value: 'www.domain.com',
-            ),
+            // 20.h.verticalSpace,
+            // aboutDetailRow(
+            //   context,
+            //   label: AppStrings.website,
+            //   value: 'www.domain.com',
+            // ),
             20.h.verticalSpace,
             aboutDetailRow(
               context,
               label: AppStrings.zoomId,
-              value: '000-000-0000',
+              value: '${widget.bussinessinfo['BusinessInfo']['zoomId'] ?? ''}',
             ),
             20.h.verticalSpace,
             aboutDetailRow(

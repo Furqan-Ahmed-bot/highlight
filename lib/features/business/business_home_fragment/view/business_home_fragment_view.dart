@@ -3,6 +3,7 @@
 import 'package:highlight/features/business/business_create_job_fragment/provider/get_allsports_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
+import '../../../athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
 import '../../../auth/provider/auth_provider.dart';
 import '../../business_profile/provider/business_profile_provider.dart';
 import '../provder/business_home_provider.dart';
@@ -48,6 +49,10 @@ class _BusinessHomeFragmentViewState
           filterTile(context, onTap: () {
             ref.read(businessHomeProvider.notifier).initSearchFilter();
             ref.read(getAllSportsProvider.notifier).getAllsports();
+            ref
+                .read(athleteCreateProfileProvider.notifier)
+                .getAllUniversities();
+
             CustomBottomSheet.filterSheetforBusiness(
               context,
               onApply: () => Navigator.popAndPushNamed(

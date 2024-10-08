@@ -36,29 +36,22 @@ class ChatProvider extends StateNotifier<ChatState> {
   }
 
   void updateChatWithNewMessage(dynamic newMessage) {
+    if (newMessage['type'] == "GROUP") {
+      final updatedGroups = [...state.allGroups];
+      updatedGroups.removeWhere((chat) => chat['id'] == newMessage['id']);
 
-   if(newMessage['type'] == "GROUP"){
-    final updatedGroups = [...state.allGroups];
-     updatedGroups.removeWhere((chat) => chat['id'] == newMessage['id']);
+      updatedGroups.insert(0, newMessage);
 
-    updatedGroups.insert(0, newMessage);
+      state = state.copyWith(allGroups: updatedGroups);
+    } else {
+      final updatedChats = [...state.allChats];
 
-    state = state.copyWith(allGroups: updatedGroups);
+      updatedChats.removeWhere((chat) => chat['id'] == newMessage['id']);
 
-     
-   }
-   else{
-    
-    final updatedChats = [...state.allChats];
+      updatedChats.insert(0, newMessage);
 
-    updatedChats.removeWhere((chat) => chat['id'] == newMessage['id']);
-
-    updatedChats.insert(0, newMessage);
-
-    state = state.copyWith(allChats: updatedChats);
-
-   }
-
+      state = state.copyWith(allChats: updatedChats);
+    }
   }
 
   Future<dynamic> getAllGroups() async {
@@ -126,7 +119,7 @@ class ChatProvider extends StateNotifier<ChatState> {
     });
   }
 
-  Future<void> createChatRoom(athleteId, context) async {
+  Future<void> createChatRoom(athleteId, context, {name}) async {
     Utils.loader(context);
     var data = {"athleteId": athleteId};
 
@@ -135,11 +128,7 @@ class ChatProvider extends StateNotifier<ChatState> {
         Navigator.popAndPushNamed(
           context,
           RouteName.businessSingleChat,
-          arguments: MyArguments(
-            data: res['data']['id'],
-              
-
-          ),
+          arguments: MyArguments(data: res['data']['id'], otherData: name),
         );
       } else {
         Navigator.pop(context);
@@ -188,50 +177,52 @@ class ChatProvider extends StateNotifier<ChatState> {
     });
   }
 
-  Future<void> createChatwithMessages(chatid, message, context , userid) async {
+  Future<void> createChatwithMessages(chatid, message, context, userid) async {
     state = state.copyWith(ismessageSend: true);
     final Map<String, String> data = {"content": message.toString()};
     final List<File> media =
         state.media.where((e) => e != null).cast<File>().toList();
 
-    await repo.createMessageWithAttachments(chatid, data.isNotEmpty ? data : {'content' : 'dummy'}, media.isNotEmpty? media : null).then((res) {
+    await repo
+        .createMessageWithAttachments(
+            chatid,
+            data.isNotEmpty ? data : {'content': 'dummy'},
+            media.isNotEmpty ? media : null)
+        .then((res) {
       if (res['status']['success'] == true) {
         G.Log(res);
 
-        if(media.isNotEmpty){
-           List msgs = List.from(state.allMessages)
-          ..insert( 0,{
-            'senderId' : userid,
-            'content': 'attachment',
-            'attachment': res['data'],
-            'createdAt': DateTime.now(),
-          });
+        if (media.isNotEmpty) {
+          List msgs = List.from(state.allMessages)
+            ..insert(0, {
+              'senderId': userid,
+              'content': 'attachment',
+              'attachment': res['data'],
+              'createdAt': DateTime.now(),
+            });
 
-        state = state.copyWith(allMessages: msgs);
-        }
-        else{
-           List msgs = List.from(state.allMessages)
-          ..insert(0,{
-            "senderId" : userid,
-            'content': message,
-            'createdAt': DateTime.now(),
-            //  'senderId' : res['data']['senderId']
-          });
+          state = state.copyWith(allMessages: msgs);
+        } else {
+          List msgs = List.from(state.allMessages)
+            ..insert(0, {
+              "senderId": userid,
+              'content': message,
+              'createdAt': DateTime.now(),
+              //  'senderId' : res['data']['senderId']
+            });
 
-        print('msgs List  ${msgs}');
+          print('msgs List  ${msgs}');
 
-        state = state.copyWith(allMessages: msgs);
-           
+          state = state.copyWith(allMessages: msgs);
         }
         state = state.copyWith(media: []);
         state = state.copyWith(ismessageSend: false);
-
       } else {
-          state = state.copyWith(ismessageSend: false);
+        state = state.copyWith(ismessageSend: false);
       }
       G.Log(res);
     }).onError((error, stackTrace) {
-        state = state.copyWith(ismessageSend: false);
+      state = state.copyWith(ismessageSend: false);
       // Navigator.pop(context);
       G.Log(error);
       Utils.errorSnack(
@@ -241,17 +232,16 @@ class ChatProvider extends StateNotifier<ChatState> {
     });
   }
 
-void updateNewMessage(dynamic newMessage) {
-  final updatedChats = [...state.allMessages];
-  updatedChats.insert( 0 ,newMessage);
-  
-  // Reverse the updatedChats list and convert it back to a list
-  // final reversedUpdatedChats = updatedChats.reversed.toList();
-  
-  // Update the state with the reversed list
-  state = state.copyWith(allMessages: updatedChats);
-}
+  void updateNewMessage(dynamic newMessage) {
+    final updatedChats = [...state.allMessages];
+    updatedChats.insert(0, newMessage);
 
+    // Reverse the updatedChats list and convert it back to a list
+    // final reversedUpdatedChats = updatedChats.reversed.toList();
+
+    // Update the state with the reversed list
+    state = state.copyWith(allMessages: updatedChats);
+  }
 
   Future<dynamic> getAllMessages(chatId) async {
     state = state.copyWith(loading: true);
@@ -462,23 +452,21 @@ void updateNewMessage(dynamic newMessage) {
     });
   }
 
-    Future<void> editGroup(groupname , chatid , context) async {
-      state = state.copyWith(secondaryLoder: true);
-    var data = {
-      'name':groupname
-    };
+  Future<void> editGroup(groupname, chatid, context) async {
+    state = state.copyWith(secondaryLoder: true);
+    var data = {'name': groupname};
 
     await repo.editGroup(data, chatid).then((res) {
       if (res['status']['success'] == true) {
-         state = state.copyWith(secondaryLoder: false);
+        state = state.copyWith(secondaryLoder: false);
         getAllGroups();
         Navigator.pop(context);
         Navigator.pop(context);
         Navigator.pop(context);
-       Utils.successBar(context: context, message: 'Group Edited Successfully');
-        
+        Utils.successBar(
+            context: context, message: 'Group Edited Successfully');
       } else {
-         state = state.copyWith(secondaryLoder: false);
+        state = state.copyWith(secondaryLoder: false);
         Utils.errorSnack(
           context: context,
           message: AppStrings.somethingWentWrong,
@@ -487,13 +475,17 @@ void updateNewMessage(dynamic newMessage) {
       G.Log(res);
     }).onError((error, stackTrace) {
       Navigator.pop(context);
-       state = state.copyWith(secondaryLoder: false);
+      state = state.copyWith(secondaryLoder: false);
       G.Log(error);
       Utils.errorSnack(
         context: context,
         message: AppStrings.somethingWentWrong,
       );
     });
+  }
+
+  clearMediaList() {
+    state = state.copyWith(media: []);
   }
 
   void addImages({

@@ -211,7 +211,7 @@ class AppStrings {
   static const String chats = "Chats";
   static const String saved = "Saved";
   static const String savedJobs = "Saved Jobs";
-  static const String jobsAlerts = "Jobs Alerts";
+  static const String jobsAlerts = "Job Alerts";
   static const String createJob = "Create Job";
   static const String draftJobs = "Draft Jobs";
   static const String editJob = "Edit Job";
@@ -620,28 +620,16 @@ class AppStrings {
   static List jobTypes = [
     {
       'name': 'Social Media',
-      'value' : 'SOCIAL_MEDIA',
+      'value': 'SOCIAL_MEDIA',
     },
     {
       'name': 'Meet and Greet',
-      'value' : 'MEET_AND_GREET',
+      'value': 'MEET_AND_GREET',
     },
-    {
-      'name': 'Autographs',
-      'value' : 'AUTOGRAPHS'
-    },
-    {
-      'name': 'Photoshoots',
-      'value' : 'PHOTO_SHOOTS'
-    },
-       {
-      'name': 'Guest Appearance',
-      'value' : 'GUEST_APPEARANCE'
-    },
-    {
-      'name': 'Others',
-      'value' : 'OTHER'
-    },
+    {'name': 'Autographs', 'value': 'AUTOGRAPHS'},
+    {'name': 'Photoshoots', 'value': 'PHOTO_SHOOTS'},
+    {'name': 'Guest Appearance', 'value': 'GUEST_APPEARANCE'},
+    {'name': 'Others', 'value': 'OTHER'},
   ];
 
   static List datePosteds = [
@@ -649,18 +637,9 @@ class AppStrings {
       'name': 'Any Time',
       'value': 'ANY_TIME',
     },
-    {
-      'name': 'Past 24 hours',
-       'value' : 'PAST_24_HOURS'
-    },
-    {
-      'name': 'Past Week',
-      'value' : 'PAST_WEEK'
-    },
-    {
-      'name': 'Past Month',
-      'value' : 'PAST_MONTH'
-    }
+    {'name': 'Past 24 hours', 'value': 'PAST_24_HOURS'},
+    {'name': 'Past Week', 'value': 'PAST_WEEK'},
+    {'name': 'Past Month', 'value': 'PAST_MONTH'}
   ];
   static List minimumCompensations = [
     {
