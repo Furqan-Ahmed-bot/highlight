@@ -23,6 +23,7 @@ class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
   final websiteController = TextEditingController();
   final zoomIdController = TextEditingController();
   final addressController = TextEditingController();
+  final industryTypeController = TextEditingController();
 
   @override
   void initState() {
@@ -34,11 +35,10 @@ class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
     phoneNumberController.text = user.businessInfo!.phoneNumber;
     emailController.text = user.businessInfo!.email;
     websiteController.text = user.businessInfo!.website;
-      selectedIndustry = ValueNotifier(user.businessInfo!.industryType);
+    // selectedIndustry = ValueNotifier(user.businessInfo!.industryType);
     //zoomIdController.text = user.businessInfo!.zoomId!;
     //addressController.text = user.businessInfo!.address!;
-    
-
+    industryTypeController.text = user.businessInfo!.industryType;
 
     super.initState();
   }
@@ -47,7 +47,7 @@ class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
   Widget build(BuildContext context) {
     final authProvider = ref.watch(businessProfileProvider);
     final authController = ref.read(businessProfileProvider.notifier);
-     final user = ref.read(businessProfileProvider).user;
+    final user = ref.read(businessProfileProvider).user;
 
     return Scaffold(
       appBar: CustomAppBar.primary(
@@ -55,25 +55,22 @@ class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
         title: AppStrings.editBusinessProfile,
         titleColor: context.primaryContainer,
         actionStr: AppStrings.save,
-        onActionTap: (){
-           var data = {
-             'organizationName' : organizationController.text,
-              'industryType' : selectedIndustry.value,
-             'founded' :  foundedController.text,
-             'overview' : overViewController.text,
-             'phoneNumber' : phoneNumberController.text,
-             'email' :emailController.text,
-             'website' : websiteController.text  
-           };
+        onActionTap: () {
+          var data = {
+            'organizationName': organizationController.text,
+            'industryType': industryTypeController.text,
+            'founded': foundedController.text,
+            'overview': overViewController.text,
+            'phoneNumber': phoneNumberController.text,
+            'email': emailController.text,
+            'website': websiteController.text
+          };
 
-            authController.updateBusinessProfile(context, data , true);
+          authController.updateBusinessProfile(context, data, true);
 
-             if(authProvider.profilePicture != null){
-
-                authController.uploadProfilePicture(context);
- 
-             }
-          
+          if (authProvider.profilePicture != null) {
+            authController.uploadProfilePicture(context);
+          }
         },
       ),
       body: ListView(
@@ -98,18 +95,24 @@ class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
             hint: AppStrings.enteryourorganizationname,
             label: AppStrings.organizationName,
           ),
+          // 0.016.sh.verticalSpace,
+          // ValueListenableBuilder(
+          //   valueListenable: selectedIndustry,
+          //   builder: (_, value, c) {
+          //     return AuthDropdown(
+          //       label: AppStrings.industryType,
+          //       hint: AppStrings.selectIndustryType,
+          //       options: AppStrings.industryTypes,
+          //       selectedOption: value,
+          //       onChanged: (newVal) => selectedIndustry.value = newVal,
+          //     );
+          //   },
+          // ),
           0.016.sh.verticalSpace,
-          ValueListenableBuilder(
-            valueListenable: selectedIndustry,
-            builder: (_, value, c) {
-              return AuthDropdown(
-                label: AppStrings.industryType,
-                hint: AppStrings.selectIndustryType,
-                options: AppStrings.industryTypes,
-                selectedOption: value,
-                onChanged: (newVal) => selectedIndustry.value = newVal,
-              );
-            },
+          AuthTextField(
+            controller: industryTypeController,
+            hint: 'Industry Type',
+            label: 'Industry Type',
           ),
           0.016.sh.verticalSpace,
           AuthTextField(
