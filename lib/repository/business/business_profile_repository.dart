@@ -48,12 +48,10 @@ class BuisnessProfileRepository {
     }
   }
 
-  Future<dynamic> editBusinessProfile(dynamic data , isBusinessInfo) async {
+  Future<dynamic> editBusinessProfile(dynamic data, isBusinessInfo) async {
     try {
       final response = await apiServices.getPatchApiResponse(
-        isBusinessInfo == true?
-        AppUrl.uploadBusinessInfo:
-        AppUrl.myProfile,
+        isBusinessInfo == true ? AppUrl.uploadBusinessInfo : AppUrl.myProfile,
         data,
         withHeader: true,
       );
@@ -64,8 +62,7 @@ class BuisnessProfileRepository {
     }
   }
 
- 
-     Future<dynamic> getBussinessProfile() async {
+  Future<dynamic> getBussinessProfile() async {
     try {
       final response = await apiServices.getGetApiResponse(
         AppUrl.myProfile,
@@ -77,5 +74,4 @@ class BuisnessProfileRepository {
       rethrow;
     }
   }
-   
 }

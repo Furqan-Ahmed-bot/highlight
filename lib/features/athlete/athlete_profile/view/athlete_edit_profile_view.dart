@@ -1,4 +1,4 @@
-// ignore_for_file: unused_local_variable, prefer_const_constructors_in_immutables, library_private_types_in_public_api, non_constant_identifier_names, prefer_const_constructors
+// ignore_for_file: unused_local_variable, prefer_const_constructors_in_immutables, library_private_types_in_public_api, non_constant_identifier_names, prefer_const_constructors, unnecessary_brace_in_string_interps, avoid_print
 
 import 'dart:io';
 
@@ -6,6 +6,7 @@ import 'package:highlight/features/athlete/athlete_create_profile/provider/athle
 import 'package:highlight/resources/basic_export.dart';
 
 final canPopProvider = StateProvider.autoDispose<bool>((ref) => false);
+List ids = [];
 
 class AthleteEditProfileView extends ConsumerStatefulWidget {
   AthleteEditProfileView({super.key});
@@ -29,6 +30,7 @@ class _AthleteEditProfileViewState
   final TextEditingController searchUniNameController = TextEditingController();
 
   List ImageList = [];
+  List deletedImageIds = [];
 
   @override
   void initState() {
@@ -65,6 +67,9 @@ class _AthleteEditProfileViewState
         authController.setSport(user.athleteInfo!.sportSubCategory!.name);
       });
     });
+
+    deletedImageIds.clear();
+    ids.clear();
 
     super.initState();
   }
@@ -104,6 +109,14 @@ class _AthleteEditProfileViewState
             // CustomDialog.backWithoutSaveDialog(context);
           }
         }, onActionTap: () {
+          if (deletedImageIds.isNotEmpty) {
+            for (var galleryItem in user!.userGallery!) {
+              if (deletedImageIds.contains(galleryItem.path)) {
+                ids.add(galleryItem.id);
+              }
+            }
+          }
+
           var data = {
             'fullName': nameController.text,
             'dateOfBirth': authProvider.dob!.toUtc().toIso8601String(),
@@ -139,6 +152,10 @@ class _AthleteEditProfileViewState
 
           if (authProvider.profilePicture != null) {
             authController.uploadProfilePicture(context);
+          }
+
+          if (authProvider.media.isNotEmpty) {
+            // authController.updateGallery(context, isEditProfile: true);
           }
 
           // authController.uploadProfilePicture(context , isEditProfile: true);
@@ -334,39 +351,6 @@ class _AthleteEditProfileViewState
               label: AppStrings.position,
             ),
             0.016.sh.verticalSpace,
-            // Text(
-            //   AppStrings.attachment,
-            //   style: context.labelMedium,
-            // ),
-            // 0.006.sh.verticalSpace,
-            // // CustomCard.uploadFileWithDottedBorder(
-            // //   context,
-            // //   title: AppStrings.uploadCoverLetter,
-            // //   file: authProvider.coverLetter,
-            // //   onTap: () {
-            // //     HelperFuctions.pickFile().then((file) {
-            // //       if (file != null) {
-            // //         authController.addCoverLetter(file);
-            // //       }
-            // //     });
-            // //   },
-            // //   onDelete: () => authController.removeCoverLetter(),
-            // // ),
-            // // 0.016.sh.verticalSpace,
-            // // CustomCard.uploadFileWithDottedBorder(
-            // //   context,
-            // //   title: AppStrings.uploadResume,
-            // //   file: authProvider.resume,
-            // //   onTap: () {
-            // //     HelperFuctions.pickFile().then((file) {
-            // //       if (file != null) {
-            // //         authController.addResume(file);
-            // //       }
-            // //     });
-            // //   },
-            // //   onDelete: () => authController.removeResume(),
-            // // ),
-            0.016.sh.verticalSpace,
             Text(
               AppStrings.athleticAchievements,
               style: context.labelLarge,
@@ -519,6 +503,10 @@ class _AthleteEditProfileViewState
                                 child: GestureDetector(
                                   onTap: () {
                                     authController.removeImage(index: index);
+                                    deletedImageIds
+                                        .add(authProvider.imageList[index]);
+
+                                    print('Deleted Urls ${deletedImageIds}');
                                   },
                                   child: Icon(
                                     Icons.cancel,
@@ -531,7 +519,7 @@ class _AthleteEditProfileViewState
                         ],
                       ),
               );
-            })
+            }),
           ],
         ),
       ),

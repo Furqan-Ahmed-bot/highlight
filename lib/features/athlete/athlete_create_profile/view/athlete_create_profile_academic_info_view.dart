@@ -91,14 +91,14 @@ class _AthleteCreateProfileAcademicInfoViewState
 
                         return AlertDialog(
                           title: TextField(
-                            style: const TextStyle(color: Colors.black),
+                            style: const TextStyle(color: Color(0XFF172671)),
                             controller: searchUniNameController,
                             decoration: const InputDecoration(
                               labelText: 'Search',
-                              labelStyle: TextStyle(color: Colors.black),
+                              labelStyle: TextStyle(color: Color(0XFF172671)),
                               prefixIcon: Icon(
                                 Icons.search,
-                                color: Colors.black,
+                                color: Color(0XFF172671),
                               ),
                             ),
                             onChanged: (value) {
@@ -120,7 +120,8 @@ class _AthleteCreateProfileAcademicInfoViewState
                                   title: Text(
                                     athleteProfileProvider
                                         .filteredUniversityData[index]['name'],
-                                    style: const TextStyle(color: Colors.black),
+                                    style: const TextStyle(
+                                        color: Color(0XFF172671)),
                                   ),
                                   onTap: () {
                                     athleteProfileController

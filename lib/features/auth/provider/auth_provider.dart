@@ -209,38 +209,35 @@ class AuthStateProvider extends StateNotifier<AuthState> {
     await repo.verifyOtp(data).then((res) async {
       G.Log(res);
       Navigator.pop(context);
-      saveUserToken(authToken);
-      await saveToken(res['data']).then((value) {
-        if (state.otpFor == OTPFor.forgot) {
-          Navigator.popAndPushNamed(
-            context,
-            RouteName.resetPassword,
-          );
-          Utils.successBar(
-            context: context,
-            message: res['message'] ?? AppStrings.otpverifiedSuccess,
-          );
-        } else {
-          state = AuthState();
-          if (AppConfig.userType == UserType.athlete) {
-            Navigator.popAndPushNamed(
-              context,
-              RouteName.athleteCreateProfilePersonalInfo,
-            );
-          } else {
-            Navigator.popAndPushNamed(
-              context,
-              RouteName.businessCreateProfilePersonalInfo,
-            );
-          }
-        }
+      saveUserToken(res['data']['token']);
+
+      if (state.otpFor == OTPFor.forgot) {
+        Navigator.popAndPushNamed(
+          context,
+          RouteName.resetPassword,
+        );
         Utils.successBar(
           context: context,
           message: res['message'] ?? AppStrings.otpverifiedSuccess,
         );
-      }).onError((error, stackTrace) {
-        throw Exception(error);
-      });
+      } else {
+        state = AuthState();
+        if (AppConfig.userType == UserType.athlete) {
+          Navigator.popAndPushNamed(
+            context,
+            RouteName.athleteCreateProfilePersonalInfo,
+          );
+        } else {
+          Navigator.popAndPushNamed(
+            context,
+            RouteName.businessCreateProfilePersonalInfo,
+          );
+        }
+      }
+      Utils.successBar(
+        context: context,
+        message: res['message'] ?? AppStrings.otpverifiedSuccess,
+      );
     }).onError((error, stackTrace) {
       G.Log(error);
       Navigator.pop(context);
@@ -268,55 +265,50 @@ class AuthStateProvider extends StateNotifier<AuthState> {
     G.Log(data);
     Utils.loader(context);
     await repo.login(data).then((res) async {
-      authToken = res['data']['token'];
+      // authToken = res['data']['token'];
       G.Log(res);
       print(res);
-      saveUserToken(authToken);
-      await saveToken(res['data']).then((v) async {
-        G.Log('login success');
-        await repo.getProfile().then((userRes) {
-          updateFcm();
-          Navigator.pop(context);
-          AppConfig.userType = (userRes['data']['role'] as String).toUserType();
-          if (AppConfig.userType == UserType.athlete) {
-            if (!userRes['data']['isProfileComplete']) {
-              Navigator.popAndPushNamed(
-                  context, RouteName.athleteCreateProfilePersonalInfo);
-            } else if (!userRes['data']['hasUpdatedAthleteInfo']) {
-              Navigator.popAndPushNamed(
-                  context, RouteName.athleteCreateProfileAcademicInfo);
-            } else {
-              ref
-                  .read(athleteCreateProfileProvider.notifier)
-                  .addAtheleteData(userRes['data']);
+      saveUserToken(res['data']['token']);
 
-              Navigator.pushNamedAndRemoveUntil(
-                  context, RouteName.athleteMainHome, (route) => false);
-            }
-          } else if (AppConfig.userType == UserType.business) {
-            if (!userRes['data']['isProfileComplete']) {
-              Navigator.popAndPushNamed(
-                  context, RouteName.businessCreateProfilePersonalInfo);
-            } else if (!userRes['data']['hasUpdatedBusinessInfo']) {
-              Navigator.popAndPushNamed(
-                  context, RouteName.businessCreateProfileBusinessInfo);
-            } else {
-              ref
-                  .read(businessProfileProvider.notifier)
-                  .addUser(userRes['data']);
-              Navigator.pushNamedAndRemoveUntil(
-                  context, RouteName.businessMainHome, (route) => false);
-            }
+      G.Log('login success');
+      await repo.getProfile().then((userRes) {
+        updateFcm();
+        Navigator.pop(context);
+        AppConfig.userType = (userRes['data']['role'] as String).toUserType();
+        if (AppConfig.userType == UserType.athlete) {
+          if (!userRes['data']['isProfileComplete']) {
+            Navigator.popAndPushNamed(
+                context, RouteName.athleteCreateProfilePersonalInfo);
+          } else if (!userRes['data']['hasUpdatedAthleteInfo']) {
+            Navigator.popAndPushNamed(
+                context, RouteName.athleteCreateProfileAcademicInfo);
           } else {
-            throw Exception();
+            ref
+                .read(athleteCreateProfileProvider.notifier)
+                .addAtheleteData(userRes['data']);
+
+            Navigator.pushNamedAndRemoveUntil(
+                context, RouteName.athleteMainHome, (route) => false);
           }
-          Utils.successBar(
-            context: context,
-            message: res['message'] ?? AppStrings.loginSuccess,
-          );
-        }).onError((error, stackTrace) {
-          throw Exception(error);
-        });
+        } else if (AppConfig.userType == UserType.business) {
+          if (!userRes['data']['isProfileComplete']) {
+            Navigator.popAndPushNamed(
+                context, RouteName.businessCreateProfilePersonalInfo);
+          } else if (!userRes['data']['hasUpdatedBusinessInfo']) {
+            Navigator.popAndPushNamed(
+                context, RouteName.businessCreateProfileBusinessInfo);
+          } else {
+            ref.read(businessProfileProvider.notifier).addUser(userRes['data']);
+            Navigator.pushNamedAndRemoveUntil(
+                context, RouteName.businessMainHome, (route) => false);
+          }
+        } else {
+          throw Exception();
+        }
+        Utils.successBar(
+          context: context,
+          message: res['message'] ?? AppStrings.loginSuccess,
+        );
       }).onError((error, stackTrace) {
         throw Exception(error);
       });
@@ -342,10 +334,10 @@ class AuthStateProvider extends StateNotifier<AuthState> {
     }
     await UserAuth().init();
     SharedPreferences spPref = await SharedPreferences.getInstance();
-    String token = spPref.getString('authtoken').toString();
-    getToken(token);
+    authToken = spPref.getString('authtoken').toString();
+    // getToken(token);
     try {
-      if (token.isNotEmpty) {
+      if (authToken.isNotEmpty) {
         await repo.getProfile().then((userRes) {
           G.Log(userRes);
           AppConfig.userType = (userRes['data']['role'] as String).toUserType();
@@ -533,53 +525,50 @@ class AuthStateProvider extends StateNotifier<AuthState> {
 
         await repo.login(data).then((res) async {
           G.Log(res);
-          saveUserToken(authToken);
-          await saveToken(res['data']).then((v) async {
-            updateFcm();
-            G.Log('login success');
-            await repo.getProfile().then((userRes) {
-              Navigator.pop(context);
-              AppConfig.userType =
-                  (userRes['data']['role'] as String).toUserType();
-              if (AppConfig.userType == UserType.athlete) {
-                if (!userRes['data']['isProfileComplete']) {
-                  Navigator.popAndPushNamed(
-                      context, RouteName.athleteCreateProfilePersonalInfo);
-                } else if (!userRes['data']['hasUpdatedAthleteInfo']) {
-                  Navigator.popAndPushNamed(
-                      context, RouteName.athleteCreateProfileAcademicInfo);
-                } else {
-                  ref
-                      .read(athleteCreateProfileProvider.notifier)
-                      .addAtheleteData(userRes['data']);
+          saveUserToken(res['data']['token']);
 
-                  Navigator.pushNamedAndRemoveUntil(
-                      context, RouteName.athleteMainHome, (route) => false);
-                }
-              } else if (AppConfig.userType == UserType.business) {
-                if (!userRes['data']['isProfileComplete']) {
-                  Navigator.popAndPushNamed(
-                      context, RouteName.businessCreateProfilePersonalInfo);
-                } else if (!userRes['data']['hasUpdatedBusinessInfo']) {
-                  Navigator.popAndPushNamed(
-                      context, RouteName.businessCreateProfileBusinessInfo);
-                } else {
-                  ref
-                      .read(businessProfileProvider.notifier)
-                      .addUser(userRes['data']);
-                  Navigator.pushNamedAndRemoveUntil(
-                      context, RouteName.businessMainHome, (route) => false);
-                }
+          updateFcm();
+          G.Log('login success');
+          await repo.getProfile().then((userRes) {
+            Navigator.pop(context);
+            AppConfig.userType =
+                (userRes['data']['role'] as String).toUserType();
+            if (AppConfig.userType == UserType.athlete) {
+              if (!userRes['data']['isProfileComplete']) {
+                Navigator.popAndPushNamed(
+                    context, RouteName.athleteCreateProfilePersonalInfo);
+              } else if (!userRes['data']['hasUpdatedAthleteInfo']) {
+                Navigator.popAndPushNamed(
+                    context, RouteName.athleteCreateProfileAcademicInfo);
               } else {
-                throw Exception();
+                ref
+                    .read(athleteCreateProfileProvider.notifier)
+                    .addAtheleteData(userRes['data']);
+
+                Navigator.pushNamedAndRemoveUntil(
+                    context, RouteName.athleteMainHome, (route) => false);
               }
-              Utils.successBar(
-                context: context,
-                message: res['message'] ?? AppStrings.loginSuccess,
-              );
-            }).onError((error, stackTrace) {
-              throw Exception(error);
-            });
+            } else if (AppConfig.userType == UserType.business) {
+              if (!userRes['data']['isProfileComplete']) {
+                Navigator.popAndPushNamed(
+                    context, RouteName.businessCreateProfilePersonalInfo);
+              } else if (!userRes['data']['hasUpdatedBusinessInfo']) {
+                Navigator.popAndPushNamed(
+                    context, RouteName.businessCreateProfileBusinessInfo);
+              } else {
+                ref
+                    .read(businessProfileProvider.notifier)
+                    .addUser(userRes['data']);
+                Navigator.pushNamedAndRemoveUntil(
+                    context, RouteName.businessMainHome, (route) => false);
+              }
+            } else {
+              throw Exception();
+            }
+            Utils.successBar(
+              context: context,
+              message: res['message'] ?? AppStrings.loginSuccess,
+            );
           }).onError((error, stackTrace) {
             throw Exception(error);
           });

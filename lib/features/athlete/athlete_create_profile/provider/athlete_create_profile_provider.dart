@@ -1,11 +1,14 @@
 // ignore_for_file: no_leading_underscores_for_local_identifiers, unnecessary_brace_in_string_interps, avoid_print, non_constant_identifier_names, unused_local_variable
 
+import 'dart:convert';
 import 'dart:io';
 import 'package:highlight/features/athlete/athlete_create_profile/state/athlete_create_profile_state.dart';
 import 'package:highlight/model/athelete_model.dart';
 import 'package:highlight/model/athletic_achievement_model.dart';
 import 'package:highlight/repository/athlete/athlete_profile_repository.dart';
 import 'package:highlight/resources/basic_export.dart';
+
+import '../../athlete_profile/view/athlete_edit_profile_view.dart';
 
 List UniversitieName = [];
 List UniversityIds = [];
@@ -172,6 +175,7 @@ class AthleteCreateProfileProvider
       );
 
       if (response['status']['success'] == true) {
+        G.Log('Profile Uploaded Successfully');
         if (isEditProfile) {
           getUserProfile();
         }
@@ -183,10 +187,46 @@ class AthleteCreateProfileProvider
     }
   }
 
+  Future<dynamic> updateGallery(context, {isEditProfile}) async {
+    var dataa = {'deleteItems': json.encode(ids)};
+
+    print(ids);
+
+    try {
+      // Filter out null values from the media list
+      final List<File> validMedia =
+          addeddImages.where((file) => file != null).cast<File>().toList();
+
+      final response = await apiServices.getPatchMulitpartApiResponse(
+        AppUrl.uploadProfileImages,
+        {},
+        files: validMedia,
+        withHeader: true,
+        key: 'images',
+      );
+
+      if (response['status']['success'] == true) {
+        G.Log('Profile Uploaded Successfully');
+        if (isEditProfile) {
+          getUserProfile();
+        }
+      }
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+
+  List<File> addeddImages = [];
   List<File?> currentImages = [];
   void addImages({
     required List<File?> files,
   }) {
+    addeddImages.add(files as File);
+
+    print('addedd Images  ${addeddImages}');
+
     // Update currentImages with existing media files
     currentImages = [...state.media];
 

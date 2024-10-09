@@ -18,12 +18,7 @@ class NetworkApiService extends BaseApiServices {
   @override
   Future getGetApiResponse(String url, {bool withToken = false}) async {
     dynamic responseJson;
-    var headers = header(
-        t: withToken
-            ? UserAuth.token.isNotEmpty
-                ? AppUrl.tempApiToken(UserAuth.token)
-                : AppUrl.tempApiToken(authToken)
-            : null);
+    var headers = header(t: withToken ? AppUrl.tempApiToken(authToken) : null);
     G.Log("api Url $url");
     G.Log("headers $headers");
     try {
@@ -81,8 +76,7 @@ class NetworkApiService extends BaseApiServices {
     try {
       if (withHeader) {
         G.Log("api Url $url");
-        G.Log(
-            "headers ${header(t: UserAuth.token.isNotEmpty ? AppUrl.tempApiToken(UserAuth.token) : AppUrl.tempApiToken(authToken))}");
+        G.Log("headers ${header(t: AppUrl.tempApiToken(authToken))}");
 
         http.Response response = await http.patch(Uri.parse(url),
             body: jsonEncode(data),

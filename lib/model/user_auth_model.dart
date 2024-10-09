@@ -1,3 +1,5 @@
+// ignore_for_file: unnecessary_brace_in_string_interps
+
 import 'package:highlight/resources/basic_export.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -27,5 +29,5 @@ saveUserToken(token) async {
 
   spPref.setString("authtoken", token);
 
-  print('Token Saved');
+  G.Log('User Token Saved ${authToken}');
 }

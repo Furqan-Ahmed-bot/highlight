@@ -194,8 +194,6 @@ class AthleteCreateProfilePersonalInfoView extends ConsumerWidget {
                   };
 
                   athleteProfileController.createProfile(context, data);
-
-                  athleteProfileController.getAllSportCategories();
                 }
                 // Navigator.pushNamed(
                 //     context, RouteName.athleteCreateProfileAcademicInfo);

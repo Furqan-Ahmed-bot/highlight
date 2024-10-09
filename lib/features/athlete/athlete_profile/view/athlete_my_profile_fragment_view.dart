@@ -29,33 +29,29 @@ class AthleteMyProfileView extends StatelessWidget {
               ),
             ),
             16.h.verticalSpace,
-            SizedBox(
-              height: 0.3.sh,
-              width: 1.sw,
-              child: GridView.builder(
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 3,
-                    crossAxisSpacing: 15,
-                    mainAxisSpacing: 15,
-                    mainAxisExtent: 117),
-                itemCount: user.userGallery!.length,
-                itemBuilder: (_, i) {
-                  return Container(
-                    height: 117.h,
-                    width: 117.w,
-                    decoration: BoxDecoration(
-                      color: context.primary,
-                      borderRadius: BorderRadius.circular(7.r),
-                      image: DecorationImage(
-                        image:
-                            NetworkImage(user.userGallery![i].path.toString()),
-                        fit: BoxFit.cover,
-                      ),
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 3,
+                  crossAxisSpacing: 15,
+                  mainAxisSpacing: 15,
+                  mainAxisExtent: 117),
+              itemCount: user.userGallery!.length,
+              itemBuilder: (_, i) {
+                return Container(
+                  height: 117.h,
+                  width: 117.w,
+                  decoration: BoxDecoration(
+                    color: context.primary,
+                    borderRadius: BorderRadius.circular(7.r),
+                    image: DecorationImage(
+                      image: NetworkImage(user.userGallery![i].path.toString()),
+                      fit: BoxFit.cover,
                     ),
-                  );
-                },
-              ),
+                  ),
+                );
+              },
             ),
           ],
         ],
@@ -232,12 +228,15 @@ class AthleteMyProfileView extends StatelessWidget {
               value: '${user.athleteInfo!.position}',
             ),
             24.h.verticalSpace,
-            socialMediaBar(context, user.athleteInfo!.instagramFollowersCount),
-            // 24.h.verticalSpace,
+            user.athleteInfo!.instagramFollowersCount == null
+                ? socialMediaBar(context, 0)
+                : socialMediaBar(
+                    context, user.athleteInfo!.instagramFollowersCount),
+            24.h.verticalSpace,
             ...aboutDetailColumn(
               context,
               label: AppStrings.biography,
-              value: '${user.athleteInfo!.bio}',
+              value: '${user.athleteInfo!.bio ?? ''}',
             ),
           ],
         ),
