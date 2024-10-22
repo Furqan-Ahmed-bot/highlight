@@ -187,43 +187,43 @@ class AthleteCreateProfileProvider
     }
   }
 
-  Future<dynamic> updateGallery(context, {isEditProfile}) async {
-    var dataa = {'deleteItems': json.encode(ids)};
+  // Future<dynamic> updateGallery(context, {isEditProfile}) async {
+  //   var dataa = {'deleteItems': json.encode(ids)};
 
-    print(ids);
+  //   print(ids);
 
-    try {
-      // Filter out null values from the media list
-      final List<File> validMedia =
-          addeddImages.where((file) => file != null).cast<File>().toList();
+  //   try {
+  //     // Filter out null values from the media list
+  //     final List<File> validMedia =
+  //         addeddImages.where((file) => file != null).cast<File>().toList();
 
-      final response = await apiServices.getPatchMulitpartApiResponse(
-        AppUrl.uploadProfileImages,
-        {},
-        files: validMedia,
-        withHeader: true,
-        key: 'images',
-      );
+  //     final response = await apiServices.getPatchMulitpartApiResponse(
+  //       AppUrl.uploadProfileImages,
+  //       dataa,
+  //       files: addeddImages,
+  //       withHeader: true,
+  //       key: 'images',
+  //     );
 
-      if (response['status']['success'] == true) {
-        G.Log('Profile Uploaded Successfully');
-        if (isEditProfile) {
-          getUserProfile();
-        }
-      }
-      return response;
-    } on Exception catch (e) {
-      G.Log(e);
-      rethrow;
-    }
-  }
+  //     if (response['status']['success'] == true) {
+  //       G.Log('Profile Uploaded Successfully');
+  //       if (isEditProfile) {
+  //         getUserProfile();
+  //       }
+  //     }
+  //     return response;
+  //   } on Exception catch (e) {
+  //     G.Log(e);
+  //     rethrow;
+  //   }
+  // }
 
-  List<File> addeddImages = [];
+  List addeddImages = [];
   List<File?> currentImages = [];
   void addImages({
     required List<File?> files,
   }) {
-    addeddImages.add(files as File);
+    addeddImages.add(files);
 
     print('addedd Images  ${addeddImages}');
 
