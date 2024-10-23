@@ -145,15 +145,15 @@ class AthleteModel {
 class AthleteInfo {
   int? id;
   int? userId;
-  Null? instagramUsername;
-  Null? instagramFollowersCount;
+  String? instagramUsername;
+  int? instagramFollowersCount;
   int? universityId;
   String? experience;
-  Null? schoolName;
-  Null? universityName;
+  String? schoolName;
+  String? universityName;
   int? sportSubCategoryId;
   String? position;
-  Null? attachment;
+  String? attachment;
   String? bio;
   String? createdAt;
   String? updatedAt;

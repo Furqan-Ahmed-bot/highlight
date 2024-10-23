@@ -1,8 +1,8 @@
 class AppStrings {
   // Titles
   // > Agreeement
-  static const String photosVideos = 'Photos/Videos';
-  static const String addPhotosVideos = 'Add Photos/Videos';
+  static const String photosVideos = 'Photos';
+  static const String addPhotosVideos = 'Add Photos';
   static const String addPhotos = 'Add Photos';
   static const String jobDetails = 'Job Details';
   static const String viewApplicants = 'View Applicants';

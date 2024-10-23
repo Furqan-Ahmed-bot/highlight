@@ -38,7 +38,6 @@ class _AthleteEditProfileViewState
       final user = ref.watch(athleteCreateProfileProvider).atheletedata;
       final authController = ref.read(athleteCreateProfileProvider.notifier);
       ref.read(athleteCreateProfileProvider.notifier).getAllUniversities();
-
       nameController.text = user!.fullName!;
       addressController.text = user.address!;
       phoneNoController.text = user.phoneNumber!;
@@ -154,8 +153,8 @@ class _AthleteEditProfileViewState
             authController.uploadProfilePicture(context);
           }
 
-          if (authProvider.media.isNotEmpty) {
-            // authController.updateGallery(context, isEditProfile: true);
+          if (authProvider.media.isNotEmpty || ids.isNotEmpty) {
+            authController.updateGallery(context, isEditProfile: true);
           }
 
           // authController.uploadProfilePicture(context , isEditProfile: true);

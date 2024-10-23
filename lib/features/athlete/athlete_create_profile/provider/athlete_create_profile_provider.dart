@@ -187,60 +187,69 @@ class AthleteCreateProfileProvider
     }
   }
 
-  // Future<dynamic> updateGallery(context, {isEditProfile}) async {
-  //   var dataa = {'deleteItems': json.encode(ids)};
+  Future<dynamic> updateGallery(context, {isEditProfile}) async {
+    Map<String, String> dataa = {};
 
-  //   print(ids);
+    // Check if the 'ids' list is not empty before adding 'deleteItems' to the map
+    if (ids.isNotEmpty) {
+      dataa['deleteItems'] = ids.join(',');
+    }
+    try {
+      final response = await apiServices.getPatchMulitpartApiResponse(
+        AppUrl.uploadProfileImages,
+        dataa,
+        files: addeddImages,
+        withHeader: true,
+        key: 'images',
+      );
 
-  //   try {
-  //     // Filter out null values from the media list
-  //     final List<File> validMedia =
-  //         addeddImages.where((file) => file != null).cast<File>().toList();
+      if (response['status']['success'] == true) {
+        G.Log('Profile Uploaded Successfully');
+        if (isEditProfile) {
+          getUserProfile();
+          addeddImages.clear();
+          ids.clear();
+        }
+      }
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
 
-  //     final response = await apiServices.getPatchMulitpartApiResponse(
-  //       AppUrl.uploadProfileImages,
-  //       dataa,
-  //       files: addeddImages,
-  //       withHeader: true,
-  //       key: 'images',
-  //     );
-
-  //     if (response['status']['success'] == true) {
-  //       G.Log('Profile Uploaded Successfully');
-  //       if (isEditProfile) {
-  //         getUserProfile();
-  //       }
-  //     }
-  //     return response;
-  //   } on Exception catch (e) {
-  //     G.Log(e);
-  //     rethrow;
-  //   }
-  // }
-
-  List addeddImages = [];
+  List<File> addeddImages = [];
   List<File?> currentImages = [];
+
   void addImages({
     required List<File?> files,
   }) {
-    addeddImages.add(files);
+    // Loop through the list of files and add them to addeddImages
+    for (var file in files) {
+      if (file != null) {
+        addeddImages.add(file);
+      }
+    }
 
-    print('addedd Images  ${addeddImages}');
+    print('Added Images: ${addeddImages}');
 
     // Update currentImages with existing media files
     currentImages = [...state.media];
 
     // Add the new files to the currentImages list
-    currentImages.addAll(files);
+    currentImages.addAll(files.where((file) => file != null));
 
     // Convert the File objects to their paths
-    List<String> paths = currentImages.map((image) => image!.path).toList();
+    List<String> paths = currentImages
+        .where((image) => image != null)
+        .map((image) => image!.path)
+        .toList();
 
     // Update the state with the new media list
     state = state.copyWith(media: currentImages);
 
     // Initialize the imageList
-    List images = [...state.imageList];
+    List<String> images = [...state.imageList];
 
     // Get the last path from the list of paths
     String lastPath = paths.last;
@@ -254,33 +263,28 @@ class AthleteCreateProfileProvider
     // Update the state with the new imageList
     state = state.copyWith(imageList: images);
 
-    print('Images $images');
+    print('Images: $images');
   }
 
   void removeImage({
     int? index,
   }) {
     if (index != null) {
-      // Clone media and image list from the state
       List<File?> _media = [...state.media];
       List images = [...state.imageList];
 
-      // Check if media is not empty and index is within bounds
       if (_media.isNotEmpty && index < _media.length) {
         _media.removeAt(index);
       }
 
-      // Check if image list is not empty and index is within bounds
       if (images.isNotEmpty && index < images.length) {
         images.removeAt(index);
       }
 
-      // Update currentImages if it's not empty and index is valid
       if (currentImages.isNotEmpty && index < currentImages.length) {
         currentImages.removeAt(index);
       }
 
-      // Update the state with the modified media and imageList
       state = state.copyWith(media: _media, imageList: images);
 
       print('Updated Images: $currentImages');

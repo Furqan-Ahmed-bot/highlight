@@ -1,5 +1,6 @@
 // ignore_for_file: must_be_immutable
 
+import 'package:highlight/features/athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
 import 'package:highlight/features/business/business_profile/provider/business_profile_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
@@ -24,10 +25,12 @@ class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
   final zoomIdController = TextEditingController();
   final addressController = TextEditingController();
   final industryTypeController = TextEditingController();
+  final searchUniNameController = TextEditingController();
 
   @override
   void initState() {
     final user = ref.read(businessProfileProvider).user;
+    final authController = ref.read(businessProfileProvider.notifier);
 
     organizationController.text = user!.businessInfo!.organizationName;
     foundedController.text = user.businessInfo!.founded;
@@ -39,6 +42,11 @@ class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
     //zoomIdController.text = user.businessInfo!.zoomId!;
     //addressController.text = user.businessInfo!.address!;
     industryTypeController.text = user.businessInfo!.industryType;
+    Future.microtask(() {
+      ref.read(businessProfileProvider.notifier).getAllUniversities();
+
+      authController.EditBussinessUniversityName(user.businessInfo!.university);
+    });
 
     super.initState();
   }
@@ -48,6 +56,7 @@ class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
     final authProvider = ref.watch(businessProfileProvider);
     final authController = ref.read(businessProfileProvider.notifier);
     final user = ref.read(businessProfileProvider).user;
+    final athleteProfileProvider = ref.watch(athleteCreateProfileProvider);
 
     return Scaffold(
       appBar: CustomAppBar.primary(
@@ -56,7 +65,7 @@ class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
         titleColor: context.primaryContainer,
         actionStr: AppStrings.save,
         onActionTap: () {
-          var data = {
+          Map<String, Object?> data = {
             'organizationName': organizationController.text,
             'industryType': industryTypeController.text,
             'founded': foundedController.text,
@@ -65,6 +74,10 @@ class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
             'email': emailController.text,
             'website': websiteController.text
           };
+
+          if (authProvider.selectedUniversityId != null) {
+            data['universityId'] = authProvider.selectedUniversityId;
+          }
 
           authController.updateBusinessProfile(context, data, true);
 
@@ -90,6 +103,7 @@ class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
             ),
           ),
           50.h.verticalSpace,
+
           AuthTextField(
             controller: organizationController,
             hint: AppStrings.enteryourorganizationname,
@@ -109,6 +123,78 @@ class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
           //   },
           // ),
           0.016.sh.verticalSpace,
+          InkWell(
+            onTap: () {
+              showDialog(
+                context: context,
+                builder: (context) {
+                  return Consumer(
+                    // Use Consumer to watch the provider
+                    builder: (context, ref, _) {
+                      final BProfileProvider =
+                          ref.watch(businessProfileProvider);
+
+                      return AlertDialog(
+                        title: TextField(
+                          style: const TextStyle(color: Color(0XFF172671)),
+                          controller: searchUniNameController,
+                          decoration: const InputDecoration(
+                            labelText: 'Search',
+                            labelStyle: TextStyle(color: Color(0XFF172671)),
+                            prefixIcon: Icon(
+                              Icons.search,
+                              color: Color(0XFF172671),
+                            ),
+                          ),
+                          onChanged: (value) {
+                            if (value.isNotEmpty) {
+                              authController.selectUniversity(value);
+                            }
+                          },
+                        ),
+                        content: SizedBox(
+                          height: 300,
+                          width: 300,
+                          child: ListView.builder(
+                            itemCount:
+                                BProfileProvider.filteredUniversityData.length,
+                            shrinkWrap: true,
+                            itemBuilder: (context, index) {
+                              return ListTile(
+                                title: Text(
+                                  BProfileProvider.filteredUniversityData[index]
+                                      ['name'],
+                                  style:
+                                      const TextStyle(color: Color(0XFF172671)),
+                                ),
+                                onTap: () {
+                                  authController.selectUniversityName(
+                                      authProvider
+                                          .filteredUniversityData[index]);
+                                  Navigator.pop(
+                                      context,
+                                      authProvider
+                                          .filteredUniversityData[index]);
+                                },
+                              );
+                            },
+                          ),
+                        ),
+                      );
+                    },
+                  );
+                },
+              );
+            },
+            child: AuthDropdown(
+              options: athleteProfileProvider.allUniversitiesNames,
+              label: 'University',
+              hint: authProvider.selectedUniversity.toString(),
+              selectedOption: authProvider.selectedUniversity,
+            ),
+          ),
+          0.017.sh.verticalSpace,
+
           AuthTextField(
             controller: industryTypeController,
             hint: 'Industry Type',

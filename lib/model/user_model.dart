@@ -9,8 +9,6 @@ class UserModel extends Equatable {
   final String? gender;
   final String address;
   final String phoneNumber;
-  final String? instagramUsername;
-  final int? instagramFollowersCount;
   final String? zoomId;
   final String role;
   final String loginMethod;
@@ -27,7 +25,10 @@ class UserModel extends Equatable {
   final String createdAt;
   final String updatedAt;
   final UserBusinessInfo? businessInfo;
+  final List<UserAthleticAchievement> userAthleticAchievements;
+  final List<UserGalleryItem> userGallery;
   final int age;
+  final double averageReceivedRating;
 
   const UserModel({
     required this.id,
@@ -37,8 +38,6 @@ class UserModel extends Equatable {
     this.gender,
     required this.address,
     required this.phoneNumber,
-    this.instagramUsername,
-    this.instagramFollowersCount,
     this.zoomId,
     required this.role,
     required this.loginMethod,
@@ -55,7 +54,10 @@ class UserModel extends Equatable {
     required this.createdAt,
     required this.updatedAt,
     this.businessInfo,
+    required this.userAthleticAchievements,
+    required this.userGallery,
     required this.age,
+    required this.averageReceivedRating,
   });
 
   @override
@@ -67,8 +69,6 @@ class UserModel extends Equatable {
         gender,
         address,
         phoneNumber,
-        instagramUsername,
-        instagramFollowersCount,
         zoomId,
         role,
         loginMethod,
@@ -85,7 +85,10 @@ class UserModel extends Equatable {
         createdAt,
         updatedAt,
         businessInfo,
+        userAthleticAchievements,
+        userGallery,
         age,
+        averageReceivedRating,
       ];
 
   Map<String, dynamic> toMap() {
@@ -97,8 +100,6 @@ class UserModel extends Equatable {
       'gender': gender,
       'address': address,
       'phoneNumber': phoneNumber,
-      'instagramUsername': instagramUsername,
-      'instagramFollowersCount': instagramFollowersCount,
       'zoomId': zoomId,
       'role': role,
       'loginMethod': loginMethod,
@@ -114,8 +115,14 @@ class UserModel extends Equatable {
       'fcmToken': fcmToken,
       'createdAt': createdAt,
       'updatedAt': updatedAt,
-      'BusinessInfo': businessInfo?.toMap(),
+      'businessInfo': businessInfo?.toMap(),
+      'userAthleticAchievements': userAthleticAchievements
+          .map((achievement) => achievement.toMap())
+          .toList(),
+      'userGallery':
+          userGallery.map((galleryItem) => galleryItem.toMap()).toList(),
       'age': age,
+      'averageReceivedRating': averageReceivedRating,
     };
   }
 
@@ -128,8 +135,6 @@ class UserModel extends Equatable {
       gender: map['gender'] as String?,
       address: map['address'] as String,
       phoneNumber: map['phoneNumber'] as String,
-      instagramUsername: map['instagramUsername'] as String?,
-      instagramFollowersCount: map['instagramFollowersCount'] as int?,
       zoomId: map['zoomId'] as String?,
       role: map['role'] as String,
       loginMethod: map['loginMethod'] as String,
@@ -149,7 +154,16 @@ class UserModel extends Equatable {
           ? UserBusinessInfo.fromMap(
               map['BusinessInfo'] as Map<String, dynamic>)
           : null,
+      userAthleticAchievements: List<UserAthleticAchievement>.from(
+        map['UserAthleticAchievements'].map(
+            (x) => UserAthleticAchievement.fromMap(x as Map<String, dynamic>)),
+      ),
+      userGallery: List<UserGalleryItem>.from(
+        map['UserGallery']
+            .map((x) => UserGalleryItem.fromMap(x as Map<String, dynamic>)),
+      ),
       age: map['age'] as int,
+      averageReceivedRating: (map['averageReceivedRating'] as num).toDouble(),
     );
   }
 
@@ -174,6 +188,7 @@ class UserBusinessInfo extends Equatable {
   final bool isPremium;
   final String createdAt;
   final String updatedAt;
+  final University? university;
 
   const UserBusinessInfo({
     required this.id,
@@ -190,6 +205,7 @@ class UserBusinessInfo extends Equatable {
     required this.isPremium,
     required this.createdAt,
     required this.updatedAt,
+    this.university,
   });
 
   @override
@@ -208,6 +224,7 @@ class UserBusinessInfo extends Equatable {
         isPremium,
         createdAt,
         updatedAt,
+        university,
       ];
 
   Map<String, dynamic> toMap() {
@@ -226,6 +243,7 @@ class UserBusinessInfo extends Equatable {
       'isPremium': isPremium,
       'createdAt': createdAt,
       'updatedAt': updatedAt,
+      'University': university?.toMap(),
     };
   }
 
@@ -245,6 +263,9 @@ class UserBusinessInfo extends Equatable {
       isPremium: map['isPremium'] as bool,
       createdAt: map['createdAt'] as String,
       updatedAt: map['updatedAt'] as String,
+      university: map['University'] != null
+          ? University.fromMap(map['University'] as Map<String, dynamic>)
+          : null,
     );
   }
 
@@ -252,4 +273,117 @@ class UserBusinessInfo extends Equatable {
 
   factory UserBusinessInfo.fromJson(String source) =>
       UserBusinessInfo.fromMap(json.decode(source) as Map<String, dynamic>);
+}
+
+class University extends Equatable {
+  final int id;
+  final String name;
+  final String createdAt;
+
+  const University({
+    required this.id,
+    required this.name,
+    required this.createdAt,
+  });
+
+  @override
+  List<Object?> get props => [id, name, createdAt];
+
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'name': name,
+      'createdAt': createdAt,
+    };
+  }
+
+  factory University.fromMap(Map<String, dynamic> map) {
+    return University(
+      id: map['id'] as int,
+      name: map['name'] as String,
+      createdAt: map['createdAt'] as String,
+    );
+  }
+
+  String toJson() => json.encode(toMap());
+
+  factory University.fromJson(String source) =>
+      University.fromMap(json.decode(source) as Map<String, dynamic>);
+}
+
+class UserAthleticAchievement extends Equatable {
+  final int id;
+  final String title;
+  final String description;
+  final String achievedAt;
+
+  const UserAthleticAchievement({
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.achievedAt,
+  });
+
+  @override
+  List<Object?> get props => [id, title, description, achievedAt];
+
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'title': title,
+      'description': description,
+      'achievedAt': achievedAt,
+    };
+  }
+
+  factory UserAthleticAchievement.fromMap(Map<String, dynamic> map) {
+    return UserAthleticAchievement(
+      id: map['id'] as int,
+      title: map['title'] as String,
+      description: map['description'] as String,
+      achievedAt: map['achievedAt'] as String,
+    );
+  }
+
+  String toJson() => json.encode(toMap());
+
+  factory UserAthleticAchievement.fromJson(String source) =>
+      UserAthleticAchievement.fromMap(
+          json.decode(source) as Map<String, dynamic>);
+}
+
+class UserGalleryItem extends Equatable {
+  final int id;
+  final String imageUrl;
+  final String uploadedAt;
+
+  const UserGalleryItem({
+    required this.id,
+    required this.imageUrl,
+    required this.uploadedAt,
+  });
+
+  @override
+  List<Object?> get props => [id, imageUrl, uploadedAt];
+
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'imageUrl': imageUrl,
+      'uploadedAt': uploadedAt,
+    };
+  }
+
+  factory UserGalleryItem.fromMap(Map<String, dynamic> map) {
+    return UserGalleryItem(
+      id: map['id'] as int,
+      imageUrl: map['imageUrl'] as String,
+      uploadedAt: map['uploadedAt'] as String,
+    );
+  }
+
+  String toJson() => json.encode(toMap());
+
+  factory UserGalleryItem.fromJson(String source) =>
+      UserGalleryItem.fromMap(json.decode(source) as Map<String, dynamic>);
 }

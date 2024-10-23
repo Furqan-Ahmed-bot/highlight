@@ -37,6 +37,14 @@ class BusinessProfileProvider extends StateNotifier<BusinessProfileState> {
     state = state.copyWith(user: UserModel.fromMap(userData));
   }
 
+  void EditBussinessUniversityName(value) {
+    state = state.copyWith(selectedUniversity: value.name);
+    state = state.copyWith(selectedUniversityId: value.id);
+
+    G.Log('Bussiness University value: ${state.selectedUniversityId}');
+    G.Log('Bussiness University value: ${state.selectedUniversity}');
+  }
+
   Future<void> createProfile(BuildContext context, data) async {
     Utils.loader(context);
     List<Future<void>> futures = [repo.uploadProfileInfo(data)];

@@ -1,4 +1,4 @@
-// ignore_for_file: unused_local_variable, unnecessary_null_comparison
+// ignore_for_file: unused_local_variable, unnecessary_null_comparison, no_leading_underscores_for_local_identifiers, use_build_context_synchronously
 
 import 'dart:convert';
 import 'dart:developer';
