@@ -19,6 +19,20 @@ class BuisnessProfileRepository {
     }
   }
 
+
+
+  Future<dynamic> getAllUniversities() async {
+    try {
+      final response = await apiServices.getGetApiResponse(
+        AppUrl.getAllUniversities,
+      );
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+  
   Future<dynamic> uploadBusinessInfo(dynamic data) async {
     try {
       final response = await apiServices.getPatchApiResponse(

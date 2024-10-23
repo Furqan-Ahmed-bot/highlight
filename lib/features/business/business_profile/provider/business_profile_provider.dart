@@ -111,6 +111,29 @@ class BusinessProfileProvider extends StateNotifier<BusinessProfileState> {
     });
   }
 
+  void selectUniversity(university) {
+    if (university.isNotEmpty) {
+      List<dynamic> filtereddata = state.allUniversities
+          .where((item) =>
+              item['name'].toLowerCase().contains(university.toLowerCase()))
+          .toList();
+
+      state = state.copyWith(filteredUniversityData: filtereddata);
+    } else {
+      // state.filteredUniversityData = state.allUniversitiesNames;
+      state =
+          state.copyWith(filteredUniversityData: state.allUniversitiesNames);
+    }
+    print('sports value ${state.filteredUniversityData}');
+  }
+
+  void selectUniversityName(value) {
+    state = state.copyWith(selectedUniversity: value['name']);
+    state = state.copyWith(selectedUniversityId: value['id']);
+
+    print('sports value ${state.selectedUniversityId}');
+  }
+
   Future<void> updateBusinessProfile(
       BuildContext context, data, isBusinessInfo) async {
     final authController = ref.read(authStateProvider.notifier);
@@ -128,6 +151,30 @@ class BusinessProfileProvider extends StateNotifier<BusinessProfileState> {
         context: context,
         message: error.toString(),
       );
+    });
+  }
+
+  Future<void> getAllUniversities() async {
+    state = state.copyWith(loading: true);
+    await repo.getAllUniversities().then((res) {
+      List<String> allUniversitytName = [];
+      final data = res["data"];
+
+      for (var i = 0; i < data.length; i++) {
+        allUniversitytName.add(data[i]['name']);
+      }
+
+      state = state.copyWith(allUniversities: res['data']);
+      state = state.copyWith(allUniversitiesNames: allUniversitytName);
+      state = state.copyWith(filteredUniversityData: res['data']);
+
+      state = state.copyWith(loading: false);
+
+      G.Log(data);
+    }).onError((error, stackTrace) {
+      state = state.copyWith(loading: false);
+      G.Log(error);
+      throw error ?? Exception(AppStrings.somethingWentWrong);
     });
   }
 
