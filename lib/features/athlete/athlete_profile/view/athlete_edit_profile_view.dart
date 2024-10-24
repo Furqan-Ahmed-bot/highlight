@@ -122,8 +122,11 @@ class _AthleteEditProfileViewState
             'gender': genderController.text,
             'address': addressController.text,
             'phoneNumber': phoneNoController.text,
-            'zoomId': zoomIdController.text
           };
+
+          if (zoomIdController.text.isNotEmpty) {
+            data['zoomId'] = zoomIdController.text;
+          }
 
           Map<String, Object?> data2 = {
             // 'sportId': 1,
@@ -313,6 +316,7 @@ class _AthleteEditProfileViewState
                 );
               },
               child: AuthDropdown(
+                optionaltextcolour: true,
                 options: authProvider.allUniversitiesNames,
                 label: 'University',
                 hint: 'Select university',

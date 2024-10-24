@@ -7,6 +7,8 @@ import 'package:highlight/resources/basic_export.dart';
 var notificationCount;
 var authToken;
 
+var jobid;
+
 class G {
   static var fcmToken;
   static var widthdrawbalance;

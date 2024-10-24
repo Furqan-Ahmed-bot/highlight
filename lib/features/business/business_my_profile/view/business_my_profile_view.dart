@@ -24,8 +24,8 @@ class BusinessMyProfileView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.read(businessJobProvider.notifier);
     //final jobsProvider = ref.watch(businessJobProvider);
-      // final jobsalertProvider = ref.watch(businessJobProvider);
-       final jobsProvider = ref.watch(jobsFutureProvider);
+    // final jobsalertProvider = ref.watch(businessJobProvider);
+    final jobsProvider = ref.watch(jobsFutureProvider);
 
     return Scaffold(
       appBar: CustomAppBar.primary(
@@ -68,22 +68,21 @@ class BusinessMyProfileView extends ConsumerWidget {
               child: ValueListenableBuilder(
                 valueListenable: currentTabIndex,
                 builder: (_, v, c) {
-                  return
-                  v == 0
-                   ? 
-                   jobsProvider.when(data: (data)=>jobTabUI(context , data),        error: (error, stackTrace) => Center(
-            child: Text(
-              error.toString(),
-            ),
-          ),
-          loading: () => Center(
-            child: Utils.spinkitCircle(
-              size: 50,
-            ),
-          ),):
-              
-                  
-                   aboutTabUI(context);
+                  return v == 0
+                      ? jobsProvider.when(
+                          data: (data) => jobTabUI(context, data),
+                          error: (error, stackTrace) => Center(
+                            child: Text(
+                              error.toString(),
+                            ),
+                          ),
+                          loading: () => Center(
+                            child: Utils.spinkitCircle(
+                              size: 50,
+                            ),
+                          ),
+                        )
+                      : aboutTabUI(context);
                 },
               ),
             ),
@@ -165,11 +164,12 @@ class BusinessMyProfileView extends ConsumerWidget {
     });
   }
 
-  Widget jobTabUI(BuildContext context , data) {
+  Widget jobTabUI(BuildContext context, data) {
     return ListView.separated(
-      itemBuilder: (_, i) => CustomCard.businessMyJob(context, id: '$i' , data: data['All'][0]),
+      itemBuilder: (_, i) =>
+          CustomCard.businessMyJob(context, id: '$i', data: data['All'][0]),
       separatorBuilder: (_, i) => G.divider(context, h: 40.h),
-      itemCount:  data['All'].length,
+      itemCount: data['All'].length,
     );
   }
 
@@ -284,15 +284,19 @@ class BusinessMyProfileView extends ConsumerWidget {
                 label: AppStrings.website,
                 value: '${user.businessInfo!.website}'),
             20.h.verticalSpace,
+            aboutDetailRow(context,
+                label: "University",
+                value: '${user.businessInfo!.university?.name ?? 'None'}'),
+            20.h.verticalSpace,
             aboutDetailRow(
               context,
               label: AppStrings.zoomId,
-              value: '${user!.businessInfo!.zoomId}',
+              value: '${user!.businessInfo!.zoomId ?? 'None'}',
             ),
             20.h.verticalSpace,
             aboutDetailRow(context,
                 label: AppStrings.address,
-                value: '${user!.businessInfo!.address}'),
+                value: '${user!.businessInfo!.address ?? 'None'}'),
           ],
         ),
       );
@@ -381,8 +385,7 @@ class BusinessMyProfileView extends ConsumerWidget {
           ],
         ),
       );
-    }
-    );
+    });
   }
 
   Widget aboutDetailRow(BuildContext context, {required String label, value}) {
@@ -398,9 +401,10 @@ class BusinessMyProfileView extends ConsumerWidget {
         ),
         12.w.horizontalSpace,
         ConstrainedBox(
-          constraints: BoxConstraints(minWidth: 39.w, maxWidth: 256.w),
+          constraints: BoxConstraints(minWidth: 39.w, maxWidth: 240.w),
           child: Text(
             value,
+            overflow: TextOverflow.ellipsis,
             style: context.titleMedium.copyWith(
               color: context.outline,
             ),

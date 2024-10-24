@@ -62,14 +62,14 @@ class _AthleteCreateProfileAcademicInfoViewState
         child: ListView(
           padding: EdgeInsets.symmetric(horizontal: 0.055.sw, vertical: 34.h),
           children: [
-            AuthTextField(
-              maxLine: 1,
-              label: AppStrings.instgramUserName,
-              hint: AppStrings.enterYourInstgramUserName,
-              icon: AppAssets.svg.profileGrey,
-              controller: instgramUserNameController,
-            ),
-            0.017.sh.verticalSpace,
+            // AuthTextField(
+            //   maxLine: 1,
+            //   label: AppStrings.instgramUserName,
+            //   hint: AppStrings.enterYourInstgramUserName,
+            //   icon: AppAssets.svg.profileGrey,
+            //   controller: instgramUserNameController,
+            // ),
+            // 0.017.sh.verticalSpace,
             // AuthTextField(
             //   maxLine: 1,
             //   label: AppStrings.schoolName,
@@ -144,6 +144,7 @@ class _AthleteCreateProfileAcademicInfoViewState
                 );
               },
               child: AuthDropdown(
+                optionaltextcolour: true,
                 options: athleteProfileProvider.allUniversitiesNames,
                 label: 'University',
                 hint: 'Select university',

@@ -190,8 +190,10 @@ class AthleteCreateProfilePersonalInfoView extends ConsumerWidget {
                     "gender": athleteProfileProvider.gender!.toUpperCase(),
                     "address": addressController.text.trim(),
                     "phoneNumber": "+1 ${phoneNumberController.text.trim()}",
-                    "zoomId": zoomIdController.text.trim()
                   };
+                  if (zoomIdController.text.isNotEmpty) {
+                    data['zoomId'] = zoomIdController.text.trim();
+                  }
 
                   athleteProfileController.createProfile(context, data);
                 }

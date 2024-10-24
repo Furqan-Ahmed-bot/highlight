@@ -1,4 +1,4 @@
-// ignore_for_file: must_be_immutable, unused_local_variable
+// ignore_for_file: must_be_immutable, unused_local_variable, prefer_const_constructors
 
 import 'package:highlight/features/athlete/chat/provider/chat_provider.dart';
 import 'package:highlight/features/widgets/input_formatters.dart';
@@ -370,6 +370,7 @@ class AuthPhoneField extends StatelessWidget {
 }
 
 class AuthDropdown extends StatelessWidget {
+  final bool optionaltextcolour;
   final String? selectedOption;
   final String? hint;
   final String? label;
@@ -382,6 +383,7 @@ class AuthDropdown extends StatelessWidget {
 
   const AuthDropdown({
     super.key,
+    this.optionaltextcolour = false,
     this.hint,
     this.label,
     this.icon,
@@ -429,7 +431,10 @@ class AuthDropdown extends StatelessWidget {
             items: options.map((String option) {
               return DropdownMenuItem(
                 value: option,
-                child: Text(option.capitalizeEachWord()),
+                child: Text(option.capitalizeEachWord(),
+                    style: optionaltextcolour == true
+                        ? TextStyle(color: Color(0XFF172671))
+                        : TextStyle()),
               );
             }).toList(),
             onChanged: onChanged,

@@ -339,53 +339,43 @@ class _JobDetailViewState extends ConsumerState<JobDetailView> {
                 ],
               ),
         bottomNavigationBar: getSingleJob.singleJob['UserSavedJobs'] != null
-            ? 
-            Padding(
+            ? Padding(
                 padding: EdgeInsets.only(
                   left: 0.055.sw,
                   right: 0.055.sw,
                   bottom: 0.035.sh,
                   top: 0.016.sh,
                 ),
-                child:
-                
-                   getSingleJob.singleJob['status'] == 'COMPLETED'?
-                   CustomTextButton(
-                     onTap: (){
-                       
-                     },
-                     bgColor: context.primary,
-                     text: 'Completed',
-                   ):
-                
-                 CustomTextButton(
-                 
-                
-                  onTap: () {
-                   
-                    if(getSingleJob.singleJob['JobApplications'].isEmpty){
-                      Navigator.pushNamed(
-                          context,
-                          RouteName.jobApply,
-                          arguments:
-                              MyArguments(data: getSingleJob.singleJob['id']),
-                        );
-                    }
-                    else if(getSingleJob.singleJob['status'] == 'FILLED'){
-                        jobProvider.MarkAsComplete(context,  getSingleJob.singleJob['id']);
-                    }
-      
-
-                  } ,
-                   
-                  bgColor: context.primary,
-                  text: getSingleJob.singleJob['status'] == 'FILLED'
-                      ? 'Mark as Complete': 
-                       getSingleJob.singleJob['JobApplications'].isNotEmpty?
-                        'Applied':
-                      AppStrings.applyNow
-                      ,
-                ),
+                child: getSingleJob.singleJob['status'] == 'COMPLETED'
+                    ? CustomTextButton(
+                        onTap: () {},
+                        bgColor: context.primary,
+                        text: 'Completed',
+                      )
+                    : CustomTextButton(
+                        onTap: () {
+                          if (getSingleJob
+                              .singleJob['JobApplications'].isEmpty) {
+                            Navigator.pushNamed(
+                              context,
+                              RouteName.jobApply,
+                              arguments: MyArguments(
+                                  data: getSingleJob.singleJob['id']),
+                            );
+                          } else if (getSingleJob.singleJob['status'] ==
+                              'FILLED') {
+                            jobProvider.MarkAsComplete(
+                                context, getSingleJob.singleJob['id']);
+                          }
+                        },
+                        bgColor: context.primary,
+                        text: getSingleJob.singleJob['status'] == 'FILLED'
+                            ? 'Mark as Complete'
+                            : getSingleJob
+                                    .singleJob['JobApplications'].isNotEmpty
+                                ? 'Applied'
+                                : AppStrings.applyNow,
+                      ),
               )
             : null);
   }

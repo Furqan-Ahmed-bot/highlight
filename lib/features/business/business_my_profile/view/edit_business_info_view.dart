@@ -187,7 +187,8 @@ class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
               );
             },
             child: AuthDropdown(
-              options: athleteProfileProvider.allUniversitiesNames,
+              optionaltextcolour: true,
+              options: authProvider.allUniversitiesNames,
               label: 'University',
               hint: authProvider.selectedUniversity.toString(),
               selectedOption: authProvider.selectedUniversity,

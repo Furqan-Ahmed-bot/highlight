@@ -113,9 +113,7 @@ class Routes {
       case RouteName.jobDetail:
         final MyArguments? args = settings.arguments as MyArguments?;
         return pushTo(
-          JobDetailView(
-           
-          ),
+          JobDetailView(),
         );
       case RouteName.jobApply:
         final MyArguments? args = settings.arguments as MyArguments?;
@@ -123,12 +121,11 @@ class Routes {
           JobApplyView(
             job: args?.data,
             jobstatus: args?.otherData,
-
           ),
         );
       case RouteName.reportJob:
-         final MyArguments? args = settings.arguments as MyArguments?;
-        return pushTo( ReportJobView(
+        final MyArguments? args = settings.arguments as MyArguments?;
+        return pushTo(ReportJobView(
           jobId: args?.data,
         ));
 
@@ -136,7 +133,7 @@ class Routes {
       case RouteName.athleteSettings:
         return pushTo(const AthleteSettingsView());
       case RouteName.athleteUpdatePassword:
-        return pushTo( AthleteUpdatePasswordView());
+        return pushTo(AthleteUpdatePasswordView());
       case RouteName.taxDocument:
         return pushTo(TaxDocumentView());
 
@@ -170,23 +167,26 @@ class Routes {
         return pushTo(AthleteEditProfileView());
 
       // Business Profile
-      
+
       case RouteName.showBusinessProfile:
-      final MyArguments? args = settings.arguments as MyArguments?;
+        final MyArguments? args = settings.arguments as MyArguments?;
         return pushTo(BusinessProfileView(
           bussinessinfo: args?.data ?? '',
         ));
 
       // Chat
       case RouteName.athleteSingleChat:
-       final MyArguments? args = settings.arguments as MyArguments?;
-        return pushTo( AthleteSingleChatView(
-          chatId :  args?.data ?? '',
+        final MyArguments? args = settings.arguments as MyArguments?;
+        return pushTo(AthleteSingleChatView(
+          chatId: args?.data ?? '',
           username: args?.otherData,
         ));
       case RouteName.athleteGroupChat:
-       final MyArguments? args = settings.arguments as MyArguments?;
-        return pushTo( AthleteGroupChatView(chatId: args?.data , groupName: args?.otherData,));
+        final MyArguments? args = settings.arguments as MyArguments?;
+        return pushTo(AthleteGroupChatView(
+          chatId: args?.data,
+          groupName: args?.otherData,
+        ));
       case RouteName.athleteGroupMember:
         return pushTo(const AthleteGroupMemberView());
 
@@ -231,17 +231,18 @@ class Routes {
 
       // > Chat Fragment
       case RouteName.businessSingleChat:
-       final MyArguments? args = settings.arguments as MyArguments?;
-        return pushTo( BusinessSingleChatView(
-            atheletid :  args?.data,
-            username: args?.otherData,
+        final MyArguments? args = settings.arguments as MyArguments?;
+        return pushTo(BusinessSingleChatView(
+          atheletid: args?.data,
+          username: args?.otherData,
         ));
       case RouteName.businessGroupChat:
-      final MyArguments? args = settings.arguments as MyArguments?;
-        return pushTo( BusinessGroupChatView(chatId: args?.data, groupName : args?.otherData));
+        final MyArguments? args = settings.arguments as MyArguments?;
+        return pushTo(BusinessGroupChatView(
+            chatId: args?.data, groupName: args?.otherData));
       case RouteName.businessGroupMember:
-       final MyArguments? args = settings.arguments as MyArguments?;
-        return pushTo( BusinessGroupMemberView(chatId  : args?.data));
+        final MyArguments? args = settings.arguments as MyArguments?;
+        return pushTo(BusinessGroupMemberView(chatId: args?.data));
       case RouteName.businessStartNewChat:
         return pushTo(const BusinessStartNewChatView());
       case RouteName.businessCreateGroupChat:
@@ -275,22 +276,25 @@ class Routes {
       case RouteName.businessJobs:
         return pushTo(BusinessJobsView());
       case RouteName.businessEditPostedJob:
-          final MyArguments? args = settings.arguments as MyArguments?;
-        return pushTo(BusinessEditPostedJob(jobdata: args?.data , jobisDarft: args?.otherData,));
+        final MyArguments? args = settings.arguments as MyArguments?;
+        return pushTo(BusinessEditPostedJob(
+          jobdata: args?.data,
+          jobisDarft: args?.otherData,
+        ));
       case RouteName.businessJobDetail:
         final MyArguments? args = settings.arguments as MyArguments?;
         return pushTo(
-          BusinessJobDetailView(job: args?.data),
+          BusinessJobDetailView(jobid: args?.data),
         );
       case RouteName.businessJobApplicants:
         return pushTo(BusinessJobApplicantsView());
       case RouteName.businessJobEmployees:
         return pushTo(BusinessJobEmployeesView());
       case RouteName.businessEmployeeDetail:
-      final MyArguments? args = settings.arguments as MyArguments?;
+        final MyArguments? args = settings.arguments as MyArguments?;
         return pushTo(EmployeeDetailView(
           athleteid: args?.athleteid,
-           jobstatus: args?.otherData,
+          jobstatus: args?.otherData,
         ));
 
       // > Business My Profile
@@ -307,7 +311,7 @@ class Routes {
       case RouteName.businessSettings:
         return pushTo(const BusinessSettingsView());
       case RouteName.businessUpdatePassword:
-        return pushTo( BusinessUpdatePasswordView());
+        return pushTo(BusinessUpdatePasswordView());
 
       // Business Subscription
       case RouteName.businessMySubscription:

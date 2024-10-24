@@ -7,12 +7,15 @@ class CreateJobState {
   final TextEditingController descriptionController;
   final TextEditingController qualificationController;
   final TextEditingController salaryController;
+
   bool isUniversityAthlete;
   String? sportTag;
   String? sportTagId;
   String? jobTypeTag;
   String? jobTypeTagValue;
   File? image;
+  List jobsData;
+  bool isLoading;
   CreateJobState({
     required this.titleController,
     required this.descriptionController,
@@ -23,6 +26,8 @@ class CreateJobState {
     this.sportTagId,
     this.jobTypeTag,
     this.jobTypeTagValue,
+    this.jobsData = const [],
+    this.isLoading = false,
     this.image,
   });
 
@@ -33,18 +38,21 @@ class CreateJobState {
     String? jobTypeTagValue,
     bool? isUniversityAthlete,
     File? image,
+    List? jobsData,
+    bool? isLoading,
   }) {
     return CreateJobState(
-      titleController: titleController,
-      descriptionController: descriptionController,
-      qualificationController: qualificationController,
-      salaryController: salaryController,
-      sportTag: sportTag ?? this.sportTag,
-      sportTagId: sportTagId ?? this.sportTagId,
-      jobTypeTag: jobTypeTag ?? this.jobTypeTag,
-      jobTypeTagValue: jobTypeTagValue ?? this.jobTypeTagValue,
-      isUniversityAthlete: isUniversityAthlete ?? this.isUniversityAthlete,
-      image: image ?? this.image,
-    );
+        titleController: titleController,
+        descriptionController: descriptionController,
+        qualificationController: qualificationController,
+        salaryController: salaryController,
+        sportTag: sportTag ?? this.sportTag,
+        sportTagId: sportTagId ?? this.sportTagId,
+        jobTypeTag: jobTypeTag ?? this.jobTypeTag,
+        jobTypeTagValue: jobTypeTagValue ?? this.jobTypeTagValue,
+        isUniversityAthlete: isUniversityAthlete ?? this.isUniversityAthlete,
+        image: image ?? this.image,
+        jobsData: jobsData ?? this.jobsData,
+        isLoading: isLoading ?? this.isLoading);
   }
 }

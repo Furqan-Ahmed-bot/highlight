@@ -219,7 +219,7 @@ class AthleteMyProfileView extends StatelessWidget {
             aboutDetailRow(
               context,
               label: AppStrings.zoomId,
-              value: '${user.zoomId}',
+              value: '${user.zoomId ?? 'None'}',
             ),
             24.h.verticalSpace,
             aboutDetailRow(
@@ -319,8 +319,9 @@ class AthleteMyProfileView extends StatelessWidget {
         ),
         12.w.horizontalSpace,
         ConstrainedBox(
-          constraints: BoxConstraints(minWidth: 39.w, maxWidth: 256.w),
+          constraints: BoxConstraints(minWidth: 39.w, maxWidth: 200.w),
           child: Text(
+            overflow: TextOverflow.ellipsis,
             value,
             style: context.titleMedium.copyWith(
               color: context.outline,

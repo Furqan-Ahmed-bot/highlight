@@ -1,8 +1,9 @@
-// ignore_for_file: equal_keys_in_map, unnecessary_brace_in_string_interps, non_constant_identifier_names
+// ignore_for_file: equal_keys_in_map, unnecessary_brace_in_string_interps, non_constant_identifier_names, prefer_null_aware_operators
 
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:highlight/data/response/api_response.dart';
 import 'package:highlight/features/business/business_create_job_fragment/state/business_job_state.dart';
 import 'package:highlight/features/business/business_create_job_fragment/state/create_job_state.dart';
 import 'package:highlight/repository/business/business_job_repository.dart';
@@ -189,6 +190,49 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
       );
     });
   }
+
+  // Future<void> getJobById(jobId, context) async {
+  //   state = state.copyWith(
+  //     isLoading: true,
+  //     // createJobState: state.createJobState?.copyWith(
+  //     //   isLoading: true,
+  //     // ),
+  //   );
+  //   await repo.getJobById(jobId).then((res) {
+  //     state = state.copyWith(
+  //       isLoading: false,
+  //       createJobState: state.createJobState?.copyWith(
+  //         jobsData: res['data'],
+  //       ),
+  //     );
+  //   }).onError((error, stackTrace) {
+  //     state = state.copyWith(
+  //       isLoading: false,
+  //       createJobState: state.createJobState?.copyWith(
+  //         isLoading: false,
+  //       ),
+  //     );
+  //     G.Log(error);
+  //     Navigator.pop(context);
+  //     Utils.errorSnack(
+  //       context: context,
+  //       message: AppStrings.somethingWentWrong,
+  //     );
+  //   });
+  // }
+  Future<void> getJobById(jobId) async =>
+      await repo.getJobById(jobId).then((res) {
+        G.Log("res $res");
+        final dynamic job = res['data']['job'];
+        if (job != null) {
+          return job;
+        } else {
+          throw Exception('Job not found');
+        }
+      }).onError((error, stackTrace) {
+        G.Log(error);
+        throw error is Exception ? error : Exception(error.toString());
+      });
 }
 
 final StateNotifierProvider<BusinessJobProvider, BusinessJobState>
@@ -201,3 +245,7 @@ final StateNotifierProvider<BusinessJobProvider, BusinessJobState>
 final AutoDisposeFutureProvider<dynamic> jobsFutureProvider =
     AutoDisposeFutureProvider<dynamic>(
         (ref) => ref.read(businessJobProvider.notifier).getAllJobs());
+
+final AutoDisposeFutureProvider<dynamic> jobsidFutureProvider =
+    AutoDisposeFutureProvider<dynamic>(
+        (ref) => ref.read(businessJobProvider.notifier).getJobById(jobid));

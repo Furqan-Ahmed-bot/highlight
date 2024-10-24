@@ -25,7 +25,7 @@ class BuisnessJobRepository {
     }
   }
 
-  Future<dynamic> editjob(dynamic data, jobId,  file) async {
+  Future<dynamic> editjob(dynamic data, jobId, file) async {
     try {
       if (file != null) {
         final response = await apiServices.getPatchMulitpartApiResponse(
@@ -128,7 +128,18 @@ class BuisnessJobRepository {
     }
   }
 
-    Future<dynamic> giveRating(data, id) async {
+  Future<dynamic> getJobById(jobId) async {
+    try {
+      final response = await apiServices
+          .getGetApiResponse('${AppUrl.getJobs}/${jobId}', withToken: true);
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+
+  Future<dynamic> giveRating(data, id) async {
     try {
       final response = await apiServices.getPostApiResponse(
         "${AppUrl.AllAthletes}/${id}/rate",

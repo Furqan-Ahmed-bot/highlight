@@ -11,6 +11,7 @@ import '../athlete/athlete_home_fragment/provider/athlete_home_provider.dart';
 import '../athlete/athlete_wallet/provider/athlete_wallet_provider.dart';
 import '../athlete/chat/view/athlete_chat_fragment_view.dart';
 import '../athlete/job/view/job_detail_view.dart';
+import '../business/business_jobs/view/business_job_detail_view.dart';
 import '../business/business_profile/provider/business_profile_provider.dart';
 import 'package:badges/badges.dart' as badges;
 
@@ -1291,10 +1292,12 @@ class CustomCard {
         onTap: () {
           if (notificationsData['notificationType'] == 'JOB_APPLICATION') {
             Navigator.pop(context);
-            Navigator.pushNamed(
-              context,
-              RouteName.businessJobs,
-            );
+            Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => BusinessJobDetailView(
+                          jobid: notificationsData['id'],
+                        )));
           } else if (notificationsData['notificationType'] == 'PRIVATE_CHAT') {
             Navigator.pop(context);
             ref.read(businessMainHomeProvider.notifier).setIndex(3);
@@ -1719,7 +1722,7 @@ class CustomCard {
           context,
           RouteName.businessJobDetail,
           arguments: MyArguments(
-            data: data,
+            data: data['id'],
           ),
         );
       },

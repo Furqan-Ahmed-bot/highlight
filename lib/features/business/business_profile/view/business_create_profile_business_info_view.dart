@@ -310,7 +310,7 @@
 //                 // 'zoomId': businessWebsiteController.text.trim(),
 //               };
 
-// ignore_for_file: unused_local_variable
+// ignore_for_file: unused_local_variable, non_constant_identifier_names
 
 //               G.Log(data);
 //               controller.uploadBusinessInfo(context, data);
@@ -454,9 +454,12 @@ class _BusinessCreateProfileBusinessInfoViewState
                                   ),
                                   onTap: () {
                                     controller.selectUniversityName(
-                                        provider.filteredUniversityData[index]);
-                                    Navigator.pop(context,
-                                        provider.filteredUniversityData[index]);
+                                        BProfileProvider
+                                            .filteredUniversityData[index]);
+                                    Navigator.pop(
+                                        context,
+                                        BProfileProvider
+                                            .filteredUniversityData[index]);
                                   },
                                 );
                               },
@@ -469,10 +472,17 @@ class _BusinessCreateProfileBusinessInfoViewState
                 );
               },
               child: AuthDropdown(
-                options: athleteProfileProvider.allUniversitiesNames,
+                optionaltextcolour: true,
+                options: provider.allUniversitiesNames,
                 label: 'University',
                 hint: 'Select university',
                 selectedOption: provider.selectedUniversity,
+                validation: (v) {
+                  if (v == null || v.isEmpty) {
+                    return 'Please Select University';
+                  }
+                  return null;
+                },
               ),
             ),
             0.017.sh.verticalSpace,
