@@ -1296,7 +1296,7 @@ class CustomCard {
                 context,
                 MaterialPageRoute(
                     builder: (context) => BusinessJobDetailView(
-                          jobid: notificationsData['id'],
+                          jobid: notificationsData['metadata']['jobId'],
                         )));
           } else if (notificationsData['notificationType'] == 'PRIVATE_CHAT') {
             Navigator.pop(context);
