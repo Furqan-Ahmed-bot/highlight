@@ -321,8 +321,8 @@ class AthleteMyProfileView extends StatelessWidget {
         ConstrainedBox(
           constraints: BoxConstraints(minWidth: 39.w, maxWidth: 200.w),
           child: Text(
-            overflow: TextOverflow.ellipsis,
             value,
+            overflow: TextOverflow.ellipsis,
             style: context.titleMedium.copyWith(
               color: context.outline,
             ),

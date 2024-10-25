@@ -50,7 +50,8 @@ class _AthleteEditProfileViewState
           DateTime.parse(user.dateOfBirth.toString()));
       authController.setDob(DateTime.parse(user.dateOfBirth.toString()));
       positionController.text = user.athleteInfo!.position!;
-      bioController.text = user.athleteInfo!.bio!;
+      bioController.text =
+          user.athleteInfo!.bio == null ? '' : user.athleteInfo!.bio.toString();
       // authController.setSport(val);
       authController.setSkillLevel(user.athleteInfo!.experience);
       authController.setAchievments();
