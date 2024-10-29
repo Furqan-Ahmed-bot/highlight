@@ -173,6 +173,13 @@ class _BusinessProfileViewState extends ConsumerState<BusinessProfileView> {
               label: AppStrings.address,
               value: '${widget.bussinessinfo['address']}',
             ),
+            20.h.verticalSpace,
+            aboutDetailRow(
+              context,
+              label: 'University',
+              value:
+                  '${widget.bussinessinfo['BusinessInfo']['University']['name'] ?? 'None'}',
+            ),
           ],
         ),
       ),

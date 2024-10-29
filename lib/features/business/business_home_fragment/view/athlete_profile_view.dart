@@ -3,6 +3,7 @@
 import 'package:highlight/features/athlete/chat/provider/chat_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
+import '../../business_profile/provider/business_profile_provider.dart';
 import '../provder/business_home_provider.dart';
 
 class AthleteProfileView extends ConsumerStatefulWidget {
@@ -167,6 +168,8 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
 
     return Consumer(builder: (context, WidgetRef ref, child) {
       final chatProvider = ref.watch(chatsProvider.notifier);
+      final user = ref.watch(businessProfileProvider).user;
+
       return Container(
         padding: const EdgeInsets.all(20),
         decoration: G.cardDecoration1(context),
@@ -227,35 +230,36 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
                 ),
                 InkWell(
                   onTap: () {
-                    chatProvider.createChatRoom(data['id'], context,
-                        name: data['fullName']);
-
-                    //       Navigator.pushNamed(
-                    //   context,
-                    //   RouteName.businessSingleChat,
-                    //      arguments: MyArguments(
-                    //                   data:data['id'],
-                    //                 ),
-                    // );
-                    //     CustomDialog.premiumSubscriptionAlert(
-                    //   context,
-                    //   onCancel: () => Navigator.pop(context),
-                    //   onConfirm: () => CustomDialog.buyPremiumConfirmation(
-                    //     context,
-                    //     onCancel: () {
-                    //       Navigator.pop(context);
-                    //       Navigator.pop(context);
-                    //     },
-                    //     onConfirm: () {
-                    //       Navigator.pop(context);
-                    //       Navigator.pop(context);
-                    //       Navigator.pushNamed(
-                    //         context,
-                    //         RouteName.businessBuyPremiumView,
-                    //       );
-                    //     },
-                    //   ),
-                    // );
+                    if (data['AthleteInfo']['University'] != null) {
+                      if (data['AthleteInfo']['University']['name'] ==
+                          user!.businessInfo!.university?.name) {
+                        chatProvider.createChatRoom(data['id'], context,
+                            name: data['fullName']);
+                      } else {
+                        CustomDialog.premiumSubscriptionAlert(
+                          context,
+                          onCancel: () => Navigator.pop(context),
+                          onConfirm: () => CustomDialog.buyPremiumConfirmation(
+                            context,
+                            onCancel: () {
+                              Navigator.pop(context);
+                              Navigator.pop(context);
+                            },
+                            onConfirm: () {
+                              Navigator.pop(context);
+                              Navigator.pop(context);
+                              Navigator.pushNamed(
+                                context,
+                                RouteName.businessBuyPremiumView,
+                              );
+                            },
+                          ),
+                        );
+                      }
+                    } else {
+                      chatProvider.createChatRoom(data['id'], context,
+                          name: data['fullName']);
+                    }
                   },
                   child: SvgPicture.asset(
                     AppAssets.svg.chatBlue,
@@ -350,6 +354,12 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
             context,
             label: AppStrings.position,
             value: '${data.isNotEmpty ? data['AthleteInfo']['position'] : ''}',
+          ),
+          24.h.verticalSpace,
+          aboutDetailRow(
+            context,
+            label: 'University',
+            value: '${data['AthleteInfo']['University']['name'] ?? 'None'}',
           ),
           24.h.verticalSpace,
           socialMediaBar(context, data),
