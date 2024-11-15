@@ -1,3 +1,5 @@
+// ignore_for_file: non_constant_identifier_names, use_build_context_synchronously
+
 import 'dart:io';
 import 'package:highlight/features/auth/provider/auth_provider.dart';
 import 'package:highlight/features/business/business_profile/state/business_profile_state.dart';

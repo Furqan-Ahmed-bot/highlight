@@ -64,7 +64,7 @@ class _AthleteEditProfileViewState
       }
       authController.addUserProfileImages(ImageList);
       authController.getAllSportCategories().then((value) {
-        authController.setSport(user.athleteInfo!.sportSubCategory!.name);
+        authController.setSport(user.athleteInfo!.sport!.name);
       });
     });
 

@@ -26,8 +26,12 @@ class _AthleteCreateProfileAcademicInfoViewState
   @override
   void initState() {
     Future.microtask(() {
-      ref.read(athleteCreateProfileProvider.notifier).getAllSportCategories();
+      
       ref.read(athleteCreateProfileProvider.notifier).getAllUniversities();
+      Future.delayed( Duration(milliseconds: 500) , (){
+         ref.read(athleteCreateProfileProvider.notifier).getAllSportCategories();
+      });
+     
     });
 
     super.initState();
@@ -257,7 +261,7 @@ class _AthleteCreateProfileAcademicInfoViewState
                         instgramUserNameController.text.trim().isEmpty
                             ? null
                             : instgramUserNameController.text.trim(),
-                    "sportSubCategoryId":
+                    "sportId":
                         athleteProfileProvider.selectedSportId,
                     "position": positionController.text.trim(),
                     "experience": athleteProfileProvider.selectedSkillLevel!,

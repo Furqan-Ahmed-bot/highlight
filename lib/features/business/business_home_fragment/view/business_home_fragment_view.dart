@@ -81,6 +81,37 @@ class _BusinessHomeFragmentViewState
           if (getAllAthletes.loading) ...[
             Center(child: Utils.spinkit)
           ] else ...[
+                 getAllAthletes.universityAthelete.isEmpty
+                ? Container()
+                : Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(left: 20, right: 20),
+                        child: G.viewAllBar(
+                          context,
+                          label: 'University Athletes',
+                          onTap: () => Navigator.pushNamed(
+                            context,
+                            RouteName.athleteCategory,
+                            arguments: MyArguments(
+                              data: 'University',
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        height: 250.h,
+                        child: ListView.separated(
+                          padding: [20.h, 24.w].symetricPad(),
+                          scrollDirection: Axis.horizontal,
+                          itemBuilder: (_, i) => CustomCard.athleteSuggestion(
+                              context, getAllAthletes.universityAthelete[i]),
+                          separatorBuilder: (_, i) => 12.w.horizontalSpace,
+                          itemCount: getAllAthletes.universityAthelete.length,
+                        ),
+                      ),
+                    ],
+                  ),
             getAllAthletes.allAthelete.isEmpty
                 ? Container()
                 : Column(
@@ -205,37 +236,7 @@ class _BusinessHomeFragmentViewState
                       ),
                     ],
                   ),
-            getAllAthletes.universityAthelete.isEmpty
-                ? Container()
-                : Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(left: 20, right: 20),
-                        child: G.viewAllBar(
-                          context,
-                          label: 'University Athletes',
-                          onTap: () => Navigator.pushNamed(
-                            context,
-                            RouteName.athleteCategory,
-                            arguments: MyArguments(
-                              data: 'University',
-                            ),
-                          ),
-                        ),
-                      ),
-                      SizedBox(
-                        height: 250.h,
-                        child: ListView.separated(
-                          padding: [20.h, 24.w].symetricPad(),
-                          scrollDirection: Axis.horizontal,
-                          itemBuilder: (_, i) => CustomCard.athleteSuggestion(
-                              context, getAllAthletes.universityAthelete[i]),
-                          separatorBuilder: (_, i) => 12.w.horizontalSpace,
-                          itemCount: getAllAthletes.universityAthelete.length,
-                        ),
-                      ),
-                    ],
-                  ),
+       
           ]
         ],
       ),

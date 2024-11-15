@@ -275,7 +275,7 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
                 detailCountBox(
                   context,
                   AppAssets.svg.footBall,
-                  "${data['AthleteInfo']['SportSubCategory']['name']}",
+                  "${data['AthleteInfo']['Sport']['name']}",
                 ),
                 SizedBox(
                   height: 46.h,
@@ -341,7 +341,7 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
           aboutDetailRow(
             context,
             label: AppStrings.sport,
-            value: '${data['AthleteInfo']['SportSubCategory']['name']}',
+            value: '${data['AthleteInfo']['Sport']['name']}',
           ),
           24.h.verticalSpace,
           aboutDetailRow(

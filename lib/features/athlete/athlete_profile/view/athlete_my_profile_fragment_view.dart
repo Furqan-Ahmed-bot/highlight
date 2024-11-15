@@ -137,7 +137,7 @@ class AthleteMyProfileView extends StatelessWidget {
                 detailCountBox(
                   context,
                   AppAssets.svg.footBall,
-                  '${user.athleteInfo!.sportSubCategory!.name}',
+                  '${user.athleteInfo!.sport!.name}',
                   // AppStrings.football,
                 ),
                 SizedBox(
@@ -204,7 +204,7 @@ class AthleteMyProfileView extends StatelessWidget {
             aboutDetailRow(
               context,
               label: AppStrings.sport,
-              value: '${user.athleteInfo!.sportSubCategory!.name}',
+              value: '${user.athleteInfo!.sport!.name}',
             ),
             24.h.verticalSpace,
             if (user.athleteInfo!.university != null) ...[

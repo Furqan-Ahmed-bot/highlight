@@ -158,7 +158,7 @@ class AthleteInfo {
   String? createdAt;
   String? updatedAt;
   University? university;
-  SportSubCategory? sportSubCategory;
+  Sport? sport;
 
   AthleteInfo(
       {this.id,
@@ -176,7 +176,7 @@ class AthleteInfo {
       this.createdAt,
       this.updatedAt,
       this.university,
-      this.sportSubCategory});
+      this.sport});
 
   AthleteInfo.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -196,8 +196,8 @@ class AthleteInfo {
     university = json['University'] != null
         ? new University.fromJson(json['University'])
         : null;
-    sportSubCategory = json['SportSubCategory'] != null
-        ? new SportSubCategory.fromJson(json['SportSubCategory'])
+    sport = json['Sport'] != null
+        ? new Sport.fromJson(json['Sport'])
         : null;
   }
 
@@ -220,8 +220,8 @@ class AthleteInfo {
     if (this.university != null) {
       data['University'] = this.university!.toJson();
     }
-    if (this.sportSubCategory != null) {
-      data['SportSubCategory'] = this.sportSubCategory!.toJson();
+    if (this.sport != null) {
+      data['SportSubCategory'] = this.sport!.toJson();
     }
     return data;
   }
@@ -249,44 +249,44 @@ class University {
   }
 }
 
-class SportSubCategory {
-  int? id;
-  int? sportId;
-  String? name;
-  String? createdAt;
-  String? updatedAt;
-  Sport? sport;
+// class SportSubCategory {
+//   int? id;
+//   int? sportId;
+//   String? name;
+//   String? createdAt;
+//   String? updatedAt;
+//   Sport? sport;
 
-  SportSubCategory(
-      {this.id,
-      this.sportId,
-      this.name,
-      this.createdAt,
-      this.updatedAt,
-      this.sport});
+//   SportSubCategory(
+//       {this.id,
+//       this.sportId,
+//       this.name,
+//       this.createdAt,
+//       this.updatedAt,
+//       this.sport});
 
-  SportSubCategory.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    sportId = json['sportId'];
-    name = json['name'];
-    createdAt = json['createdAt'];
-    updatedAt = json['updatedAt'];
-    sport = json['Sport'] != null ? new Sport.fromJson(json['Sport']) : null;
-  }
+//   SportSubCategory.fromJson(Map<String, dynamic> json) {
+//     id = json['id'];
+//     sportId = json['sportId'];
+//     name = json['name'];
+//     createdAt = json['createdAt'];
+//     updatedAt = json['updatedAt'];
+//     sport = json['Sport'] != null ? new Sport.fromJson(json['Sport']) : null;
+//   }
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['sportId'] = this.sportId;
-    data['name'] = this.name;
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
-    if (this.sport != null) {
-      data['Sport'] = this.sport!.toJson();
-    }
-    return data;
-  }
-}
+//   Map<String, dynamic> toJson() {
+//     final Map<String, dynamic> data = new Map<String, dynamic>();
+//     data['id'] = this.id;
+//     data['sportId'] = this.sportId;
+//     data['name'] = this.name;
+//     data['createdAt'] = this.createdAt;
+//     data['updatedAt'] = this.updatedAt;
+//     if (this.sport != null) {
+//       data['Sport'] = this.sport!.toJson();
+//     }
+//     return data;
+//   }
+// }
 
 class Sport {
   int? id;

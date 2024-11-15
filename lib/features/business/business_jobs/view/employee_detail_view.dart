@@ -67,9 +67,10 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
                 ),
                 16.h.verticalSpace,
                 SizedBox(
-                  height: 0.3.sh,
+                  // height: 0.3.sh,
                   width: 1.sw,
                   child: GridView.builder(
+                    shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     gridDelegate:
                         const SliverGridDelegateWithFixedCrossAxisCount(
@@ -319,7 +320,7 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
                   context,
                                     AppAssets.svg.footBall,
 
-                 '${data['AthleteInfo']['SportSubCategory']['name']}',
+                 '${data['AthleteInfo']['Sport']['name']}',
                  
                 ),
                 SizedBox(

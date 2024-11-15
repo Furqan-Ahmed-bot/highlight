@@ -1,4 +1,4 @@
-// ignore_for_file: equal_keys_in_map, unnecessary_brace_in_string_interps, non_constant_identifier_names, prefer_null_aware_operators
+// ignore_for_file: equal_keys_in_map, unnecessary_brace_in_string_interps, non_constant_identifier_names, prefer_null_aware_operators, use_build_context_synchronously, unused_local_variable
 
 import 'dart:convert';
 import 'dart:io';
@@ -9,10 +9,14 @@ import 'package:highlight/features/business/business_create_job_fragment/state/c
 import 'package:highlight/repository/business/business_job_repository.dart';
 import 'package:highlight/resources/basic_export.dart';
 
+import '../../../athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
+
 class BusinessJobProvider extends StateNotifier<BusinessJobState> {
+  final StateNotifierProviderRef<BusinessJobProvider, BusinessJobState> ref;
   final BuisnessJobRepository repo;
   BusinessJobProvider({
     required this.repo,
+    required this.ref,
   }) : super(BusinessJobState());
 
   initCreateState({
@@ -60,12 +64,24 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
       ),
     );
   }
+void setChecked(bool value) {
+  state = state.copyWith(
+    createJobState: state.createJobState!.copyWith(
+      isUniversityAthlete: value,
+      forSingleUniversity: !value, // Ensure the other one is false
+    ),
+  );
+}
 
-  void setChecked(bool value) {
-    state = state.copyWith(
-        createJobState:
-            state.createJobState!.copyWith(isUniversityAthlete: value));
-  }
+void forSingleUniversity(bool value) {
+  state = state.copyWith(
+    createJobState: state.createJobState!.copyWith(
+      forSingleUniversity: value,
+      isUniversityAthlete: !value, // Ensure the other one is false
+    ),
+  );
+}
+ 
 
   validation(context, {is_draft}) {
     if (state.createJobState!.sportTag == null) {
@@ -74,7 +90,14 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
       Utils.errorSnack(context: context, message: 'Please Select JobType');
     } else if (state.createJobState!.image == null) {
       Utils.errorSnack(context: context, message: 'Please Upload Image');
-    } else {
+    }
+    else if (state.createJobState!.forSingleUniversity == true) {
+       if(UniversityIds.isEmpty){
+      Utils.errorSnack(context: context, message: 'Please Select University');
+         
+       }
+    } 
+     else {
       createJob(context, is_draft: is_draft);
     }
   }
@@ -89,14 +112,17 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
       "salary": state.createJobState!.salaryController.text.trim(),
       "sportId": state.createJobState!.sportTagId.toString(),
       "type": state.createJobState!.jobTypeTagValue.toString(),
-      "isUniversityAthleteOnly":
-          state.createJobState!.isUniversityAthlete.toString()
-      // 'requiredQualification': json.encode([
-      //   state.createJobState!.qualificationController.text.trim(),
-
-      // ])
+      "forAllUniversities":
+          state.createJobState!.isUniversityAthlete.toString(),
+      "forSpecificUniversities":
+          state.createJobState!.forSingleUniversity.toString(),
+ 
     };
-    await repo
+
+         if(state.createJobState!.forSingleUniversity == true){
+       data['targetedUniversities'] = UniversityIds.join(',');
+     }
+     await repo
         .createjob(data, state.createJobState!.image!, is_draft: is_draft)
         .then((res) {
       G.Log(res);
@@ -121,13 +147,23 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
       "description": state.createJobState!.descriptionController.text.trim(),
       "sportId": state.createJobState!.sportTagId.toString(),
       "type": state.createJobState!.jobTypeTagValue.toString(),
+       "forAllUniversities":
+          state.createJobState!.isUniversityAthlete.toString(),
+      "forSpecificUniversities":
+          state.createJobState!.forSingleUniversity.toString(),
+      // "targetedUniversities": UniversityIds.join(',')
+      
+      
 
       // 'requiredQualification': json.encode([
       //   state.createJobState!.qualificationController.text.trim(),
       //   // state.createJobState!.qualificationController.text.trim(),
       // ])
     };
-
+    
+     if(state.createJobState!.forSingleUniversity == true){
+       data['targetedUniversities'] = UniversityIds.join(',');
+     }
     if (isDraft == true) {
       data['salary'] = state.createJobState!.salaryController.text.trim();
     }
@@ -139,6 +175,8 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
                 ? null
                 : state.createJobState!.image!)
         .then((res) {
+          UniversitieName.clear();
+          UniversityIds.clear();
       G.Log(res);
       if (isDraft == true) {
         Navigator.pop(context);
@@ -156,7 +194,7 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
       Navigator.pop(context);
       Utils.errorSnack(
         context: context,
-        message: AppStrings.somethingWentWrong,
+        message: 'No Field Should be Empty',
       );
     });
   }
@@ -239,6 +277,7 @@ final StateNotifierProvider<BusinessJobProvider, BusinessJobState>
     businessJobProvider =
     StateNotifierProvider<BusinessJobProvider, BusinessJobState>(
         (ref) => BusinessJobProvider(
+              ref: ref,
               repo: BuisnessJobRepository(),
             ));
 

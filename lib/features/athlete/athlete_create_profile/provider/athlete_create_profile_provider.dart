@@ -541,22 +541,56 @@ class AthleteCreateProfileProvider
     });
   }
 
-  selectedUniversities(value) {
-    if (UniversitieName.contains(value)) {
-      UniversitieName.remove(value);
+  // selectedUniversities(value) {
+  //   if (!UniversitieName.contains(value)) {
+  //      UniversitieName.add(value);
+  //     UniversityIds.add(value['id']);
+  //     state = state.copyWith(selectedUniversities: UniversitieName);
+
+     
+  //   } else {
+  //      UniversitieName.remove(value);
+  //     UniversityIds.remove(value['id']);
+  //     state = state.copyWith(selectedUniversities: UniversitieName);
+     
+  //   }
+  // }
+
+  void selectedUniversities(Map<String, dynamic> value) {
+  if (!UniversitieName.any((uni) => uni['id'] == value['id'])) {
+
+    UniversitieName.add(value);
+    UniversityIds.add(value['id']);
+    state = state.copyWith(selectedUniversities: List.from(UniversitieName)); 
+  }
+}
+
+void removeSelectedUniversitites(value){
+   UniversitieName.remove(value);
       UniversityIds.remove(value['id']);
       state = state.copyWith(selectedUniversities: UniversitieName);
-    } else {
-      UniversitieName.add(value);
-      UniversityIds.add(value['id']);
-      state = state.copyWith(selectedUniversities: UniversitieName);
-    }
-  }
+}
+
+  
 
   clearList() {
     UniversitieName.clear();
     UniversityIds.clear();
     state = state.copyWith(selectedUniversities: []);
+  }
+
+   
+    editUniversities(data){
+   
+
+
+    for (var i = 0; i < data.length; i++) {
+        // dummy.add(data[i]['University']); 
+        UniversitieName.add(data[i]['University']);
+        UniversityIds.add(data[i]['University']['id']);
+    }
+     state = state.copyWith(selectedUniversities: UniversitieName);
+     
   }
 }
 

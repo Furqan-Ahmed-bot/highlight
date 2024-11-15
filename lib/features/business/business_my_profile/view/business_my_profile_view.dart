@@ -9,15 +9,15 @@ class BusinessMyProfileView extends ConsumerWidget {
   BusinessMyProfileView({super.key});
 
   final List<String> tabs = [
-    "Jobs",
     "About",
+    "Jobs",
   ];
   ValueNotifier<int> currentTabIndex = ValueNotifier(0);
 
   ValueNotifier<int> aboutTabIndex = ValueNotifier(0);
   final List<String> aboutOption = [
-    "Business Info",
     "Personal Info",
+    "Business Info",
   ];
 
   @override
@@ -68,7 +68,7 @@ class BusinessMyProfileView extends ConsumerWidget {
               child: ValueListenableBuilder(
                 valueListenable: currentTabIndex,
                 builder: (_, v, c) {
-                  return v == 0
+                  return v == 1
                       ? jobsProvider.when(
                           data: (data) => jobTabUI(context, data),
                           error: (error, stackTrace) => Center(
@@ -206,7 +206,7 @@ class BusinessMyProfileView extends ConsumerWidget {
               ),
               25.h.verticalSpace,
               Expanded(
-                child: i == 0 ? businessInfo(context) : personalInfo(context),
+                child: i == 1 ? businessInfo(context) : personalInfo(context),
               )
             ],
           );

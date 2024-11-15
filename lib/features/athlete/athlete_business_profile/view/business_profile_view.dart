@@ -27,8 +27,8 @@ class _BusinessProfileViewState extends ConsumerState<BusinessProfileView> {
   }
 
   final List<String> tabs = [
-    "Jobs",
     "About",
+    "Jobs",
   ];
 
   ValueNotifier<int> currentTabIndex = ValueNotifier(0);
@@ -85,7 +85,7 @@ class _BusinessProfileViewState extends ConsumerState<BusinessProfileView> {
                     child: ValueListenableBuilder(
                       valueListenable: currentTabIndex,
                       builder: (_, v, c) {
-                        return v == 0
+                        return v == 1
                             ? jobTabUI(
                                 context, getAllBusinessJob.specificBusinessJobs)
                             : aboutTabUI(

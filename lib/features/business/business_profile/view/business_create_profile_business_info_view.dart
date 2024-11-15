@@ -310,7 +310,7 @@
 //                 // 'zoomId': businessWebsiteController.text.trim(),
 //               };
 
-// ignore_for_file: unused_local_variable, non_constant_identifier_names
+// ignore_for_file: unused_local_variable, non_constant_identifier_names, prefer_const_constructors_in_immutables
 
 //               G.Log(data);
 //               controller.uploadBusinessInfo(context, data);
@@ -420,6 +420,7 @@ class _BusinessCreateProfileBusinessInfoViewState
                             ref.watch(businessProfileProvider);
 
                         return AlertDialog(
+                          backgroundColor: Colors.white,
                           title: TextField(
                             style: const TextStyle(color: Color(0XFF172671)),
                             controller: searchUniNameController,

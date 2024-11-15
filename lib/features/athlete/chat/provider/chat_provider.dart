@@ -96,6 +96,7 @@ class ChatProvider extends StateNotifier<ChatState> {
           RouteName.businessGroupChat,
           arguments: MyArguments(
             data: res['data']['id'],
+            otherData: res['data']['name']
           ),
         );
 

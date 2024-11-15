@@ -29,7 +29,7 @@ class AppUrl {
   static const String uploadBusinessInfo =
       '${AppConfig.baseUrl}users/me/business-info';
   static const String getAllSportCategories =
-      '${AppConfig.baseUrl}sports/sub-categories';
+      '${AppConfig.baseUrl}sports';
 
   static const String getAllUniversities = '${AppConfig.baseUrl}universities';
 

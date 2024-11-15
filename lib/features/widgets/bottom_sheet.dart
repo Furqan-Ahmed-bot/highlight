@@ -785,7 +785,7 @@ class CustomBottomSheet {
                       //   onTap: (val) =>
                       //       controller.setSportFilter(sport: val['name']),
                       // ),
-                      30.h.verticalSpace,
+                      // 30.h.verticalSpace,
                       // InkWell(
                       //   onTap: () {
                       //     Navigator.push(
@@ -884,62 +884,62 @@ class CustomBottomSheet {
                       //     },
                       //   ),
                       // ),
-                      if (athleteProfileProvider.selectedUniversities.length >
-                          0) ...[
-                        10.verticalSpace,
-                        SizedBox(
-                          height: 50,
-                          child: ListView.builder(
-                              scrollDirection: Axis.horizontal,
-                              physics: ScrollPhysics(),
-                              shrinkWrap: true,
-                              itemCount: athleteProfileProvider
-                                  .selectedUniversities.length,
-                              padding: EdgeInsets.symmetric(
-                                  vertical: 0, horizontal: 0),
-                              itemBuilder: (context, index) {
-                                return Padding(
-                                  padding: const EdgeInsets.all(3.5),
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      color: Color(0XFFF6530F),
-                                      borderRadius:
-                                          BorderRadius.all(Radius.circular(10)),
-                                    ),
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Row(
-                                        children: [
-                                          Text(
-                                            '${athleteProfileProvider.selectedUniversities[index]['name']}',
-                                            style: TextStyle(
-                                                color: Colors.white,
-                                                fontSize: 13),
-                                          ),
-                                          10.horizontalSpace,
-                                          InkWell(
-                                              onTap: () {
-                                                athleteProfileController
-                                                    .selectedUniversities(
-                                                        athleteProfileProvider
-                                                                .selectedUniversities[
-                                                            index]);
-                                                // setState(() {
-                                                //   widget.TagList.removeAt(index);
-                                                // });
-                                              },
-                                              child: Icon(
-                                                Icons.cancel,
-                                                color: Colors.white,
-                                              ))
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                );
-                              }),
-                        ),
-                      ],
+                      // if (athleteProfileProvider.selectedUniversities.length >
+                      //     0) ...[
+                      //   10.verticalSpace,
+                      //   SizedBox(
+                      //     height: 50,
+                      //     child: ListView.builder(
+                      //         scrollDirection: Axis.horizontal,
+                      //         physics: ScrollPhysics(),
+                      //         shrinkWrap: true,
+                      //         itemCount: athleteProfileProvider
+                      //             .selectedUniversities.length,
+                      //         padding: EdgeInsets.symmetric(
+                      //             vertical: 0, horizontal: 0),
+                      //         itemBuilder: (context, index) {
+                      //           return Padding(
+                      //             padding: const EdgeInsets.all(3.5),
+                      //             child: Container(
+                      //               decoration: BoxDecoration(
+                      //                 color: Color(0XFFF6530F),
+                      //                 borderRadius:
+                      //                     BorderRadius.all(Radius.circular(10)),
+                      //               ),
+                      //               child: Padding(
+                      //                 padding: const EdgeInsets.all(8.0),
+                      //                 child: Row(
+                      //                   children: [
+                      //                     Text(
+                      //                       '${athleteProfileProvider.selectedUniversities[index]['name']}',
+                      //                       style: TextStyle(
+                      //                           color: Colors.white,
+                      //                           fontSize: 13),
+                      //                     ),
+                      //                     10.horizontalSpace,
+                      //                     InkWell(
+                      //                         onTap: () {
+                      //                           athleteProfileController
+                      //                               .selectedUniversities(
+                      //                                   athleteProfileProvider
+                      //                                           .selectedUniversities[
+                      //                                       index]);
+                      //                           // setState(() {
+                      //                           //   widget.TagList.removeAt(index);
+                      //                           // });
+                      //                         },
+                      //                         child: Icon(
+                      //                           Icons.cancel,
+                      //                           color: Colors.white,
+                      //                         ))
+                      //                   ],
+                      //                 ),
+                      //               ),
+                      //             ),
+                      //           );
+                      //         }),
+                      //   ),
+                      // ],
 
                       30.h.verticalSpace,
                       ...selectableTagBox(
