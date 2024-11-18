@@ -52,8 +52,7 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
 
   updateJobTypeTag(String? jobTypeTag, String? jobTypeTagValue) {
     state = state.copyWith(
-      createJobState: state.createJobState
-          ?.copyWith(jobTypeTag: jobTypeTag, jobTypeTagValue: jobTypeTagValue),
+      createJobState: state.createJobState?.copyWith(jobTypeTag: jobTypeTag, jobTypeTagValue: jobTypeTagValue),
     );
   }
 
@@ -64,24 +63,24 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
       ),
     );
   }
-void setChecked(bool value) {
-  state = state.copyWith(
-    createJobState: state.createJobState!.copyWith(
-      isUniversityAthlete: value,
-      forSingleUniversity: !value, // Ensure the other one is false
-    ),
-  );
-}
 
-void forSingleUniversity(bool value) {
-  state = state.copyWith(
-    createJobState: state.createJobState!.copyWith(
-      forSingleUniversity: value,
-      isUniversityAthlete: !value, // Ensure the other one is false
-    ),
-  );
-}
- 
+  void setChecked(bool value) {
+    state = state.copyWith(
+      createJobState: state.createJobState!.copyWith(
+        isUniversityAthlete: value,
+        forSingleUniversity: !value, // Ensure the other one is false
+      ),
+    );
+  }
+
+  void forSingleUniversity(bool value) {
+    state = state.copyWith(
+      createJobState: state.createJobState!.copyWith(
+        forSingleUniversity: value,
+        isUniversityAthlete: !value, // Ensure the other one is false
+      ),
+    );
+  }
 
   validation(context, {is_draft}) {
     if (state.createJobState!.sportTag == null) {
@@ -90,14 +89,13 @@ void forSingleUniversity(bool value) {
       Utils.errorSnack(context: context, message: 'Please Select JobType');
     } else if (state.createJobState!.image == null) {
       Utils.errorSnack(context: context, message: 'Please Upload Image');
-    }
-    else if (state.createJobState!.forSingleUniversity == true) {
-       if(UniversityIds.isEmpty){
-      Utils.errorSnack(context: context, message: 'Please Select University');
-         
-       }
-    } 
-     else {
+    } else if (state.createJobState!.forSingleUniversity == true) {
+      if (UniversityIds.isEmpty) {
+        Utils.errorSnack(context: context, message: 'Please Select University');
+      } else {
+        createJob(context, is_draft: is_draft);
+      }
+    } else {
       createJob(context, is_draft: is_draft);
     }
   }
@@ -112,19 +110,16 @@ void forSingleUniversity(bool value) {
       "salary": state.createJobState!.salaryController.text.trim(),
       "sportId": state.createJobState!.sportTagId.toString(),
       "type": state.createJobState!.jobTypeTagValue.toString(),
-      "forAllUniversities":
-          state.createJobState!.isUniversityAthlete.toString(),
-      "forSpecificUniversities":
-          state.createJobState!.forSingleUniversity.toString(),
- 
+      "forAllUniversities": state.createJobState!.isUniversityAthlete.toString(),
+      "forSpecificUniversities": state.createJobState!.forSingleUniversity.toString(),
     };
 
-         if(state.createJobState!.forSingleUniversity == true){
-       data['targetedUniversities'] = UniversityIds.join(',');
-     }
-     await repo
-        .createjob(data, state.createJobState!.image!, is_draft: is_draft)
-        .then((res) {
+    if (state.createJobState!.forSingleUniversity == true) {
+      data['targetedUniversities'] = UniversityIds.join(',');
+    }
+    await repo.createjob(data, state.createJobState!.image!, is_draft: is_draft).then((res) {
+      UniversitieName.clear();
+      UniversityIds.clear();
       G.Log(res);
       Navigator.pop(context);
       Navigator.pop(context);
@@ -147,36 +142,25 @@ void forSingleUniversity(bool value) {
       "description": state.createJobState!.descriptionController.text.trim(),
       "sportId": state.createJobState!.sportTagId.toString(),
       "type": state.createJobState!.jobTypeTagValue.toString(),
-       "forAllUniversities":
-          state.createJobState!.isUniversityAthlete.toString(),
-      "forSpecificUniversities":
-          state.createJobState!.forSingleUniversity.toString(),
+      "forAllUniversities": state.createJobState!.isUniversityAthlete.toString(),
+      "forSpecificUniversities": state.createJobState!.forSingleUniversity.toString(),
       // "targetedUniversities": UniversityIds.join(',')
-      
-      
 
       // 'requiredQualification': json.encode([
       //   state.createJobState!.qualificationController.text.trim(),
       //   // state.createJobState!.qualificationController.text.trim(),
       // ])
     };
-    
-     if(state.createJobState!.forSingleUniversity == true){
-       data['targetedUniversities'] = UniversityIds.join(',');
-     }
+
+    if (state.createJobState!.forSingleUniversity == true) {
+      data['targetedUniversities'] = UniversityIds.join(',');
+    }
     if (isDraft == true) {
       data['salary'] = state.createJobState!.salaryController.text.trim();
     }
-    await repo
-        .editjob(
-            data,
-            jobid,
-            state.createJobState!.image == null
-                ? null
-                : state.createJobState!.image!)
-        .then((res) {
-          UniversitieName.clear();
-          UniversityIds.clear();
+    await repo.editjob(data, jobid, state.createJobState!.image == null ? null : state.createJobState!.image!).then((res) {
+      UniversitieName.clear();
+      UniversityIds.clear();
       G.Log(res);
       if (isDraft == true) {
         Navigator.pop(context);
@@ -258,8 +242,7 @@ void forSingleUniversity(bool value) {
   //     );
   //   });
   // }
-  Future<void> getJobById(jobId) async =>
-      await repo.getJobById(jobId).then((res) {
+  Future<void> getJobById(jobId) async => await repo.getJobById(jobId).then((res) {
         G.Log("res $res");
         final dynamic job = res['data']['job'];
         if (job != null) {
@@ -273,18 +256,14 @@ void forSingleUniversity(bool value) {
       });
 }
 
-final StateNotifierProvider<BusinessJobProvider, BusinessJobState>
-    businessJobProvider =
-    StateNotifierProvider<BusinessJobProvider, BusinessJobState>(
-        (ref) => BusinessJobProvider(
-              ref: ref,
-              repo: BuisnessJobRepository(),
-            ));
+final StateNotifierProvider<BusinessJobProvider, BusinessJobState> businessJobProvider =
+    StateNotifierProvider<BusinessJobProvider, BusinessJobState>((ref) => BusinessJobProvider(
+          ref: ref,
+          repo: BuisnessJobRepository(),
+        ));
 
 final AutoDisposeFutureProvider<dynamic> jobsFutureProvider =
-    AutoDisposeFutureProvider<dynamic>(
-        (ref) => ref.read(businessJobProvider.notifier).getAllJobs());
+    AutoDisposeFutureProvider<dynamic>((ref) => ref.read(businessJobProvider.notifier).getAllJobs());
 
 final AutoDisposeFutureProvider<dynamic> jobsidFutureProvider =
-    AutoDisposeFutureProvider<dynamic>(
-        (ref) => ref.read(businessJobProvider.notifier).getJobById(jobid));
+    AutoDisposeFutureProvider<dynamic>((ref) => ref.read(businessJobProvider.notifier).getJobById(jobid));

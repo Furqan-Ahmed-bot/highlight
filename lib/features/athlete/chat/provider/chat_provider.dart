@@ -94,10 +94,7 @@ class ChatProvider extends StateNotifier<ChatState> {
         Navigator.popAndPushNamed(
           context,
           RouteName.businessGroupChat,
-          arguments: MyArguments(
-            data: res['data']['id'],
-            otherData: res['data']['name']
-          ),
+          arguments: MyArguments(data: res['data']['id'], otherData: res['data']['name']),
         );
 
         Future.delayed(
@@ -181,15 +178,9 @@ class ChatProvider extends StateNotifier<ChatState> {
   Future<void> createChatwithMessages(chatid, message, context, userid) async {
     state = state.copyWith(ismessageSend: true);
     final Map<String, String> data = {"content": message.toString()};
-    final List<File> media =
-        state.media.where((e) => e != null).cast<File>().toList();
+    final List<File> media = state.media.where((e) => e != null).cast<File>().toList();
 
-    await repo
-        .createMessageWithAttachments(
-            chatid,
-            data.isNotEmpty ? data : {'content': 'dummy'},
-            media.isNotEmpty ? media : null)
-        .then((res) {
+    await repo.createMessageWithAttachments(chatid, data.isNotEmpty ? data : {'content': 'dummy'}, media.isNotEmpty ? media : null).then((res) {
       if (res['status']['success'] == true) {
         G.Log(res);
 
@@ -321,21 +312,16 @@ class ChatProvider extends StateNotifier<ChatState> {
       if (query.isEmpty) {
         state = state.copyWith(upcomingSchedules: state.upcomingSchedules);
       } else {
-        state = state.copyWith(
-            upcomingSchedules: state.filteredupcomingShedule
-                .where((item) => (item['agenda'].toLowerCase()).contains(query))
-                .toList());
+        state =
+            state.copyWith(upcomingSchedules: state.filteredupcomingShedule.where((item) => (item['agenda'].toLowerCase()).contains(query)).toList());
       }
     } else {
       state.pastSchedules = state.filteredpastShedule;
       if (query.isEmpty) {
         state = state.copyWith(upcomingSchedules: state.upcomingSchedules);
       } else {
-        state = state.copyWith(
-            pastSchedules: state.filteredupcomingShedule
-                .where(
-                    (item) => (item['fullName'].toLowerCase()).contains(query))
-                .toList());
+        state =
+            state.copyWith(pastSchedules: state.filteredupcomingShedule.where((item) => (item['fullName'].toLowerCase()).contains(query)).toList());
       }
     }
   }
@@ -464,8 +450,7 @@ class ChatProvider extends StateNotifier<ChatState> {
         Navigator.pop(context);
         Navigator.pop(context);
         Navigator.pop(context);
-        Utils.successBar(
-            context: context, message: 'Group Edited Successfully');
+        Utils.successBar(context: context, message: 'Group Edited Successfully');
       } else {
         state = state.copyWith(secondaryLoder: false);
         Utils.errorSnack(
@@ -483,6 +468,42 @@ class ChatProvider extends StateNotifier<ChatState> {
         message: AppStrings.somethingWentWrong,
       );
     });
+  }
+
+  deleteGroup(chatId, context) async {
+    await repo.deletGroup(chatId).then((res) {
+      if (res['status']['success'] == true) {
+        G.Log('Removed Successfully');
+        removeGroupyId(chatId);
+        Navigator.pop(context);
+        Navigator.pop(context);
+        Navigator.pop(context);
+      } else {
+        Utils.errorSnack(
+          context: context,
+          message: AppStrings.somethingWentWrong,
+        );
+      }
+      G.Log(res);
+    }).onError((error, stackTrace) {
+      Navigator.pop(context);
+
+      G.Log(error);
+      Utils.errorSnack(
+        context: context,
+        message: AppStrings.somethingWentWrong,
+      );
+    });
+  }
+
+  void removeGroupyId(id) {
+    print('ID to remove: $id');
+
+    final updatedGroup = state.allGroups.where((job) => job['id'] != id).toList();
+
+    state = state.copyWith(allGroups: updatedGroup);
+
+    print('Jobs after removal: ${state.allGroups.map((job) => job['id']).toList()}');
   }
 
   clearMediaList() {
@@ -508,5 +529,4 @@ class ChatProvider extends StateNotifier<ChatState> {
   }
 }
 
-final StateNotifierProvider<ChatProvider, ChatState> chatsProvider =
-    StateNotifierProvider((ref) => ChatProvider(repo: ChatsRepository()));
+final StateNotifierProvider<ChatProvider, ChatState> chatsProvider = StateNotifierProvider((ref) => ChatProvider(repo: ChatsRepository()));

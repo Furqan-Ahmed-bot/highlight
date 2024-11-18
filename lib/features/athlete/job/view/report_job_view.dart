@@ -5,8 +5,8 @@ import 'package:highlight/resources/basic_export.dart';
 
 class ReportJobView extends ConsumerWidget {
   final jobId;
-   ReportJobView({super.key , this.jobId});
-  final descriptionController =  TextEditingController();
+  ReportJobView({super.key, this.jobId});
+  final descriptionController = TextEditingController();
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final jobProvider = ref.watch(jobStateProvider);
@@ -80,17 +80,12 @@ class ReportJobView extends ConsumerWidget {
         child: CustomTextButton(
           loader: jobProvider.isloading ? true : false,
           onTap: () {
-
-       if(descriptionController.text.isEmpty){
-           Utils.warningBar(context: context, message: 'Description Should Not be Empty');
-       }
-       else{
-        var data = {
-              'jobId'  : jobId,
-              'reason' : descriptionController.text
-             };
-              jobController.ReportJob(context, data);         
-       }
+            if (descriptionController.text.isEmpty) {
+              Utils.warningBar(context: context, message: 'Description Should Not be Empty');
+            } else {
+              var data = {'jobId': jobId, 'reason': descriptionController.text};
+              jobController.ReportJob(context, data);
+            }
           },
           text: AppStrings.report,
         ),

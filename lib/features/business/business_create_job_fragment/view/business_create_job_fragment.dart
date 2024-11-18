@@ -14,12 +14,10 @@ class BusinessCreateJobFragment extends ConsumerStatefulWidget {
   const BusinessCreateJobFragment({super.key});
 
   @override
-  ConsumerState<BusinessCreateJobFragment> createState() =>
-      _BusinessCreateJobFragmentState();
+  ConsumerState<BusinessCreateJobFragment> createState() => _BusinessCreateJobFragmentState();
 }
 
-class _BusinessCreateJobFragmentState
-    extends ConsumerState<BusinessCreateJobFragment> {
+class _BusinessCreateJobFragmentState extends ConsumerState<BusinessCreateJobFragment> {
   @override
   void initState() {
     super.initState();
@@ -27,9 +25,7 @@ class _BusinessCreateJobFragmentState
       ref.read(businessJobProvider.notifier).initCreateState();
       ref.read(getAllSportsProvider.notifier).getAllsports();
       ref.read(addFundProvider.notifier).getfunds();
-        ref
-                .read(athleteCreateProfileProvider.notifier)
-                .getAllUniversities();
+      ref.read(athleteCreateProfileProvider.notifier).getAllUniversities();
     });
   }
 
@@ -45,8 +41,7 @@ class _BusinessCreateJobFragmentState
     final businessProvider = ref.read(businessProfileProvider.notifier);
     final businessprovider = ref.watch(businessProfileProvider);
     final athleteProfileProvider = ref.watch(athleteCreateProfileProvider);
-    final athleteProfileController =
-        ref.read(athleteCreateProfileProvider.notifier);
+    final athleteProfileController = ref.read(athleteCreateProfileProvider.notifier);
 
     bool _isChecked = true;
 
@@ -113,9 +108,7 @@ class _BusinessCreateJobFragmentState
                     scale: 1.3,
                     child: Checkbox(
                       side: BorderSide(color: Color(0XFFF6530F)),
-                      value: createJobProvider == null
-                          ? false
-                          : createJobProvider.isUniversityAthlete,
+                      value: createJobProvider == null ? false : createJobProvider.isUniversityAthlete,
                       onChanged: (value) {
                         controller.setChecked(value ?? false);
                       },
@@ -134,9 +127,7 @@ class _BusinessCreateJobFragmentState
                     scale: 1.3,
                     child: Checkbox(
                       side: BorderSide(color: Color(0XFFF6530F)),
-                      value: createJobProvider == null
-                          ? false
-                          : createJobProvider.forSingleUniversity,
+                      value: createJobProvider == null ? false : createJobProvider.forSingleUniversity,
                       onChanged: (value) {
                         controller.forSingleUniversity(value ?? false);
                       },
@@ -157,8 +148,7 @@ class _BusinessCreateJobFragmentState
                         return Consumer(
                           // Use Consumer to watch the provider
                           builder: (context, ref, _) {
-                            final athleteProfileProvider =
-                                ref.watch(athleteCreateProfileProvider);
+                            final athleteProfileProvider = ref.watch(athleteCreateProfileProvider);
 
                             return AlertDialog(
                               backgroundColor: Colors.white,
@@ -173,8 +163,7 @@ class _BusinessCreateJobFragmentState
                                 ),
                                 onChanged: (value) {
                                   if (value.isNotEmpty) {
-                                    athleteProfileController
-                                        .selectUniversity(value);
+                                    athleteProfileController.selectUniversity(value);
                                   }
                                 },
                               ),
@@ -182,28 +171,17 @@ class _BusinessCreateJobFragmentState
                                 height: 300,
                                 width: 300,
                                 child: ListView.builder(
-                                  itemCount: athleteProfileProvider
-                                      .filteredUniversityData.length,
+                                  itemCount: athleteProfileProvider.filteredUniversityData.length,
                                   shrinkWrap: true,
                                   itemBuilder: (context, index) {
                                     return ListTile(
                                       title: Text(
-                                        athleteProfileProvider
-                                                .filteredUniversityData[index]
-                                            ['name'],
-                                        style: const TextStyle(
-                                            color: Colors.black),
+                                        athleteProfileProvider.filteredUniversityData[index]['name'],
+                                        style: const TextStyle(color: Colors.black),
                                       ),
                                       onTap: () {
-                                        athleteProfileController
-                                            .selectedUniversities(
-                                                athleteProfileProvider
-                                                        .filteredUniversityData[
-                                                    index]);
-                                        Navigator.pop(
-                                            context,
-                                            athleteProfileProvider
-                                                .filteredUniversityData[index]);
+                                        athleteProfileController.selectSingleUniversity(athleteProfileProvider.filteredUniversityData[index]);
+                                        Navigator.pop(context, athleteProfileProvider.filteredUniversityData[index]);
                                       },
                                     );
                                   },
@@ -237,18 +215,15 @@ class _BusinessCreateJobFragmentState
                         scrollDirection: Axis.horizontal,
                         physics: ScrollPhysics(),
                         shrinkWrap: true,
-                        itemCount:
-                            athleteProfileProvider.selectedUniversities.length,
-                        padding:
-                            EdgeInsets.symmetric(vertical: 0, horizontal: 0),
+                        itemCount: athleteProfileProvider.selectedUniversities.length,
+                        padding: EdgeInsets.symmetric(vertical: 0, horizontal: 0),
                         itemBuilder: (context, index) {
                           return Padding(
                             padding: const EdgeInsets.all(3.5),
                             child: Container(
                               decoration: BoxDecoration(
                                 color: Color(0XFFF6530F),
-                                borderRadius:
-                                    BorderRadius.all(Radius.circular(10)),
+                                borderRadius: BorderRadius.all(Radius.circular(10)),
                               ),
                               child: Padding(
                                 padding: const EdgeInsets.all(8.0),
@@ -256,17 +231,12 @@ class _BusinessCreateJobFragmentState
                                   children: [
                                     Text(
                                       '${athleteProfileProvider.selectedUniversities[index]['name']}',
-                                      style: TextStyle(
-                                          color: Colors.white, fontSize: 13),
+                                      style: TextStyle(color: Colors.white, fontSize: 13),
                                     ),
                                     10.horizontalSpace,
                                     InkWell(
                                         onTap: () {
-                                          athleteProfileController
-                                              .removeSelectedUniversitites(
-                                                  athleteProfileProvider
-                                                          .selectedUniversities[
-                                                      index]);
+                                          athleteProfileController.removeSelectedUniversitites(athleteProfileProvider.selectedUniversities[index]);
                                           // setState(() {
                                           //   widget.TagList.removeAt(index);
                                           // });
@@ -326,10 +296,7 @@ class _BusinessCreateJobFragmentState
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: CustomBottomSheet.selectableTagBox(context,
-                      title: AppStrings.sport,
-                      options: getAllJobs.allSport,
-                      isMultiple: true,
-                      value: createJobProvider?.sportTag, onTap: (p0) {
+                      title: AppStrings.sport, options: getAllJobs.allSport, isMultiple: true, value: createJobProvider?.sportTag, onTap: (p0) {
                     controller.updateSportTag(p0['name'], p0['id'].toString());
                   }),
                 )
@@ -343,8 +310,7 @@ class _BusinessCreateJobFragmentState
                   options: AppStrings.jobTypes,
                   isMultiple: true,
                   value: createJobProvider?.jobTypeTag,
-                  onTap: (p0) =>
-                      controller.updateJobTypeTag(p0['name'], p0['value']),
+                  onTap: (p0) => controller.updateJobTypeTag(p0['name'], p0['value']),
                 ),
               ),
               30.h.verticalSpace,
@@ -373,8 +339,7 @@ class _BusinessCreateJobFragmentState
               CustomTextButton(
                 onTap: () {
                   if (formKey.currentState?.validate() ?? false) {
-                    if (G.widthdrawbalance <
-                        int.parse(createJobProvider!.salaryController.text)) {
+                    if (G.widthdrawbalance < int.parse(createJobProvider!.salaryController.text)) {
                       CustomDialog.businessFundsAlert(
                         context,
                         onCancel: () => Navigator.pop(context),
@@ -400,8 +365,7 @@ class _BusinessCreateJobFragmentState
               CustomTextButton(
                 onTap: () {
                   if (formKey.currentState?.validate() ?? false) {
-                    if (G.widthdrawbalance <
-                        int.parse(createJobProvider!.salaryController.text)) {
+                    if (G.widthdrawbalance < int.parse(createJobProvider!.salaryController.text)) {
                       CustomDialog.businessFundsAlert(
                         context,
                         onCancel: () => Navigator.pop(context),

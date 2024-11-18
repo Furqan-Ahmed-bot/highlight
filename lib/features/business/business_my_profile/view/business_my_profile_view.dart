@@ -166,8 +166,7 @@ class BusinessMyProfileView extends ConsumerWidget {
 
   Widget jobTabUI(BuildContext context, data) {
     return ListView.separated(
-      itemBuilder: (_, i) =>
-          CustomCard.businessMyJob(context, id: '$i', data: data['All'][0]),
+      itemBuilder: (_, i) => CustomCard.businessMyJob(context, id: '$i', data: data['All'][0]),
       separatorBuilder: (_, i) => G.divider(context, h: 40.h),
       itemCount: data['All'].length,
     );
@@ -190,12 +189,10 @@ class BusinessMyProfileView extends ConsumerWidget {
                         children: [
                           Text(
                             aboutOption[index],
-                            style: context.titleMedium
-                                .copyWith(fontWeight: FontWeight.w700),
+                            style: context.titleMedium.copyWith(fontWeight: FontWeight.w700),
                           ),
                           Divider(
-                            color:
-                                i == index ? context.primary : context.outline,
+                            color: i == index ? context.primary : context.outline,
                             thickness: 6.h,
                           )
                         ],
@@ -280,13 +277,9 @@ class BusinessMyProfileView extends ConsumerWidget {
               value: '${user.businessInfo!.email}',
             ),
             20.h.verticalSpace,
-            aboutDetailRow(context,
-                label: AppStrings.website,
-                value: '${user.businessInfo!.website}'),
+            aboutDetailRow(context, label: AppStrings.website, value: '${user.businessInfo!.website}'),
             20.h.verticalSpace,
-            aboutDetailRow(context,
-                label: "University",
-                value: '${user.businessInfo!.university?.name ?? 'None'}'),
+            aboutDetailRow(context, label: "University", value: '${user.businessInfo!.university?.name ?? 'None'}'),
             20.h.verticalSpace,
             aboutDetailRow(
               context,
@@ -294,9 +287,7 @@ class BusinessMyProfileView extends ConsumerWidget {
               value: '${user!.businessInfo!.zoomId ?? 'None'}',
             ),
             20.h.verticalSpace,
-            aboutDetailRow(context,
-                label: AppStrings.address,
-                value: '${user!.businessInfo!.address ?? 'None'}'),
+            aboutDetailRow(context, label: AppStrings.address, value: '${user.businessInfo!.address ?? 'None'}'),
           ],
         ),
       );
@@ -414,8 +405,7 @@ class BusinessMyProfileView extends ConsumerWidget {
     );
   }
 
-  List<Widget> aboutDetailColumn(BuildContext context,
-      {required String label, value}) {
+  List<Widget> aboutDetailColumn(BuildContext context, {required String label, value}) {
     return [
       Text(
         '$label:',

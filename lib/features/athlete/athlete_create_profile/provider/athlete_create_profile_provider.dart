@@ -13,11 +13,9 @@ import '../../athlete_profile/view/athlete_edit_profile_view.dart';
 List UniversitieName = [];
 List UniversityIds = [];
 
-class AthleteCreateProfileProvider
-    extends StateNotifier<AthleteCreateProfileState> {
+class AthleteCreateProfileProvider extends StateNotifier<AthleteCreateProfileState> {
   final AthleteProfileRepository repo;
-  AthleteCreateProfileProvider({required this.repo})
-      : super(AthleteCreateProfileState());
+  AthleteCreateProfileProvider({required this.repo}) : super(AthleteCreateProfileState());
 
   BaseApiServices apiServices = NetworkApiService();
 
@@ -90,16 +88,12 @@ class AthleteCreateProfileProvider
 
   void selectUniversity(university) {
     if (university.isNotEmpty) {
-      List<dynamic> filtereddata = state.allUniversities
-          .where((item) =>
-              item['name'].toLowerCase().contains(university.toLowerCase()))
-          .toList();
+      List<dynamic> filtereddata = state.allUniversities.where((item) => item['name'].toLowerCase().contains(university.toLowerCase())).toList();
 
       state = state.copyWith(filteredUniversityData: filtereddata);
     } else {
       // state.filteredUniversityData = state.allUniversitiesNames;
-      state =
-          state.copyWith(filteredUniversityData: state.allUniversitiesNames);
+      state = state.copyWith(filteredUniversityData: state.allUniversitiesNames);
     }
     print('sports value ${state.filteredUniversityData}');
   }
@@ -240,10 +234,7 @@ class AthleteCreateProfileProvider
     currentImages.addAll(files.where((file) => file != null));
 
     // Convert the File objects to their paths
-    List<String> paths = currentImages
-        .where((image) => image != null)
-        .map((image) => image!.path)
-        .toList();
+    List<String> paths = currentImages.where((image) => image != null).map((image) => image!.path).toList();
 
     // Update the state with the new media list
     state = state.copyWith(media: currentImages);
@@ -349,8 +340,7 @@ class AthleteCreateProfileProvider
     await Future.wait(futures).then((value) {
       G.Log(value);
       Navigator.pop(context);
-      Navigator.popAndPushNamed(
-          context, RouteName.athleteCreateProfileAcademicInfo);
+      Navigator.popAndPushNamed(context, RouteName.athleteCreateProfileAcademicInfo);
       Utils.successBar(
         context: context,
         message: AppStrings.profileUpdatedSuccess,
@@ -405,10 +395,7 @@ class AthleteCreateProfileProvider
     if (state.achievements.isNotEmpty) {
       List<Map<String, dynamic>> achievements = [];
       for (var achievement in state.achievements) {
-        achievements.add({
-          "gameName": achievement.name,
-          "medalCount": int.tryParse(achievement.medals)
-        });
+        achievements.add({"gameName": achievement.name, "medalCount": int.tryParse(achievement.medals)});
       }
       data['athleticAchievements'] = achievements;
     }
@@ -427,8 +414,7 @@ class AthleteCreateProfileProvider
       await repo.uploadAcademicsInfo(data).then((res) {
         G.Log(res);
         Navigator.pop(context);
-        Navigator.popAndPushNamed(
-            context, RouteName.athleteCreateProfileAttachment);
+        Navigator.popAndPushNamed(context, RouteName.athleteCreateProfileAttachment);
         Utils.successBar(
           context: context,
           message: AppStrings.profileUpdatedSuccess,
@@ -469,8 +455,7 @@ class AthleteCreateProfileProvider
         //   subTitle: AppStrings.feedbackSubmitted,
         //   onTap: () => Navigator.popUntil(context, (route) => route.isFirst),
         // );
-        Navigator.pushNamedAndRemoveUntil(
-            context, RouteName.athleteMainHome, (route) => false);
+        Navigator.pushNamedAndRemoveUntil(context, RouteName.athleteMainHome, (route) => false);
 
         urls.clear();
       }
@@ -547,31 +532,44 @@ class AthleteCreateProfileProvider
   //     UniversityIds.add(value['id']);
   //     state = state.copyWith(selectedUniversities: UniversitieName);
 
-     
   //   } else {
   //      UniversitieName.remove(value);
   //     UniversityIds.remove(value['id']);
   //     state = state.copyWith(selectedUniversities: UniversitieName);
-     
+
   //   }
   // }
 
   void selectedUniversities(Map<String, dynamic> value) {
-  if (!UniversitieName.any((uni) => uni['id'] == value['id'])) {
-
-    UniversitieName.add(value);
-    UniversityIds.add(value['id']);
-    state = state.copyWith(selectedUniversities: List.from(UniversitieName)); 
+    if (!UniversitieName.any((uni) => uni['id'] == value['id'])) {
+      UniversitieName.add(value);
+      UniversityIds.add(value['id']);
+      state = state.copyWith(selectedUniversities: List.from(UniversitieName));
+    }
   }
-}
 
-void removeSelectedUniversitites(value){
-   UniversitieName.remove(value);
-      UniversityIds.remove(value['id']);
-      state = state.copyWith(selectedUniversities: UniversitieName);
-}
+  void selectSingleUniversity(Map<String, dynamic> value) {
+    // Check if the university is not already in the list (by ID)
+    if (UniversitieName.isEmpty || !UniversitieName.any((uni) => uni['id'] == value['id'])) {
+      // Clear previous selection (if any) and add the new university
+      UniversitieName.clear();
+      UniversityIds.clear();
 
-  
+      UniversitieName.add(value);
+      UniversityIds.add(value['id']);
+
+      // Update the state with the new single selection
+      state = state.copyWith(selectedUniversities: List.from(UniversitieName));
+    }
+
+    print('Currently selected university: ${UniversitieName}');
+  }
+
+  void removeSelectedUniversitites(value) {
+    UniversitieName.remove(value);
+    UniversityIds.remove(value['id']);
+    state = state.copyWith(selectedUniversities: UniversitieName);
+  }
 
   clearList() {
     UniversitieName.clear();
@@ -579,25 +577,18 @@ void removeSelectedUniversitites(value){
     state = state.copyWith(selectedUniversities: []);
   }
 
-   
-    editUniversities(data){
-   
-
-
+  editUniversities(data) {
     for (var i = 0; i < data.length; i++) {
-        // dummy.add(data[i]['University']); 
-        UniversitieName.add(data[i]['University']);
-        UniversityIds.add(data[i]['University']['id']);
+      // dummy.add(data[i]['University']);
+      UniversitieName.add(data[i]['University']);
+      UniversityIds.add(data[i]['University']['id']);
     }
-     state = state.copyWith(selectedUniversities: UniversitieName);
-     
+    state = state.copyWith(selectedUniversities: UniversitieName);
   }
 }
 
-final StateNotifierProvider<AthleteCreateProfileProvider,
-        AthleteCreateProfileState> athleteCreateProfileProvider =
-    StateNotifierProvider<AthleteCreateProfileProvider,
-        AthleteCreateProfileState>(
+final StateNotifierProvider<AthleteCreateProfileProvider, AthleteCreateProfileState> athleteCreateProfileProvider =
+    StateNotifierProvider<AthleteCreateProfileProvider, AthleteCreateProfileState>(
   (ref) => AthleteCreateProfileProvider(
     repo: AthleteProfileRepository(),
   ),

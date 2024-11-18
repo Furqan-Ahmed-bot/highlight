@@ -139,8 +139,7 @@ class CustomBottomSheet {
     );
   }
 
-  static dynamic businessjobOptionsSheet(BuildContext context,
-      {VoidCallback? onDelete, dynamic jobdata, dynamic isDarft}) {
+  static dynamic businessjobOptionsSheet(BuildContext context, {VoidCallback? onDelete, dynamic jobdata, dynamic isDarft}) {
     return showModalBottomSheet(
       context: context,
       builder: (BuildContext context) {
@@ -195,9 +194,7 @@ class CustomBottomSheet {
                       onTap: () => Navigator.popAndPushNamed(
                         context,
                         RouteName.businessEditPostedJob,
-                        arguments: MyArguments(
-                            data: jobdata,
-                            otherData: isDarft == false ? true : false),
+                        arguments: MyArguments(data: jobdata, otherData: isDarft == false ? true : false),
                       ),
                       child: Row(
                         children: [
@@ -238,20 +235,20 @@ class CustomBottomSheet {
                     const Divider(
                       color: Color(0XFF9BA8BB),
                     ),
-                    16.h.verticalSpace,
-                    Row(
-                      children: [
-                        15.w.horizontalSpace,
-                        SvgPicture.asset(AppAssets.svg.copy),
-                        28.w.horizontalSpace,
-                        Text(
-                          AppStrings.copyLink,
-                          style: context.titleLarge.copyWith(
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                      ],
-                    ),
+                    // 16.h.verticalSpace,
+                    // Row(
+                    //   children: [
+                    //     15.w.horizontalSpace,
+                    //     SvgPicture.asset(AppAssets.svg.copy),
+                    //     28.w.horizontalSpace,
+                    //     Text(
+                    //       AppStrings.copyLink,
+                    //       style: context.titleLarge.copyWith(
+                    //         fontWeight: FontWeight.w400,
+                    //       ),
+                    //     ),
+                    //   ],
+                    // ),
                   ],
                 ),
               )
@@ -377,8 +374,7 @@ class CustomBottomSheet {
   static Widget buildTaxFormUI(BuildContext context) {
     print('Helllooo');
     final TextEditingController dobController = TextEditingController();
-    final TextEditingController dobformattedController =
-        TextEditingController();
+    final TextEditingController dobformattedController = TextEditingController();
 
     final TextEditingController firsnameController = TextEditingController();
     final TextEditingController lastnameController = TextEditingController();
@@ -395,14 +391,10 @@ class CustomBottomSheet {
           child: Text('Error $error'),
         ),
         data: (data) {
-          firsnameController.text =
-              data['userTaxVerification']['firstName'] ?? '';
-          lastnameController.text =
-              data['userTaxVerification']['lastName'] ?? '';
-          dobController.text = HelperFuctions.getFormattedDate(
-              DateTime.parse(data['userTaxVerification']['dateOfBirth']));
-          dobformattedController.text =
-              "${DateTime.parse(data['userTaxVerification']['dateOfBirth']).toIso8601String()}Z";
+          firsnameController.text = data['userTaxVerification']['firstName'] ?? '';
+          lastnameController.text = data['userTaxVerification']['lastName'] ?? '';
+          dobController.text = HelperFuctions.getFormattedDate(DateTime.parse(data['userTaxVerification']['dateOfBirth']));
+          dobformattedController.text = "${DateTime.parse(data['userTaxVerification']['dateOfBirth']).toIso8601String()}Z";
           addressController.text = data['userTaxVerification']['address'] ?? '';
           ssnController.text = data['userTaxVerification']['SSN'] ?? '';
 
@@ -446,15 +438,11 @@ class CustomBottomSheet {
                 readOnly: true,
                 initialValue: HelperFuctions.getFormattedDate(DateTime.now()),
                 onTap: () async {
-                  await HelperFuctions.selectDate(context,
-                          initialDate: DateTime.now())
-                      .then((value) {
+                  await HelperFuctions.selectDate(context, initialDate: DateTime.now()).then((value) {
                     if (value != null) {
                       G.Log(value.toIso8601String());
-                      dobController.text =
-                          HelperFuctions.getFormattedDate(value);
-                      dobformattedController.text =
-                          "${value.toIso8601String()}Z";
+                      dobController.text = HelperFuctions.getFormattedDate(value);
+                      dobformattedController.text = "${value.toIso8601String()}Z";
                       G.Log('select Dob  $value');
                     }
                   });
@@ -597,8 +585,7 @@ class CustomBottomSheet {
                         title: AppStrings.sport,
                         options: AppStrings.dummySports,
                         value: athleteHomeProvider.filterSports,
-                        onTap: (val) =>
-                            controller.setSportFilter(sport: val['name']),
+                        onTap: (val) => controller.setSportFilter(sport: val['name']),
                       ),
                       30.h.verticalSpace,
                       ...selectableTagBox(
@@ -606,8 +593,7 @@ class CustomBottomSheet {
                         title: AppStrings.jobType,
                         options: AppStrings.jobTypes,
                         value: athleteHomeProvider.filterJobType,
-                        onTap: (val) =>
-                            controller.setJobTypeFilter(jobType: val['name']),
+                        onTap: (val) => controller.setJobTypeFilter(jobType: val['name']),
                       ),
                       30.h.verticalSpace,
                       ...selectableTagBox(
@@ -616,8 +602,7 @@ class CustomBottomSheet {
                         options: AppStrings.datePosteds,
                         value: athleteHomeProvider.filterDuration,
                         isMultiple: false,
-                        onTap: (val) => controller.setDurationFilter(
-                            duration: val['name'], value: val['value']),
+                        onTap: (val) => controller.setDurationFilter(duration: val['name'], value: val['value']),
                       ),
                       30.h.verticalSpace,
                       ...selectableTagBox(
@@ -626,8 +611,7 @@ class CustomBottomSheet {
                         options: AppStrings.minimumCompensations,
                         value: athleteHomeProvider.filterCompensation,
                         isMultiple: false,
-                        onTap: (val) => controller.setCompensationFilter(
-                            compensation: val['name']),
+                        onTap: (val) => controller.setCompensationFilter(compensation: val['name']),
                       ),
                     ],
                   ),
@@ -635,8 +619,7 @@ class CustomBottomSheet {
                 Container(
                   height: 104.h,
                   width: 1.sw,
-                  padding: EdgeInsets.only(
-                      top: 18.h, bottom: 34.h, left: 0.055.sw, right: 0.055.sw),
+                  padding: EdgeInsets.only(top: 18.h, bottom: 34.h, left: 0.055.sw, right: 0.055.sw),
                   child: CustomTextButton(
                     onTap: () {
                       //  Navigator.pop(context);
@@ -654,8 +637,7 @@ class CustomBottomSheet {
     );
   }
 
-  static dynamic filterSheetforBusiness(BuildContext context,
-      {VoidCallback? onApply}) {
+  static dynamic filterSheetforBusiness(BuildContext context, {VoidCallback? onApply}) {
     final List athleticsCategories = [
       {
         'name': 'New',
@@ -679,10 +661,9 @@ class CustomBottomSheet {
           final provider = ref.watch(businessHomeProvider);
           final controller = ref.read(businessHomeProvider.notifier);
           final getAllJobs = ref.watch(getAllSportsProvider);
-          final athleteProfileProvider =
-              ref.watch(athleteCreateProfileProvider);
-          final athleteProfileController =
-              ref.read(athleteCreateProfileProvider.notifier);
+          // final athleteProfileProvider =
+          //     ref.watch(athleteCreateProfileProvider);
+          final athleteProfileController = ref.read(athleteCreateProfileProvider.notifier);
           return Container(
             width: 1.sw,
             height: 872.h,
@@ -767,9 +748,7 @@ class CustomBottomSheet {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: CustomBottomSheet.selectableTagBox(context,
-                              title: AppStrings.sport,
-                              options: getAllJobs.allSport,
-                              value: provider.filterSports, onTap: (p0) {
+                              title: AppStrings.sport, options: getAllJobs.allSport, value: provider.filterSports, onTap: (p0) {
                             controller.updateSportTag(
                               p0['name'],
                               p0['id'].toString(),
@@ -957,8 +936,7 @@ class CustomBottomSheet {
                         options: AppStrings.filterFollower,
                         value: provider.filterFollowers,
                         isMultiple: false,
-                        onTap: (val) =>
-                            controller.setFollowers(val['name'], val['value']),
+                        onTap: (val) => controller.setFollowers(val['name'], val['value']),
                       ),
                       30.h.verticalSpace,
                       Text(
@@ -991,10 +969,8 @@ class CustomBottomSheet {
                           showDividers: true,
                           enableTooltip: true,
                           shouldAlwaysShowTooltip: true,
-                          tooltipTextFormatterCallback:
-                              (actualValue, formattedText) {
-                            return formattedText =
-                                '${actualValue.toString().substring(0, 3)} miles';
+                          tooltipTextFormatterCallback: (actualValue, formattedText) {
+                            return formattedText = '${actualValue.toString().substring(0, 3)} miles';
                           },
                           // tooltipShape: const SfRectangularTooltipShape(),
 
@@ -1010,8 +986,7 @@ class CustomBottomSheet {
                 Container(
                   height: 104.h,
                   width: 1.sw,
-                  padding: EdgeInsets.only(
-                      top: 18.h, bottom: 34.h, left: 0.055.sw, right: 0.055.sw),
+                  padding: EdgeInsets.only(top: 18.h, bottom: 34.h, left: 0.055.sw, right: 0.055.sw),
                   child: CustomTextButton(
                     onTap: () {
                       controller.validation(context);

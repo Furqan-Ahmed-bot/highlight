@@ -15,8 +15,7 @@ class BusinessGroupChatView extends ConsumerStatefulWidget {
   const BusinessGroupChatView({super.key, this.chatId, this.groupName});
 
   @override
-  ConsumerState<BusinessGroupChatView> createState() =>
-      _BusinessGroupChatViewState();
+  ConsumerState<BusinessGroupChatView> createState() => _BusinessGroupChatViewState();
 }
 
 class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
@@ -35,9 +34,7 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
       '${AppConfig.socketUrl}',
       IO.OptionBuilder()
           .setTransports(['websocket']) // for Flutter or Dart VM
-          .setExtraHeaders({
-            'Authorization': 'Bearer ${UserAuth.token}'
-          }) // Add authorization header
+          .setExtraHeaders({'Authorization': 'Bearer ${UserAuth.token}'}) // Add authorization header
           .disableAutoConnect() // disable auto-connection
           .build(),
     );
@@ -152,9 +149,7 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
                       data: chatId,
                     ),
                   ),
-                  child: Stack(
-                      alignment: Alignment.topRight,
-                      children: [Text('View All')]),
+                  child: Stack(alignment: Alignment.topRight, children: [Text('View All')]),
                 ),
               ),
             ],
@@ -179,8 +174,7 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
         ),
         itemCount: messagesData.length,
         separatorBuilder: (_, i) => 16.h.verticalSpace,
-        itemBuilder: (_, i) => CustomCard.message(context,
-            isMe: i > 1, messages: messagesData[i], userid: businessid),
+        itemBuilder: (_, i) => CustomCard.message(context, isMe: i > 1, messages: messagesData[i], userid: businessid),
       ),
     );
   }
@@ -210,12 +204,8 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
                 width: 1.sw,
                 child: GridView.builder(
                     padding: EdgeInsets.all(0),
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 3,
-                            crossAxisSpacing: 10,
-                            mainAxisSpacing: 10,
-                            mainAxisExtent: 110),
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 3, crossAxisSpacing: 10, mainAxisSpacing: 10, mainAxisExtent: 110),
                     itemCount: media.length >= 6 ? 6 : media.length,
                     itemBuilder: (_, i) {
                       return CustomImages.imageBox(
@@ -238,117 +228,118 @@ class _BusinessGroupChatViewState extends ConsumerState<BusinessGroupChatView> {
     return showModalBottomSheet(
       context: context,
       builder: (BuildContext context) {
-        return Container(
-          width: 1.sw,
-          height: 210.h,
-          decoration: BoxDecoration(
-            color: context.onPrimary,
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(15.r),
-              topRight: Radius.circular(15.r),
+        return Consumer(builder: (context, WidgetRef ref, child) {
+          final chatProvider = ref.read(chatsProvider.notifier);
+          return Container(
+            width: 1.sw,
+            height: 210.h,
+            decoration: BoxDecoration(
+              color: context.onPrimary,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(15.r),
+                topRight: Radius.circular(15.r),
+              ),
             ),
-          ),
-          child: Column(
-            children: [
-              Align(
-                alignment: Alignment.topRight,
-                child: InkWell(
-                  onTap: () => Navigator.pop(context),
-                  child: Container(
-                    height: 53.h,
-                    width: 63.w,
-                    decoration: BoxDecoration(
-                        color: context.onPrimary,
-                        borderRadius: BorderRadius.only(
-                          topRight: Radius.circular(15.r),
-                          bottomLeft: Radius.circular(30.r),
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: context.tertiary.withOpacity(0.1),
-                            offset: const Offset(-2, 2),
-                            blurRadius: 15,
-                          )
-                        ]),
-                    child: Icon(
-                      Icons.close,
-                      size: 30.sp,
-                      color: const Color(0XFF002461),
+            child: Column(
+              children: [
+                Align(
+                  alignment: Alignment.topRight,
+                  child: InkWell(
+                    onTap: () => Navigator.pop(context),
+                    child: Container(
+                      height: 53.h,
+                      width: 63.w,
+                      decoration: BoxDecoration(
+                          color: context.onPrimary,
+                          borderRadius: BorderRadius.only(
+                            topRight: Radius.circular(15.r),
+                            bottomLeft: Radius.circular(30.r),
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: context.tertiary.withOpacity(0.1),
+                              offset: const Offset(-2, 2),
+                              blurRadius: 15,
+                            )
+                          ]),
+                      child: Icon(
+                        Icons.close,
+                        size: 30.sp,
+                        color: const Color(0XFF002461),
+                      ),
                     ),
                   ),
                 ),
-              ),
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 20.w,
-                  ),
-                  child: Column(
-                    children: [
-                      17.h.verticalSpace,
-                      InkWell(
-                        onTap: () => Navigator.push(
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 20.w,
+                    ),
+                    child: Column(
+                      children: [
+                        17.h.verticalSpace,
+                        InkWell(
+                          onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => BusinessEditGroupChatView(
+                                        chatId: chatId,
+                                      ))),
+                          child: Row(
+                            children: [
+                              15.w.horizontalSpace,
+                              SvgPicture.asset(AppAssets.svg.editProfile),
+                              28.w.horizontalSpace,
+                              Text(
+                                AppStrings.editGroup,
+                                style: context.titleLarge.copyWith(
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Divider(
+                          color: const Color(0XFF9BA8BB),
+                          height: 36.h,
+                          thickness: 1,
+                        ),
+                        InkWell(
+                          onTap: () => CustomDialog.delete(
                             context,
-                            MaterialPageRoute(
-                                builder: (context) => BusinessEditGroupChatView(
-                                      chatId: chatId,
-                                    ))),
-                        child: Row(
-                          children: [
-                            15.w.horizontalSpace,
-                            SvgPicture.asset(AppAssets.svg.editProfile),
-                            28.w.horizontalSpace,
-                            Text(
-                              AppStrings.editGroup,
-                              style: context.titleLarge.copyWith(
-                                fontWeight: FontWeight.w400,
+                            subTitle: AppStrings.deleteGroupSubTitle,
+                            onDelete: () {
+                              chatProvider.deleteGroup(chatId, context);
+                            },
+                          ),
+                          child: Row(
+                            children: [
+                              15.w.horizontalSpace,
+                              SvgPicture.asset(AppAssets.svg.binRed),
+                              28.w.horizontalSpace,
+                              Text(
+                                AppStrings.deleteGroup,
+                                style: context.titleLarge.copyWith(
+                                  fontWeight: FontWeight.w400,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                      Divider(
-                        color: const Color(0XFF9BA8BB),
-                        height: 36.h,
-                        thickness: 1,
-                      ),
-                      InkWell(
-                        onTap: () => CustomDialog.delete(
-                          context,
-                          subTitle: AppStrings.deleteGroupSubTitle,
-                          onDelete: () {
-                            Navigator.pop(context);
-                            Navigator.pop(context);
-                            Navigator.pop(context);
-                          },
+                        Divider(
+                          color: const Color(0XFF9BA8BB),
+                          height: 36.h,
+                          thickness: 1,
                         ),
-                        child: Row(
-                          children: [
-                            15.w.horizontalSpace,
-                            SvgPicture.asset(AppAssets.svg.binRed),
-                            28.w.horizontalSpace,
-                            Text(
-                              AppStrings.deleteGroup,
-                              style: context.titleLarge.copyWith(
-                                fontWeight: FontWeight.w400,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Divider(
-                        color: const Color(0XFF9BA8BB),
-                        height: 36.h,
-                        thickness: 1,
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-              )
-            ],
-          ),
-        );
+                )
+              ],
+            ),
+          );
+        });
       },
     );
   }

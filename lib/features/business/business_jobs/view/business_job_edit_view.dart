@@ -45,8 +45,6 @@ class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
       ref.read(businessJobProvider.notifier).forSingleUniversity(widget.jobdata['forSpecificUniversities']);
       ref.read(athleteCreateProfileProvider.notifier).editUniversities(widget.jobdata['JobTargetedUniversities']);
 
-      
-
       // }
       print('Ids ${UniversityIds}');
       ref.read(businessJobProvider.notifier).updateSportTag(widget.jobdata['Sport']['name'], widget.jobdata['Sport']['id'].toString());
@@ -59,9 +57,7 @@ class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
         }
       }
 
-       ref
-                .read(athleteCreateProfileProvider.notifier)
-                .getAllUniversities();
+      ref.read(athleteCreateProfileProvider.notifier).getAllUniversities();
     });
 
     super.initState();
@@ -194,7 +190,7 @@ class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
                                     style: const TextStyle(color: Colors.black),
                                   ),
                                   onTap: () {
-                                    athleteProfileController.selectedUniversities(athleteProfileProvider.filteredUniversityData[index]);
+                                    athleteProfileController.selectSingleUniversity(athleteProfileProvider.filteredUniversityData[index]);
                                     Navigator.pop(context, athleteProfileProvider.filteredUniversityData[index]);
                                   },
                                 );
@@ -255,7 +251,6 @@ class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
                                       //   widget.TagList.removeAt(index);
                                       // });
                                       // athleteProfileController.removeSelectedUniversity(athleteProfileProvider.selectedUniversities[index] );
-
                                     },
                                     child: Icon(
                                       Icons.cancel,
