@@ -23,7 +23,7 @@ class CreateJobState {
     required this.qualificationController,
     required this.salaryController,
     this.isUniversityAthlete = false,
-    this.forSingleUniversity = true,
+    this.forSingleUniversity = false,
     this.sportTag,
     this.sportTagId,
     this.jobTypeTag,

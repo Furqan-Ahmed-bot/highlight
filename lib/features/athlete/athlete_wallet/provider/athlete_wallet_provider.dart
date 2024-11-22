@@ -83,7 +83,7 @@ class AthleteWalletProvider extends StateNotifier<AthleteWalletState> {
     }
   }
 
-   Future<dynamic> getfunds() async => await repo.getfunds().then((res) {
+  Future<dynamic> getfunds() async => await repo.getfunds().then((res) {
         G.Log(res);
         // Navigator.pop(context);
         final data = res["data"];
@@ -103,8 +103,7 @@ class AthleteWalletProvider extends StateNotifier<AthleteWalletState> {
       final url = data['onboardingUrl'];
       print('Url is  ${url}');
       Navigator.pop(context);
-      Navigator.push(context,
-          MaterialPageRoute(builder: (context) => PaymentWebView(url: url)));
+      Navigator.push(context, MaterialPageRoute(builder: (context) => PaymentWebView(url: url)));
       G.Log(data);
       return data;
     }).onError((error, stackTrace) {
@@ -122,13 +121,11 @@ class AthleteWalletProvider extends StateNotifier<AthleteWalletState> {
     await repo.addBank(data).then((res) {
       if (res['status']['success'] == true) {
         state = state.copyWith(loading: false);
-        var data =  res['data'];
+        var data = res['data'];
 
-              List updatedBanks = List.from(state.allBanks)..add(data);
+        List updatedBanks = List.from(state.allBanks)..add(data);
 
-        state = state.copyWith(
-           allBanks: updatedBanks
-        );
+        state = state.copyWith(allBanks: updatedBanks);
         // state.allBanks.add(value)
         Navigator.pop(context);
       } else {
@@ -146,12 +143,13 @@ class AthleteWalletProvider extends StateNotifier<AthleteWalletState> {
     });
   }
 
-
-    Future<void> WithdrawAmount(BuildContext context,) async {
+  Future<void> WithdrawAmount(
+    BuildContext context,
+  ) async {
     state = state.copyWith(loading: true);
     // Utils.loader(context);
 
-    var data = {"bankAccountId": state.bankId, "withdrawAmount":  int.parse(state.withdrawAmountController.text)  };
+    var data = {"bankAccountId": state.bankId, "withdrawAmount": int.parse(state.withdrawAmountController.text)};
 
     await repo.withdrawAmount(data).then((res) {
       if (res['status']['success'] == true) {
@@ -173,86 +171,80 @@ class AthleteWalletProvider extends StateNotifier<AthleteWalletState> {
     });
   }
 
-
-
-  getAllBanks()async{
+  getAllBanks() async {
+    state = state.copyWith(loading: true);
+    await repo.getAllBanks().then((res) {
       state = state.copyWith(loading: true);
-     await repo.getAllBanks().then((res) {
-       state = state.copyWith(loading: true);
-        G.Log(res);
+      G.Log(res);
 
-        final data = res["data"]['data'];
+      final data = res["data"]['data'];
 
-        state = state.copyWith(
-           allBanks: data,
-           loading: false
-        );
-        G.Log(data);
-        return data;
-      }).onError((error, stackTrace) {
-    
-        G.Log(error);
-        throw error ?? Exception(AppStrings.somethingWentWrong);
-      });
-     
-  } 
+      state = state.copyWith(allBanks: data, loading: false);
+      G.Log(data);
+      return data;
+    }).onError((error, stackTrace) {
+      G.Log(error);
+      throw error ?? Exception(AppStrings.somethingWentWrong);
+    });
+  }
 
+  setSelectedBank(bankname, bankid) {
+    state = state.copyWith(bankName: bankname, bankId: bankid);
 
-  setSelectedBank(bankname , bankid){
-       state = state.copyWith(
-      bankName: bankname,
-      bankId: bankid
-    );
-
-    if(bankid == state.selectedbankId){
-       state.copyWith(isSelected: true);
+    if (bankid == state.selectedbankId) {
+      state.copyWith(isSelected: true);
     }
     print('bank name ${bankid}');
-   }
-
-
-
+  }
 }
 
-final StateNotifierProvider<AthleteWalletProvider, AthleteWalletState>
-    athleteWalletPovider = StateNotifierProvider(
+final StateNotifierProvider<AthleteWalletProvider, AthleteWalletState> athleteWalletPovider = StateNotifierProvider(
   (ref) => AthleteWalletProvider(repo: AddFundsRepository()),
 );
 
 AutoDisposeFutureProvider<dynamic> getAllBanksProvider =
-    AutoDisposeFutureProvider<dynamic>(
-        (ref) => ref.read(athleteWalletPovider.notifier).getAllBanks());
-        AutoDisposeFutureProvider<dynamic> getAllBalance =
-    AutoDisposeFutureProvider<dynamic>(
-        (ref) => ref.read(athleteWalletPovider.notifier).getfunds());
+    AutoDisposeFutureProvider<dynamic>((ref) => ref.read(athleteWalletPovider.notifier).getAllBanks());
+AutoDisposeFutureProvider<dynamic> getAllBalance = AutoDisposeFutureProvider<dynamic>((ref) => ref.read(athleteWalletPovider.notifier).getfunds());
 
-class PaymentWebView extends StatelessWidget {
+class PaymentWebView extends StatefulWidget {
   final String url;
 
-  PaymentWebView({required this.url});
+  const PaymentWebView({Key? key, required this.url}) : super(key: key);
+
+  @override
+  _PaymentWebViewState createState() => _PaymentWebViewState();
+}
+
+class _PaymentWebViewState extends State<PaymentWebView> {
+  late final WebViewController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = WebViewController()
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setNavigationDelegate(
+        NavigationDelegate(
+          onNavigationRequest: (NavigationRequest request) {
+            if (request.url.contains('payment_success')) {
+              // Handle success
+            } else if (request.url.contains('payment_failure')) {
+              // Handle failure
+            }
+            return NavigationDecision.navigate;
+          },
+        ),
+      )
+      ..loadRequest(Uri.parse(widget.url));
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Payment')),
-      body: WebView(
-        initialUrl: url,
-        onPageFinished: (String url) {
-        // Navigator.pop(context);
-        },
-        gestureNavigationEnabled: true,
-        javascriptMode: JavascriptMode.unrestricted,
-        userAgent:
-            'Mozilla/5.0 (iPhone; CPU iPhone OS 9_3 like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Version/9.0 Mobile/13E233 Safari/601.1',
-        navigationDelegate: (NavigationRequest request) {
-          if (request.url.contains('payment_success')) {
-            // Payment successful
-          } else if (request.url.contains('payment_failure')) {
-            // Payment failed
-          }
-          return NavigationDecision.navigate;
-        },
+      appBar: AppBar(
+        title: const Text('Payment'),
       ),
+      body: WebViewWidget(controller: _controller),
     );
   }
 }

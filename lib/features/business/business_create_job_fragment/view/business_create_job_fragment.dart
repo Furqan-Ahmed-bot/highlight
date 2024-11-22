@@ -110,6 +110,7 @@ class _BusinessCreateJobFragmentState extends ConsumerState<BusinessCreateJobFra
                       side: BorderSide(color: Color(0XFFF6530F)),
                       value: createJobProvider == null ? false : createJobProvider.isUniversityAthlete,
                       onChanged: (value) {
+                        //controller.setChecked(value ?? false);
                         CustomDialog.premiumSubscriptionAlert(
                           context,
                           onCancel: () => Navigator.pop(context),
@@ -148,7 +149,27 @@ class _BusinessCreateJobFragmentState extends ConsumerState<BusinessCreateJobFra
                       value: createJobProvider == null ? false : createJobProvider.forSingleUniversity,
                       onChanged: (value) {
                         //controller.forSingleUniversity(value ?? false);
-                        controller.forSingleUniversity(true);
+                        //controller.forSingleUniversity(true);
+
+                        CustomDialog.premiumSubscriptionAlert(
+                          context,
+                          onCancel: () => Navigator.pop(context),
+                          onConfirm: () => CustomDialog.buyPremiumConfirmation(
+                            context,
+                            onCancel: () {
+                              Navigator.pop(context);
+                              Navigator.pop(context);
+                            },
+                            onConfirm: () {
+                              Navigator.pop(context);
+                              Navigator.pop(context);
+                              Navigator.pushNamed(
+                                context,
+                                RouteName.businessBuyPremiumView,
+                              );
+                            },
+                          ),
+                        );
                       },
                     ),
                   ),

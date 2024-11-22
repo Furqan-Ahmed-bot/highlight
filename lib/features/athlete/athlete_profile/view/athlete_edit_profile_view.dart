@@ -15,8 +15,7 @@ class AthleteEditProfileView extends ConsumerStatefulWidget {
   _AthleteEditProfileViewState createState() => _AthleteEditProfileViewState();
 }
 
-class _AthleteEditProfileViewState
-    extends ConsumerState<AthleteEditProfileView> {
+class _AthleteEditProfileViewState extends ConsumerState<AthleteEditProfileView> {
   final dobController = TextEditingController();
   final nameController = TextEditingController();
   final addressController = TextEditingController();
@@ -46,12 +45,10 @@ class _AthleteEditProfileViewState
       schoolNameController.text = user.athleteInfo!.schoolName ?? '';
       genderController.text = user.gender!;
       dobController.text = user.dateOfBirth.toString();
-      dobController.text = HelperFuctions.getFormattedDate(
-          DateTime.parse(user.dateOfBirth.toString()));
+      dobController.text = HelperFuctions.getFormattedDate(DateTime.parse(user.dateOfBirth.toString()));
       authController.setDob(DateTime.parse(user.dateOfBirth.toString()));
       positionController.text = user.athleteInfo!.position!;
-      bioController.text =
-          user.athleteInfo!.bio == null ? '' : user.athleteInfo!.bio.toString();
+      bioController.text = user.athleteInfo!.bio == null ? '' : user.athleteInfo!.bio.toString();
       // authController.setSport(val);
       authController.setSkillLevel(user.athleteInfo!.experience);
       authController.setAchievments();
@@ -101,9 +98,7 @@ class _AthleteEditProfileViewState
         }
       },
       child: Scaffold(
-        appBar: CustomAppBar.primary(context,
-            title: AppStrings.editProfile,
-            actionStr: AppStrings.save, onLeadingTap: () {
+        appBar: CustomAppBar.primary(context, title: AppStrings.editProfile, actionStr: AppStrings.save, onLeadingTap: () {
           if (!canPop) {
             Navigator.pop(context);
             // CustomDialog.backWithoutSaveDialog(context);
@@ -196,16 +191,14 @@ class _AthleteEditProfileViewState
               controller: dobController,
               icon: AppAssets.svg.calendarGrey,
               readOnly: true,
-              initialValue: HelperFuctions.getFormattedDate(
-                  authProvider.dob ?? DateTime.now()),
+              initialValue: HelperFuctions.getFormattedDate(authProvider.dob ?? DateTime.now()),
               onTap: () async {
                 await HelperFuctions.selectDate(context).then(
                   (value) {
                     if (value != null) {
                       G.Log(value);
                       authController.setDob(value);
-                      dobController.text =
-                          HelperFuctions.getFormattedDate(value);
+                      dobController.text = HelperFuctions.getFormattedDate(value);
                       G.Log('select Dob  ${authProvider.dob}');
                     }
                   },
@@ -262,8 +255,7 @@ class _AthleteEditProfileViewState
                     return Consumer(
                       // Use Consumer to watch the provider
                       builder: (context, ref, _) {
-                        final athleteProfileProvider =
-                            ref.watch(athleteCreateProfileProvider);
+                        final athleteProfileProvider = ref.watch(athleteCreateProfileProvider);
 
                         return AlertDialog(
                           title: TextField(
@@ -287,24 +279,17 @@ class _AthleteEditProfileViewState
                             height: 300,
                             width: 300,
                             child: ListView.builder(
-                              itemCount: athleteProfileProvider
-                                  .filteredUniversityData.length,
+                              itemCount: athleteProfileProvider.filteredUniversityData.length,
                               shrinkWrap: true,
                               itemBuilder: (context, index) {
                                 return ListTile(
                                   title: Text(
-                                    athleteProfileProvider
-                                        .filteredUniversityData[index]['name'],
+                                    athleteProfileProvider.filteredUniversityData[index]['name'],
                                     style: const TextStyle(color: Colors.black),
                                   ),
                                   onTap: () {
-                                    authController.selectUniversityName(
-                                        athleteProfileProvider
-                                            .filteredUniversityData[index]);
-                                    Navigator.pop(
-                                        context,
-                                        athleteProfileProvider
-                                            .filteredUniversityData[index]);
+                                    authController.selectUniversityName(athleteProfileProvider.filteredUniversityData[index]);
+                                    Navigator.pop(context, athleteProfileProvider.filteredUniversityData[index]);
                                   },
                                 );
                               },
@@ -364,14 +349,12 @@ class _AthleteEditProfileViewState
               children: [
                 Text(
                   AppStrings.medals,
-                  style: context.labelMedium
-                      ?.copyWith(fontWeight: FontWeight.w700),
+                  style: context.labelMedium?.copyWith(fontWeight: FontWeight.w700),
                 ),
                 0.106.sw.horizontalSpace,
                 Text(
                   AppStrings.gameChampionship,
-                  style: context.labelMedium
-                      ?.copyWith(fontWeight: FontWeight.w700),
+                  style: context.labelMedium?.copyWith(fontWeight: FontWeight.w700),
                 ),
               ],
             ),
@@ -434,8 +417,7 @@ class _AthleteEditProfileViewState
             20.h.verticalSpace,
             Consumer(builder: (_, ref, c) {
               final media = ref.watch(athleteCreateProfileProvider).media;
-              final authController =
-                  ref.read(athleteCreateProfileProvider.notifier);
+              final authController = ref.read(athleteCreateProfileProvider.notifier);
               final authProvider = ref.watch(athleteCreateProfileProvider);
               return GridView.builder(
                 physics: NeverScrollableScrollPhysics(),
@@ -447,8 +429,7 @@ class _AthleteEditProfileViewState
                   mainAxisSpacing: 10,
                   crossAxisCount: 3,
                 ),
-                itemBuilder: (context, index) => index ==
-                        authProvider.imageList.length
+                itemBuilder: (context, index) => index == authProvider.imageList.length
                     ? GestureDetector(
                         onTap: () {
                           HelperFuctions.pickImages().then((value) {
@@ -465,10 +446,7 @@ class _AthleteEditProfileViewState
                             strokeWidth: 1.5,
                             color: Colors.blue,
                             child: Container(
-                                decoration: const BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius:
-                                        BorderRadius.all(Radius.circular(10))),
+                                decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.all(Radius.circular(10))),
                                 child: Center(
                                   child: Icon(
                                     Icons.add_circle,
@@ -483,8 +461,7 @@ class _AthleteEditProfileViewState
                             children: [
                               Container(
                                 decoration: BoxDecoration(
-                                    image: authProvider.imageList[index]
-                                            .contains('http')
+                                    image: authProvider.imageList[index].contains('http')
                                         ? DecorationImage(
                                             image: NetworkImage(
                                               authProvider.imageList[index],
@@ -494,12 +471,10 @@ class _AthleteEditProfileViewState
                                             // ),
                                             fit: BoxFit.cover)
                                         : DecorationImage(
-                                            image: FileImage(File(
-                                                authProvider.imageList[index])),
+                                            image: FileImage(File(authProvider.imageList[index])),
                                             fit: BoxFit.cover,
                                           ),
-                                    borderRadius: BorderRadius.all(
-                                        Radius.circular(15.r))),
+                                    borderRadius: BorderRadius.all(Radius.circular(15.r))),
                               ),
                               Positioned(
                                 right: 1,
@@ -507,8 +482,7 @@ class _AthleteEditProfileViewState
                                 child: GestureDetector(
                                   onTap: () {
                                     authController.removeImage(index: index);
-                                    deletedImageIds
-                                        .add(authProvider.imageList[index]);
+                                    deletedImageIds.add(authProvider.imageList[index]);
 
                                     print('Deleted Urls ${deletedImageIds}');
                                   },
@@ -544,11 +518,8 @@ class _AthleteEditProfileViewState
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Container(
-                decoration: BoxDecoration(
-                    color: context.background,
-                    borderRadius: BorderRadius.circular(7.r)),
-                padding: EdgeInsets.symmetric(
-                    vertical: 0.032.sh, horizontal: 0.055.sw),
+                decoration: BoxDecoration(color: context.background, borderRadius: BorderRadius.circular(7.r)),
+                padding: EdgeInsets.symmetric(vertical: 0.032.sh, horizontal: 0.055.sw),
                 margin: EdgeInsets.symmetric(horizontal: 0.055.sw),
                 child: Column(
                   children: [
@@ -575,9 +546,7 @@ class _AthleteEditProfileViewState
                         onTap: () {
                           ref
                               .read(athleteCreateProfileProvider.notifier)
-                              .addAchievement(
-                                  name: nameController.text.trim(),
-                                  medals: medalController.text.trim());
+                              .addAchievement(name: nameController.text.trim(), medals: medalController.text.trim());
                           Navigator.pop(context);
                         },
                         text: AppStrings.add,
