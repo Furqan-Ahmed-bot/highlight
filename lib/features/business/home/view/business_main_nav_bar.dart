@@ -1,5 +1,7 @@
 // CustomNavBar
 
+// ignore_for_file: deprecated_member_use
+
 import 'package:highlight/features/business/home/provider/business_main_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 

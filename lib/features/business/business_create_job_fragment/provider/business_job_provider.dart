@@ -68,7 +68,7 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
     state = state.copyWith(
       createJobState: state.createJobState!.copyWith(
         isUniversityAthlete: value,
-        forSingleUniversity: !value, // Ensure the other one is false
+        // forSingleUniversity: !value, // Ensure the other one is false
       ),
     );
   }
@@ -77,7 +77,7 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
     state = state.copyWith(
       createJobState: state.createJobState!.copyWith(
         forSingleUniversity: value,
-        isUniversityAthlete: !value, // Ensure the other one is false
+        // isUniversityAthlete: !value, // Ensure the other one is false
       ),
     );
   }
