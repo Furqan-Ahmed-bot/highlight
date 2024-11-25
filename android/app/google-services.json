@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:106268681945:android:a46c2c4b4f47a9569ac0c8",
         "android_client_info": {
-          "package_name": "com.highlight.theapptitude"
+          "package_name": "com.theapptitude.highlight"
         }
       },
       "oauth_client": [
@@ -17,7 +17,7 @@
           "client_id": "106268681945-qr0cfdercpm16g0bjpi98gt22832elh7.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.highlight.theapptitude",
+            "package_name": "com.theapptitude.highlight",
             "certificate_hash": "039d8dbef1b6dda86c7c14803801f09fc9128f4c"
           }
         },

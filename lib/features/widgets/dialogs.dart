@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_const_constructors
+
 import 'package:highlight/features/athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
 import 'package:highlight/features/business/business_profile/provider/business_profile_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
@@ -21,15 +23,12 @@ class CustomDialog {
             Container(
               width: 382.w,
               padding: EdgeInsets.symmetric(vertical: 30.h),
-              decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(30.r),
-                  color: context.onPrimary,
-                  boxShadow: [
-                    BoxShadow(
-                      color: context.onPrimary.withOpacity(0.2),
-                      blurRadius: 25,
-                    )
-                  ]),
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(30.r), color: context.onPrimary, boxShadow: [
+                BoxShadow(
+                  color: context.onPrimary.withOpacity(0.2),
+                  blurRadius: 25,
+                )
+              ]),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -81,15 +80,12 @@ class CustomDialog {
             Container(
               width: 382.w,
               padding: EdgeInsets.symmetric(vertical: 30.h),
-              decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(30.r),
-                  color: context.onPrimary,
-                  boxShadow: [
-                    BoxShadow(
-                      color: context.onPrimary.withOpacity(0.2),
-                      blurRadius: 25,
-                    )
-                  ]),
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(30.r), color: context.onPrimary, boxShadow: [
+                BoxShadow(
+                  color: context.onPrimary.withOpacity(0.2),
+                  blurRadius: 25,
+                )
+              ]),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -194,8 +190,7 @@ class CustomDialog {
                     ),
                   ),
                   12.h.verticalSpace,
-                  Text(AppStrings.logoutSub,
-                      textAlign: TextAlign.center, style: context.titleMedium),
+                  Text(AppStrings.logoutSub, textAlign: TextAlign.center, style: context.titleMedium),
                   21.h.verticalSpace,
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -227,23 +222,20 @@ class CustomDialog {
                       Consumer(builder: (_, ref, c) {
                         return ElevatedButton(
                           onPressed: () async {
-                            SharedPreferences preferences =
-                                await SharedPreferences.getInstance();
-                            await preferences.remove('authtoken');
+                            SharedPreferences preferences = await SharedPreferences.getInstance();
+                            preferences.remove('authtoken');
 
-                            Navigator.pushNamedAndRemoveUntil(context,
-                                RouteName.selectUser, (route) => false);
-                            await UserAuth().clear();
+                            Navigator.pushNamedAndRemoveUntil(context, RouteName.selectUser, (route) => false);
 
-                            if (AppConfig.userType == UserType.business) {
-                              ref
-                                  .read(businessProfileProvider.notifier)
-                                  .clearState();
-                            } else {
-                              ref
-                                  .read(athleteCreateProfileProvider.notifier)
-                                  .clearState();
-                            }
+                            Future.delayed(Duration(milliseconds: 500), () {
+                              UserAuth().clear();
+
+                              if (AppConfig.userType == UserType.business) {
+                                ref.read(businessProfileProvider.notifier).clearState();
+                              } else {
+                                ref.read(athleteCreateProfileProvider.notifier).clearState();
+                              }
+                            });
                           },
                           // onPressed: () => Navigator.pushNamedAndRemoveUntil(
                           //     context, RouteName.selectUser, (route) => false),
@@ -313,8 +305,7 @@ class CustomDialog {
                     ),
                   ),
                   12.h.verticalSpace,
-                  Text(subTitle ?? AppStrings.deleteAccountSubTitle,
-                      textAlign: TextAlign.center, style: context.titleMedium),
+                  Text(subTitle ?? AppStrings.deleteAccountSubTitle, textAlign: TextAlign.center, style: context.titleMedium),
                   21.h.verticalSpace,
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -404,8 +395,7 @@ class CustomDialog {
                     ),
                   ),
                   12.h.verticalSpace,
-                  Text(AppStrings.backWithoutSavingSubTitle,
-                      textAlign: TextAlign.center, style: context.titleMedium),
+                  Text(AppStrings.backWithoutSavingSubTitle, textAlign: TextAlign.center, style: context.titleMedium),
                   21.h.verticalSpace,
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -609,10 +599,7 @@ class CustomDialog {
                     Text(
                       AppStrings.freeTrialPremiumBusiness,
                       textAlign: TextAlign.center,
-                      style: GoogleFonts.lato(
-                          fontSize: 21.sp,
-                          color: context.primary,
-                          fontWeight: FontWeight.w400),
+                      style: GoogleFonts.lato(fontSize: 21.sp, color: context.primary, fontWeight: FontWeight.w400),
                     ),
                     30.h.verticalSpace,
                     CustomTextButton(
@@ -773,10 +760,7 @@ class CustomDialog {
                     Text(
                       '2 month free trial as a Premium Business',
                       textAlign: TextAlign.center,
-                      style: GoogleFonts.lato(
-                          fontSize: 21.sp,
-                          color: context.primary,
-                          fontWeight: FontWeight.w400),
+                      style: GoogleFonts.lato(fontSize: 21.sp, color: context.primary, fontWeight: FontWeight.w400),
                     ),
                     30.h.verticalSpace,
                     CustomTextButton(

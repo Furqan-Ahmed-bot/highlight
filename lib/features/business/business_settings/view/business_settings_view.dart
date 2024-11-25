@@ -1,10 +1,11 @@
+import 'package:highlight/features/others/provider/setting_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
 
-class BusinessSettingsView extends StatelessWidget {
+class BusinessSettingsView extends ConsumerWidget {
   const BusinessSettingsView({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -63,11 +64,9 @@ class BusinessSettingsView extends StatelessWidget {
             context,
             icon: AppAssets.svg.binRed,
             title: AppStrings.deleteAccount,
-            onTap: () => CustomDialog.delete(
-              context,
-              onDelete: () => Navigator.pushNamedAndRemoveUntil(
-                  context, RouteName.selectUser, (route) => false),
-            ),
+            onTap: () => CustomDialog.delete(context, onDelete: () {
+              ref.read(settingProvider.notifier).deleteAccount(context);
+            }),
           ),
         ],
       ),
@@ -92,12 +91,7 @@ class BusinessSettingsView extends StatelessWidget {
           border: Border.all(
             color: context.onInverseSurface.withOpacity(0.1),
           ),
-          boxShadow: [
-            BoxShadow(
-                color: context.surface.withOpacity(0.1),
-                offset: const Offset(0, 4),
-                blurRadius: 20)
-          ],
+          boxShadow: [BoxShadow(color: context.surface.withOpacity(0.1), offset: const Offset(0, 4), blurRadius: 20)],
         ),
         child: Row(
           children: [
@@ -117,8 +111,7 @@ class BusinessSettingsView extends StatelessWidget {
                           builder: (_, value, c) => CustomSwitch.green(
                             context,
                             value: value,
-                            onTap: () => isNotificationOn.value =
-                                !isNotificationOn.value,
+                            onTap: () => isNotificationOn.value = !isNotificationOn.value,
                           ),
                         ),
                       ],

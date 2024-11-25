@@ -21,11 +21,12 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
   AthleteHomeProvider({required this.repo}) : super(AthleteHomeState());
 
   void initSearchFilter() {
-    state = AthleteHomeState(
-        filterSports: [],
-        filterJobType: '',
-        filterDuration: '',
-        filterCompensation: '');
+    state = state.copyWith(
+      filterSports: [],
+      filterJobType: '',
+      filterDuration: '',
+      filterCompensation: '',
+    );
   }
 
   void setSportFilter({String? sport}) {
@@ -42,6 +43,8 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
         _sports.add(sport);
       }
       state = state.copyWith(filterSports: _sports);
+
+      print(state.filterSports);
     }
   }
 
@@ -210,16 +213,13 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
   }
 
   validation(context) {
-    if (state.filterJobType.isEmpty &&
-        state.filterDuration.isEmpty &&
-        state.filterCompensation.isEmpty) {
+    if (state.filterSports.isEmpty && state.filterJobType.isEmpty && state.filterDuration.isEmpty && state.filterCompensation.isEmpty) {
       Utils.warningBar(context: context, message: 'No Filter Applied');
 
       print('No Filter');
     } else {
       getFilteredJobsData();
-      Navigator.push(
-          context, MaterialPageRoute(builder: (context) => SearchJobView()));
+      Navigator.push(context, MaterialPageRoute(builder: (context) => SearchJobView()));
     }
   }
 
@@ -257,10 +257,7 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
     if (query.isEmpty) {
       state = state.copyWith(filteredJobs: state.AllfilteredJobs);
     } else {
-      state = state.copyWith(
-          filteredJobs: state.AllfilteredJobs.where(
-                  (item) => (item['description'].toLowerCase()).contains(query))
-              .toList());
+      state = state.copyWith(filteredJobs: state.AllfilteredJobs.where((item) => (item['description'].toLowerCase()).contains(query)).toList());
     }
   }
 
@@ -354,23 +351,18 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
 
   void removeJobById(id) {
     print('ID to remove: $id');
-    print(
-        'Jobs before removal: ${state.allJobs.map((job) => job['id']).toList()}');
+    print('Jobs before removal: ${state.allJobs.map((job) => job['id']).toList()}');
 
     final updatedJobs = state.allJobs.where((job) => job['id'] != id).toList();
 
     state = state.copyWith(allJobs: updatedJobs);
 
-    print(
-        'Jobs after removal: ${state.allJobs.map((job) => job['id']).toList()}');
+    print('Jobs after removal: ${state.allJobs.map((job) => job['id']).toList()}');
   }
 }
 
-final AutoDisposeStateNotifierProvider<AthleteHomeProvider, AthleteHomeState>
-    athleteHomeProviderNotifier =
-    AutoDisposeStateNotifierProvider<AthleteHomeProvider, AthleteHomeState>(
-        (ref) => AthleteHomeProvider(repo: AllJobsRepository()));
+final AutoDisposeStateNotifierProvider<AthleteHomeProvider, AthleteHomeState> athleteHomeProviderNotifier =
+    AutoDisposeStateNotifierProvider<AthleteHomeProvider, AthleteHomeState>((ref) => AthleteHomeProvider(repo: AllJobsRepository()));
 
 final AutoDisposeFutureProvider<dynamic> taxFutureProvider =
-    AutoDisposeFutureProvider<dynamic>(
-        (ref) => ref.read(athleteHomeProviderNotifier.notifier).getTaxData());
+    AutoDisposeFutureProvider<dynamic>((ref) => ref.read(athleteHomeProviderNotifier.notifier).getTaxData());
