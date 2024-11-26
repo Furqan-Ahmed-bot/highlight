@@ -30,6 +30,8 @@ class AppUrl {
   //busines
 
   static const String businessJob = '${AppConfig.baseUrl}jobs';
+  static const String publishJob = '${AppConfig.baseUrl}jobs/publish';
+
   static const String geAllJobs = '${AppConfig.baseUrl}businesses/jobs';
   static const String geAllSports = '${AppConfig.baseUrl}sports';
   static const String geAllAthletes = '${AppConfig.baseUrl}athletes?take=3';

@@ -380,18 +380,7 @@ class _BusinessCreateJobFragmentState extends ConsumerState<BusinessCreateJobFra
               CustomTextButton(
                 onTap: () {
                   if (formKey.currentState?.validate() ?? false) {
-                    if (G.widthdrawbalance < int.parse(createJobProvider!.salaryController.text)) {
-                      CustomDialog.businessFundsAlert(
-                        context,
-                        onCancel: () => Navigator.pop(context),
-                        onConfirm: () => Navigator.popAndPushNamed(
-                          context,
-                          RouteName.businessAddFund,
-                        ),
-                      );
-                    } else {
-                      controller.validation(context, is_draft: true);
-                    }
+                    controller.validation(context, is_draft: true);
                   }
                 },
                 fixedSize: Size(
@@ -416,7 +405,7 @@ class _BusinessCreateJobFragmentState extends ConsumerState<BusinessCreateJobFra
                         ),
                       );
                     } else {
-                      controller.validation(context);
+                      controller.validation(context, is_draft: false);
                     }
                   }
                 },

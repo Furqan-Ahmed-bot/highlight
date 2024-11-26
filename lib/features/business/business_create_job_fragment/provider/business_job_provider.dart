@@ -87,9 +87,11 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
       Utils.errorSnack(context: context, message: 'Please Select Sport');
     } else if (state.createJobState!.jobTypeTag == null) {
       Utils.errorSnack(context: context, message: 'Please Select JobType');
-    } else if (state.createJobState!.image == null) {
-      Utils.errorSnack(context: context, message: 'Please Upload Image');
-    } else if (state.createJobState!.forSingleUniversity == true) {
+    }
+    // else if (state.createJobState!.image == null) {
+    //   Utils.errorSnack(context: context, message: 'Please Upload Image');
+    // }
+    else if (state.createJobState!.forSingleUniversity == true) {
       if (UniversityIds.isEmpty) {
         Utils.errorSnack(context: context, message: 'Please Select University');
       } else {
@@ -123,7 +125,7 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
       G.Log(res);
       Navigator.pop(context);
       Navigator.pop(context);
-      Utils.successBar(context: context, message: 'Jobs Created Successfully');
+      Utils.successBar(context: context, message: is_draft ? 'Job Saved to Draft Successfully' : 'Jobs Created Successfully');
     }).onError((error, stackTrace) {
       G.Log(error);
       Navigator.pop(context);
@@ -179,6 +181,39 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
       Utils.errorSnack(
         context: context,
         message: 'No Field Should be Empty',
+      );
+    });
+  }
+
+  Future<void> publishJob(BuildContext context, jobId) async {
+    Utils.loader(context);
+
+    final data = {
+      "jobId": jobId,
+    };
+
+    if (state.createJobState!.forSingleUniversity == true) {
+      data['targetedUniversities'] = UniversityIds.join(',');
+    }
+    await repo
+        .publishjob(
+      data,
+    )
+        .then((res) {
+      UniversitieName.clear();
+      UniversityIds.clear();
+      G.Log(res);
+      Navigator.pop(context);
+      Navigator.pop(context);
+      Navigator.pop(context);
+
+      Utils.successBar(context: context, message: 'Job Publish Successfully');
+    }).onError((error, stackTrace) {
+      G.Log(error);
+      Navigator.pop(context);
+      Utils.errorSnack(
+        context: context,
+        message: AppStrings.somethingWentWrong,
       );
     });
   }

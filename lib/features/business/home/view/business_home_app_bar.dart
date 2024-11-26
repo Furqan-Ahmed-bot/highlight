@@ -23,7 +23,7 @@ class _BusinessHomeAppBarState extends ConsumerState<BusinessHomeAppBar> {
   Widget build(BuildContext context) {
     final currentIndex = ref.watch(businessMainHomeProvider);
     final notificationCount = ref.watch(notificationProvider).notificationcount;
-     final notificationprovider = ref.watch(notificationProvider.notifier);
+    final notificationprovider = ref.watch(notificationProvider.notifier);
     return AppBar(
       // toolbarHeight: 78.h,
       automaticallyImplyLeading: false,
@@ -33,13 +33,7 @@ class _BusinessHomeAppBarState extends ConsumerState<BusinessHomeAppBar> {
         margin: EdgeInsets.only(left: 0.055.sw, top: 5, bottom: 5, right: 3),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(5.r),
-          boxShadow: [
-            BoxShadow(
-                blurRadius: 8,
-                offset: const Offset(0, 0),
-                spreadRadius: 0,
-                color: Colors.black.withOpacity(0.1))
-          ],
+          boxShadow: [BoxShadow(blurRadius: 8, offset: const Offset(0, 0), spreadRadius: 0, color: Colors.black.withOpacity(0.1))],
         ),
         child: IconButton(
             onPressed: () {
@@ -70,58 +64,54 @@ class _BusinessHomeAppBarState extends ConsumerState<BusinessHomeAppBar> {
               ),
             ),
       actions: [
-
         GestureDetector(
-            onTap: () {
-               notificationprovider.makecountzero();
-               Navigator.pushNamed(
+          onTap: () {
+            notificationprovider.makecountzero();
+            Navigator.pushNamed(
               context,
               RouteName.notifications,
             );
-            },
-            child: SizedBox(
-              height: 50,
-              width: 30.w,
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: Align(
-                      alignment: Alignment.topRight,
-                      child: Icon(
-                        Icons.notifications,
-                        color: Color(0XFF172671),
-                      ),
+          },
+          child: SizedBox(
+            height: 50,
+            width: 30.w,
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: Align(
+                    alignment: Alignment.topRight,
+                    child: Icon(
+                      Icons.notifications,
+                      color: Color(0XFF172671),
                     ),
                   ),
-                  notificationCount == 0 ?
-                     Container():
-                  Positioned(
-                    top: 0.w,
-                    right: 0.5.w,
-                    child: Container(
-                      width: 12,
-                      height: 12,
-                      child: Center(
-                          child: Padding(
-                        padding: const EdgeInsets.all(0.1),
-                        child: Text(
-                          '${notificationCount}',
-                          style: TextStyle(fontSize: 8, color: Colors.white),
+                ),
+                notificationCount == 0
+                    ? Container()
+                    : Positioned(
+                        top: 0.w,
+                        right: 0.5.w,
+                        child: Container(
+                          width: 12,
+                          height: 12,
+                          child: Center(
+                              child: Padding(
+                            padding: const EdgeInsets.all(0.1),
+                            child: Text(
+                              '${notificationCount}',
+                              style: TextStyle(fontSize: 8, color: Colors.white),
+                            ),
+                          )),
+                          decoration: BoxDecoration(
+                            color: Colors.red,
+                            borderRadius: BorderRadius.circular(30.w),
+                          ),
                         ),
-                      )),
-                      decoration: BoxDecoration(
-                        color: Colors.red,
-                        borderRadius: BorderRadius.circular(30.w),
-                      ),
-                    ),
-                  )
-                ],
-              ),
+                      )
+              ],
             ),
           ),
-
-        
-   
+        ),
         0.055.sw.horizontalSpace,
       ],
     );

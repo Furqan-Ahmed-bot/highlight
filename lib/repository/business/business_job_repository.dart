@@ -10,9 +10,7 @@ class BuisnessJobRepository {
   Future<dynamic> createjob(dynamic data, File file, {is_draft}) async {
     try {
       final response = await apiServices.getPostMulitpartApiResponse(
-        is_draft == null
-            ? AppUrl.businessJob
-            : ('${AppUrl.businessJob}?is_draft=true'),
+        is_draft == null ? AppUrl.businessJob : ('${AppUrl.businessJob}?is_draft=true'),
         data,
         files: [file],
         key: "banner",
@@ -52,10 +50,23 @@ class BuisnessJobRepository {
     }
   }
 
+  Future<dynamic> publishjob(dynamic data) async {
+    try {
+      final response = await apiServices.getPostApiResponse(
+        AppUrl.publishJob,
+        data,
+        withHeader: true,
+      );
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+
   Future<dynamic> getAllJobs() async {
     try {
-      final response = await apiServices.getGetApiResponse(AppUrl.geAllJobs,
-          withToken: true);
+      final response = await apiServices.getGetApiResponse(AppUrl.geAllJobs, withToken: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -65,8 +76,7 @@ class BuisnessJobRepository {
 
   Future<dynamic> getAllSports() async {
     try {
-      final response = await apiServices.getGetApiResponse(AppUrl.geAllSports,
-          withToken: true);
+      final response = await apiServices.getGetApiResponse(AppUrl.geAllSports, withToken: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -76,11 +86,8 @@ class BuisnessJobRepository {
 
   Future<dynamic> getAllJobAlerts(params) async {
     try {
-      final response = await apiServices.getGetApiResponse(
-          params.isNotEmpty
-              ? '${AppUrl.getJobsAlert}?status=${params}'
-              : AppUrl.getJobsAlert,
-          withToken: true);
+      final response =
+          await apiServices.getGetApiResponse(params.isNotEmpty ? '${AppUrl.getJobsAlert}?status=${params}' : AppUrl.getJobsAlert, withToken: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -90,11 +97,8 @@ class BuisnessJobRepository {
 
   Future<dynamic> getSpecificJobAlerts(params, jobid) async {
     try {
-      final response = await apiServices.getGetApiResponse(
-          params.isNotEmpty
-              ? '${AppUrl.getJobsAlert}?status=${params}&jobId=${jobid}'
-              : AppUrl.getJobsAlert,
-          withToken: true);
+      final response = await apiServices
+          .getGetApiResponse(params.isNotEmpty ? '${AppUrl.getJobsAlert}?status=${params}&jobId=${jobid}' : AppUrl.getJobsAlert, withToken: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -118,9 +122,7 @@ class BuisnessJobRepository {
 
   Future<dynamic> deleteJob(jobId) async {
     try {
-      final response = await apiServices.getDeleteApiResponse(
-          '${AppUrl.deleteJob}/${jobId}',
-          withHeader: true);
+      final response = await apiServices.getDeleteApiResponse('${AppUrl.deleteJob}/${jobId}', withHeader: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -130,8 +132,7 @@ class BuisnessJobRepository {
 
   Future<dynamic> getJobById(jobId) async {
     try {
-      final response = await apiServices
-          .getGetApiResponse('${AppUrl.getJobs}/${jobId}', withToken: true);
+      final response = await apiServices.getGetApiResponse('${AppUrl.getJobs}/${jobId}', withToken: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);

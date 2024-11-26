@@ -63,7 +63,7 @@ class CustomCard {
                                   fit: BoxFit.cover,
                                 ),
                         )
-                      : networkImage.isNotEmpty
+                      : networkImage != null && networkImage.isNotEmpty
                           ? SizedBox(
                               height: 100.h,
                               width: 350.w,
@@ -1620,7 +1620,7 @@ class CustomCard {
                     ),
                     icon: SvgPicture.asset(
                       AppAssets.svg.editWhite,
-                      color: Colors.black,
+                      color: Colors.red,
                     ),
                   ),
                 ),
