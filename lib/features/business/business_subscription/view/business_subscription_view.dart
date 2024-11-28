@@ -27,14 +27,14 @@ class _BusinessSubscriptionViewState extends State<BusinessSubscriptionView> {
     {
       'title': 'Premium Monthly',
       'content':
-          'Highlight your business as a verified Premium Business user. Premium Businesses have specially marked profiles, can directly message athletes, and can make deals with every athlete on the platform with no school or geographical limits.\n\n Individual plan only. \$199/month automatically charged after 2 months free. Cancel anytime. Not available for users who have already tried Premium.',
-      'Plan': '\$200'
+          'Highlight your business as a verified Premium Business user. Premium Businesses have specially marked profiles, can directly message athletes, can post unlimited jobs and can make deals with every athlete on the platform with no university or geographical limits. For just \$199.99 per month.',
+      'Plan': '\$199.99'
     },
     {
       'title': 'Premium Yearly',
       'content':
-          'Highlight your business as a verified Premium Business user. Premium Businesses have specially marked profiles, can directly message athletes, and can make deals with every athlete on the platform with no school or geographical limits.\n\n Individual plan only. \$200/month automatically charged after 2 months free. Cancel anytime. Not available for users who have already tried Premium.',
-      'Plan': '\$2000'
+          'Highlight your business as a verified Premium Business user. Premium Businesses have specially marked profiles, can directly message athletes, can post unlimited jobs and can make deals with every athlete on the platform with no university or geographical limits. For just \$1999.99 per year.',
+      'Plan': '\$1999.99'
     }
   ];
 

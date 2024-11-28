@@ -223,19 +223,16 @@ class CustomDialog {
                         return ElevatedButton(
                           onPressed: () async {
                             SharedPreferences preferences = await SharedPreferences.getInstance();
-                            preferences.remove('authtoken');
+                            await preferences.remove('authtoken');
 
                             Navigator.pushNamedAndRemoveUntil(context, RouteName.selectUser, (route) => false);
+                            await UserAuth().clear();
 
-                            Future.delayed(Duration(milliseconds: 500), () {
-                              UserAuth().clear();
-
-                              if (AppConfig.userType == UserType.business) {
-                                ref.read(businessProfileProvider.notifier).clearState();
-                              } else {
-                                ref.read(athleteCreateProfileProvider.notifier).clearState();
-                              }
-                            });
+                            if (AppConfig.userType == UserType.business) {
+                              ref.read(businessProfileProvider.notifier).clearState();
+                            } else {
+                              ref.read(athleteCreateProfileProvider.notifier).clearState();
+                            }
                           },
                           // onPressed: () => Navigator.pushNamedAndRemoveUntil(
                           //     context, RouteName.selectUser, (route) => false),
