@@ -14,7 +14,7 @@ class _TermAndConditionsViewState extends ConsumerState<TermAndConditionsView> {
   @override
   void initState() {
     Future.microtask(() {
-      ref.read(settingProvider.notifier).getPrivacyPolicy();
+      ref.read(settingProvider.notifier).getDocumentation('terms-and-conditions');
     });
 
     super.initState();

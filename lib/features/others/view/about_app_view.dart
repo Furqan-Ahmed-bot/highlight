@@ -1,4 +1,4 @@
-// ignore_for_file: unused_local_variable
+// ignore_for_file: unused_local_variable, prefer_const_constructors
 
 import 'package:highlight/resources/basic_export.dart';
 import 'package:html2md/html2md.dart' as html2md;
@@ -16,7 +16,7 @@ class _AboutAppViewState extends ConsumerState<AboutAppView> {
   @override
   void initState() {
     Future.microtask(() {
-      ref.read(settingProvider.notifier).getPrivacyPolicy();
+      ref.read(settingProvider.notifier).getDocumentation('about-app');
     });
 
     super.initState();

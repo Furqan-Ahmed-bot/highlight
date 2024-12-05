@@ -1439,7 +1439,7 @@ class CustomCard {
                       ),
                     ),
                     Text(
-                      "Lorem ipsum dolor sit amet consectetur adipiscing taciti aenean luctus nullam",
+                      "${jobAlertData['User']['role']}",
                       style: context.bodySmall.copyWith(
                         color: context.outline,
                       ),

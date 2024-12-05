@@ -17,7 +17,7 @@ class _PrivacyPolicyViewState extends ConsumerState<PrivacyPolicyView> {
   @override
   void initState() {
     Future.microtask(() {
-      ref.read(settingProvider.notifier).getPrivacyPolicy();
+      ref.read(settingProvider.notifier).getDocumentation('privacy-policy');
     });
 
     super.initState();

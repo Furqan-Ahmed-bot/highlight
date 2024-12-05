@@ -12,13 +12,11 @@ import '../resources/basic_export.dart';
 
 class NotificationServices {
   final FirebaseMessaging messaging = FirebaseMessaging.instance;
-  final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
-      FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
   void firebaseInit(BuildContext context, VoidCallback onNewMessage) {
     // FirebaseMessaging.onBackgroundMessage(handleBackgroundMessage);
     FirebaseMessaging.onMessage.listen((noti) {
-      G.Log(
-          "When App is Active Notitfication title ${noti.notification!.title}");
+      G.Log("When App is Active Notitfication title ${noti.notification!.title}");
       G.Log("When App is Active Notitfication Body ${noti.notification!.body}");
       G.Log("When App is Active Notitfication Payload ${noti.data}");
       onNewMessage.call();
@@ -32,12 +30,9 @@ class NotificationServices {
     });
   }
 
-  void initLocalNotification(
-      BuildContext context, RemoteMessage message) async {
-    AndroidInitializationSettings androidInitialization =
-        const AndroidInitializationSettings("@mipmap/launcher_icon");
-    DarwinInitializationSettings darwinInitialization =
-        const DarwinInitializationSettings();
+  void initLocalNotification(BuildContext context, RemoteMessage message) async {
+    AndroidInitializationSettings androidInitialization = const AndroidInitializationSettings("@mipmap/launcher_icon");
+    DarwinInitializationSettings darwinInitialization = const DarwinInitializationSettings();
     InitializationSettings initializationSettings = InitializationSettings(
       android: androidInitialization,
       iOS: darwinInitialization,
@@ -45,8 +40,7 @@ class NotificationServices {
     //Handle notification action when app is active
     await _flutterLocalNotificationsPlugin.initialize(
       initializationSettings,
-      onDidReceiveNotificationResponse: (payload) =>
-          handleMessage(context, message),
+      onDidReceiveNotificationResponse: (payload) => handleMessage(context, message),
     );
   }
 
@@ -56,8 +50,7 @@ class NotificationServices {
       "High Importance Notification",
       importance: Importance.max,
     );
-    AndroidNotificationDetails androidNotificationDetails =
-        AndroidNotificationDetails(
+    AndroidNotificationDetails androidNotificationDetails = AndroidNotificationDetails(
       channel.id,
       channel.name,
       importance: Importance.high,
@@ -68,8 +61,7 @@ class NotificationServices {
       icon: '@mipmap/launcher_icon',
       styleInformation: const BigTextStyleInformation(""),
     );
-    DarwinNotificationDetails darwinNotificationDetails =
-        const DarwinNotificationDetails(
+    DarwinNotificationDetails darwinNotificationDetails = const DarwinNotificationDetails(
       presentAlert: true,
       presentBadge: true,
       presentSound: true,
@@ -92,17 +84,10 @@ class NotificationServices {
 
   void requestNotificationPermission() async {
     NotificationSettings settings = await messaging.requestPermission(
-        alert: true,
-        badge: true,
-        announcement: true,
-        carPlay: true,
-        criticalAlert: true,
-        provisional: true,
-        sound: true);
+        alert: true, badge: true, announcement: true, carPlay: true, criticalAlert: true, provisional: true, sound: true);
     if (settings.authorizationStatus == AuthorizationStatus.authorized) {
       G.Log("User granted permission");
-    } else if (settings.authorizationStatus ==
-        AuthorizationStatus.provisional) {
+    } else if (settings.authorizationStatus == AuthorizationStatus.provisional) {
       G.Log("User granted provisional permission");
     } else {
       // openAppSettings();
@@ -131,14 +116,12 @@ class NotificationServices {
     G.Log("Notitfication Body ${message?.notification?.body}");
     G.Log("Notitfication Payload ${message?.data}");
     try {
-      if (AppConfig.userType == UserType.athlete) {
-        Navigator.push(
-            StaticData.navigatorKey.currentState!.context,
-            MaterialPageRoute(
-                builder: (context) => AthleteNotificationsView()));
-      } else {
-        Navigator.push(StaticData.navigatorKey.currentState!.context,
-            MaterialPageRoute(builder: (context) => NotificationsView()));
+      if (authToken != null) {
+        if (AppConfig.userType == UserType.athlete) {
+          Navigator.push(StaticData.navigatorKey.currentState!.context, MaterialPageRoute(builder: (context) => AthleteNotificationsView()));
+        } else {
+          Navigator.push(StaticData.navigatorKey.currentState!.context, MaterialPageRoute(builder: (context) => NotificationsView()));
+        }
       }
     } on Exception catch (e) {
       // TODO
@@ -159,8 +142,7 @@ class NotificationServices {
     // when app is in background
     FirebaseMessaging.onMessageOpenedApp.listen((event) {
       //    if (AppConfig.userType == UserType.athlete) {
-      Navigator.push(context,
-          MaterialPageRoute(builder: (context) => AthleteNotificationsView()));
+
       // }
       G.Log("when in background");
       handleMessage(context);
@@ -168,8 +150,7 @@ class NotificationServices {
   }
 
   Future forgroundMessage() async {
-    await FirebaseMessaging.instance
-        .setForegroundNotificationPresentationOptions(
+    await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
       alert: true,
       badge: true,
       sound: true,

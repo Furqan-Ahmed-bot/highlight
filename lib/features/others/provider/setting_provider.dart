@@ -18,9 +18,9 @@ class SettingProvider extends StateNotifier<SettingState> {
     required this.repo,
   }) : super(SettingState());
 
-  Future<dynamic> getPrivacyPolicy() async {
+  Future<dynamic> getDocumentation(endpoint) async {
     state = state.copyWith(loading: true);
-    await repo.getPrivacyPolicy().then((res) {
+    await repo.getPrivacyPolicy(endpoint).then((res) {
       G.Log(res);
 
       // Navigator.pop(context);

@@ -1,4 +1,4 @@
-package com.theapptitude.highlight
+package com.highlight.theappptitude
 
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.android.FlutterFragmentActivity

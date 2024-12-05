@@ -3,6 +3,7 @@
 import 'package:highlight/features/athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
 import 'package:highlight/features/athlete/athlete_home_fragment/provider/athlete_home_provider.dart';
 import 'package:highlight/resources/basic_export.dart';
+import 'package:lottie/lottie.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 
 import '../../../auth/provider/auth_provider.dart';
@@ -45,7 +46,15 @@ class _AthleteHomeFragmentViewState extends ConsumerState<AthleteHomeFragmentVie
         //   loading: () => G.loadingWidget(context),
         // );
 
-        getAllJobs.loading ? Utils.spinkit : buildJobsUi(context, getAllJobs.allJobs);
+        getAllJobs.loading
+            ? Utils.spinkit
+            : getAllJobs.allJobs.isEmpty
+                ? Center(
+                    child: Text(
+                    'No Jobs Available',
+                    style: TextStyle(fontSize: 18),
+                  ))
+                : buildJobsUi(context, getAllJobs.allJobs);
   }
 
   Widget buildJobsUi(

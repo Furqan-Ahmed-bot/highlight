@@ -14,11 +14,15 @@ class AppConfig {
       //'https://gqtpw5tc-4400.inc1.devtunnels.ms/api/$apiVersion/';
 // 'https://xrwtph4c-4400.inc1.devtunnels.ms/api/$apiVersion/';
       'http://18.117.174.90:4400/api/$apiVersion/';
-
-  static const String socketUrl = 'http://18.117.174.90:4400/';
+  //'https://api.highlightnil.com/api/$apiVersion/';
+  //'http://192.168.0.25:4400/api/v1/';
+  static const String socketUrl =
+      // 'https://api.highlightnil.com/';
+      'http://18.117.174.90:4400/';
   // 'http://3.145.145.150:4400';
   // 'https://xrwtph4c-4400.inc1.devtunnels.ms';
-  // 'https://gqtpw5tc-4400.inc1.devtunnels.ms';
+  //'https://gqtpw5tc-4400.inc1.devtunnels.ms';
+  //'http://192.168.0.25:4400/';
 }
 // http://3.145.145.150:4400/api/$apiVersion/'
 

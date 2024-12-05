@@ -7,6 +7,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'features/others/provider/notification_count_provider.dart';
 import 'features/others/provider/notification_provider.dart';
+import 'resources/subscriptions/subscription_controller.dart';
 import 'services/notificationServices.dart';
 import 'services/notificationservice.dart';
 
@@ -34,8 +35,10 @@ void main() async {
     });
 
     await ScreenUtil.ensureScreenSize();
-    Stripe.publishableKey =
-        'pk_test_51PIVq9CuPDpzvWxoTisGMf02ApKk6Eq8avPT7nrqN4OQBdOTqeqaDI4ilXEPLPvEa5y6V70kjUFWY8H7acOKdDPT00KKIJ3wU1';
+    Stripe.publishableKey = 'pk_test_51PIVq9CuPDpzvWxoTisGMf02ApKk6Eq8avPT7nrqN4OQBdOTqeqaDI4ilXEPLPvEa5y6V70kjUFWY8H7acOKdDPT00KKIJ3wU1';
+
+    subscriptionController = SubscriptionController();
+    subscriptionController.initPlatformState();
     runApp(const ProviderScope(child: MyApp()));
   } on Exception catch (e) {
     log("Firebase initialization error");
@@ -51,16 +54,18 @@ class MyApp extends ConsumerStatefulWidget {
 
 class _MyAppState extends ConsumerState<MyApp> {
   final NotificationServices noti = NotificationServices();
+
   @override
-  void initState() {
+  void didChangeDependencies() {
     // LocalNotificationService.initialize(context);
-    super.initState();
+
     noti.requestNotificationPermission();
-    noti.firebaseInit(context, () { 
-      // notificationCount +=1; 
+    noti.firebaseInit(context, () {
+      // notificationCount +=1;
       ref.read(notificationProvider.notifier).increaseNotificaionCount();
     });
     noti.setUpInteractMessage(context);
+    super.didChangeDependencies();
   }
 
   @override
@@ -69,7 +74,7 @@ class _MyAppState extends ConsumerState<MyApp> {
       designSize: const Size(430, 932),
       builder: (_, c) {
         return MaterialApp(
-            navigatorKey: StaticData.navigatorKey,   
+          navigatorKey: StaticData.navigatorKey,
           theme: AppTheme.themeData,
           title: 'Highlight',
           onGenerateRoute: (settings) => Routes.onGenerateRoute(settings),

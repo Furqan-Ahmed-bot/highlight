@@ -4,18 +4,20 @@ import 'dart:developer';
 
 import 'package:highlight/resources/basic_export.dart';
 
+import 'subscriptions/subscription_controller.dart';
+
 var notificationCount;
 var authToken;
 
 var jobid;
+late SubscriptionController subscriptionController;
 
 class G {
   static var fcmToken;
   static var widthdrawbalance;
   static Log(v) => log(v.toString());
 
-  static Widget divider(BuildContext context,
-      {double? h, Color? color, double? thickness}) {
+  static Widget divider(BuildContext context, {double? h, Color? color, double? thickness}) {
     return Divider(
       color: color ?? context.onBackground,
       height: h ?? 40.h,
@@ -57,24 +59,15 @@ class G {
     );
   }
 
-  static BoxDecoration cardDecoration1(BuildContext context,
-          {isSelected = false}) =>
-      BoxDecoration(
+  static BoxDecoration cardDecoration1(BuildContext context, {isSelected = false}) => BoxDecoration(
         color: isSelected ? Color(0XFFF6530F) : context.onPrimary,
         borderRadius: BorderRadius.circular(15.r),
         border: Border.all(
           color: context.primary.withOpacity(0.1),
         ),
-        boxShadow: [
-          BoxShadow(
-              color: context.tertiary.withOpacity(0.06),
-              offset: const Offset(0, 3),
-              blurRadius: 16)
-        ],
+        boxShadow: [BoxShadow(color: context.tertiary.withOpacity(0.06), offset: const Offset(0, 3), blurRadius: 16)],
       );
-  static BoxDecoration tileDecoration1(BuildContext context,
-          {Color? bgColor}) =>
-      BoxDecoration(
+  static BoxDecoration tileDecoration1(BuildContext context, {Color? bgColor}) => BoxDecoration(
         color: bgColor ?? context.onPrimary,
         borderRadius: BorderRadius.circular(7.r),
         border: Border.all(
@@ -89,9 +82,7 @@ class G {
         ],
       );
 
-  static Map<String, dynamic> demoJob(
-          {String? id = '0', String? status = 'not-applied'}) =>
-      {
+  static Map<String, dynamic> demoJob({String? id = '0', String? status = 'not-applied'}) => {
         'id': id,
         'name': 'Business ABC',
         'timeStamp': 'yesterday',
@@ -113,12 +104,10 @@ class G {
         ],
         'date': '20 years old',
         'time': '12:00 PM',
-        'zoom_meeting_link':
-            'The standard chunk of Lorem Ipsum used since the 1500s is below for those interested. Section',
+        'zoom_meeting_link': 'The standard chunk of Lorem Ipsum used since the 1500s is below for those interested. Section',
       };
 
-  static Widget viewAllBar(BuildContext context,
-      {required String label, VoidCallback? onTap}) {
+  static Widget viewAllBar(BuildContext context, {required String label, VoidCallback? onTap}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [

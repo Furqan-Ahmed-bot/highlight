@@ -1,4 +1,4 @@
-// ignore_for_file: unnecessary_string_interpolations, unnecessary_brace_in_string_interps
+// ignore_for_file: unnecessary_string_interpolations, unnecessary_brace_in_string_interps, prefer_const_constructors_in_immutables
 
 import 'package:highlight/resources/basic_export.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
@@ -9,12 +9,10 @@ class BusinessChatFragmentView extends ConsumerStatefulWidget {
   BusinessChatFragmentView({super.key});
 
   @override
-  ConsumerState<BusinessChatFragmentView> createState() =>
-      _BusinessChatFragmentViewState();
+  ConsumerState<BusinessChatFragmentView> createState() => _BusinessChatFragmentViewState();
 }
 
-class _BusinessChatFragmentViewState
-    extends ConsumerState<BusinessChatFragmentView> {
+class _BusinessChatFragmentViewState extends ConsumerState<BusinessChatFragmentView> {
   late IO.Socket socket;
 
   final List<String> tabs = [
@@ -39,17 +37,13 @@ class _BusinessChatFragmentViewState
       '${AppConfig.socketUrl}',
       IO.OptionBuilder()
           .setTransports(['websocket']) // for Flutter or Dart VM
-          .setExtraHeaders({
-            'Authorization': 'Bearer ${UserAuth.token}'
-          }) // Add authorization header
+          .setExtraHeaders({'Authorization': 'Bearer ${authToken}'}) // Add authorization header
           .disableAutoConnect() // disable auto-connection
           .build(),
     );
     socket.connect();
     updateChat();
   }
-
-  
 
   updateChat() {
     socket.on('updateChat', (data) {
@@ -105,10 +99,7 @@ class _BusinessChatFragmentViewState
             onTap: () => Navigator.pushNamed(
               context,
               RouteName.businessSingleChat,
-              arguments: MyArguments(
-                data: chatData[i]['id'],
-                otherData: chatData[i]['name']
-              ),
+              arguments: MyArguments(data: chatData[i]['id'], otherData: chatData[i]['name']),
             ),
             child: CustomCard.chatCard(
               context,
@@ -145,11 +136,7 @@ class _BusinessChatFragmentViewState
             onTap: () => Navigator.pushNamed(
               context,
               RouteName.businessGroupChat,
-              arguments: MyArguments(
-                data: groupData[i]['id'],
-                otherData: groupData[i]['name']
-                
-              ),
+              arguments: MyArguments(data: groupData[i]['id'], otherData: groupData[i]['name']),
             ),
             child: CustomCard.chatCard(
               context,

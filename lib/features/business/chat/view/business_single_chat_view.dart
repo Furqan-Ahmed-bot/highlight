@@ -16,12 +16,10 @@ class BusinessSingleChatView extends ConsumerStatefulWidget {
   BusinessSingleChatView({super.key, this.atheletid, this.username});
 
   @override
-  ConsumerState<BusinessSingleChatView> createState() =>
-      _BusinessSingleChatViewState();
+  ConsumerState<BusinessSingleChatView> createState() => _BusinessSingleChatViewState();
 }
 
-class _BusinessSingleChatViewState
-    extends ConsumerState<BusinessSingleChatView> {
+class _BusinessSingleChatViewState extends ConsumerState<BusinessSingleChatView> {
   late IO.Socket socket;
 
   @override
@@ -41,9 +39,7 @@ class _BusinessSingleChatViewState
       '${AppConfig.socketUrl}',
       IO.OptionBuilder()
           .setTransports(['websocket']) // for Flutter or Dart VM
-          .setExtraHeaders({
-            'Authorization': 'Bearer ${UserAuth.token}'
-          }) // Add authorization header
+          .setExtraHeaders({'Authorization': 'Bearer ${authToken}'}) // Add authorization header
           .disableAutoConnect() // disable auto-connection
           .build(),
     );
@@ -125,8 +121,7 @@ class _BusinessSingleChatViewState
             ? Utils.spinkit
             : Column(
                 children: [
-                  buildMessageUi(context, chatState.allMessages,
-                      athelete != null ? athelete.id : business!.id),
+                  buildMessageUi(context, chatState.allMessages, athelete != null ? athelete.id : business!.id),
                   sendMessageTile(context),
                 ],
               ),
@@ -149,8 +144,7 @@ class _BusinessSingleChatViewState
             // ? CustomCard.meetingSchedule(context)
             // :
 
-            CustomCard.message(context,
-                messages: messageData[i], userid: userid),
+            CustomCard.message(context, messages: messageData[i], userid: userid),
       ),
     );
   }
@@ -182,12 +176,8 @@ class _BusinessSingleChatViewState
                   width: 1.sw,
                   child: GridView.builder(
                       padding: EdgeInsets.all(0),
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 3,
-                              crossAxisSpacing: 10,
-                              mainAxisSpacing: 10,
-                              mainAxisExtent: 110),
+                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 3, crossAxisSpacing: 10, mainAxisSpacing: 10, mainAxisExtent: 110),
                       itemCount: media.length >= 6 ? 6 : media.length,
                       itemBuilder: (_, i) {
                         return CustomImages.imageBox(

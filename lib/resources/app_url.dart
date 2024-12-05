@@ -103,7 +103,7 @@ class AppUrl {
 
   // Settings
 
-  static const String privacyPolicy = '${AppConfig.baseUrl}documentations/privacy-policy';
+  static const String privacyPolicy = '${AppConfig.baseUrl}documentations/';
 
   static const String deleteAccount = '${AppConfig.baseUrl}users/me/delete-account';
 }

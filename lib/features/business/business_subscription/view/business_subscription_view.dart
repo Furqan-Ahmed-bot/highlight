@@ -2,6 +2,7 @@
 
 import 'package:highlight/resources/basic_export.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:win32/win32.dart';
 
 class BusinessSubscriptionView extends StatefulWidget {
   const BusinessSubscriptionView({super.key});
@@ -11,12 +12,13 @@ class BusinessSubscriptionView extends StatefulWidget {
 }
 
 class _BusinessSubscriptionViewState extends State<BusinessSubscriptionView> {
+  int selectedIndex = 0;
   List subscriptionPlans = [
     {
-      'title': 'Standard Monthly',
+      'title': 'Premium Monthly',
       'content':
-          'As a Standard Business user, you can enhance your visibility and connect directly with registered university athletes to grow your reach and impact. This plan offers five posts per month to showcase your offerings, along with the ability to message university athletes directly, ensuring seamless communication. For just \$49.99 per month.',
-      'Plan': '\$49.99'
+          'Highlight your business as a verified Premium Business user. Premium Businesses have specially marked profiles, can directly message athletes, can post unlimited jobs and can make deals with every athlete on the platform with no university or geographical limits. For just \$199.99 per month.',
+      'Plan': '\$199.99'
     },
     {
       'title': 'Standard Yearly',
@@ -25,17 +27,18 @@ class _BusinessSubscriptionViewState extends State<BusinessSubscriptionView> {
       'Plan': '\$499.99'
     },
     {
-      'title': 'Premium Monthly',
+      'title': 'Standard Monthly',
       'content':
-          'Highlight your business as a verified Premium Business user. Premium Businesses have specially marked profiles, can directly message athletes, can post unlimited jobs and can make deals with every athlete on the platform with no university or geographical limits. For just \$199.99 per month.',
-      'Plan': '\$199.99'
+          'As a Standard Business user, you can enhance your visibility and connect directly with registered university athletes to grow your reach and impact. This plan offers five posts per month to showcase your offerings, along with the ability to message university athletes directly, ensuring seamless communication. For just \$49.99 per month.',
+      'Plan': '\$49.99'
     },
-    {
-      'title': 'Premium Yearly',
-      'content':
-          'Highlight your business as a verified Premium Business user. Premium Businesses have specially marked profiles, can directly message athletes, can post unlimited jobs and can make deals with every athlete on the platform with no university or geographical limits. For just \$1999.99 per year.',
-      'Plan': '\$1999.99'
-    }
+
+    // {
+    //   'title': 'Premium Yearly',
+    //   'content':
+    //       'Highlight your business as a verified Premium Business user. Premium Businesses have specially marked profiles, can directly message athletes, can post unlimited jobs and can make deals with every athlete on the platform with no university or geographical limits. For just \$1999.99 per year.',
+    //   'Plan': '\$1999.99'
+    // }
   ];
 
   @override
@@ -77,12 +80,12 @@ class _BusinessSubscriptionViewState extends State<BusinessSubscriptionView> {
                         children: [
                           9.h.verticalSpace,
                           Text(
-                            '${subscriptionPlans[index]['title']}',
+                            '${subscriptionController.offerings!.current!.availablePackages[index].storeProduct.title}',
                             style: context.headlineSmall.copyWith(fontWeight: FontWeight.w900),
                           ),
                           6.h.verticalSpace,
                           Text(
-                            '${subscriptionPlans[index]['Plan']}',
+                            '${subscriptionController.offerings!.current!.availablePackages[index].storeProduct.priceString}',
                             style: TextStyle(color: context.outline, fontSize: 40),
                             textAlign: TextAlign.center,
                           ),
@@ -120,6 +123,11 @@ class _BusinessSubscriptionViewState extends State<BusinessSubscriptionView> {
                   );
                 },
                 options: CarouselOptions(
+                  onPageChanged: (index, reason) {
+                    selectedIndex = index;
+                    print(selectedIndex);
+                  },
+                  initialPage: 0,
                   enlargeCenterPage: true,
                   aspectRatio: 0.75,
                 ),
@@ -136,14 +144,17 @@ class _BusinessSubscriptionViewState extends State<BusinessSubscriptionView> {
           top: 0.016.sh,
         ),
         child: CustomTextButton(
-          onTap: () {
-            Navigator.pushNamed(
-              context,
-              RouteName.businessSelectPayment,
-              arguments: const MyArguments(
-                data: PaymentFor.subscriptionUpgrade,
-              ),
-            );
+          onTap: () async {
+            // Navigator.pushNamed(
+            //   context,
+            //   RouteName.businessSelectPayment,
+            //   arguments: const MyArguments(
+            //     data: PaymentFor.subscriptionUpgrade,
+            //   ),
+            // );
+            Utils.loader(context);
+            await subscriptionController.purchaseSubscription(subscriptionController.offerings!.current!.availablePackages[selectedIndex], context);
+            Navigator.pop(context);
           },
           bgColor: context.primary,
           text: AppStrings.subscribe,

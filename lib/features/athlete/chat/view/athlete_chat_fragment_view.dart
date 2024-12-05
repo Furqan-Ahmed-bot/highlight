@@ -9,12 +9,10 @@ class AthleteChatFragmentView extends ConsumerStatefulWidget {
   AthleteChatFragmentView({super.key});
 
   @override
-  ConsumerState<AthleteChatFragmentView> createState() =>
-      _AthleteChatFragmentViewState();
+  ConsumerState<AthleteChatFragmentView> createState() => _AthleteChatFragmentViewState();
 }
 
-class _AthleteChatFragmentViewState
-    extends ConsumerState<AthleteChatFragmentView> {
+class _AthleteChatFragmentViewState extends ConsumerState<AthleteChatFragmentView> {
   late IO.Socket socket;
   final List<String> tabs = [
     'Messages',
@@ -39,9 +37,7 @@ class _AthleteChatFragmentViewState
       '${AppConfig.socketUrl}',
       IO.OptionBuilder()
           .setTransports(['websocket']) // for Flutter or Dart VM
-          .setExtraHeaders({
-            'Authorization': 'Bearer ${UserAuth.token}'
-          }) // Add authorization header
+          .setExtraHeaders({'Authorization': 'Bearer ${authToken}'}) // Add authorization header
           .disableAutoConnect() // disable auto-connection
           .build(),
     );
@@ -51,11 +47,10 @@ class _AthleteChatFragmentViewState
 
   updateChat() {
     socket.on('updateChat', (data) {
-      if(mounted){
-            print(' Updated Athlete Data ${data}');
-       ref.read(chatsProvider.notifier).updateChatWithNewMessage(data);
+      if (mounted) {
+        print(' Updated Athlete Data ${data}');
+        ref.read(chatsProvider.notifier).updateChatWithNewMessage(data);
       }
-   
     });
   }
 
@@ -93,27 +88,21 @@ class _AthleteChatFragmentViewState
   }
 
   Widget buildMessagesUi(BuildContext context, chatsData) {
-    return ListView.separated( 
+    return ListView.separated(
       padding: EdgeInsets.symmetric(
         horizontal: 0.055.sw,
       ),
       itemCount: chatsData.length,
       separatorBuilder: (_, i) => 20.h.verticalSpace,
-      itemBuilder: (_, i) =>
-      
-       chatsData[i]['lastMessage'] == null?
-       Container():
-       InkWell(
-          onTap: () => Navigator.pushNamed(
-                context,
-                RouteName.athleteSingleChat,
-                arguments: MyArguments(
-                  data: chatsData[i]['id'],
-                  otherData: chatsData[i]['name']
-
-                ),
-              ),
-          child: CustomCard.chatCard(context, chatsData[i])),
+      itemBuilder: (_, i) => chatsData[i]['lastMessage'] == null
+          ? Container()
+          : InkWell(
+              onTap: () => Navigator.pushNamed(
+                    context,
+                    RouteName.athleteSingleChat,
+                    arguments: MyArguments(data: chatsData[i]['id'], otherData: chatsData[i]['name']),
+                  ),
+              child: CustomCard.chatCard(context, chatsData[i])),
     );
   }
 
@@ -128,10 +117,7 @@ class _AthleteChatFragmentViewState
         onTap: () => Navigator.pushNamed(
           context,
           RouteName.athleteGroupChat,
-           arguments: MyArguments(
-                data: groupsData[i]['id'],
-                otherData: groupsData[i]['name']
-              ),
+          arguments: MyArguments(data: groupsData[i]['id'], otherData: groupsData[i]['name']),
         ),
         child: CustomCard.chatCard(
           context,
