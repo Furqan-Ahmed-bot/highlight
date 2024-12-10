@@ -1,7 +1,48 @@
+// ignore_for_file: unnecessary_string_interpolations
+
+import 'dart:developer';
+
 import 'package:highlight/resources/basic_export.dart';
 
-class BusinessMySubscriptionView extends StatelessWidget {
+class BusinessMySubscriptionView extends StatefulWidget {
   const BusinessMySubscriptionView({super.key});
+
+  @override
+  State<BusinessMySubscriptionView> createState() => _BusinessMySubscriptionViewState();
+}
+
+class _BusinessMySubscriptionViewState extends State<BusinessMySubscriptionView> {
+  var getSubscriptions;
+  bool isloading = false;
+  @override
+  void initState() {
+    getCurrentSubscription();
+
+    super.initState();
+  }
+
+  getCurrentSubscription() async {
+    isloading = true;
+    getSubscriptions = await subscriptionController.getCurrentSuscription();
+    if (getSubscriptions == null || getSubscriptions.isEmpty) {
+      setState(() {
+        isloading = false;
+      });
+      log("No active entitlements found.", name: "Subscription");
+
+      return;
+    }
+    log(getSubscriptions.toString());
+    // Iterate over the list of MapEntry
+    getSubscriptions.forEach((entry) {
+      log(entry.key, name: "Current Key"); // The key of the MapEntry
+      log(entry.value.identifier, name: "Current Identifier"); // Access EntitlementInfo properties
+    });
+
+    setState(() {
+      isloading = false;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -10,11 +51,15 @@ class BusinessMySubscriptionView extends StatelessWidget {
         context,
         title: AppStrings.mySubscription,
       ),
-      body: Column(
-        children: [
-          mySubscriptionCard(context),
-        ],
-      ),
+      body: isloading == true
+          ? Utils.spinkit
+          : getSubscriptions == null
+              ? Center(child: Text('No Subscription Purchased'))
+              : Column(
+                  children: [
+                    mySubscriptionCard(context),
+                  ],
+                ),
       bottomNavigationBar: Padding(
         padding: EdgeInsets.only(
           left: 0.055.sw,
@@ -26,16 +71,6 @@ class BusinessMySubscriptionView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            CustomTextButton(
-              onTap: () => Navigator.popUntil(
-                context,
-                (route) => route.isFirst,
-              ),
-              bgColor: context.onPrimary,
-              bdColor: context.primary,
-              shadowColor: context.surface.withOpacity(0.1),
-              text: AppStrings.unsubscribe,
-            ),
             20.h.verticalSpace,
             CustomTextButton(
               onTap: () {
@@ -64,27 +99,22 @@ class BusinessMySubscriptionView extends StatelessWidget {
           detailRow(
             context,
             title: 'Subscribe Date',
-            value: 'August 01, 2023',
-          ),
-          detailRow(
-            context,
-            title: 'Renew Date',
-            value: 'January 31, 2024',
-          ),
-          detailRow(
-            context,
-            title: 'Amount',
-            value: 'USD \$30.00',
+            value: '${getSubscriptions.first.value.latestPurchaseDate.split("T")[0]}',
           ),
           detailRow(
             context,
             title: 'Payment Method',
-            value: 'Apply Pay',
+            value: '${getSubscriptions.first.value.store.toString() == "Store.appStore" ? "App Store" : "Play Store"}',
           ),
           detailRow(
             context,
             title: 'Status',
-            value: 'Active',
+            value: '${getSubscriptions.first.value.isActive ? 'Active' : "In-Active"}',
+          ),
+          detailRow(
+            context,
+            title: 'Subscribe Type',
+            value: '${getSubscriptions.first.value.productIdentifier}',
           ),
           15.h.verticalSpace,
         ],

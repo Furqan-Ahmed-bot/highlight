@@ -21,18 +21,16 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
   void initState() {
     super.initState();
     Future.microtask(() {
-      ref
-          .read(businessHomeProvider.notifier)
-          .getSingleAthleteData(widget.athleteid);
+      ref.read(businessHomeProvider.notifier).getSingleAthleteData(widget.athleteid);
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    print('Athlete  id ${widget.athleteid}');
+    print('Athlete  id ${widget.jobstatus}');
     final getSingleAthleteData = ref.watch(businessHomeProvider);
     final jobsalertController = ref.read(businessJobProviderr.notifier);
-        final jobsalertState = ref.watch(businessJobProviderr);
+    final jobsalertState = ref.watch(businessJobProviderr);
 
     return Scaffold(
       appBar: CustomAppBar.primary(
@@ -56,8 +54,7 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
               children: [
                 mainDetailBox(context, getSingleAthleteData.singleAthelete),
                 20.h.verticalSpace,
-                secondaryDetailBox(
-                    context, getSingleAthleteData.singleAthelete),
+                secondaryDetailBox(context, getSingleAthleteData.singleAthelete),
                 20.h.verticalSpace,
                 Text(
                   AppStrings.photosVideos,
@@ -72,14 +69,9 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
                   child: GridView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 3,
-                            crossAxisSpacing: 15,
-                            mainAxisSpacing: 15,
-                            mainAxisExtent: 117),
-                    itemCount: getSingleAthleteData .singleAthelete['UserGallery']
-                       .length,
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 3, crossAxisSpacing: 15, mainAxisSpacing: 15, mainAxisExtent: 117),
+                    itemCount: getSingleAthleteData.singleAthelete['UserGallery'].length,
                     itemBuilder: (_, i) {
                       return Container(
                         height: 117.h,
@@ -88,8 +80,7 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
                           color: context.primary,
                           borderRadius: BorderRadius.circular(7.r),
                           image: DecorationImage(
-                            image: NetworkImage(getSingleAthleteData
-                                .singleAthelete['UserGallery'][i]['path']),
+                            image: NetworkImage(getSingleAthleteData.singleAthelete['UserGallery'][i]['path']),
                             fit: BoxFit.cover,
                           ),
                         ),
@@ -107,15 +98,12 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
           top: 0.016.sh,
         ),
         child: CustomTextButton(
-          loader: jobsalertState.loading? true : false,
+          loader: jobsalertState.loading ? true : false,
           onTap: () {
-            
             var data = {'status': 'COMPLETED'};
 
-            jobsalertController
-                .changeApplicationStatus(data, widget.jobstatus)
-                .then((value) {
-               jobDoneDialog(context ,  data:  getSingleAthleteData .singleAthelete , athleteid: widget.athleteid , jobid: widget.jobstatus);
+            jobsalertController.changeApplicationStatus(data, widget.jobstatus['id']).then((value) {
+              jobDoneDialog(context, data: getSingleAthleteData.singleAthelete, athleteid: widget.athleteid, jobid: widget.jobstatus['jobId']);
             });
           },
           bgColor: context.primary,
@@ -125,16 +113,8 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
     );
   }
 
-  static dynamic jobDoneDialog(
-    BuildContext context, {
-    String subTitle = '',
-    String buttonText = '',
-    VoidCallback? onTap,
-    double? buttonRadius,
-    final data,
-    final athleteid,
-    final jobid
-  }) {
+  static dynamic jobDoneDialog(BuildContext context,
+      {String subTitle = '', String buttonText = '', VoidCallback? onTap, double? buttonRadius, final data, final athleteid, final jobid}) {
     return showDialog(
       context: context,
       builder: (context) => Material(
@@ -145,15 +125,12 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
             Container(
               width: 382.w,
               padding: EdgeInsets.symmetric(vertical: 30.h),
-              decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(30.r),
-                  color: context.onPrimary,
-                  boxShadow: [
-                    BoxShadow(
-                      color: context.onPrimary.withOpacity(0.2),
-                      blurRadius: 25,
-                    )
-                  ]),
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(30.r), color: context.onPrimary, boxShadow: [
+                BoxShadow(
+                  color: context.onPrimary.withOpacity(0.2),
+                  blurRadius: 25,
+                )
+              ]),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -189,16 +166,18 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
                         bgColor: context.primary,
                         fixedSize: Size(160.w, 44.h),
                       ),
-
-                         CustomTextButton(
+                      CustomTextButton(
                         onTap: () {
-                        Navigator.push(context, MaterialPageRoute(builder: (context)=> EmployeRatingView(
-                          profile: data['profilePicture'],
-                          name: data['fullName'],
-                          address: data['address'],
-                          athleteid: athleteid,
-                          jobid: jobid,
-                        )));
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => EmployeRatingView(
+                                        profile: data['profilePicture'],
+                                        name: data['fullName'],
+                                        address: data['address'],
+                                        athleteid: athleteid,
+                                        jobid: jobid,
+                                      )));
                           // Navigator.pop(context);
                         },
                         text: 'Reveiw',
@@ -318,10 +297,8 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
               children: [
                 detailCountBox(
                   context,
-                                    AppAssets.svg.footBall,
-
-                 '${data['AthleteInfo']['Sport']['name']}',
-                 
+                  AppAssets.svg.footBall,
+                  '${data['AthleteInfo']['Sport']['name']}',
                 ),
                 SizedBox(
                   height: 46.h,
@@ -367,8 +344,7 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
           aboutDetailRow(
             context,
             label: AppStrings.school,
-            value:
-                '${data.isNotEmpty ? data['AthleteInfo']['schoolName'] : ''}',
+            value: '${data.isNotEmpty ? data['AthleteInfo']['schoolName'] : ''}',
           ),
           24.h.verticalSpace,
           aboutDetailRow(
@@ -380,8 +356,7 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
           aboutDetailRow(
             context,
             label: 'Experience',
-            value:
-                '${data.isNotEmpty ? data['AthleteInfo']['experience'] : ''}',
+            value: '${data.isNotEmpty ? data['AthleteInfo']['experience'] : ''}',
           ),
           24.h.verticalSpace,
           aboutDetailRow(
@@ -402,7 +377,7 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
             value: '${data.isNotEmpty ? data['AthleteInfo']['position'] : ''}',
           ),
           24.h.verticalSpace,
-          socialMediaBar(context , data),
+          socialMediaBar(context, data),
           24.h.verticalSpace,
           ...aboutDetailColumn(
             context,
@@ -443,7 +418,7 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
     );
   }
 
-  Widget socialMediaBar(BuildContext context , data) {
+  Widget socialMediaBar(BuildContext context, data) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -455,7 +430,6 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
           ),
         ),
         12.w.horizontalSpace,
-  
         12.w.horizontalSpace,
         SvgPicture.asset(AppAssets.svg.instagramIcon),
         7.w.horizontalSpace,
@@ -494,8 +468,7 @@ class _EmployeeDetailViewState extends ConsumerState<EmployeeDetailView> {
     );
   }
 
-  List<Widget> aboutDetailColumn(BuildContext context,
-      {required String label, value}) {
+  List<Widget> aboutDetailColumn(BuildContext context, {required String label, value}) {
     return [
       Text(
         '$label:',

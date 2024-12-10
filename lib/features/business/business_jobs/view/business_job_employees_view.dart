@@ -7,7 +7,7 @@ import '../../business_job_alert_fragment/provider/job_alert_fragment_provider.d
 
 class BusinessJobEmployeesView extends ConsumerStatefulWidget {
   final jobid;
-  BusinessJobEmployeesView({super.key , this.jobid});
+  BusinessJobEmployeesView({super.key, this.jobid});
 
   @override
   ConsumerState<BusinessJobEmployeesView> createState() => _BusinessJobEmployeesViewState();
@@ -19,22 +19,19 @@ class _BusinessJobEmployeesViewState extends ConsumerState<BusinessJobEmployeesV
     'Pending job!',
   ];
 
-
-    @override
+  @override
   void initState() {
-    Future.microtask((){
+    Future.microtask(() {
       Future.microtask(() {
-      ref.read(businessJobProviderr.notifier).getSpecificJobsAlert('HIRED' , widget.jobid);
-    });
+        ref.read(businessJobProviderr.notifier).getSpecificJobsAlert('HIRED', widget.jobid);
+      });
     });
     super.initState();
   }
 
-
   @override
   Widget build(BuildContext context) {
-
-   final jobsalertProvider = ref.watch(businessJobProviderr);
+    final jobsalertProvider = ref.watch(businessJobProviderr);
     final jobsalertController = ref.read(businessJobProviderr.notifier);
 
     return Scaffold(
@@ -42,45 +39,37 @@ class _BusinessJobEmployeesViewState extends ConsumerState<BusinessJobEmployeesV
         context,
         title: AppStrings.selectedAthletes,
       ),
-      body:
-       jobsalertProvider.loading?
-       Utils.spinkit:
-       ListView.separated(
-        padding: [20.h, 24.w].symetricPad(),
-        itemBuilder: (_, i) => jobEmployeeCard(context, subTitles[i] , jobsalertProvider.specificJobAlerts[i]),
-        separatorBuilder: (_, i) => G.divider(
-          context,
-          h: 32.h,
-        ),
-        itemCount: jobsalertProvider.specificJobAlerts.length,
-      ),
+      body: jobsalertProvider.loading
+          ? Utils.spinkit
+          : ListView.separated(
+              padding: [20.h, 24.w].symetricPad(),
+              itemBuilder: (_, i) => jobEmployeeCard(context, subTitles[i], jobsalertProvider.specificJobAlerts[i]),
+              separatorBuilder: (_, i) => G.divider(
+                context,
+                h: 32.h,
+              ),
+              itemCount: jobsalertProvider.specificJobAlerts.length,
+            ),
     );
   }
 
-   Widget jobEmployeeCard(BuildContext context, String subTitle , athleteData) {
+  Widget jobEmployeeCard(BuildContext context, String subTitle, athleteData) {
     return InkWell(
-      onTap:  
-           (){
-            athleteData['Job']['hasCompletedByAthlete'] == true?
-            Navigator.pushNamed(
+      onTap: () {
+        athleteData['Job']['hasCompletedByAthlete'] == true
+            ? Navigator.pushNamed(
                 context,
                 RouteName.businessEmployeeDetail,
-                   arguments: MyArguments(
-                      athleteid: athleteData['User']['id'],
-                      otherData:  athleteData['Job']['id']
-                    ),
-              ):
-               Navigator.pushNamed(
-                    context,
-                    RouteName.athleteProfile,
-                    arguments: MyArguments(
-                      athleteid: athleteData['User']['id'],
-                    ),
-                  );
-
-             
-          } ,
-
+                arguments: MyArguments(athleteid: athleteData['User']['id'], otherData: athleteData['Job']['JobApplications'][0]),
+              )
+            : Navigator.pushNamed(
+                context,
+                RouteName.athleteProfile,
+                arguments: MyArguments(
+                  athleteid: athleteData['User']['id'],
+                ),
+              );
+      },
       child: Container(
         decoration: G.cardDecoration1(context),
         padding: 20.0.allPad(),
@@ -92,14 +81,16 @@ class _BusinessJobEmployeesViewState extends ConsumerState<BusinessJobEmployeesV
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-               SizedBox(
-                height: 40,
-                width: 40,
-                child: ClipOval(
-                  child: Image(
-                      image: NetworkImage(athleteData['User']['profilePicture']) , fit: BoxFit.fill,),
-                ),
-              ),
+                  SizedBox(
+                    height: 40,
+                    width: 40,
+                    child: ClipOval(
+                      child: Image(
+                        image: NetworkImage(athleteData['User']['profilePicture']),
+                        fit: BoxFit.fill,
+                      ),
+                    ),
+                  ),
                   12.w.horizontalSpace,
                   Expanded(
                     child: Column(
@@ -113,19 +104,15 @@ class _BusinessJobEmployeesViewState extends ConsumerState<BusinessJobEmployeesV
                           ),
                         ),
                         5.h.verticalSpace,
-                         athleteData['Job']['hasCompletedByAthlete'] == true?
-                        Text(
-                          'Job Completed',
-                          style: context.bodySmall.copyWith(
-                            color: Color(0XFF00C21F)
-                          ),
-                        ):
-                       Text(
-                          'Job Pending',
-                          style: context.bodySmall.copyWith(
-                            color: Color(0XFFDF2623)
-                          ),
-                        )
+                        athleteData['Job']['hasCompletedByAthlete'] == true
+                            ? Text(
+                                'Job Completed',
+                                style: context.bodySmall.copyWith(color: Color(0XFF00C21F)),
+                              )
+                            : Text(
+                                'Job Pending',
+                                style: context.bodySmall.copyWith(color: Color(0XFFDF2623)),
+                              )
                       ],
                     ),
                   ),
@@ -133,10 +120,9 @@ class _BusinessJobEmployeesViewState extends ConsumerState<BusinessJobEmployeesV
               ),
             ),
             CustomTextButton(
-              onTap: (){
-                 ref.read(chatsProvider.notifier).createChatRoom( athleteData['User']['id'], context); 
-              }
-                   ,
+              onTap: () {
+                ref.read(chatsProvider.notifier).createChatRoom(athleteData['User']['id'], context);
+              },
               fixedSize: Size(113.w, 32.h),
               bgColor: context.primary,
               widget: Text(

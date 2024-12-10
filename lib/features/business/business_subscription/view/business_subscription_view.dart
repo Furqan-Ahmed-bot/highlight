@@ -4,14 +4,16 @@ import 'package:highlight/resources/basic_export.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:win32/win32.dart';
 
-class BusinessSubscriptionView extends StatefulWidget {
+import '../../../auth/provider/auth_provider.dart';
+
+class BusinessSubscriptionView extends ConsumerStatefulWidget {
   const BusinessSubscriptionView({super.key});
 
   @override
-  State<BusinessSubscriptionView> createState() => _BusinessSubscriptionViewState();
+  ConsumerState<BusinessSubscriptionView> createState() => _BusinessSubscriptionViewState();
 }
 
-class _BusinessSubscriptionViewState extends State<BusinessSubscriptionView> {
+class _BusinessSubscriptionViewState extends ConsumerState<BusinessSubscriptionView> {
   int selectedIndex = 0;
   List subscriptionPlans = [
     {
@@ -43,6 +45,8 @@ class _BusinessSubscriptionViewState extends State<BusinessSubscriptionView> {
 
   @override
   Widget build(BuildContext context) {
+    final authController = ref.read(authStateProvider.notifier);
+
     return Scaffold(
       appBar: CustomAppBar.primary(
         context,
@@ -155,6 +159,13 @@ class _BusinessSubscriptionViewState extends State<BusinessSubscriptionView> {
             Utils.loader(context);
             await subscriptionController.purchaseSubscription(subscriptionController.offerings!.current!.availablePackages[selectedIndex], context);
             Navigator.pop(context);
+
+            await Future.delayed(
+              const Duration(seconds: 1),
+              () {
+                authController.getBusinessProfile(isProfileUpdated: false, context: context);
+              },
+            );
           },
           bgColor: context.primary,
           text: AppStrings.subscribe,

@@ -238,10 +238,7 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
     if (query.isEmpty) {
       state = state.copyWith(allAthelete: state.filteredAthletes);
     } else {
-      state = state.copyWith(
-          allAthelete: state.filteredAthletes
-              .where((item) => (item['fullName'].toLowerCase()).contains(query))
-              .toList());
+      state = state.copyWith(allAthelete: state.filteredAthletes.where((item) => (item['fullName'].toLowerCase()).contains(query)).toList());
     }
   }
 
@@ -250,15 +247,40 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
     if (query.isEmpty) {
       state = state.copyWith(allAthelete: state.AllFilteredAthletes);
     } else {
-      state = state.copyWith(
-          allAthelete: state.AllFilteredAthletes.where(
-                  (item) => (item['fullName'].toLowerCase()).contains(query))
-              .toList());
+      state = state.copyWith(allAthelete: state.AllFilteredAthletes.where((item) => (item['fullName'].toLowerCase()).contains(query)).toList());
     }
   }
 
-  void setCategory(String category) =>
-      state = state.copyWith(filterCategory: category);
+  Future<void> ReportJob(context, data) async {
+    state = state.copyWith(loading: true);
+    // final data = {
+    //   "jobId": jobid,
+    // };
+    await repo.reportJob(data).then((res) {
+      if (res['status']['success'] == true) {
+        state = state.copyWith(loading: false);
+        CustomDialog.successDialog(
+          context,
+          onTap: () {
+            Navigator.popUntil(context, (route) => route.isFirst);
+          },
+          buttonText: AppStrings.goBack,
+          subTitle: AppStrings.jobReportSenttoAdmin,
+        );
+      } else {
+        state = state.copyWith(loading: false);
+      }
+
+      G.Log(res);
+    }).onError((error, stackTrace) {
+      Utils.warningBar(context: context, message: error.toString());
+
+      state = state.copyWith(loading: false);
+      G.Log(error);
+    });
+  }
+
+  void setCategory(String category) => state = state.copyWith(filterCategory: category);
 
   // updateSportTag(String? sportTag, String? sportTagId, [List? sportTagIds]) {
   //   sportTagIds!.add(sportTagId);
@@ -286,12 +308,9 @@ class BusinessHomeProvider extends StateNotifier<BusinessHomeState> {
   }
 
   void setRating(rating) => state = state.copyWith(filterRating: rating);
-  void setFollowers(followers, followersvalue) => state = state.copyWith(
-      filterFollowers: followers, filterFollowersValue: followersvalue);
-  void setDistance(distance) =>
-      state = state.copyWith(filterDistance: distance);
+  void setFollowers(followers, followersvalue) => state = state.copyWith(filterFollowers: followers, filterFollowersValue: followersvalue);
+  void setDistance(distance) => state = state.copyWith(filterDistance: distance);
 }
 
-final StateNotifierProvider<BusinessHomeProvider, BusinessHomeState>
-    businessHomeProvider = StateNotifierProvider(
-        (ref) => BusinessHomeProvider(repo: AllAthleteRepository()));
+final StateNotifierProvider<BusinessHomeProvider, BusinessHomeState> businessHomeProvider =
+    StateNotifierProvider((ref) => BusinessHomeProvider(repo: AllAthleteRepository()));

@@ -1,3 +1,5 @@
+// ignore_for_file: unnecessary_brace_in_string_interps
+
 import 'package:highlight/resources/basic_export.dart';
 import 'package:intl/intl.dart';
 
@@ -29,11 +31,8 @@ class AthleteMyWalletView extends ConsumerWidget {
                   context,
                   balance: '\$${data['walletBalance']}',
                   onTransfer: () {
-                    
                     if (user!.isStripeVerified == false) {
-                      ref
-                          .read(athleteWalletPovider.notifier)
-                          .connectStripe(context);
+                      ref.read(athleteWalletPovider.notifier).connectStripe(context);
                     } else {
                       G.widthdrawbalance = data['walletBalance'];
                       Navigator.pushNamed(
@@ -60,8 +59,7 @@ class AthleteMyWalletView extends ConsumerWidget {
     );
   }
 
-  Widget buildWalletBalanceCard(BuildContext context,
-      {required String balance, VoidCallback? onTransfer}) {
+  Widget buildWalletBalanceCard(BuildContext context, {required String balance, VoidCallback? onTransfer}) {
     return Consumer(builder: (context, WidgetRef ref, child) {
       final user = ref.watch(athleteCreateProfileProvider).atheletedata;
       return Container(
@@ -145,9 +143,7 @@ class AthleteMyWalletView extends ConsumerWidget {
                       color: context.onPrimary.withOpacity(0.1),
                     )),
                 child: Text(
-                  user!.isStripeVerified == false
-                      ? 'Connect'
-                      : AppStrings.transfer,
+                  user!.isStripeVerified == false ? 'Connect' : AppStrings.transfer,
                   style: context.bodySmall?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: context.onPrimary,
@@ -167,7 +163,7 @@ class AthleteMyWalletView extends ConsumerWidget {
         padding: EdgeInsets.symmetric(
           vertical: 30.h,
         ),
-        itemBuilder: (_, i) => transactionTile(context, data),
+        itemBuilder: (_, i) => transactionTile(context, data[i]),
         separatorBuilder: (_, i) => Divider(
           height: 26.h,
           thickness: 1.h,
@@ -179,11 +175,10 @@ class AthleteMyWalletView extends ConsumerWidget {
   }
 
   Widget transactionTile(BuildContext context, data) {
-     DateTime parsedDateTime = DateTime.parse(data[0]['createdAt']);
+    DateTime parsedDateTime = DateTime.parse(data['createdAt']);
 
     // Format the date and time separately
-    String formattedDate =
-        DateFormat('yyyy-MM-dd').format(parsedDateTime); // e.g., 2024-01-01
+    String formattedDate = DateFormat('yyyy-MM-dd').format(parsedDateTime); // e.g., 2024-01-01
     String formattedTime = DateFormat('HH:mm:a').format(parsedDateTime);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -206,7 +201,7 @@ class AthleteMyWalletView extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${data[0]['transactionType']}',
+                  '${data['transactionType']}',
                   style: context.titleMedium.copyWith(
                     fontWeight: FontWeight.w500,
                   ),
@@ -224,15 +219,19 @@ class AthleteMyWalletView extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '\$ ${data[0]['amount']}',
+              '\$ ${data['amount']}',
               style: context.titleMedium.copyWith(
                 fontWeight: FontWeight.w500,
               ),
             ),
             9.h.verticalSpace,
             Text(
-              '${data[0]['transactionType']}',
+              '${data['transactionType']}',
               style: context.labelSmall,
+            ),
+            Text(
+              '(-${data['source']['platformFees']})',
+              style: TextStyle(color: Colors.red),
             ),
           ],
         ),

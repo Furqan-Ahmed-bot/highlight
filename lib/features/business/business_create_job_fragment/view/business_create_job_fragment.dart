@@ -42,6 +42,7 @@ class _BusinessCreateJobFragmentState extends ConsumerState<BusinessCreateJobFra
     final businessprovider = ref.watch(businessProfileProvider);
     final athleteProfileProvider = ref.watch(athleteCreateProfileProvider);
     final athleteProfileController = ref.read(athleteCreateProfileProvider.notifier);
+    final user = ref.watch(businessProfileProvider).user;
 
     bool _isChecked = true;
 
@@ -110,26 +111,29 @@ class _BusinessCreateJobFragmentState extends ConsumerState<BusinessCreateJobFra
                       side: BorderSide(color: Color(0XFFF6530F)),
                       value: createJobProvider == null ? false : createJobProvider.isUniversityAthlete,
                       onChanged: (value) {
-                        //controller.setChecked(value ?? false);
-                        CustomDialog.premiumSubscriptionAlert(
-                          context,
-                          onCancel: () => Navigator.pop(context),
-                          onConfirm: () => CustomDialog.buyPremiumConfirmation(
+                        if (user!.userMetrics!.plan.isPremium == true) {
+                          controller.setChecked(value ?? false);
+                        } else {
+                          CustomDialog.premiumSubscriptionAlert(
                             context,
-                            onCancel: () {
-                              Navigator.pop(context);
-                              Navigator.pop(context);
-                            },
-                            onConfirm: () {
-                              Navigator.pop(context);
-                              Navigator.pop(context);
-                              Navigator.pushNamed(
-                                context,
-                                RouteName.businessBuyPremiumView,
-                              );
-                            },
-                          ),
-                        );
+                            onCancel: () => Navigator.pop(context),
+                            onConfirm: () => CustomDialog.buyPremiumConfirmation(
+                              context,
+                              onCancel: () {
+                                Navigator.pop(context);
+                                Navigator.pop(context);
+                              },
+                              onConfirm: () {
+                                Navigator.pop(context);
+                                Navigator.pop(context);
+                                Navigator.pushNamed(
+                                  context,
+                                  RouteName.businessBuyPremiumView,
+                                );
+                              },
+                            ),
+                          );
+                        }
                       },
                     ),
                   ),
@@ -148,28 +152,30 @@ class _BusinessCreateJobFragmentState extends ConsumerState<BusinessCreateJobFra
                       side: BorderSide(color: Color(0XFFF6530F)),
                       value: createJobProvider == null ? false : createJobProvider.forSingleUniversity,
                       onChanged: (value) {
-                        //controller.forSingleUniversity(value ?? false);
                         //controller.forSingleUniversity(true);
-
-                        CustomDialog.premiumSubscriptionAlert(
-                          context,
-                          onCancel: () => Navigator.pop(context),
-                          onConfirm: () => CustomDialog.buyPremiumConfirmation(
+                        if (user!.userMetrics!.plan.isPremium == true) {
+                          controller.forSingleUniversity(value ?? false);
+                        } else {
+                          CustomDialog.premiumSubscriptionAlert(
                             context,
-                            onCancel: () {
-                              Navigator.pop(context);
-                              Navigator.pop(context);
-                            },
-                            onConfirm: () {
-                              Navigator.pop(context);
-                              Navigator.pop(context);
-                              Navigator.pushNamed(
-                                context,
-                                RouteName.businessBuyPremiumView,
-                              );
-                            },
-                          ),
-                        );
+                            onCancel: () => Navigator.pop(context),
+                            onConfirm: () => CustomDialog.buyPremiumConfirmation(
+                              context,
+                              onCancel: () {
+                                Navigator.pop(context);
+                                Navigator.pop(context);
+                              },
+                              onConfirm: () {
+                                Navigator.pop(context);
+                                Navigator.pop(context);
+                                Navigator.pushNamed(
+                                  context,
+                                  RouteName.businessBuyPremiumView,
+                                );
+                              },
+                            ),
+                          );
+                        }
                       },
                     ),
                   ),
@@ -277,9 +283,6 @@ class _BusinessCreateJobFragmentState extends ConsumerState<BusinessCreateJobFra
                                     InkWell(
                                         onTap: () {
                                           athleteProfileController.removeSelectedUniversitites(athleteProfileProvider.selectedUniversities[index]);
-                                          // setState(() {
-                                          //   widget.TagList.removeAt(index);
-                                          // });
                                         },
                                         child: Icon(
                                           Icons.cancel,
@@ -405,7 +408,11 @@ class _BusinessCreateJobFragmentState extends ConsumerState<BusinessCreateJobFra
                         ),
                       );
                     } else {
-                      controller.validation(context, is_draft: false);
+                      if (user!.userMetrics!.remainingMonthlyPosts < 1) {
+                        Utils.warningBar(context: context, message: 'Job Post Limit Reached');
+                      } else {
+                        controller.validation(context, is_draft: false);
+                      }
                     }
                   }
                 },

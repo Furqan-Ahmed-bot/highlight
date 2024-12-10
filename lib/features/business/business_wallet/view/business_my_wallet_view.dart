@@ -1,4 +1,4 @@
-// ignore_for_file: unnecessary_brace_in_string_interps
+// ignore_for_file: unnecessary_brace_in_string_interps, prefer_const_constructors
 
 import 'package:highlight/resources/basic_export.dart';
 import 'package:intl/intl.dart';
@@ -26,8 +26,7 @@ class BusinessMyWalletView extends ConsumerWidget {
           child: fundProvider.when(
             data: (data) => Column(
               children: [
-                buildWalletBalanceCard(context,
-                    balance: '\$${data['walletBalance']}', onTransfer: () {
+                buildWalletBalanceCard(context, balance: '\$${data['walletBalance']}', onTransfer: () {
                   if (user?.role == 'BUSINESS') {
                     ref.read(addFundProvider.notifier).initSearchFilter();
                     Navigator.pushNamed(
@@ -40,10 +39,7 @@ class BusinessMyWalletView extends ConsumerWidget {
                       RouteName.businessSelectBank,
                     );
                   }
-                },
-                    buttonTitle: user?.role == 'BUSINESS'
-                        ? AppStrings.add
-                        : AppStrings.transfer),
+                }, buttonTitle: user?.role == 'BUSINESS' ? AppStrings.add : AppStrings.transfer),
                 buildTransctions(context, data['transactions']),
               ],
             ),
@@ -61,10 +57,7 @@ class BusinessMyWalletView extends ConsumerWidget {
     );
   }
 
-  Widget buildWalletBalanceCard(BuildContext context,
-      {required String balance,
-      VoidCallback? onTransfer,
-      required String buttonTitle}) {
+  Widget buildWalletBalanceCard(BuildContext context, {required String balance, VoidCallback? onTransfer, required String buttonTitle}) {
     return Container(
       padding: EdgeInsets.symmetric(
         vertical: 25.h,
@@ -92,23 +85,21 @@ class BusinessMyWalletView extends ConsumerWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              Consumer(
-                builder: (_,ref,c) {
-                  return InkWell(
-                    onTap: () {
-                      G.Log("button Tapped");
-                      // fundsFutureProvider = AutoDisposeFutureProvider<dynamic>(
-                      //     (ref) => ref.read(addFundProvider.notifier).getfunds());
-                    },
-                    child: SizedBox.square(
-                      dimension: 42.h,
-                      child: Image.asset(
-                        AppAssets.images.purse,
-                      ),
+              Consumer(builder: (_, ref, c) {
+                return InkWell(
+                  onTap: () {
+                    G.Log("button Tapped");
+                    // fundsFutureProvider = AutoDisposeFutureProvider<dynamic>(
+                    //     (ref) => ref.read(addFundProvider.notifier).getfunds());
+                  },
+                  child: SizedBox.square(
+                    dimension: 42.h,
+                    child: Image.asset(
+                      AppAssets.images.purse,
                     ),
-                  );
-                }
-              ),
+                  ),
+                );
+              }),
               25.w.horizontalSpace,
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -188,11 +179,10 @@ class BusinessMyWalletView extends ConsumerWidget {
   }
 
   Widget transactionTile(BuildContext context, data) {
-     DateTime parsedDateTime = DateTime.parse(data['createdAt']);
+    DateTime parsedDateTime = DateTime.parse(data['createdAt']);
 
     // Format the date and time separately
-    String formattedDate =
-        DateFormat('yyyy-MM-dd').format(parsedDateTime); // e.g., 2024-01-01
+    String formattedDate = DateFormat('yyyy-MM-dd').format(parsedDateTime); // e.g., 2024-01-01
     String formattedTime = DateFormat('HH:mm:a').format(parsedDateTime);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,

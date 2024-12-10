@@ -49,6 +49,21 @@ class AllAthleteRepository {
     }
   }
 
+  Future<dynamic> reportJob(data) async {
+    try {
+      final response = await apiServices.getPostApiResponse(
+        AppUrl.reportJob,
+        data,
+        withHeader: true,
+      );
+
+      return response;
+    } on Exception catch (e) {
+      G.Log(e);
+      rethrow;
+    }
+  }
+
   Future<dynamic> getRegionalAthletes({isAllVisible}) async {
     try {
       final response = await apiServices.getGetApiResponse(isAllVisible ? AppUrl.AllRegionalAthletes : AppUrl.getRegionalAthletes, withToken: true);

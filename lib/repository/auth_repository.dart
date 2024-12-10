@@ -97,8 +97,7 @@ class AuthRepository {
 
   Future<dynamic> updateFcm(data) async {
     try {
-      final response = await apiServices
-          .getPatchApiResponse(AppUrl.myProfile, data, withHeader: true);
+      final response = await apiServices.getPatchApiResponse(AppUrl.myProfile, data, withHeader: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -108,8 +107,7 @@ class AuthRepository {
 
   Future<dynamic> changePassword(dynamic data) async {
     try {
-      final response = await apiServices
-          .getPostApiResponse(AppUrl.changepassword, data, withHeader: true);
+      final response = await apiServices.getPostApiResponse(AppUrl.changepassword, data, withHeader: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);

@@ -10,6 +10,7 @@ import 'package:highlight/repository/business/business_job_repository.dart';
 import 'package:highlight/resources/basic_export.dart';
 
 import '../../../athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
+import '../../../auth/provider/auth_provider.dart';
 
 class BusinessJobProvider extends StateNotifier<BusinessJobState> {
   final StateNotifierProviderRef<BusinessJobProvider, BusinessJobState> ref;
@@ -104,6 +105,8 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
 
   /// Api Functions
   Future<void> createJob(BuildContext context, {is_draft}) async {
+    final authController = ref.read(authStateProvider.notifier);
+
     Utils.loader(context);
 
     final data = {
@@ -123,8 +126,10 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
       UniversitieName.clear();
       UniversityIds.clear();
       G.Log(res);
+
       Navigator.pop(context);
       Navigator.pop(context);
+      authController.getBusinessProfile(isProfileUpdated: false, context: context);
       Utils.successBar(context: context, message: is_draft ? 'Job Saved to Draft Successfully' : 'Jobs Created Successfully');
     }).onError((error, stackTrace) {
       G.Log(error);

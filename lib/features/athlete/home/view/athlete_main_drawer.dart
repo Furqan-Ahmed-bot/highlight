@@ -11,8 +11,8 @@ class AthleteHomeDrawer extends ConsumerWidget {
   const AthleteHomeDrawer({super.key, required this.mainHomeKey});
 
   @override
-  Widget build(BuildContext context , WidgetRef ref) {
-    final authController  = ref.read(authStateProvider.notifier);
+  Widget build(BuildContext context, WidgetRef ref) {
+    final authController = ref.read(authStateProvider.notifier);
     final user = ref.watch(athleteCreateProfileProvider).atheletedata;
     return SafeArea(
       child: Drawer(
@@ -59,20 +59,18 @@ class AthleteHomeDrawer extends ConsumerWidget {
             Consumer(builder: (_, ref, v) {
               return Center(
                 child: InkWell(
-                    onTap: () {
-                      mainHomeKey.currentState!.closeDrawer();
-                      ref.read(athleteMainHomeProvider.notifier).setIndex(4);
-                    },
-                    child:SizedBox(
-          height: 70,
-          width: 70,
-        child: 
-        
-           ClipOval(
-            child: Image.network(user!.profilePicture.toString()),
-          ),
-        ),
+                  onTap: () {
+                    mainHomeKey.currentState!.closeDrawer();
+                    ref.read(athleteMainHomeProvider.notifier).setIndex(4);
+                  },
+                  child: SizedBox(
+                    height: 70,
+                    width: 70,
+                    child: ClipOval(
+                      child: Image.network(user!.profilePicture.toString()),
                     ),
+                  ),
+                ),
               );
             }),
             0.016.sh.verticalSpace,
@@ -144,7 +142,7 @@ class AthleteHomeDrawer extends ConsumerWidget {
                   title: AppStrings.myWallet,
                   iconSvg: AppAssets.svg.walletBlue,
                   onTap: () {
-                    authController.getBusinessProfile();
+                    authController.getBusinessProfile(isProfileUpdated: false);
                     print('stripe verified ${user.isStripeVerified}');
                     mainHomeKey.currentState?.closeDrawer();
                     Navigator.pushNamed(context, RouteName.athleteMyWallet);

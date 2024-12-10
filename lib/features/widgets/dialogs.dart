@@ -224,7 +224,7 @@ class CustomDialog {
                           onPressed: () async {
                             SharedPreferences preferences = await SharedPreferences.getInstance();
                             await preferences.remove('authtoken');
-
+                            subscriptionController.logout();
                             Navigator.pushNamedAndRemoveUntil(context, RouteName.selectUser, (route) => false);
                             await UserAuth().clear();
 

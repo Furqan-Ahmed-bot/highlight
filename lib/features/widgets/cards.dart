@@ -1340,7 +1340,10 @@ class CustomCard {
                 child: CustomTextButton(
                   onTap: () {
                     if (data['AthleteInfo']['University'] != null) {
-                      if (data['AthleteInfo']['University']['name'] == user!.businessInfo!.university?.name) {
+                      if (user!.userMetrics!.plan.directMessaging == 'SAME_UNIVERSITY' &&
+                          data['AthleteInfo']['University']['name'] == user.businessInfo!.university?.name) {
+                        chatProvider.createChatRoom(data['id'], context, name: data['fullName']);
+                      } else if (user.userMetrics!.plan.directMessaging == 'EVERYONE') {
                         chatProvider.createChatRoom(data['id'], context, name: data['fullName']);
                       } else {
                         CustomDialog.premiumSubscriptionAlert(

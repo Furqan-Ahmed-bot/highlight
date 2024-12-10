@@ -249,10 +249,6 @@ class _BusinessEditPostedJobState extends ConsumerState<BusinessEditPostedJob> {
                                   InkWell(
                                       onTap: () {
                                         athleteProfileController.removeSelectedUniversitites(athleteProfileProvider.selectedUniversities[index]);
-                                        // setState(() {
-                                        //   widget.TagList.removeAt(index);
-                                        // });
-                                        // athleteProfileController.removeSelectedUniversity(athleteProfileProvider.selectedUniversities[index] );
                                       },
                                       child: Icon(
                                         Icons.cancel,

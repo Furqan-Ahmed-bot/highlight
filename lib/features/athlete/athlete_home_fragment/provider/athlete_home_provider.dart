@@ -49,9 +49,7 @@ class AthleteHomeProvider extends StateNotifier<AthleteHomeState> {
   }
 
   void setJobTypeFilter({String? jobType}) {
-    if (jobType != null) {
-      state = state.copyWith(filterJobType: jobType);
-    }
+    if (jobType != null) {}
     // final List<String> _jobType = [...state.filterJobTypes];
     // if (jobType != null) {
     //   if (_jobType.contains(jobType)) {

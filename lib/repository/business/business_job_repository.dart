@@ -10,7 +10,7 @@ class BuisnessJobRepository {
   Future<dynamic> createjob(dynamic data, File file, {is_draft}) async {
     try {
       final response = await apiServices.getPostMulitpartApiResponse(
-        is_draft == null ? AppUrl.businessJob : ('${AppUrl.businessJob}?is_draft=true'),
+        is_draft == null ? AppUrl.businessJob : ('${AppUrl.businessJob}?is_draft=${is_draft}'),
         data,
         files: [file],
         key: "banner",

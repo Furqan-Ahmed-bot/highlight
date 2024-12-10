@@ -872,9 +872,6 @@ class CustomBottomSheet {
                                               onTap: () {
                                                 athleteProfileController
                                                     .removeSelectedUniversitites(athleteProfileProvider.selectedUniversities[index]);
-                                                // setState(() {
-                                                //   widget.TagList.removeAt(index);
-                                                // });
                                               },
                                               child: Icon(
                                                 Icons.cancel,

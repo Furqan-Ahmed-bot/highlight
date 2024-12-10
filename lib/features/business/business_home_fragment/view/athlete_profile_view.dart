@@ -19,9 +19,7 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
   void initState() {
     super.initState();
     Future.microtask(() {
-      ref
-          .read(businessHomeProvider.notifier)
-          .getSingleAthleteData(widget.athleteid);
+      ref.read(businessHomeProvider.notifier).getSingleAthleteData(widget.athleteid);
     });
   }
 
@@ -34,7 +32,7 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
         context,
         title: AppStrings.userProfile,
         action: IconButton(
-          onPressed: () => userProfileOptionsSheet(context),
+          onPressed: () => userProfileOptionsSheet(context, widget.athleteid),
           icon: Icon(
             Icons.more_vert,
             color: context.tertiary,
@@ -51,8 +49,7 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
               children: [
                 mainDetailBox(context, getSingleAthleteData.singleAthelete),
                 20.h.verticalSpace,
-                secondaryDetailBox(
-                    context, getSingleAthleteData.singleAthelete),
+                secondaryDetailBox(context, getSingleAthleteData.singleAthelete),
                 20.h.verticalSpace,
                 Text(
                   AppStrings.photosVideos,
@@ -65,12 +62,8 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 3,
-                      crossAxisSpacing: 15,
-                      mainAxisSpacing: 15,
-                      mainAxisExtent: 117),
-                  itemCount:
-                      getSingleAthleteData.singleAthelete['UserGallery'].length,
+                      crossAxisCount: 3, crossAxisSpacing: 15, mainAxisSpacing: 15, mainAxisExtent: 117),
+                  itemCount: getSingleAthleteData.singleAthelete['UserGallery'].length,
                   itemBuilder: (_, i) {
                     return Container(
                       height: 117.h,
@@ -79,8 +72,7 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
                         color: context.primary,
                         borderRadius: BorderRadius.circular(7.r),
                         image: DecorationImage(
-                          image: NetworkImage(getSingleAthleteData
-                              .singleAthelete['UserGallery'][i]['path']),
+                          image: NetworkImage(getSingleAthleteData.singleAthelete['UserGallery'][i]['path']),
                           fit: BoxFit.cover,
                         ),
                       ),
@@ -109,15 +101,12 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
             Container(
               width: 382.w,
               padding: EdgeInsets.symmetric(vertical: 30.h),
-              decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(30.r),
-                  color: context.onPrimary,
-                  boxShadow: [
-                    BoxShadow(
-                      color: context.onPrimary.withOpacity(0.2),
-                      blurRadius: 25,
-                    )
-                  ]),
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(30.r), color: context.onPrimary, boxShadow: [
+                BoxShadow(
+                  color: context.onPrimary.withOpacity(0.2),
+                  blurRadius: 25,
+                )
+              ]),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -231,10 +220,8 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
                 InkWell(
                   onTap: () {
                     if (data['AthleteInfo']['University'] != null) {
-                      if (data['AthleteInfo']['University']['name'] ==
-                          user!.businessInfo!.university?.name) {
-                        chatProvider.createChatRoom(data['id'], context,
-                            name: data['fullName']);
+                      if (data['AthleteInfo']['University']['name'] == user!.businessInfo!.university?.name) {
+                        chatProvider.createChatRoom(data['id'], context, name: data['fullName']);
                       } else {
                         CustomDialog.premiumSubscriptionAlert(
                           context,
@@ -257,8 +244,7 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
                         );
                       }
                     } else {
-                      chatProvider.createChatRoom(data['id'], context,
-                          name: data['fullName']);
+                      chatProvider.createChatRoom(data['id'], context, name: data['fullName']);
                     }
                   },
                   child: SvgPicture.asset(
@@ -334,8 +320,7 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
           aboutDetailRow(
             context,
             label: 'Experience',
-            value:
-                '${data.isNotEmpty ? data['AthleteInfo']['experience'] : ''}',
+            value: '${data.isNotEmpty ? data['AthleteInfo']['experience'] : ''}',
           ),
           24.h.verticalSpace,
           aboutDetailRow(
@@ -461,8 +446,7 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
     );
   }
 
-  List<Widget> aboutDetailColumn(BuildContext context,
-      {required String label, value}) {
+  List<Widget> aboutDetailColumn(BuildContext context, {required String label, value}) {
     return [
       Text(
         '$label:',
@@ -480,7 +464,7 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
     ];
   }
 
-  dynamic userProfileOptionsSheet(BuildContext context) {
+  dynamic userProfileOptionsSheet(BuildContext context, athleteId) {
     return showModalBottomSheet(
       context: context,
       builder: (BuildContext context) {
@@ -535,6 +519,9 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
                       onTap: () => Navigator.pushNamed(
                         context,
                         RouteName.reportJob,
+                        arguments: MyArguments(
+                          data: athleteId,
+                        ),
                       ),
                       child: Row(
                         children: [

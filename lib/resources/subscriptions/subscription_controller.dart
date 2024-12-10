@@ -91,4 +91,13 @@ class SubscriptionController {
       log('No offerings available', name: "fetchAndPurchaseSubscription");
     }
   }
+
+  Future<void> logout() async {
+    try {
+      final result = await Purchases.logOut();
+      log("logout with ReveueCat ${result.toJson()}");
+    } on PlatformException catch (e) {
+      log(e.toString());
+    }
+  }
 }

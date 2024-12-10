@@ -49,8 +49,7 @@ class BusinessProfileState {
       allUniversitiesNames: allUniversitiesNames ?? this.allUniversitiesNames,
       selectedUniversity: selectedUniversity ?? this.selectedUniversity,
       selectedUniversityId: selectedUniversityId ?? this.selectedUniversityId,
-      filteredUniversityData:
-          filteredUniversityData ?? this.filteredUniversityData,
+      filteredUniversityData: filteredUniversityData ?? this.filteredUniversityData,
       profilePicture: profilePicture ?? this.profilePicture,
       selectedIndustry: selectedIndustry ?? this.selectedIndustry,
     );
