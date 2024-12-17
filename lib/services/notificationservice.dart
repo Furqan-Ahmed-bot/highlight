@@ -116,7 +116,7 @@ class NotificationServices {
     G.Log("Notitfication Body ${message?.notification?.body}");
     G.Log("Notitfication Payload ${message?.data}");
     try {
-      if (authToken != null) {
+      if (authToken != "null") {
         if (AppConfig.userType == UserType.athlete) {
           Navigator.push(StaticData.navigatorKey.currentState!.context, MaterialPageRoute(builder: (context) => AthleteNotificationsView()));
         } else {

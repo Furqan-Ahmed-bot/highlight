@@ -1,6 +1,7 @@
 // ignore_for_file: unnecessary_string_interpolations
 
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:highlight/resources/basic_export.dart';
 
@@ -114,7 +115,8 @@ class _BusinessMySubscriptionViewState extends State<BusinessMySubscriptionView>
           detailRow(
             context,
             title: 'Subscribe Type',
-            value: '${getSubscriptions.first.value.productIdentifier}',
+            value:
+                '${Platform.isAndroid ? getSubscriptions.first.value.productPlanIdentifier.split('-').map((word) => word[0].toUpperCase() + word.substring(1)).join(' ') : getSubscriptions.first.value.productIdentifier}',
           ),
           15.h.verticalSpace,
         ],

@@ -44,10 +44,8 @@ class CustomImages {
         child: SizedBox(
           height: 40,
           width: 40,
-        child: 
-        
-           ClipOval(
-            child: Image.network(athlete != null?  athlete.profilePicture.toString() : business!.profilePicture.toString()),
+          child: ClipOval(
+            child: Image.network(athlete != null ? athlete.profilePicture.toString() : business!.profilePicture.toString()),
           ),
         ),
       );
@@ -103,8 +101,7 @@ class CustomImages {
     );
   }
 
-  static Widget imageBox(BuildContext context,
-      {File? image, VoidCallback? onDelete}) {
+  static Widget imageBox(BuildContext context, {File? image, VoidCallback? onDelete}) {
     final textStyle = Theme.of(context).textTheme;
 
     return SizedBox(
@@ -147,8 +144,7 @@ class CustomImages {
                 style: IconButton.styleFrom(
                   padding: EdgeInsets.zero,
                   iconSize: 15,
-                  shape: OvalBorder(
-                      side: BorderSide(color: context.onSecondary, width: 2)),
+                  shape: OvalBorder(side: BorderSide(color: context.onSecondary, width: 2)),
                   backgroundColor: context.error,
                   fixedSize: const Size.square(25),
                 ),

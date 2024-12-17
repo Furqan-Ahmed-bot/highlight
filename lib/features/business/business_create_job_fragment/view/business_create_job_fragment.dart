@@ -26,6 +26,8 @@ class _BusinessCreateJobFragmentState extends ConsumerState<BusinessCreateJobFra
       ref.read(getAllSportsProvider.notifier).getAllsports();
       ref.read(addFundProvider.notifier).getfunds();
       ref.read(athleteCreateProfileProvider.notifier).getAllUniversities();
+      UniversitieName.clear();
+      UniversityIds.clear();
     });
   }
 
@@ -313,7 +315,8 @@ class _BusinessCreateJobFragmentState extends ConsumerState<BusinessCreateJobFra
               // ),
               16.h.verticalSpace,
               AuthTextField(
-                controller: createJobProvider?.salaryController,
+                type: TextInputType.number,
+                controller: createJobProvider.salaryController,
                 label: AppStrings.salary,
                 hint: '\$25 (Minimum)',
                 validation: (val) {

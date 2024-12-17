@@ -69,7 +69,7 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
     state = state.copyWith(
       createJobState: state.createJobState!.copyWith(
         isUniversityAthlete: value,
-        // forSingleUniversity: !value, // Ensure the other one is false
+        forSingleUniversity: !value, // Ensure the other one is false
       ),
     );
   }
@@ -78,7 +78,7 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
     state = state.copyWith(
       createJobState: state.createJobState!.copyWith(
         forSingleUniversity: value,
-        // isUniversityAthlete: !value, // Ensure the other one is false
+        isUniversityAthlete: !value, // Ensure the other one is false
       ),
     );
   }
@@ -88,11 +88,9 @@ class BusinessJobProvider extends StateNotifier<BusinessJobState> {
       Utils.errorSnack(context: context, message: 'Please Select Sport');
     } else if (state.createJobState!.jobTypeTag == null) {
       Utils.errorSnack(context: context, message: 'Please Select JobType');
-    }
-    // else if (state.createJobState!.image == null) {
-    //   Utils.errorSnack(context: context, message: 'Please Upload Image');
-    // }
-    else if (state.createJobState!.forSingleUniversity == true) {
+    } else if (state.createJobState!.image == null) {
+      Utils.errorSnack(context: context, message: 'Please Upload Image');
+    } else if (state.createJobState!.forSingleUniversity == true) {
       if (UniversityIds.isEmpty) {
         Utils.errorSnack(context: context, message: 'Please Select University');
       } else {

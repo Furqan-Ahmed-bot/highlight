@@ -29,7 +29,7 @@
             <string>Editor</string>
             <key>CFBundleURLSchemes</key>
             <array>
-                <string>com.googleusercontent.apps.747733434085-80580ff6a579ilg6hduk9a3fmlighjde</string>
+                <string>com.googleusercontent.apps.136268489628-479ot2rukqq22a04oe8h62nuvfc3de33</string>
             </array>
         </dict>
         <dict>
@@ -37,7 +37,7 @@
             <string>Editor</string>
             <key>CFBundleURLSchemes</key>
             <array>
-                <string>app-1-747733434085-ios-87839b745b0ff1a7e0de0c</string>
+                <string>app-1-136268489628-ios-47c73d2d8da564b945de59</string>
             </array>
         </dict>
     </array>
@@ -72,6 +72,10 @@
         <string>UIInterfaceOrientationPortraitUpsideDown</string>
         <string>UIInterfaceOrientationLandscapeLeft</string>
         <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+    <key>BGTaskSchedulerPermittedIdentifiers</key>
+    <array>
+        <string>com.theapptitude.shootershub.backgroundtask</string>
     </array>
 </dict>
 </plist>

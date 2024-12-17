@@ -1,20 +1,20 @@
 {
   "project_info": {
-    "project_number": "747733434085",
-    "project_id": "highlight-cc18d",
-    "storage_bucket": "highlight-cc18d.firebasestorage.app"
+    "project_number": "136268489628",
+    "project_id": "highlightnil-31d40",
+    "storage_bucket": "highlightnil-31d40.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:747733434085:android:f75536b21c421e2ce0de0c",
+        "mobilesdk_app_id": "1:136268489628:android:cc9bf9dd45143c4845de59",
         "android_client_info": {
           "package_name": "com.highlight.theappptitude"
         }
       },
       "oauth_client": [
         {
-          "client_id": "747733434085-mf9kkqc5671anq0l7qubhgvrvqq0pats.apps.googleusercontent.com",
+          "client_id": "136268489628-a0mv8td49nbtgnk9ati621v1t6vfaqg6.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.highlight.theappptitude",
@@ -22,24 +22,24 @@
           }
         },
         {
-          "client_id": "747733434085-1ffleg4jt9dsbr0qp7qpuiv4tbtpl10d.apps.googleusercontent.com",
+          "client_id": "136268489628-4tt0ur8a9ata5cdkud4g5up4sf3e3k1o.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyBEGFRUmjm72EWcdvXK-yVz4i59LjHcum0"
+          "current_key": "AIzaSyDHZStI7l_i4S22jt8Ks1qelADlLMS6VRQ"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "747733434085-1ffleg4jt9dsbr0qp7qpuiv4tbtpl10d.apps.googleusercontent.com",
+              "client_id": "136268489628-4tt0ur8a9ata5cdkud4g5up4sf3e3k1o.apps.googleusercontent.com",
               "client_type": 3
             },
             {
-              "client_id": "747733434085-80580ff6a579ilg6hduk9a3fmlighjde.apps.googleusercontent.com",
+              "client_id": "136268489628-479ot2rukqq22a04oe8h62nuvfc3de33.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
                 "bundle_id": "com.highlight.theappptitude"

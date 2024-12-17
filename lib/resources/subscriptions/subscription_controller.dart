@@ -1,8 +1,14 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'dart:io' show Platform;
 import 'package:purchases_flutter/purchases_flutter.dart';
+
+import '../../features/widgets/dialogs.dart';
+import '../../utils/routes/route_name.dart';
+import '../app_string.dart';
 
 class SubscriptionController {
   PurchasesConfiguration? configuration;
@@ -12,7 +18,7 @@ class SubscriptionController {
   Future<void> initPlatformState() async {
     await Purchases.setLogLevel(LogLevel.debug);
     if (Platform.isAndroid) {
-      configuration = PurchasesConfiguration("goog_SImKnsxnlizMVnLmUgHAjdXPRKm");
+      configuration = PurchasesConfiguration("goog_NTiSqNTsgUdlGZzPAYORFyDAMaC");
     } else if (Platform.isIOS) {
       configuration = PurchasesConfiguration("appl_MuMEsdFqirfvLtliNCnAHVhkhhp");
     }
@@ -72,8 +78,20 @@ class SubscriptionController {
   Future<void> purchaseSubscription(Package package, BuildContext context) async {
     try {
       var sds = await Purchases.purchasePackage(package);
-      if (sds.entitlements.active.isNotEmpty) {}
+      if (sds.entitlements.active.isNotEmpty) {
+        Navigator.pop(context);
+        CustomDialog.successDialog(
+          context,
+          buttonText: AppStrings.goBack,
+          onTap: () {
+            Navigator.pop(context);
+            Navigator.pop(context);
+            Navigator.pop(context);
+          },
+        );
+      }
     } on PlatformException catch (e) {
+      Navigator.pop(context);
       var errorCode = PurchasesErrorHelper.getErrorCode(e);
       if (errorCode != PurchasesErrorCode.purchaseCancelledError) {
         log(e.toString());

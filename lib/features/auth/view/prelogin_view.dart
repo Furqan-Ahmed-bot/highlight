@@ -5,8 +5,8 @@ class PreloginView extends ConsumerWidget {
   const PreloginView({super.key});
 
   @override
-  Widget build(BuildContext context , WidgetRef ref) {
-     final authController = ref.watch(authStateProvider.notifier);
+  Widget build(BuildContext context, WidgetRef ref) {
+    final authController = ref.watch(authStateProvider.notifier);
     // G.Log(AppConfig.userType);
     return Scaffold(
       appBar: CustomAppBar.primary(
@@ -80,6 +80,7 @@ class PreloginView extends ConsumerWidget {
           0.032.sh.verticalSpace,
           CustomTextButton(
             onTap: () {
+              authController.signInWithAppleUser(context);
               // Navigator.pushNamed(
               //   context,
               //   RouteName.athleteCreateProfilePersonalInfo,
@@ -96,9 +97,7 @@ class PreloginView extends ConsumerWidget {
           ),
           250.h.verticalSpace,
           Consumer(builder: (_, ref, v) {
-            return CustomText.authFooter(
-                context, AppStrings.dontHaveAnAccount, AppStrings.signUpHere,
-                () {
+            return CustomText.authFooter(context, AppStrings.dontHaveAnAccount, AppStrings.signUpHere, () {
               ref.read(authStateProvider.notifier).setCurrentTab(1);
               Navigator.pushNamed(context, RouteName.signIn);
             });

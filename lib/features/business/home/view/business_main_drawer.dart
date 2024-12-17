@@ -9,8 +9,8 @@ class BusinessHomeDrawer extends ConsumerWidget {
   const BusinessHomeDrawer({super.key, required this.mainHomeKey});
 
   @override
-  Widget build(BuildContext context , WidgetRef ref) {
-       final notificationCount = ref.watch(notificationProvider).notificationcount;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final notificationCount = ref.watch(notificationProvider).notificationcount;
     G.Log(notificationCount);
 
     return SafeArea(
@@ -101,9 +101,7 @@ class BusinessHomeDrawer extends ConsumerWidget {
                         iconSvg: AppAssets.svg.homeBlue,
                         onTap: () {
                           mainHomeKey.currentState!.closeDrawer();
-                          ref
-                              .read(businessMainHomeProvider.notifier)
-                              .setIndex(0);
+                          ref.read(businessMainHomeProvider.notifier).setIndex(0);
                         },
                       );
                     },
@@ -139,8 +137,7 @@ class BusinessHomeDrawer extends ConsumerWidget {
                         iconSvg: AppAssets.svg.profileBlue,
                         onTap: () {
                           mainHomeKey.currentState!.closeDrawer();
-                          Navigator.pushNamed(
-                              context, RouteName.businessMyProfle);
+                          Navigator.pushNamed(context, RouteName.businessMyProfle);
                         },
                       );
                     },
@@ -172,8 +169,7 @@ class BusinessHomeDrawer extends ConsumerWidget {
                     iconSvg: AppAssets.svg.subscriptionBlue,
                     onTap: () {
                       mainHomeKey.currentState?.closeDrawer();
-                      Navigator.pushNamed(
-                          context, RouteName.businessMySubscription);
+                      Navigator.pushNamed(context, RouteName.businessMySubscription);
                     },
                   ),
                   CustomDrawerButton(

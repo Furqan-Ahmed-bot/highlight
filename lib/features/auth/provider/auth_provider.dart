@@ -210,6 +210,7 @@ class AuthStateProvider extends StateNotifier<AuthState> {
       G.Log(res);
       Navigator.pop(context);
       saveUserToken(res['data']['token']);
+      subscriptionController.loginWithReveueCat(res['data']['user']['userId'].toString());
 
       if (state.otpFor == OTPFor.forgot) {
         Navigator.popAndPushNamed(
@@ -541,90 +542,87 @@ class AuthStateProvider extends StateNotifier<AuthState> {
     return null;
   }
 
-  // Future<void> signInWithAppleUser(
-  //     BuildContext context, String socialType) async {
-  //   try {
-  //     showLoader(context);
-  //     final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
-  //     String? deviceToken = await _firebaseMessaging.getToken();
-  //     if (await SignInWithApple.isAvailable()) {
-  //       final result = await SignInWithApple.getAppleIDCredential(
-  //         scopes: [
-  //           AppleIDAuthorizationScopes.email,
-  //           AppleIDAuthorizationScopes.fullName,
-  //         ],
-  //       );
-  //       // Default name if full name is not provided
-  //       String firstname = "New";
-  //       String lastname = "User";
-  //       String emailApple = "newuser@gmail.com";
-  //       // Check if result is not null and full name is available
-  //       if (result != null &&
-  //           result.givenName != null &&
-  //           result.familyName != null &&
-  //           result.email != null) {
-  //         // fullName = '${result.givenName} ${result.familyName}';
-  //         firstname = result.givenName.toString();
-  //         lastname = result.familyName.toString();
-  //         emailApple = result.email.toString();
-  //       }
-  //       print("first name: $firstname ");
-  //       print(result);
-  //       //final String? accessToken = result.identityToken;
-  //       final String? email = result.email;
-  //       final String? appleId = result.userIdentifier;
-  //       final response =
-  //           await NetworkHelper().postApi(ApiUrls().userSocialLogin, {
-  //         "accessToken": appleId,
-  //         "deviceToken": deviceToken,
-  //         "deviceType": "Ios",
-  //         "socialType": socialType,
-  //         "userEmail": email,
-  //       });
-  //       hideLoader(context);
-  //       logger.d(response.body);
-  //       final body = response.body;
-  //       final jsonBody = json.decode(body);
-  //       if (response.statusCode == 200) {
-  //         userToken = jsonBody['data']['userToken'];
-  //         hideLoader(context);
-  //         final bool isCompleteProfile =
-  //             jsonBody['data']['profile']['isCreatedProfile'];
-  //         if (isCompleteProfile) {
-  //           // Navigate to user home page
-  //           Navigator.push(
-  //             context,
-  //             MaterialPageRoute(builder: (context) => user_honepage()),
-  //           );
-  //         } else {
-  //           // Navigate to create profile page
-  //           Navigator.push(
-  //             context,
-  //             MaterialPageRoute(
-  //                 builder: (context) => userCreateAppleProfile(
-  //                       firstName: firstname,
-  //                       lastName: lastname,
-  //                       email: emailApple,
-  //                     )),
-  //           );
-  //         }
-  //       } else if (response.statusCode == 500) {
-  //         showtoast(jsonBody['message']);
-  //       } else {
-  //         throw Exception(
-  //             'Failed to make the API request. Status code: ${response.statusCode}');
-  //       }
-  //     } else {
-  //       hideLoader(context);
-  //       showtoast("Sign in with Apple cancelled");
-  //     }
-  //   } catch (e) {
-  //     print('Error occurred: $e');
-  //     print('Stack trace: $StackTrace');
-  //     hideLoader(context);
-  //     showtoast('An error occurred. Please try again.');
-  //   }
-  // }
+  Future<void> signInWithAppleUser(
+    BuildContext context,
+  ) async {
+    try {
+      Utils.loader(context);
+      final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+      String? deviceToken = await _firebaseMessaging.getToken();
+      if (await SignInWithApple.isAvailable()) {
+        final result = await SignInWithApple.getAppleIDCredential(
+          scopes: [
+            AppleIDAuthorizationScopes.email,
+            AppleIDAuthorizationScopes.fullName,
+          ],
+        );
+        // Default name if full name is not provided
+        String firstname = "New";
+        String lastname = "User";
+        String emailApple = "newuser@gmail.com";
+        // Check if result is not null and full name is available
+        if (result != null && result.givenName != null && result.familyName != null && result.email != null) {
+          // fullName = '${result.givenName} ${result.familyName}';
+          firstname = result.givenName.toString();
+          lastname = result.familyName.toString();
+          emailApple = result.email.toString();
+        }
+        var data = {"role": AppConfig.userType.toStringApiFormat(), 'loginMethod': "APPLE", 'tokenSecret': result.identityToken};
+
+        await repo.login(data).then((res) async {
+          G.Log(res);
+          saveUserToken(res['data']['token']);
+
+          updateFcm();
+          G.Log('login success');
+          await repo.getProfile().then((userRes) {
+            Navigator.pop(context);
+            AppConfig.userType = (userRes['data']['role'] as String).toUserType();
+            if (AppConfig.userType == UserType.athlete) {
+              if (!userRes['data']['isProfileComplete']) {
+                Navigator.popAndPushNamed(context, RouteName.athleteCreateProfilePersonalInfo);
+              } else if (!userRes['data']['hasUpdatedAthleteInfo']) {
+                Navigator.popAndPushNamed(context, RouteName.athleteCreateProfileAcademicInfo);
+              } else {
+                ref.read(athleteCreateProfileProvider.notifier).addAtheleteData(userRes['data']);
+
+                Navigator.pushNamedAndRemoveUntil(context, RouteName.athleteMainHome, (route) => false);
+              }
+            } else if (AppConfig.userType == UserType.business) {
+              if (!userRes['data']['isProfileComplete']) {
+                Navigator.popAndPushNamed(context, RouteName.businessCreateProfilePersonalInfo);
+              } else if (!userRes['data']['hasUpdatedBusinessInfo']) {
+                Navigator.popAndPushNamed(context, RouteName.businessCreateProfileBusinessInfo);
+              } else {
+                ref.read(businessProfileProvider.notifier).addUser(userRes['data']);
+                Navigator.pushNamedAndRemoveUntil(context, RouteName.businessMainHome, (route) => false);
+              }
+            } else {
+              Navigator.pop(context);
+              throw Exception();
+            }
+            Utils.successBar(
+              context: context,
+              message: res['message'] ?? AppStrings.loginSuccess,
+            );
+          }).onError((error, stackTrace) {
+            Navigator.pop(context);
+            throw Exception(error);
+          });
+        }).onError((error, stackTrace) {
+          Navigator.pop(context);
+          throw error is AppExceptions ? error : Exception(error);
+        });
+      }
+    } catch (e) {
+      Navigator.pop(context);
+      Utils.successBar(
+        context: context,
+        message: e.toString(),
+      );
+      G.Log('Error occurred: $e');
+    }
+  }
 
   Future<void> changePassword(BuildContext context, data) async {
     G.Log(data);
