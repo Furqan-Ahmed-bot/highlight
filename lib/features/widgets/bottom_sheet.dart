@@ -391,117 +391,119 @@ class CustomBottomSheet {
           child: Text('Error $error'),
         ),
         data: (data) {
-          firsnameController.text = data['userTaxVerification']['firstName'] ?? '';
-          lastnameController.text = data['userTaxVerification']['lastName'] ?? '';
-          dobController.text = HelperFuctions.getFormattedDate(DateTime.parse(data['userTaxVerification']['dateOfBirth']));
-          dobformattedController.text = "${DateTime.parse(data['userTaxVerification']['dateOfBirth']).toIso8601String()}Z";
-          addressController.text = data['userTaxVerification']['address'] ?? '';
-          ssnController.text = data['userTaxVerification']['SSN'] ?? '';
-
           print('data ${data['userTaxVerification']}');
 
           if (data['userTaxVerification'] != null) {
+            firsnameController.text = data['userTaxVerification']['firstName'] ?? '';
+            lastnameController.text = data['userTaxVerification']['lastName'] ?? '';
+            dobController.text = HelperFuctions.getFormattedDate(DateTime.parse(data['userTaxVerification']['dateOfBirth']));
+            dobformattedController.text = "${DateTime.parse(data['userTaxVerification']['dateOfBirth']).toIso8601String()}Z";
+            addressController.text = data['userTaxVerification']['address'] ?? '';
+            ssnController.text = data['userTaxVerification']['SSN'] ?? '';
+
             iseditable = true;
           }
 
-          return ListView(
-            // crossAxisAlignment: CrossAxisAlignment.center,
-            padding: EdgeInsets.symmetric(
-              horizontal: 20.w,
-            ),
-            children: [
-              Text(
-                'Enter the info you use when\nfiling your taxes',
-                style: context.displayMedium.copyWith(
-                  fontWeight: FontWeight.w500,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              40.h.verticalSpace,
-              AuthTextField(
-                controller: firsnameController,
-                label: AppStrings.legalfirstName,
-                hint: AppStrings.enterLegalFirstName,
-              ),
-              20.h.verticalSpace,
-              AuthTextField(
-                controller: lastnameController,
-                label: AppStrings.legalLastName,
-                hint: AppStrings.enterLegalLastName,
-              ),
-              20.h.verticalSpace,
-              AuthTextField(
-                hint: AppStrings.enterDOB,
-                label: AppStrings.dobLabel,
-                controller: dobController,
-                icon: AppAssets.svg.calendarGrey,
-                readOnly: true,
-                initialValue: HelperFuctions.getFormattedDate(DateTime.now()),
-                onTap: () async {
-                  await HelperFuctions.selectDate(context, initialDate: DateTime.now()).then((value) {
-                    if (value != null) {
-                      G.Log(value.toIso8601String());
-                      dobController.text = HelperFuctions.getFormattedDate(value);
-                      dobformattedController.text = "${value.toIso8601String()}Z";
-                      G.Log('select Dob  $value');
-                    }
-                  });
-                },
-              ),
-              20.h.verticalSpace,
-              AuthTextField(
-                controller: addressController,
-                label: AppStrings.address,
-                hint: AppStrings.enterAddress,
-              ),
-              20.h.verticalSpace,
-              AuthTextField(
-                controller: ssnController,
-                label: AppStrings.ssnAndItin,
-                hint: AppStrings.enterSsnAndItin,
-              ),
-              20.h.verticalSpace,
-              Text(
-                'For any year you sell \$600 or more, we’ll share your\n earnings with the IRS and issue you a form 1099.k.',
-                style: context.titleMedium,
-              ),
-              20.h.verticalSpace,
-              Text(
-                'What’s form 1099-K?',
-                style: context.titleMedium.copyWith(
-                  color: context.secondary,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              75.h.verticalSpace,
-              if (iseditable == true)
-                ...[]
-              else ...[
-                CustomTextButton(
-                  onTap: () {
-                    if (firsnameController.text.isEmpty) {
-                    } else if (lastnameController.text.isEmpty) {
-                    } else if (lastnameController.text.isEmpty) {
-                    } else if (lastnameController.text.isEmpty) {
-                    } else if (lastnameController.text.isEmpty) {}
+          return data == null
+              ? Text('No Text Document Found')
+              : ListView(
+                  // crossAxisAlignment: CrossAxisAlignment.center,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 20.w,
+                  ),
+                  children: [
+                    Text(
+                      'Enter the info you use when\nfiling your taxes',
+                      style: context.displayMedium.copyWith(
+                        fontWeight: FontWeight.w500,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    40.h.verticalSpace,
+                    AuthTextField(
+                      controller: firsnameController,
+                      label: AppStrings.legalfirstName,
+                      hint: AppStrings.enterLegalFirstName,
+                    ),
+                    20.h.verticalSpace,
+                    AuthTextField(
+                      controller: lastnameController,
+                      label: AppStrings.legalLastName,
+                      hint: AppStrings.enterLegalLastName,
+                    ),
+                    20.h.verticalSpace,
+                    AuthTextField(
+                      hint: AppStrings.enterDOB,
+                      label: AppStrings.dobLabel,
+                      controller: dobController,
+                      icon: AppAssets.svg.calendarGrey,
+                      readOnly: true,
+                      initialValue: HelperFuctions.getFormattedDate(DateTime.now()),
+                      onTap: () async {
+                        await HelperFuctions.selectDate(context, initialDate: DateTime.now()).then((value) {
+                          if (value != null) {
+                            G.Log(value.toIso8601String());
+                            dobController.text = HelperFuctions.getFormattedDate(value);
+                            dobformattedController.text = "${value.toIso8601String()}Z";
+                            G.Log('select Dob  $value');
+                          }
+                        });
+                      },
+                    ),
+                    20.h.verticalSpace,
+                    AuthTextField(
+                      controller: addressController,
+                      label: AppStrings.address,
+                      hint: AppStrings.enterAddress,
+                    ),
+                    20.h.verticalSpace,
+                    AuthTextField(
+                      controller: ssnController,
+                      label: AppStrings.ssnAndItin,
+                      hint: AppStrings.enterSsnAndItin,
+                    ),
+                    20.h.verticalSpace,
+                    Text(
+                      'For any year you sell \$600 or more, we’ll share your\n earnings with the IRS and issue you a form 1099.k.',
+                      style: context.titleMedium,
+                    ),
+                    20.h.verticalSpace,
+                    Text(
+                      'What’s form 1099-K?',
+                      style: context.titleMedium.copyWith(
+                        color: context.secondary,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    75.h.verticalSpace,
+                    if (iseditable == true)
+                      ...[]
+                    else ...[
+                      CustomTextButton(
+                        onTap: () {
+                          if (firsnameController.text.isEmpty) {
+                          } else if (lastnameController.text.isEmpty) {
+                          } else if (lastnameController.text.isEmpty) {
+                          } else if (lastnameController.text.isEmpty) {
+                          } else if (lastnameController.text.isEmpty) {}
 
-                    var data = {
-                      'firstName': firsnameController.text,
-                      'lastName': lastnameController.text,
-                      'dateOfBirth': dobformattedController.text,
-                      'address': addressController.text,
-                      'SSN': ssnController.text
-                    };
+                          var data = {
+                            'firstName': firsnameController.text,
+                            'lastName': lastnameController.text,
+                            'dateOfBirth': dobformattedController.text,
+                            'address': addressController.text,
+                            'SSN': ssnController.text
+                          };
 
-                    getAllJobs.UploadTaxData(context, data);
-                  },
-                  text: AppStrings.submit,
-                  bgColor: context.primary,
-                ),
-              ],
-              200.h.verticalSpace,
-            ],
-          );
+                          getAllJobs.UploadTaxData(context, data);
+                        },
+                        text: AppStrings.submit,
+                        bgColor: context.primary,
+                      ),
+                    ],
+                    200.h.verticalSpace,
+                  ],
+                );
         },
       ));
     });

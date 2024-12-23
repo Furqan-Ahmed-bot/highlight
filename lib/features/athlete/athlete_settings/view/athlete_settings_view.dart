@@ -28,26 +28,26 @@ class AthleteSettingsView extends StatelessWidget {
               RouteName.athleteUpdatePassword,
             ),
           ),
-          20.h.verticalSpace,
-          settingTile(
-            context,
-            icon: AppAssets.svg.bankBlue,
-            title: AppStrings.bankDetails,
-            onTap: () => Navigator.pushNamed(
-              context,
-              RouteName.athleteBankDetail,
-            ),
-          ),
-          20.h.verticalSpace,
-          settingTile(
-            context,
-            icon: AppAssets.svg.taxDocBlue,
-            title: AppStrings.taxDocuments,
-            onTap: () => Navigator.pushNamed(
-              context,
-              RouteName.taxDocument,
-            ),
-          ),
+          // 20.h.verticalSpace,
+          // settingTile(
+          //   context,
+          //   icon: AppAssets.svg.bankBlue,
+          //   title: AppStrings.bankDetails,
+          //   onTap: () => Navigator.pushNamed(
+          //     context,
+          //     RouteName.athleteBankDetail,
+          //   ),
+          // ),
+          // 20.h.verticalSpace,
+          // settingTile(
+          //   context,
+          //   icon: AppAssets.svg.taxDocBlue,
+          //   title: AppStrings.taxDocuments,
+          //   onTap: () => Navigator.pushNamed(
+          //     context,
+          //     RouteName.taxDocument,
+          //   ),
+          // ),
           20.h.verticalSpace,
           settingTile(
             context,
@@ -92,8 +92,7 @@ class AthleteSettingsView extends StatelessWidget {
             title: AppStrings.deleteAccount,
             onTap: () => CustomDialog.delete(
               context,
-              onDelete: () => Navigator.pushNamedAndRemoveUntil(
-                  context, RouteName.selectUser, (route) => false),
+              onDelete: () => Navigator.pushNamedAndRemoveUntil(context, RouteName.selectUser, (route) => false),
             ),
           ),
         ],
@@ -119,12 +118,7 @@ class AthleteSettingsView extends StatelessWidget {
           border: Border.all(
             color: context.onInverseSurface.withOpacity(0.1),
           ),
-          boxShadow: [
-            BoxShadow(
-                color: context.surface.withOpacity(0.1),
-                offset: const Offset(0, 4),
-                blurRadius: 20)
-          ],
+          boxShadow: [BoxShadow(color: context.surface.withOpacity(0.1), offset: const Offset(0, 4), blurRadius: 20)],
         ),
         child: Row(
           children: [
@@ -144,8 +138,7 @@ class AthleteSettingsView extends StatelessWidget {
                           builder: (_, value, c) => CustomSwitch.green(
                             context,
                             value: value,
-                            onTap: () => isNotificationOn.value =
-                                !isNotificationOn.value,
+                            onTap: () => isNotificationOn.value = !isNotificationOn.value,
                           ),
                         ),
                       ],
@@ -160,6 +153,4 @@ class AthleteSettingsView extends StatelessWidget {
       ),
     );
   }
-
-
 }

@@ -5,6 +5,8 @@ import 'package:highlight/resources/basic_export.dart';
 import '../provider/chat_provider.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 
+late IO.Socket socket;
+
 class AthleteChatFragmentView extends ConsumerStatefulWidget {
   AthleteChatFragmentView({super.key});
 
@@ -13,7 +15,6 @@ class AthleteChatFragmentView extends ConsumerStatefulWidget {
 }
 
 class _AthleteChatFragmentViewState extends ConsumerState<AthleteChatFragmentView> {
-  late IO.Socket socket;
   final List<String> tabs = [
     'Messages',
     'Groups',
@@ -30,6 +31,13 @@ class _AthleteChatFragmentViewState extends ConsumerState<AthleteChatFragmentVie
     _connectToSocket();
 
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    socket.dispose();
+
+    super.dispose();
   }
 
   void _connectToSocket() {

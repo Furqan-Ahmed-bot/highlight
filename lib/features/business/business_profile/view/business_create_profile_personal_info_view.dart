@@ -68,8 +68,7 @@ class BusinessCreateProfilePersonalInfoView extends ConsumerWidget {
               controller: dobController,
               icon: AppAssets.svg.calendarGrey,
               readOnly: true,
-              initialValue: HelperFuctions.getFormattedDate(
-                  provider.dob ?? DateTime.now()),
+              initialValue: HelperFuctions.getFormattedDate(provider.dob ?? DateTime.now()),
               validation: (v) {
                 if (v == null || v.isEmpty) {
                   return AppStrings.pleaseSelectDob;
@@ -131,14 +130,18 @@ class BusinessCreateProfilePersonalInfoView extends ConsumerWidget {
         child: CustomTextButton(
           onTap: () {
             if (formKey.currentState?.validate() ?? false) {
-              final data = {
-                "fullName": fullNameController.text.trim(),
-                "dateOfBirth": provider.dob!.toUtc().toIso8601String(),
-                "address": addressController.text.trim(),
-                "phoneNumber": "+1 ${phoneNumberController.text.trim()}",
-              };
+              if (provider.profilePicture == null) {
+                Utils.warningBar(context: context, message: 'Please Select Profile Picture');
+              } else {
+                final data = {
+                  "fullName": fullNameController.text.trim(),
+                  "dateOfBirth": provider.dob!.toUtc().toIso8601String(),
+                  "address": addressController.text.trim(),
+                  "phoneNumber": "+1 ${phoneNumberController.text.trim()}",
+                };
 
-              controller.createProfile(context, data);
+                controller.createProfile(context, data);
+              }
             }
             // Navigator.pushNamed(
             //   context,

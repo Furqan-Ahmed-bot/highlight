@@ -60,15 +60,25 @@ class BusinessHomeDrawer extends ConsumerWidget {
                 final user = ref.watch(businessProfileProvider).user;
                 return Column(
                   children: [
-                    Center(
-                      child: CustomImages.userAvatar(
-                        context,
-                        height: 100.h,
-                        width: 100.w,
-                        borderLinearWidth: 5,
-                        borderWhiteWidth: 3,
+                    SizedBox(
+                      height: 100,
+                      width: 100,
+                      child: ClipOval(
+                        child: Image.network(
+                          user?.profilePicture ?? '',
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
+                    // Center(
+                    //   child: CustomImages.userAvatar(
+                    //     context,
+                    //     height: 100.h,
+                    //     width: 100.w,
+                    //     borderLinearWidth: 5,
+                    //     borderWhiteWidth: 3,
+                    //   ),
+                    // ),
                     0.016.sh.verticalSpace,
                     Text(
                       user?.fullName ?? '',

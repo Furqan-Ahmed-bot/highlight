@@ -5,6 +5,8 @@ import 'package:socket_io_client/socket_io_client.dart' as IO;
 
 import '../../../athlete/chat/provider/chat_provider.dart';
 
+late IO.Socket socket;
+
 class BusinessChatFragmentView extends ConsumerStatefulWidget {
   BusinessChatFragmentView({super.key});
 
@@ -13,8 +15,6 @@ class BusinessChatFragmentView extends ConsumerStatefulWidget {
 }
 
 class _BusinessChatFragmentViewState extends ConsumerState<BusinessChatFragmentView> {
-  late IO.Socket socket;
-
   final List<String> tabs = [
     'Messages',
     'Groups',
@@ -30,6 +30,12 @@ class _BusinessChatFragmentViewState extends ConsumerState<BusinessChatFragmentV
     });
 
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    socket.disconnect();
+    super.dispose();
   }
 
   void _connectToSocket() {
@@ -96,11 +102,13 @@ class _BusinessChatFragmentViewState extends ConsumerState<BusinessChatFragmentV
           itemCount: chatData.length,
           separatorBuilder: (_, i) => 20.h.verticalSpace,
           itemBuilder: (_, i) => InkWell(
-            onTap: () => Navigator.pushNamed(
-              context,
-              RouteName.businessSingleChat,
-              arguments: MyArguments(data: chatData[i]['id'], otherData: chatData[i]['name']),
-            ),
+            onTap: () {
+              Navigator.pushNamed(
+                context,
+                RouteName.businessSingleChat,
+                arguments: MyArguments(data: chatData[i]['id'], otherData: chatData[i]['name']),
+              );
+            },
             child: CustomCard.chatCard(
               context,
               chatData[i],

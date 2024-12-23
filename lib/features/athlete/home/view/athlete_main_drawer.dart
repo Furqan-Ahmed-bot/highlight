@@ -64,10 +64,13 @@ class AthleteHomeDrawer extends ConsumerWidget {
                     ref.read(athleteMainHomeProvider.notifier).setIndex(4);
                   },
                   child: SizedBox(
-                    height: 70,
-                    width: 70,
+                    height: 100,
+                    width: 100,
                     child: ClipOval(
-                      child: Image.network(user!.profilePicture.toString()),
+                      child: Image.network(
+                        user?.profilePicture ?? '',
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                 ),

@@ -74,17 +74,15 @@ class AuthTextField extends StatelessWidget {
           0.006.sh.verticalSpace,
         ],
         Container(
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(7.r),
-              boxShadow: [
-                BoxShadow(
-                  blurRadius: 20,
-                  offset: const Offset(0, 4),
-                  color: context.surface.withOpacity(
-                    0.10,
-                  ),
-                )
-              ]),
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(7.r), boxShadow: [
+            BoxShadow(
+              blurRadius: 20,
+              offset: const Offset(0, 4),
+              color: context.surface.withOpacity(
+                0.10,
+              ),
+            )
+          ]),
           child: ValueListenableBuilder(
               valueListenable: isObsecure,
               builder: (_, _isObsecure, c) {
@@ -110,31 +108,20 @@ class AuthTextField extends StatelessWidget {
                   onTap: onTap,
                   autofocus: false,
                   // initialValue: initialValue,
-                  minLines: label.toString().contains(AppStrings.password)
-                      ? 1
-                      : minLine,
-                  maxLines: label.toString().contains(AppStrings.password)
-                      ? 1
-                      : maxLine,
+                  minLines: label.toString().contains(AppStrings.password) ? 1 : minLine,
+                  maxLines: label.toString().contains(AppStrings.password) ? 1 : maxLine,
                   obscureText: _isObsecure,
-                  buildCounter: showCounter
-                      ? null
-                      : (context,
-                              {int? currentLength,
-                              bool? isFocused,
-                              maxLength}) =>
-                          null,
+                  buildCounter: showCounter ? null : (context, {int? currentLength, bool? isFocused, maxLength}) => null,
                   // focusNode: _focus,
                   onTapOutside: (event) => FocusScope.of(context).unfocus(),
                   decoration: InputDecoration(
                     fillColor: context.background,
                     filled: true,
                     hintText: hint,
-                    hintStyle:
-                        textStyle?.copyWith(color: context.onBackground) ??
-                            context.bodySmall!.copyWith(
-                              color: hintColor ?? context.onBackground,
-                            ),
+                    hintStyle: textStyle?.copyWith(color: context.onBackground) ??
+                        context.bodySmall!.copyWith(
+                          color: hintColor ?? context.onBackground,
+                        ),
                     prefixIcon: icon == null
                         ? null
                         : Padding(
@@ -161,9 +148,7 @@ class AuthTextField extends StatelessWidget {
                               isObsecure.value = !isObsecure.value;
                             },
                             icon: Icon(
-                              _isObsecure
-                                  ? Icons.visibility_off
-                                  : Icons.visibility,
+                              _isObsecure ? Icons.visibility_off : Icons.visibility,
                               color: context.secondaryContainer,
                             ),
                           ))
@@ -178,9 +163,7 @@ class AuthTextField extends StatelessWidget {
                                 ),
                               )
                             : null),
-                    contentPadding: padding ??
-                        EdgeInsets.symmetric(
-                            horizontal: 0.051.sw, vertical: 0.016.sh),
+                    contentPadding: padding ?? EdgeInsets.symmetric(horizontal: 0.051.sw, vertical: 0.016.sh),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(radius ?? 7.r),
                       borderSide: BorderSide(
@@ -284,8 +267,7 @@ class AuthPhoneField extends StatelessWidget {
       },
       keyboardType: TextInputType.phone,
 
-      flagsButtonPadding:
-          EdgeInsets.symmetric(horizontal: 0.041.sw, vertical: 0.016.sh),
+      flagsButtonPadding: EdgeInsets.symmetric(horizontal: 0.041.sw, vertical: 0.016.sh),
       dropdownIcon: const Icon(Icons.keyboard_arrow_down_rounded),
       readOnly: readOnly,
       decoration: InputDecoration(
@@ -293,9 +275,7 @@ class AuthPhoneField extends StatelessWidget {
         counterText: '',
         filled: true,
         hintText: hint,
-        hintStyle: context.titleMedium!.copyWith(
-            fontWeight: FontWeight.w300,
-            color: context.onSecondary.withOpacity(0.8)),
+        hintStyle: context.titleMedium!.copyWith(fontWeight: FontWeight.w300, color: context.onSecondary.withOpacity(0.8)),
         contentPadding: EdgeInsets.symmetric(vertical: 0.015.sh),
 
         suffixIcon: isVerified
@@ -318,8 +298,7 @@ class AuthPhoneField extends StatelessWidget {
                     3.w.horizontalSpace,
                     Text(
                       AppStrings.verified,
-                      style:
-                          context.bodySmall?.copyWith(color: context.onPrimary),
+                      style: context.bodySmall?.copyWith(color: context.onPrimary),
                     ),
                     0.051.sw.horizontalSpace,
                   ],
@@ -408,18 +387,17 @@ class AuthDropdown extends StatelessWidget {
           0.006.sh.verticalSpace,
         ],
         Container(
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(7.r),
-              boxShadow: [
-                BoxShadow(
-                  blurRadius: 20,
-                  offset: const Offset(0, 4),
-                  color: context.surface.withOpacity(
-                    0.10,
-                  ),
-                )
-              ]),
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(7.r), boxShadow: [
+            BoxShadow(
+              blurRadius: 20,
+              offset: const Offset(0, 4),
+              color: context.surface.withOpacity(
+                0.10,
+              ),
+            )
+          ]),
           child: DropdownButtonFormField(
+            dropdownColor: Colors.white,
             value: selectedOption,
             isExpanded: true,
             hint: Text(
@@ -431,10 +409,7 @@ class AuthDropdown extends StatelessWidget {
             items: options.map((String option) {
               return DropdownMenuItem(
                 value: option,
-                child: Text(option.capitalizeEachWord(),
-                    style: optionaltextcolour == true
-                        ? TextStyle(color: Color(0XFF172671))
-                        : TextStyle()),
+                child: Text(option.capitalizeEachWord(), style: optionaltextcolour == true ? TextStyle(color: Color(0XFF172671)) : TextStyle()),
               );
             }).toList(),
             onChanged: onChanged,
@@ -464,8 +439,7 @@ class AuthDropdown extends StatelessWidget {
                               ),
                             ),
                     ),
-              contentPadding: EdgeInsets.symmetric(
-                  horizontal: 0.051.sw, vertical: 0.016.sh),
+              contentPadding: EdgeInsets.symmetric(horizontal: 0.051.sw, vertical: 0.016.sh),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(7.r),
                 borderSide: BorderSide(
@@ -585,9 +559,7 @@ class CardTextField extends StatelessWidget {
             onTap: onTap,
             maxLength: maxLength,
             keyboardType: type,
-            buildCounter: (BuildContext context,
-                    {required currentLength, required isFocused, maxLength}) =>
-                const SizedBox.shrink(),
+            buildCounter: (BuildContext context, {required currentLength, required isFocused, maxLength}) => const SizedBox.shrink(),
             autovalidateMode: AutovalidateMode.onUserInteraction,
             decoration: InputDecoration(
               fillColor: context.background,
@@ -618,8 +590,7 @@ class CardTextField extends StatelessWidget {
                       ),
                     )
                   : null,
-              contentPadding: EdgeInsets.symmetric(
-                  horizontal: 0.051.sw, vertical: 0.018.sh),
+              contentPadding: EdgeInsets.symmetric(horizontal: 0.051.sw, vertical: 0.018.sh),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(radius ?? 7.r),
                 borderSide: BorderSide(
@@ -691,8 +662,7 @@ class SearchFilterField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration:
-          BoxDecoration(borderRadius: BorderRadius.circular(7.r), boxShadow: [
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(7.r), boxShadow: [
         BoxShadow(
           blurRadius: 18,
           offset: const Offset(0, 12),
@@ -708,8 +678,7 @@ class SearchFilterField extends StatelessWidget {
         readOnly: readOnly,
         onTap: onTap,
         keyboardType: type,
-        onTapOutside: (_) =>
-            focueNode != null ? focueNode?.unfocus() : focus.unfocus(),
+        onTapOutside: (_) => focueNode != null ? focueNode?.unfocus() : focus.unfocus(),
         focusNode: focueNode ?? focus,
         autovalidateMode: AutovalidateMode.onUserInteraction,
         decoration: InputDecoration(
@@ -739,8 +708,7 @@ class SearchFilterField extends StatelessWidget {
           ),
           fillColor: context.onPrimary,
           filled: true,
-          contentPadding:
-              EdgeInsets.symmetric(horizontal: 0.051.sw, vertical: 0.011.sh),
+          contentPadding: EdgeInsets.symmetric(horizontal: 0.051.sw, vertical: 0.011.sh),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(7.r),
             borderSide: BorderSide(
@@ -845,11 +813,9 @@ class ChatTextField extends StatelessWidget {
                       : InkWell(
                           onTap: () {
                             if (chatState.media.isNotEmpty) {
-                              chatProviders.createChatwithMessages(
-                                  chatId, 'dummy', context, userId);
+                              chatProviders.createChatwithMessages(chatId, 'dummy', context, userId);
                             } else {
-                              chatProviders.createChatwithMessages(chatId,
-                                  messageController.text, context, userId);
+                              chatProviders.createChatwithMessages(chatId, messageController.text, context, userId);
                             }
                             //chatProviders.createChat(chatId, messageController.text, context);
 

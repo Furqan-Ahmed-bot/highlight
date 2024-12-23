@@ -89,6 +89,7 @@ class _AthleteCreateProfileAcademicInfoViewState extends ConsumerState<AthleteCr
                         final athleteProfileProvider = ref.watch(athleteCreateProfileProvider);
 
                         return AlertDialog(
+                          backgroundColor: Colors.white,
                           title: TextField(
                             style: const TextStyle(color: Color(0XFF172671)),
                             controller: searchUniNameController,

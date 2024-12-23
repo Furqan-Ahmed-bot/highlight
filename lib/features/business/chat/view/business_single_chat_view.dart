@@ -8,6 +8,7 @@ import 'package:socket_io_client/socket_io_client.dart' as IO;
 
 import '../../../athlete/athlete_create_profile/provider/athlete_create_profile_provider.dart';
 import '../../business_profile/provider/business_profile_provider.dart';
+import 'business_chat_fragment_view.dart';
 import 'business_set_schedule_view.dart';
 
 class BusinessSingleChatView extends ConsumerStatefulWidget {
@@ -20,8 +21,6 @@ class BusinessSingleChatView extends ConsumerStatefulWidget {
 }
 
 class _BusinessSingleChatViewState extends ConsumerState<BusinessSingleChatView> {
-  late IO.Socket socket;
-
   @override
   void initState() {
     Future.microtask(() {
@@ -35,15 +34,15 @@ class _BusinessSingleChatViewState extends ConsumerState<BusinessSingleChatView>
   }
 
   void _connectToSocket() {
-    socket = IO.io(
-      '${AppConfig.socketUrl}',
-      IO.OptionBuilder()
-          .setTransports(['websocket']) // for Flutter or Dart VM
-          .setExtraHeaders({'Authorization': 'Bearer ${authToken}'}) // Add authorization header
-          .disableAutoConnect() // disable auto-connection
-          .build(),
-    );
-    socket.connect();
+    // socket = IO.io(
+    //   '${AppConfig.socketUrl}',
+    //   IO.OptionBuilder()
+    //       .setTransports(['websocket']) // for Flutter or Dart VM
+    //       .setExtraHeaders({'Authorization': 'Bearer ${authToken}'}) // Add authorization header
+    //       .disableAutoConnect() // disable auto-connection
+    //       .build(),
+    // );
+    // socket.connect();
     joinChat();
     newMessage();
   }
