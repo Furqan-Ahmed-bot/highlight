@@ -8,6 +8,7 @@ import 'package:highlight/resources/basic_export.dart';
 import '../../../others/provider/notification_count_provider.dart';
 import '../../../others/provider/notification_provider.dart';
 import '../../../others/view/athlete_notificationsview.dart';
+import '../../athlete_create_profile/view/athlete_create_profile_attachment_view.dart';
 
 class AthleteHomeAppBar extends ConsumerWidget {
   final GlobalKey<ScaffoldState> mainHomeKey;
@@ -29,13 +30,7 @@ class AthleteHomeAppBar extends ConsumerWidget {
         margin: EdgeInsets.only(left: 0.055.sw, top: 5, bottom: 5, right: 3),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(5.r),
-          boxShadow: [
-            BoxShadow(
-                blurRadius: 8,
-                offset: const Offset(0, 0),
-                spreadRadius: 0,
-                color: Colors.black.withOpacity(0.1))
-          ],
+          boxShadow: [BoxShadow(blurRadius: 8, offset: const Offset(0, 0), spreadRadius: 0, color: Colors.black.withOpacity(0.1))],
         ),
         child: IconButton(
             onPressed: () {
@@ -105,11 +100,13 @@ class AthleteHomeAppBar extends ConsumerWidget {
           padding: const EdgeInsets.only(top: 8),
           child: GestureDetector(
             onTap: () {
-               notificationprovider.makecountzero();
+              notificationprovider.makecountzero();
               Navigator.push(
                   context,
-                  MaterialPageRoute(
-                      builder: (context) => AthleteNotificationsView()));
+                  MaterialPageRoute(builder: (context) => AthleteNotificationsView()
+                      // AthleteNotificationsView()
+
+                      ));
             },
             child: SizedBox(
               height: 50,
@@ -126,30 +123,26 @@ class AthleteHomeAppBar extends ConsumerWidget {
                     ),
                   ),
                   Positioned(
-                    top: 0.w,
-                    right: 0.5.w,
-                    child: 
-                     notificationCount == 0 ?
-                     Container():
-                    Container(
-                      width: 10,
-                      height: 10,
-                      child: Center(
-                          child: Padding(
-                        padding: const EdgeInsets.all(0.1),
-                        child: 
-                       
-                        Text(
-                          '${notificationCount}',
-                          style: TextStyle(fontSize: 8, color: Colors.white),
-                        ),
-                      )),
-                      decoration: BoxDecoration(
-                        color: Colors.red,
-                        borderRadius: BorderRadius.circular(30.w),
-                      ),
-                    )
-                  )
+                      top: 0.w,
+                      right: 0.5.w,
+                      child: notificationCount == 0
+                          ? Container()
+                          : Container(
+                              width: 10,
+                              height: 10,
+                              child: Center(
+                                  child: Padding(
+                                padding: const EdgeInsets.all(0.1),
+                                child: Text(
+                                  '${notificationCount}',
+                                  style: TextStyle(fontSize: 8, color: Colors.white),
+                                ),
+                              )),
+                              decoration: BoxDecoration(
+                                color: Colors.red,
+                                borderRadius: BorderRadius.circular(30.w),
+                              ),
+                            ))
                 ],
               ),
             ),

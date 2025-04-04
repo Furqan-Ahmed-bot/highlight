@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:math';
 import 'package:file_picker/file_picker.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:highlight/resources/basic_export.dart';
 
@@ -52,57 +53,45 @@ class HelperFuctions {
 
   static String getformattedTime(TimeOfDay time) {
     final now = DateTime.now();
-    final dateTime =
-        DateTime(now.year, now.month, now.day, time.hour, time.minute);
+    final dateTime = DateTime(now.year, now.month, now.day, time.hour, time.minute);
     final formatter = DateFormat.jm(); // Formats the time in 12-hour format
     return formatter.format(dateTime);
   }
 
   static String getDayName(DateTime date) {
-    final days = [
-      'Monday',
-      'Tuesday',
-      'Wednesday',
-      'Thursday',
-      'Friday',
-      'Saturday',
-      'Sunday'
-    ];
+    final days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
     return days[date.weekday - 1];
   }
 
-static Future<DateTime?> selectDate(
-  BuildContext context, {
-  int? startYear,
-  int? initialYear,
-  DateTime? lastDate,
-  DateTime? initialDate,
-  bool restrictPastDates = false, // Added parameter to restrict past dates
-}) async {
-  DateTime? selectedDate;
-  
-  // Set the first date to the current date if restricting past dates
-  DateTime firstDate = restrictPastDates ? DateTime.now() : DateTime(startYear ?? 1900);
+  static Future<DateTime?> selectDate(
+    BuildContext context, {
+    int? startYear,
+    int? initialYear,
+    DateTime? lastDate,
+    DateTime? initialDate,
+    bool restrictPastDates = false, // Added parameter to restrict past dates
+  }) async {
+    DateTime? selectedDate;
 
-  final DateTime? picked = await showDatePicker(
-    context: context,
-    initialDate: initialDate ?? DateTime(initialYear ?? DateTime.now().year),
-    firstDate: firstDate,
-    lastDate: lastDate ?? DateTime.now().add(const Duration(days: 365 * 10)), // Default to 10 years from now
-  );
+    // Set the first date to the current date if restricting past dates
+    DateTime firstDate = restrictPastDates ? DateTime.now() : DateTime(startYear ?? 1900);
 
-  if (picked != null) {
-    selectedDate = picked;
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: initialDate ?? DateTime(initialYear ?? DateTime.now().year),
+      firstDate: firstDate,
+      lastDate: lastDate ?? DateTime.now().add(const Duration(days: 365 * 10)), // Default to 10 years from now
+    );
+
+    if (picked != null) {
+      selectedDate = picked;
+    }
+
+    return selectedDate;
   }
 
-  return selectedDate;
-}
-
-
-  static Future<TimeOfDay?> selectTime(
-      BuildContext context, TimeOfDay selectedTime) async {
-    final TimeOfDay? picked =
-        await showTimePicker(context: context, initialTime: selectedTime);
+  static Future<TimeOfDay?> selectTime(BuildContext context, TimeOfDay selectedTime) async {
+    final TimeOfDay? picked = await showTimePicker(context: context, initialTime: selectedTime);
     if (picked != null && picked != selectedTime) {
       selectedTime = picked;
     }
@@ -122,22 +111,54 @@ static Future<DateTime?> selectDate(
     return file;
   }
 
-  static Future<List<File?>> pickImages() async {
-// Pick an image.
-    FilePickerResult? image = await FilePicker.platform.pickFiles(
-      // source: ImageSource.gallery
-      type: FileType.image,
-      allowMultiple: true,
-    );
-    List<File?> file = [];
+//   static Future<List<File?>> pickImages() async {
+// // Pick an image.
+//     FilePickerResult? image = await FilePicker.platform.pickFiles(
+//       // source: ImageSource.gallery
+//       type: FileType.image,
+//       allowMultiple: true,
+//     );
+//     List<File?> file = [];
 
-    if (image != null && image.files.isNotEmpty) {
-      for (var img in image.files) {
-        file.add(File(img.path!));
+//     if (image != null && image.files.isNotEmpty) {
+//       for (var img in image.files) {
+//         file.add(File(img.path!));
+//       }
+//       // file = File(image.files.single.path!);
+//     }
+//     return file;
+//   }
+
+  static Future<List<File?>> pickImages({bool fromCamera = false}) async {
+    List<File?> files = [];
+    final picker = ImagePicker();
+
+    if (fromCamera) {
+      final XFile? pickedFile = await picker.pickImage(source: ImageSource.camera);
+
+      if (pickedFile != null) {
+        files.add(File(pickedFile.path));
       }
-      // file = File(image.files.single.path!);
+    } else {
+      final List<XFile>? pickedFiles = await picker.pickMultiImage();
+
+      if (pickedFiles != null && pickedFiles.isNotEmpty) {
+        for (var file in pickedFiles) {
+          files.add(File(file.path));
+        }
+      }
     }
-    return file;
+
+    return files;
+  }
+
+  static Future<File?> pickSingleImage({bool fromCamera = false}) async {
+    final picker = ImagePicker();
+    final XFile? pickedFile = await picker.pickImage(
+      source: fromCamera ? ImageSource.camera : ImageSource.gallery,
+    );
+
+    return pickedFile != null ? File(pickedFile.path) : null;
   }
 
   static Future<File?> pickFile() async {
@@ -171,8 +192,7 @@ static Future<DateTime?> selectDate(
   }
 
   static String formatPrice(price) {
-    NumberFormat formatter =
-        NumberFormat.currency(locale: 'en_US', symbol: '\$');
+    NumberFormat formatter = NumberFormat.currency(locale: 'en_US', symbol: '\$');
     // Format the price
     String formattedPrice = formatter.format(price);
     return formattedPrice;

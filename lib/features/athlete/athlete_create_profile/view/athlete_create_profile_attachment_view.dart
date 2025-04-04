@@ -69,26 +69,94 @@ class AthleteCreateProfileAttachementView extends StatelessWidget {
               width: 1.sw,
               child: Consumer(builder: (_, ref, c) {
                 final media = ref.watch(athleteCreateProfileProvider).media;
-                final authController =
-                    ref.read(athleteCreateProfileProvider.notifier);
+                final authController = ref.read(athleteCreateProfileProvider.notifier);
                 return GridView.builder(
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 3,
-                            crossAxisSpacing: 10,
-                            mainAxisSpacing: 10,
-                            mainAxisExtent: 117),
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 3, crossAxisSpacing: 10, mainAxisSpacing: 10, mainAxisExtent: 117),
                     itemCount: media.length >= 6 ? 6 : media.length + 1,
                     itemBuilder: (_, i) {
                       if (i == media.length) {
                         return CustomImages.addImageBox(context, () async {
                           //  ref.read(feedbackProvider.notifier).update((state) => HelperFuctions.pickImages());
-
-                          HelperFuctions.pickImages().then((value) {
-                            if (value.isNotEmpty) {
-                              authController.addImages(files: value);
-                            }
-                          }).catchError((e) => G.Log(e));
+                          showModalBottomSheet(
+                              backgroundColor: Colors.white,
+                              context: context,
+                              builder: (BuildContext context) {
+                                return Container(
+                                  height: 180,
+                                  width: 1.sw,
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                                    child: Column(children: [
+                                      20.verticalSpace,
+                                      Container(
+                                        height: 2,
+                                        width: 0.2.sw,
+                                        color: Colors.grey,
+                                      ),
+                                      30.verticalSpace,
+                                      GestureDetector(
+                                        onTap: () {
+                                          HelperFuctions.pickImages(fromCamera: true).then((value) {
+                                            if (value.isNotEmpty) {
+                                              authController.addImages(files: value);
+                                            }
+                                          }).catchError((e) => G.Log(e));
+                                          Navigator.pop(context);
+                                        },
+                                        child: Row(
+                                          children: [
+                                            10.horizontalSpace,
+                                            Icon(
+                                              Icons.camera,
+                                              color: Colors.black,
+                                              size: 29,
+                                            ),
+                                            10.horizontalSpace,
+                                            Text(
+                                              "Capture Image",
+                                              style: TextStyle(color: Colors.black, fontSize: 16),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      20.verticalSpace,
+                                      Container(
+                                        height: 1,
+                                        width: 0.9.sw,
+                                        color: Color(0xff707070),
+                                      ),
+                                      20.verticalSpace,
+                                      GestureDetector(
+                                        onTap: () {
+                                          HelperFuctions.pickImages(fromCamera: false).then((value) {
+                                            if (value.isNotEmpty) {
+                                              authController.addImages(files: value);
+                                            }
+                                          }).catchError((e) => G.Log(e));
+                                          Navigator.pop(context);
+                                        },
+                                        child: Row(
+                                          children: [
+                                            10.horizontalSpace,
+                                            Icon(
+                                              Icons.image,
+                                              color: Colors.black,
+                                              size: 29,
+                                            ),
+                                            10.horizontalSpace,
+                                            Text(
+                                              "Pick Image From Gallery",
+                                              style: TextStyle(color: Colors.black, fontSize: 16),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      20.verticalSpace,
+                                    ]),
+                                  ),
+                                );
+                              });
                         });
                       } else {
                         return CustomImages.imageBox(
@@ -113,8 +181,7 @@ class AthleteCreateProfileAttachementView extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               CustomTextButton(
-                onTap: () => Navigator.pushNamedAndRemoveUntil(
-                    context, RouteName.athleteMainHome, (route) => false),
+                onTap: () => Navigator.pushNamedAndRemoveUntil(context, RouteName.athleteMainHome, (route) => false),
                 text: AppStrings.skip,
                 bgColor: context.onPrimary,
                 bdColor: context.primary,
@@ -123,11 +190,9 @@ class AthleteCreateProfileAttachementView extends StatelessWidget {
               CustomTextButton(
                 onTap: () {
                   if (bioController.text.isEmpty) {
-                    Utils.warningBar(
-                        context: context, message: 'Please Write Bio');
+                    Utils.warningBar(context: context, message: 'Please Write Bio');
                   } else if (athleteState.media.isEmpty) {
-                    Utils.warningBar(
-                        context: context, message: 'Upload Images');
+                    Utils.warningBar(context: context, message: 'Upload Images');
                   } else {
                     athleteProvider.uploadImagesSequentially(context).then((value) {
                       var data = {

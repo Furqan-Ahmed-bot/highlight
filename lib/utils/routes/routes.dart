@@ -188,7 +188,11 @@ class Routes {
           groupName: args?.otherData,
         ));
       case RouteName.athleteGroupMember:
-        return pushTo(const AthleteGroupMemberView());
+        final MyArguments? args = settings.arguments as MyArguments?;
+
+        return pushTo(AthleteGroupMemberView(
+          chatId: args?.data,
+        ));
 
       // Business
       // > Auth
@@ -238,8 +242,7 @@ class Routes {
         ));
       case RouteName.businessGroupChat:
         final MyArguments? args = settings.arguments as MyArguments?;
-        return pushTo(BusinessGroupChatView(
-            chatId: args?.data, groupName: args?.otherData));
+        return pushTo(BusinessGroupChatView(chatId: args?.data, groupName: args?.otherData));
       case RouteName.businessGroupMember:
         final MyArguments? args = settings.arguments as MyArguments?;
         return pushTo(BusinessGroupMemberView(chatId: args?.data));
@@ -340,8 +343,7 @@ class Routes {
     }
   }
 
-  static Route<MaterialPageRoute<dynamic>>? pushTo(Widget screen) =>
-      MaterialPageRoute(
+  static Route<MaterialPageRoute<dynamic>>? pushTo(Widget screen) => MaterialPageRoute(
         builder: (context) => screen,
       );
 }

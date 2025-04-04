@@ -10,12 +10,10 @@ class BusinessScheduleFragmentView extends ConsumerStatefulWidget {
   BusinessScheduleFragmentView({super.key});
 
   @override
-  ConsumerState<BusinessScheduleFragmentView> createState() =>
-      _BusinessScheduleFragmentViewState();
+  ConsumerState<BusinessScheduleFragmentView> createState() => _BusinessScheduleFragmentViewState();
 }
 
-class _BusinessScheduleFragmentViewState
-    extends ConsumerState<BusinessScheduleFragmentView> {
+class _BusinessScheduleFragmentViewState extends ConsumerState<BusinessScheduleFragmentView> {
   final List<String> tabs = [
     'Upcoming',
     'Past',
@@ -46,10 +44,7 @@ class _BusinessScheduleFragmentViewState
           Expanded(
             child: TabBarView(
               children: [
-                chatState.loading
-                    ? Utils.spinkit
-                    : buildScheduleJobsUi(
-                        context, chatState.upcomingSchedules, 0),
+                chatState.loading ? Utils.spinkit : buildScheduleJobsUi(context, chatState.upcomingSchedules, 0),
                 buildScheduleJobsUi(context, chatState.pastSchedules, 1),
               ],
             ),
@@ -65,29 +60,41 @@ class _BusinessScheduleFragmentViewState
         Padding(
           padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 0.055.sw),
           child: SearchFilterField(
-            onChanged: (value){
-               ref.read(chatsProvider.notifier).searchFilteredAthlete(value , index);
+            onChanged: (value) {
+              ref.read(chatsProvider.notifier).searchFilteredAthlete(value, index);
             },
             hint: AppStrings.searchHint,
-            suffix: SizedBox(
-              height: 24.h,
-              width: 24.w,
-              child: InkWell(
-                onTap: () {
-                  rangeDatePickerDialog(context , index);
-                },
-                child: SvgPicture.asset(
-                  AppAssets.svg.calendarBlue,
+            suffix: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                if (ref.watch(chatsProvider).isFiltered == true) ...[
+                  InkWell(
+                    onTap: () {
+                      ref.read(chatsProvider.notifier).clearFilter(context, index);
+                    },
+                    child: Icon(
+                      Icons.clear,
+                      color: Colors.red,
+                    ),
+                  ),
+                  0.04.sw.horizontalSpace,
+                ],
+                InkWell(
+                  onTap: () {
+                    rangeDatePickerDialog(context, index);
+                  },
+                  child: SvgPicture.asset(
+                    AppAssets.svg.calendarBlue,
+                  ),
                 ),
-              ),
+              ],
             ),
           ),
         ),
         Expanded(
           child: ListView.separated(
             padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 0.055.sw),
-            itemBuilder: (_, i) =>
-                CustomCard.scheduleJob(context, sheduleData[i]),
+            itemBuilder: (_, i) => CustomCard.scheduleJob(context, sheduleData[i]),
             separatorBuilder: (_, i) => 12.h.verticalSpace,
             itemCount: sheduleData.length,
           ),
@@ -96,7 +103,7 @@ class _BusinessScheduleFragmentViewState
     );
   }
 
-  dynamic rangeDatePickerDialog(BuildContext context , index) {
+  dynamic rangeDatePickerDialog(BuildContext context, index) {
     dynamic startDate;
     dynamic endDate;
     ValueNotifier<RangeDateTime?> rangeDate = ValueNotifier(
@@ -119,15 +126,12 @@ class _BusinessScheduleFragmentViewState
                 child: Container(
                   width: 382.w,
                   // height: 555.h,
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(30.r),
-                      color: context.onPrimary,
-                      boxShadow: [
-                        BoxShadow(
-                          color: context.onPrimary.withOpacity(0.2),
-                          blurRadius: 25,
-                        )
-                      ]),
+                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(30.r), color: context.onPrimary, boxShadow: [
+                    BoxShadow(
+                      color: context.onPrimary.withOpacity(0.2),
+                      blurRadius: 25,
+                    )
+                  ]),
                   child: Column(
                     children: [
                       Row(
@@ -147,9 +151,8 @@ class _BusinessScheduleFragmentViewState
                           Align(
                             alignment: Alignment.topRight,
                             child: InkWell(
-                              onTap: (){
-                                 Navigator.pop(context);
-                               
+                              onTap: () {
+                                Navigator.pop(context);
                               },
                               child: Container(
                                 height: 53.h,
@@ -162,8 +165,7 @@ class _BusinessScheduleFragmentViewState
                                     ),
                                     boxShadow: [
                                       BoxShadow(
-                                        color:
-                                            context.tertiary.withOpacity(0.1),
+                                        color: context.tertiary.withOpacity(0.1),
                                         offset: const Offset(-2, 2),
                                         blurRadius: 15,
                                       )
@@ -189,18 +191,14 @@ class _BusinessScheduleFragmentViewState
                                   end: end,
                                 );
 
-                                String startdate = DateFormat('yyyy-MM-dd')
-                                    .format(DateTime.parse(start.toString()));
+                                String startdate = DateFormat('yyyy-MM-dd').format(DateTime.parse(start.toString()));
 
-                                    if(end != null){
-                                        String enddate = DateFormat('yyyy-MM-dd')
-                                    .format(DateTime.parse(end.toString()));
-                                      endDate = enddate;
-                                    }
-                               
+                                if (end != null) {
+                                  String enddate = DateFormat('yyyy-MM-dd').format(DateTime.parse(end.toString()));
+                                  endDate = enddate;
+                                }
 
                                 startDate = startdate;
-                              
                               },
                               rowHeight: 40,
                               headerStyle: HeaderStyle(
@@ -235,8 +233,7 @@ class _BusinessScheduleFragmentViewState
                                     fontWeight: FontWeight.w900,
                                   )),
                               calendarStyle: CalendarStyle(
-                                tablePadding: EdgeInsets.symmetric(
-                                    vertical: 20.h, horizontal: 15.w),
+                                tablePadding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 15.w),
                                 isTodayHighlighted: false,
                                 defaultTextStyle: context.titleMedium!.copyWith(
                                   color: context.outlineVariant,
@@ -246,13 +243,11 @@ class _BusinessScheduleFragmentViewState
                                   color: context.outlineVariant,
                                   fontWeight: FontWeight.w400,
                                 ),
-                                rangeStartTextStyle:
-                                    context.titleMedium!.copyWith(
+                                rangeStartTextStyle: context.titleMedium!.copyWith(
                                   color: context.onPrimary,
                                   fontWeight: FontWeight.w400,
                                 ),
-                                rangeEndTextStyle:
-                                    context.titleMedium!.copyWith(
+                                rangeEndTextStyle: context.titleMedium!.copyWith(
                                   color: context.onPrimary,
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -264,11 +259,9 @@ class _BusinessScheduleFragmentViewState
                                   color: context.secondary,
                                   shape: BoxShape.circle,
                                 ),
-                                cellPadding: EdgeInsets.symmetric(
-                                    vertical: 7.h, horizontal: 8.w),
+                                cellPadding: EdgeInsets.symmetric(vertical: 7.h, horizontal: 8.w),
                                 cellMargin: EdgeInsets.all(2.h),
-                                withinRangeTextStyle:
-                                    context.titleMedium!.copyWith(
+                                withinRangeTextStyle: context.titleMedium!.copyWith(
                                   color: context.outlineVariant,
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -294,14 +287,12 @@ class _BusinessScheduleFragmentViewState
                           bottom: 30.h,
                         ),
                         child: CustomTextButton(
-                          onTap: (){
-                            if(endDate == null){
+                          onTap: () {
+                            if (endDate == null) {
                               Utils.warningBar(context: context, message: 'Please Select End Data');
-                             }
-                             else{
-                                ref.read(chatsProvider.notifier).searchShedule(startDate, endDate , context , index);
-                             }
-                           
+                            } else {
+                              ref.read(chatsProvider.notifier).searchShedule(startDate, endDate, context, index);
+                            }
                           },
                           text: AppStrings.apply,
                           bgColor: context.primary,

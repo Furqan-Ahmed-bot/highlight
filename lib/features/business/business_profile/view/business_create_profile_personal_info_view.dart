@@ -41,11 +41,91 @@ class BusinessCreateProfilePersonalInfoView extends ConsumerWidget {
                 child: ProfilePicture(
               file: provider.profilePicture,
               onTap: () async {
-                await HelperFuctions.pickImage().then((value) {
-                  if (value != null) {
-                    controller.setProfilePicture(value);
-                  }
-                });
+                showModalBottomSheet(
+                    backgroundColor: Colors.white,
+                    context: context,
+                    builder: (BuildContext context) {
+                      return Container(
+                        height: 180,
+                        width: 1.sw,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: Column(children: [
+                            20.verticalSpace,
+                            Container(
+                              height: 2,
+                              width: 0.2.sw,
+                              color: Colors.grey,
+                            ),
+                            30.verticalSpace,
+                            GestureDetector(
+                              onTap: () async {
+                                await HelperFuctions.pickSingleImage(fromCamera: true).then((value) {
+                                  if (value != null) {
+                                    controller.setProfilePicture(value);
+                                  }
+                                });
+                                Navigator.pop(context);
+                              },
+                              child: Row(
+                                children: [
+                                  10.horizontalSpace,
+                                  Icon(
+                                    Icons.camera,
+                                    color: Colors.black,
+                                    size: 29,
+                                  ),
+                                  10.horizontalSpace,
+                                  Text(
+                                    "Capture Image",
+                                    style: TextStyle(color: Colors.black, fontSize: 16),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            20.verticalSpace,
+                            Container(
+                              height: 1,
+                              width: 0.9.sw,
+                              color: Color(0xff707070),
+                            ),
+                            20.verticalSpace,
+                            GestureDetector(
+                              onTap: () async {
+                                await HelperFuctions.pickSingleImage(fromCamera: false).then((value) {
+                                  if (value != null) {
+                                    controller.setProfilePicture(value);
+                                  }
+                                });
+                                Navigator.pop(context);
+                              },
+                              child: Row(
+                                children: [
+                                  10.horizontalSpace,
+                                  Icon(
+                                    Icons.image,
+                                    color: Colors.black,
+                                    size: 29,
+                                  ),
+                                  10.horizontalSpace,
+                                  Text(
+                                    "Pick Image From Gallery",
+                                    style: TextStyle(color: Colors.black, fontSize: 16),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            20.verticalSpace,
+                          ]),
+                        ),
+                      );
+                    });
+
+                // await HelperFuctions.pickImage().then((value) {
+                //   if (value != null) {
+                //     controller.setProfilePicture(value);
+                //   }
+                // });
               },
             )),
             50.h.verticalSpace,

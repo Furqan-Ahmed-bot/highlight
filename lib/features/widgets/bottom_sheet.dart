@@ -1,6 +1,5 @@
-// ignore_for_file: prefer_const_constructors, prefer_is_empty
+// ignore_for_file: prefer_const_constructors, prefer_is_empty, non_constant_identifier_names
 
-import 'package:flutter/material.dart';
 import 'package:highlight/features/athlete/athlete_home_fragment/provider/athlete_home_provider.dart';
 import 'package:highlight/features/business/business_home_fragment/provder/business_home_provider.dart';
 import 'package:highlight/features/business/business_home_fragment/view/search_universities_view.dart';
@@ -594,7 +593,7 @@ class CustomBottomSheet {
                         context,
                         title: AppStrings.jobType,
                         options: AppStrings.jobTypes,
-                        value: athleteHomeProvider.filterJobType,
+                        value: athleteHomeProvider.filterJobTypes,
                         onTap: (val) => controller.setJobTypeFilter(jobType: val['name']),
                       ),
                       30.h.verticalSpace,
@@ -757,13 +756,13 @@ class CustomBottomSheet {
                           }),
                         )
                       ],
-                      ...selectableTagBox(
-                        context,
-                        title: AppStrings.sport,
-                        options: AppStrings.dummySports,
-                        value: provider.filterSports,
-                        onTap: (val) => controller.setSportFilter(sport: val['name']),
-                      ),
+                      // ...selectableTagBox(
+                      //   context,
+                      //   title: AppStrings.sport,
+                      //   options: AppStrings.dummySports,
+                      //   value: provider.filterSports,
+                      //   onTap: (val) => controller.setSportFilter(sport: val['name']),
+                      // ),
                       30.h.verticalSpace,
                       InkWell(
                         onTap: () {

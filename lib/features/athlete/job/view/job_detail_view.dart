@@ -54,12 +54,25 @@ class _JobDetailViewState extends ConsumerState<JobDetailView> {
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          SizedBox(
-                            height: 40,
-                            width: 40,
-                            child: ClipOval(
-                              child: Image.network(
-                                  getSingleJob.singleJob['bannerImage']),
+                          InkWell(
+                            onTap: () {
+                              // Navigator.pushNamed(
+                              //   context,
+                              //   RouteName.showBusinessProfile,
+                              //   arguments: MyArguments(
+                              //     data: getSingleJob.singleJob['User'],
+                              //   ),
+                              // );
+                            },
+                            child: SizedBox(
+                              height: 40,
+                              width: 40,
+                              child: ClipOval(
+                                child: Image.network(
+                                  getSingleJob.singleJob['bannerImage'],
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
                             ),
                           ),
                           12.w.horizontalSpace,
@@ -75,11 +88,7 @@ class _JobDetailViewState extends ConsumerState<JobDetailView> {
                               ),
                               3.h.verticalSpace,
                               Text(
-                                getSingleJob.singleJob['createdAt'] != null
-                                    ? getSingleJob.singleJob['createdAt']
-                                        .toString()
-                                        .formatTimestamp()
-                                    : '',
+                                getSingleJob.singleJob['createdAt'] != null ? getSingleJob.singleJob['createdAt'].toString().formatTimestamp() : '',
                                 style: context.bodySmall.copyWith(
                                   color: context.outline,
                                 ),
@@ -90,8 +99,7 @@ class _JobDetailViewState extends ConsumerState<JobDetailView> {
                       ),
                       InkWell(
                         onTap: () {
-                          CustomBottomSheet.athletejobOptionsSheet(context,
-                              jobid: getSingleJob.singleJob['id']);
+                          CustomBottomSheet.athletejobOptionsSheet(context, jobid: getSingleJob.singleJob['id']);
                         },
                         child: Icon(
                           Icons.more_vert,
@@ -137,11 +145,9 @@ class _JobDetailViewState extends ConsumerState<JobDetailView> {
                               ElevatedButton(
                                 onPressed: () {
                                   // isSaved.value = !isSaved.value;
-                                  jobProvider.saveJob(
-                                      context, getSingleJob.singleJob['id']);
+                                  jobProvider.saveJob(context, getSingleJob.singleJob['id']);
                                   //isSaved.value = !isSaved.value;
-                                  jobProvider.addToSaveList(
-                                      getSingleJob.singleJob['id'], '');
+                                  jobProvider.addToSaveList(getSingleJob.singleJob['id'], '');
                                 },
                                 style: ElevatedButton.styleFrom(
                                   padding: EdgeInsets.zero,
@@ -153,8 +159,7 @@ class _JobDetailViewState extends ConsumerState<JobDetailView> {
                                     79.w,
                                     32.h,
                                   ),
-                                  backgroundColor:
-                                      context.onPrimary.withOpacity(0.5),
+                                  backgroundColor: context.onPrimary.withOpacity(0.5),
                                   shape: RoundedRectangleBorder(
                                     side: BorderSide(
                                       color: context.primary,
@@ -167,8 +172,7 @@ class _JobDetailViewState extends ConsumerState<JobDetailView> {
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
                                     SvgPicture.asset(
-                                      jobProviderState.savedJobsForUi.contains(
-                                              getSingleJob.singleJob['id'])
+                                      jobProviderState.savedJobsForUi.contains(getSingleJob.singleJob['id'])
                                           ? AppAssets.svg.savedBlueFilled
                                           : AppAssets.svg.savedBlue,
                                     ),
@@ -209,41 +213,49 @@ class _JobDetailViewState extends ConsumerState<JobDetailView> {
                   // ),
                   G.divider(context),
                   Text(
-                    '${getSingleJob.singleJob['title']}',
+                    'Title',
                     style: context.labelLarge.copyWith(
                       fontWeight: FontWeight.w900,
                     ),
                   ),
+                  Text(
+                    '${getSingleJob.singleJob['title']}',
+                    style: context.bodySmall.copyWith(
+                      color: context.outline,
+                    ),
+                  ),
                   15.h.verticalSpace,
-                  Wrap(
-                    runAlignment: WrapAlignment.start,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      Text(
-                        AppStrings.tags,
-                        style: context.titleLarge.copyWith(
-                          fontWeight: FontWeight.w900,
+
+                  if (getSingleJob.singleJob['JobRequiredQualifications'].isNotEmpty) ...[
+                    Wrap(
+                      runAlignment: WrapAlignment.start,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          AppStrings.tags,
+                          style: context.titleLarge.copyWith(
+                            fontWeight: FontWeight.w900,
+                          ),
                         ),
-                      ),
-                      12.w.horizontalSpace,
-                      ...List.generate(
-                        getSingleJob.singleJob['JobRequiredQualifications'] ==
-                                null
-                            ? 0
-                            : getSingleJob
-                                .singleJob['JobRequiredQualifications'].length,
-                        (index) => Padding(
-                          padding: EdgeInsets.only(right: 18.w),
-                          child: Text(
-                            'Test',
-                            style: context.bodySmall.copyWith(
-                              decoration: TextDecoration.underline,
+                        12.w.horizontalSpace,
+                        ...List.generate(
+                          getSingleJob.singleJob['JobRequiredQualifications'] == null
+                              ? 0
+                              : getSingleJob.singleJob['JobRequiredQualifications'].length,
+                          (index) => Padding(
+                            padding: EdgeInsets.only(right: 18.w),
+                            child: Text(
+                              'Test',
+                              style: context.bodySmall.copyWith(
+                                decoration: TextDecoration.underline,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
+                      ],
+                    ),
+                  ],
+
                   15.h.verticalSpace,
                   // Text(
                   //   AppStrings.jobType,
@@ -265,19 +277,16 @@ class _JobDetailViewState extends ConsumerState<JobDetailView> {
                       color: context.outline,
                     ),
                   ),
-                  20.h.verticalSpace,
-                  Text(
-                    AppStrings.requirements,
-                    style: context.labelLarge.copyWith(
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
+                  // 20.h.verticalSpace,
+                  // Text(
+                  //   AppStrings.requirements,
+                  //   style: context.labelLarge.copyWith(
+                  //     fontWeight: FontWeight.w900,
+                  //   ),
+                  // ),
                   15.h.verticalSpace,
                   ...List.generate(
-                    getSingleJob.singleJob['JobRequiredQualifications'] == null
-                        ? 0
-                        : getSingleJob
-                            .singleJob['JobRequiredQualifications'].length,
+                    getSingleJob.singleJob['JobRequiredQualifications'] == null ? 0 : getSingleJob.singleJob['JobRequiredQualifications'].length,
                     (i) => Column(
                       children: [
                         Container(
@@ -303,9 +312,7 @@ class _JobDetailViewState extends ConsumerState<JobDetailView> {
                               SizedBox(
                                 width: 361.w,
                                 child: Text(
-                                  getSingleJob.singleJob[
-                                          'JobRequiredQualifications'][i]
-                                      ['description'],
+                                  getSingleJob.singleJob['JobRequiredQualifications'][i]['description'],
                                   style: context.bodySmall.copyWith(
                                     color: context.outline,
                                   ),
@@ -354,25 +361,20 @@ class _JobDetailViewState extends ConsumerState<JobDetailView> {
                       )
                     : CustomTextButton(
                         onTap: () {
-                          if (getSingleJob
-                              .singleJob['JobApplications'].isEmpty) {
+                          if (getSingleJob.singleJob['JobApplications'].isEmpty) {
                             Navigator.pushNamed(
                               context,
                               RouteName.jobApply,
-                              arguments: MyArguments(
-                                  data: getSingleJob.singleJob['id']),
+                              arguments: MyArguments(data: getSingleJob.singleJob['id']),
                             );
-                          } else if (getSingleJob.singleJob['status'] ==
-                              'FILLED') {
-                            jobProvider.MarkAsComplete(
-                                context, getSingleJob.singleJob['id']);
+                          } else if (getSingleJob.singleJob['status'] == 'FILLED') {
+                            jobProvider.MarkAsComplete(context, getSingleJob.singleJob['id']);
                           }
                         },
                         bgColor: context.primary,
                         text: getSingleJob.singleJob['status'] == 'FILLED'
                             ? 'Mark as Complete'
-                            : getSingleJob
-                                    .singleJob['JobApplications'].isNotEmpty
+                            : getSingleJob.singleJob['JobApplications'].isNotEmpty
                                 ? 'Applied'
                                 : AppStrings.applyNow,
                       ),

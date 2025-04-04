@@ -9,8 +9,7 @@ class BusinessProfileView extends ConsumerStatefulWidget {
   BusinessProfileView({super.key, this.bussinessinfo});
 
   @override
-  ConsumerState<BusinessProfileView> createState() =>
-      _BusinessProfileViewState();
+  ConsumerState<BusinessProfileView> createState() => _BusinessProfileViewState();
 }
 
 class _BusinessProfileViewState extends ConsumerState<BusinessProfileView> {
@@ -18,9 +17,7 @@ class _BusinessProfileViewState extends ConsumerState<BusinessProfileView> {
   void initState() {
     print('Business Info ${widget.bussinessinfo}');
     Future.microtask(() {
-      ref
-          .read(athleteSearchBusinessProvider.notifier)
-          .getSpecificBusinessJobs(widget.bussinessinfo['id']);
+      ref.read(athleteSearchBusinessProvider.notifier).getSpecificBusinessJobs(widget.bussinessinfo['id']);
     });
 
     super.initState();
@@ -50,8 +47,7 @@ class _BusinessProfileViewState extends ConsumerState<BusinessProfileView> {
               vertical: 10.h,
               horizontal: 0.055.sw,
             ),
-            child: CustomCard.businessProfileSuggestion(context,
-                bussinessinfo: widget.bussinessinfo),
+            child: CustomCard.businessProfileSuggestion(context, bussinessinfo: widget.bussinessinfo),
           ),
           Padding(
             padding: EdgeInsets.symmetric(
@@ -86,8 +82,7 @@ class _BusinessProfileViewState extends ConsumerState<BusinessProfileView> {
                       valueListenable: currentTabIndex,
                       builder: (_, v, c) {
                         return v == 1
-                            ? jobTabUI(
-                                context, getAllBusinessJob.specificBusinessJobs)
+                            ? jobTabUI(context, getAllBusinessJob.specificBusinessJobs)
                             : aboutTabUI(
                                 context,
                               );
@@ -102,8 +97,7 @@ class _BusinessProfileViewState extends ConsumerState<BusinessProfileView> {
 
   Widget jobTabUI(BuildContext context, jobData) {
     return ListView.separated(
-      itemBuilder: (_, i) => CustomCard.postJob(context,
-          id: '$i', routeToBusiness: false, jobData: jobData[i]),
+      itemBuilder: (_, i) => CustomCard.postJob(context, id: '$i', routeToBusiness: false, jobData: jobData[i]),
       separatorBuilder: (_, i) => G.divider(context, h: 40.h),
       itemCount: jobData.length,
     );
@@ -122,8 +116,7 @@ class _BusinessProfileViewState extends ConsumerState<BusinessProfileView> {
             aboutDetailRow(
               context,
               label: AppStrings.organizationName,
-              value:
-                  '${widget.bussinessinfo['BusinessInfo']['organizationName']}',
+              value: '${widget.bussinessinfo['BusinessInfo']['organizationName']}',
             ),
             20.h.verticalSpace,
             aboutDetailRow(
@@ -167,18 +160,17 @@ class _BusinessProfileViewState extends ConsumerState<BusinessProfileView> {
               label: AppStrings.zoomId,
               value: '${widget.bussinessinfo['BusinessInfo']['zoomId'] ?? ''}',
             ),
-            20.h.verticalSpace,
-            aboutDetailRow(
-              context,
-              label: AppStrings.address,
-              value: '${widget.bussinessinfo['address']}',
-            ),
+            // 20.h.verticalSpace,
+            // aboutDetailRow(
+            //   context,
+            //   label: AppStrings.address,
+            //   value: '${widget.bussinessinfo['address']}',
+            // ),
             20.h.verticalSpace,
             aboutDetailRow(
               context,
               label: 'University',
-              value:
-                  '${widget.bussinessinfo['BusinessInfo']['University']['name'] ?? 'None'}',
+              value: '${widget.bussinessinfo['BusinessInfo']['University']['name'] ?? 'None'}',
             ),
           ],
         ),
@@ -211,8 +203,7 @@ class _BusinessProfileViewState extends ConsumerState<BusinessProfileView> {
     );
   }
 
-  List<Widget> aboutDetailColumn(BuildContext context,
-      {required String label, value}) {
+  List<Widget> aboutDetailColumn(BuildContext context, {required String label, value}) {
     return [
       Text(
         '$label:',

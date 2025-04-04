@@ -116,17 +116,17 @@ class _BusinessChatFragmentViewState extends ConsumerState<BusinessChatFragmentV
             ),
           ),
         ),
-        Positioned(
-          right: 24.w,
-          bottom: 10.h,
-          child: addButton(
-            context,
-            () => Navigator.pushNamed(
-              context,
-              RouteName.businessStartNewChat,
-            ),
-          ),
-        ),
+        // Positioned(
+        //   right: 24.w,
+        //   bottom: 10.h,
+        //   child: addButton(
+        //     context,
+        //     () => Navigator.pushNamed(
+        //       context,
+        //       RouteName.businessStartNewChat,
+        //     ),
+        //   ),
+        // ),
       ],
     );
   }

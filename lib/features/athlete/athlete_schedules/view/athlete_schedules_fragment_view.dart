@@ -76,15 +76,30 @@ class _AthleteSchedulesFragmentViewState extends ConsumerState<AthleteSchedulesF
               ref.read(chatsProvider.notifier).searchFilteredAthlete(value, index);
             },
             hint: AppStrings.searchHint,
-            suffix: SizedBox(
-              height: 24.h,
-              width: 24.w,
-              child: InkWell(
-                onTap: () => rangeDatePickerDialog(context, index),
-                child: SvgPicture.asset(
-                  AppAssets.svg.calendarBlue,
+            suffix: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                if (ref.watch(chatsProvider).isFiltered == true) ...[
+                  InkWell(
+                    onTap: () {
+                      ref.read(chatsProvider.notifier).clearFilter(context, index);
+                    },
+                    child: Icon(
+                      Icons.clear,
+                      color: Colors.red,
+                    ),
+                  ),
+                  0.04.sw.horizontalSpace,
+                ],
+                InkWell(
+                  onTap: () {
+                    rangeDatePickerDialog(context, index);
+                  },
+                  child: SvgPicture.asset(
+                    AppAssets.svg.calendarBlue,
+                  ),
                 ),
-              ),
+              ],
             ),
           ),
         ),

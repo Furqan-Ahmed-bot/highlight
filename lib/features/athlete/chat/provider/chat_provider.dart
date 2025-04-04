@@ -327,6 +327,7 @@ class ChatProvider extends StateNotifier<ChatState> {
   }
 
   Future<dynamic> searchShedule(startDate, endDate, context, index) async {
+    state = state.copyWith(isFiltered: true);
     await repo.searchSchedules(startDate, endDate).then((res) {
       G.Log(res);
       final data = res["data"];
@@ -347,6 +348,15 @@ class ChatProvider extends StateNotifier<ChatState> {
       G.Log(error);
       throw error ?? Exception(AppStrings.somethingWentWrong);
     });
+  }
+
+  Future<dynamic> clearFilter(context, index) async {
+    state = state.copyWith(isFiltered: false);
+    if (index == 0) {
+      state = state.copyWith(upcomingSchedules: state.filteredupcomingShedule);
+    } else {
+      state = state.copyWith(pastSchedules: state.filteredpastShedule);
+    }
   }
 
   Future<dynamic> getAllGroupMembers(chatId) async {

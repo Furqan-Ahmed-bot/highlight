@@ -38,8 +38,7 @@ class BusinessFreeSubscriptionPlanView extends StatelessWidget {
                   ),
                 ),
                 const TextSpan(
-                  text:
-                      'automatically charged after 2 months free. Cancel anytime. Not available for users who have already tried\nPremium.',
+                  text: 'automatically charged after 2 months free. Cancel anytime. Not available for users who have already tried\nPremium.',
                 ),
               ],
             ),

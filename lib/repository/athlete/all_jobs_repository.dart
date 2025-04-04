@@ -9,8 +9,7 @@ class AllJobsRepository {
 
   Future<dynamic> getAllJobs() async {
     try {
-      final response =
-          await apiServices.getGetApiResponse(AppUrl.getJobs, withToken: true);
+      final response = await apiServices.getGetApiResponse(AppUrl.getJobs, withToken: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -20,8 +19,7 @@ class AllJobsRepository {
 
   Future<dynamic> getSingleJobs(id) async {
     try {
-      final response = await apiServices
-          .getGetApiResponse('${AppUrl.getJobs}/$id', withToken: true);
+      final response = await apiServices.getGetApiResponse('${AppUrl.getJobs}/$id', withToken: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -59,7 +57,7 @@ class AllJobsRepository {
     }
   }
 
-    Future<dynamic> markascomplete(jobid) async {
+  Future<dynamic> markascomplete(jobid) async {
     try {
       final response = await apiServices.getPatchApiResponse(
         '${AppUrl.getongoing}/$jobid/complete',
@@ -74,11 +72,9 @@ class AllJobsRepository {
     }
   }
 
-
   Future<dynamic> getSavedJobs() async {
     try {
-      final response = await apiServices.getGetApiResponse(AppUrl.getsavedJobs,
-          withToken: true);
+      final response = await apiServices.getGetApiResponse(AppUrl.getsavedJobs, withToken: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -88,8 +84,7 @@ class AllJobsRepository {
 
   Future<dynamic> getAppliedJobs() async {
     try {
-      final response = await apiServices
-          .getGetApiResponse(AppUrl.getappliedJobs, withToken: true);
+      final response = await apiServices.getGetApiResponse(AppUrl.getappliedJobs, withToken: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -99,8 +94,7 @@ class AllJobsRepository {
 
   Future<dynamic> getongoingJobs() async {
     try {
-      final response = await apiServices.getGetApiResponse(AppUrl.getongoing,
-          withToken: true);
+      final response = await apiServices.getGetApiResponse(AppUrl.getongoing, withToken: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -110,8 +104,7 @@ class AllJobsRepository {
 
   Future<dynamic> getclosedJobs() async {
     try {
-      final response = await apiServices.getGetApiResponse(AppUrl.getclosedJobs,
-          withToken: true);
+      final response = await apiServices.getGetApiResponse(AppUrl.getclosedJobs, withToken: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -134,8 +127,7 @@ class AllJobsRepository {
     url += queryParams.join('&');
     print('Url: $url');
     try {
-      final response =
-          await apiServices.getGetApiResponse(url, withToken: true);
+      final response = await apiServices.getGetApiResponse(url, withToken: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);
@@ -190,8 +182,7 @@ class AllJobsRepository {
 
   Future<dynamic> getTaxData() async {
     try {
-      final response = await apiServices.getGetApiResponse(AppUrl.uploadTax,
-          withToken: true);
+      final response = await apiServices.getGetApiResponse(AppUrl.uploadTax, withToken: true);
       return response;
     } on Exception catch (e) {
       G.Log(e);

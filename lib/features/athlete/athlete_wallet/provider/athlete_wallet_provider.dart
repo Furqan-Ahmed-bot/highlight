@@ -208,8 +208,9 @@ AutoDisposeFutureProvider<dynamic> getAllBalance = AutoDisposeFutureProvider<dyn
 
 class PaymentWebView extends StatefulWidget {
   final String url;
+  final title;
 
-  const PaymentWebView({Key? key, required this.url}) : super(key: key);
+  const PaymentWebView({Key? key, required this.url, this.title = "Payment"}) : super(key: key);
 
   @override
   _PaymentWebViewState createState() => _PaymentWebViewState();
@@ -241,8 +242,9 @@ class _PaymentWebViewState extends State<PaymentWebView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.blue,
       appBar: AppBar(
-        title: const Text('Payment'),
+        title: Text('${widget.title}'),
       ),
       body: WebViewWidget(controller: _controller),
     );

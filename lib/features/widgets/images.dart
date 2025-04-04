@@ -45,7 +45,10 @@ class CustomImages {
           height: 40,
           width: 40,
           child: ClipOval(
-            child: Image.network(athlete != null ? athlete.profilePicture.toString() : business!.profilePicture.toString()),
+            child: Image.network(
+              athlete != null ? athlete.profilePicture.toString() : business!.profilePicture.toString(),
+              fit: BoxFit.cover,
+            ),
           ),
         ),
       );
@@ -102,6 +105,65 @@ class CustomImages {
   }
 
   static Widget imageBox(BuildContext context, {File? image, VoidCallback? onDelete}) {
+    final textStyle = Theme.of(context).textTheme;
+
+    return SizedBox(
+      height: 127.h,
+      width: 127.w,
+      child: Stack(
+        children: [
+          Positioned(
+            left: 0,
+            bottom: 0,
+            child: Container(
+              height: 117.h,
+              width: 117.w,
+              decoration: BoxDecoration(
+                boxShadow: [
+                  BoxShadow(
+                    color: context.surface.withOpacity(0.1),
+                    offset: const Offset(0, 4),
+                    blurRadius: 20,
+                  ),
+                ],
+                color: context.primary,
+                borderRadius: BorderRadius.circular(7.r),
+                image: image != null
+                    ? DecorationImage(
+                        image: FileImage(image),
+                        fit: BoxFit.cover,
+                      )
+                    : null,
+              ),
+            ),
+          ),
+          Positioned(
+            right: 0,
+            top: 0,
+            child: SizedBox.square(
+              dimension: 24.h,
+              child: IconButton(
+                onPressed: onDelete ?? () {},
+                style: IconButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  iconSize: 15,
+                  shape: OvalBorder(side: BorderSide(color: context.onSecondary, width: 2)),
+                  backgroundColor: context.error,
+                  fixedSize: const Size.square(25),
+                ),
+                icon: Icon(
+                  Icons.close,
+                  color: context.onSecondary,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  static Widget Dialogue(BuildContext context, {File? image, VoidCallback? onDelete}) {
     final textStyle = Theme.of(context).textTheme;
 
     return SizedBox(

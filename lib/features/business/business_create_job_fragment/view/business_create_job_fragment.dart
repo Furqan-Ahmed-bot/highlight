@@ -78,6 +78,13 @@ class _BusinessCreateJobFragmentState extends ConsumerState<BusinessCreateJobFra
           child: ListView(
             padding: 24.0.horizontalPad(),
             children: [
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Text(
+                  'Note:  Athlete Will Be Paid When Job is Marked as Completed by Business',
+                  style: TextStyle(color: Colors.red, fontSize: 16),
+                ),
+              ),
               30.h.verticalSpace,
               AuthTextField(
                 controller: createJobProvider?.titleController,
@@ -130,7 +137,7 @@ class _BusinessCreateJobFragmentState extends ConsumerState<BusinessCreateJobFra
                                 Navigator.pop(context);
                                 Navigator.pushNamed(
                                   context,
-                                  RouteName.businessBuyPremiumView,
+                                  RouteName.businessMySubscription,
                                 );
                               },
                             ),
@@ -172,7 +179,7 @@ class _BusinessCreateJobFragmentState extends ConsumerState<BusinessCreateJobFra
                                 Navigator.pop(context);
                                 Navigator.pushNamed(
                                   context,
-                                  RouteName.businessBuyPremiumView,
+                                  RouteName.businessMySubscription,
                                 );
                               },
                             ),

@@ -47,6 +47,16 @@ class _BusinessJobDetailViewState extends ConsumerState<BusinessJobDetailView> {
               vertical: 0.032.sh,
             ),
             children: [
+              if (job != null && job['status'] == 'FILLED' || job != null && job['status'] == 'OPEN') ...[
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Text(
+                    'Note:  Athlete Will Be Paid When Job is Marked as Completed by Business',
+                    style: TextStyle(color: Colors.red, fontSize: 16),
+                  ),
+                ),
+                20.verticalSpace
+              ],
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -68,9 +78,7 @@ class _BusinessJobDetailViewState extends ConsumerState<BusinessJobDetailView> {
                           ),
                           3.h.verticalSpace,
                           Text(
-                            job['User']['createdAt']
-                                .toString()
-                                .formatTimestamp(),
+                            job['User']['createdAt'].toString().formatTimestamp(),
                             style: context.bodySmall.copyWith(
                               color: context.outline,
                             ),
@@ -100,9 +108,7 @@ class _BusinessJobDetailViewState extends ConsumerState<BusinessJobDetailView> {
                                   CustomDialog.delete(
                                     context,
                                     onDelete: () {
-                                      ref
-                                          .read(businessJobProvider.notifier)
-                                          .deleteJob(job['id'], context);
+                                      ref.read(businessJobProvider.notifier).deleteJob(job['id'], context);
                                     },
                                   );
                                 }

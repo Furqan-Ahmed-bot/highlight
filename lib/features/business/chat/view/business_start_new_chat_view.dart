@@ -6,12 +6,10 @@ class BusinessStartNewChatView extends ConsumerStatefulWidget {
   const BusinessStartNewChatView({super.key});
 
   @override
-  ConsumerState<BusinessStartNewChatView> createState() =>
-      _BusinessStartNewChatViewState();
+  ConsumerState<BusinessStartNewChatView> createState() => _BusinessStartNewChatViewState();
 }
 
-class _BusinessStartNewChatViewState
-    extends ConsumerState<BusinessStartNewChatView> {
+class _BusinessStartNewChatViewState extends ConsumerState<BusinessStartNewChatView> {
   @override
   void initState() {
     Future.microtask(() {
@@ -42,8 +40,7 @@ class _BusinessStartNewChatViewState
                 color: const Color(0xff9BA8BB),
                 height: 20.h,
               ),
-              itemBuilder: (_, i) =>
-                  contactTile(context, getAllAthletes.allAthelete[i]),
+              itemBuilder: (_, i) => contactTile(context, getAllAthletes.allAthelete[i]),
             ),
     );
   }
@@ -57,12 +54,15 @@ class _BusinessStartNewChatViewState
       ),
       child: Row(
         children: [
-          CustomImages.userAvatar(
-            context,
-            height: 60.h,
-            width: 60.w,
-            borderLinearWidth: 4,
-            borderWhiteWidth: 1.5,
+          SizedBox(
+            height: 40,
+            width: 40,
+            child: ClipOval(
+              child: Image.network(
+                data['profilePicture'],
+                fit: BoxFit.fill,
+              ),
+            ),
           ),
           16.w.horizontalSpace,
           Column(
@@ -76,7 +76,7 @@ class _BusinessStartNewChatViewState
               ),
               7.h.verticalSpace,
               Text(
-                '23, Male, New York',
+                '${data['email']}',
                 style: context.bodySmall.copyWith(
                   color: context.outline,
                 ),

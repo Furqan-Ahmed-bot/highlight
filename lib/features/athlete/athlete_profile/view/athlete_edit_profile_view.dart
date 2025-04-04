@@ -125,7 +125,7 @@ class _AthleteEditProfileViewState extends ConsumerState<AthleteEditProfileView>
           }
 
           Map<String, Object?> data2 = {
-            // 'sportId': 1,
+            'sportId': authProvider.selectedSportId,
             'experience': authProvider.selectedSkillLevel,
             'position': positionController.text
           };
@@ -149,7 +149,7 @@ class _AthleteEditProfileViewState extends ConsumerState<AthleteEditProfileView>
           });
 
           if (authProvider.profilePicture != null) {
-            authController.uploadProfilePicture(context);
+            authController.uploadProfilePicture(context, isEditProfile: true);
           }
 
           if (authProvider.media.isNotEmpty || ids.isNotEmpty) {
@@ -167,13 +167,92 @@ class _AthleteEditProfileViewState extends ConsumerState<AthleteEditProfileView>
                 networkImage: user!.profilePicture,
                 file: authProvider.profilePicture,
                 onTap: () async {
-                  await HelperFuctions.pickImage().then(
-                    (value) {
-                      if (value != null) {
-                        authController.setProfilePicture(value);
-                      }
-                    },
-                  );
+                  showModalBottomSheet(
+                      backgroundColor: Colors.white,
+                      context: context,
+                      builder: (BuildContext context) {
+                        return Container(
+                          height: 180,
+                          width: 1.sw,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
+                            child: Column(children: [
+                              20.verticalSpace,
+                              Container(
+                                height: 2,
+                                width: 0.2.sw,
+                                color: Colors.grey,
+                              ),
+                              30.verticalSpace,
+                              GestureDetector(
+                                onTap: () async {
+                                  await HelperFuctions.pickSingleImage(fromCamera: true).then((value) {
+                                    if (value != null) {
+                                      authController.setProfilePicture(value);
+                                    }
+                                  });
+                                  Navigator.pop(context);
+                                },
+                                child: Row(
+                                  children: [
+                                    10.horizontalSpace,
+                                    Icon(
+                                      Icons.camera,
+                                      color: Colors.black,
+                                      size: 29,
+                                    ),
+                                    10.horizontalSpace,
+                                    Text(
+                                      "Capture Image",
+                                      style: TextStyle(color: Colors.black, fontSize: 16),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              20.verticalSpace,
+                              Container(
+                                height: 1,
+                                width: 0.9.sw,
+                                color: Color(0xff707070),
+                              ),
+                              20.verticalSpace,
+                              GestureDetector(
+                                onTap: () async {
+                                  await HelperFuctions.pickSingleImage(fromCamera: false).then((value) {
+                                    if (value != null) {
+                                      authController.setProfilePicture(value);
+                                    }
+                                  });
+                                  Navigator.pop(context);
+                                },
+                                child: Row(
+                                  children: [
+                                    10.horizontalSpace,
+                                    Icon(
+                                      Icons.image,
+                                      color: Colors.black,
+                                      size: 29,
+                                    ),
+                                    10.horizontalSpace,
+                                    Text(
+                                      "Pick Image From Gallery",
+                                      style: TextStyle(color: Colors.black, fontSize: 16),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              20.verticalSpace,
+                            ]),
+                          ),
+                        );
+                      });
+                  // await HelperFuctions.pickImage().then(
+                  //   (value) {
+                  //     if (value != null) {
+                  //       authController.setProfilePicture(value);
+                  //     }
+                  //   },
+                  // );
                 },
               ),
             ),
@@ -432,11 +511,90 @@ class _AthleteEditProfileViewState extends ConsumerState<AthleteEditProfileView>
                 itemBuilder: (context, index) => index == authProvider.imageList.length
                     ? GestureDetector(
                         onTap: () {
-                          HelperFuctions.pickImages().then((value) {
-                            if (value.isNotEmpty) {
-                              authController.addImages(files: value);
-                            }
-                          }).catchError((e) => G.Log(e));
+                          showModalBottomSheet(
+                              backgroundColor: Colors.white,
+                              context: context,
+                              builder: (BuildContext context) {
+                                return Container(
+                                  height: 180,
+                                  width: 1.sw,
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                                    child: Column(children: [
+                                      20.verticalSpace,
+                                      Container(
+                                        height: 2,
+                                        width: 0.2.sw,
+                                        color: Colors.grey,
+                                      ),
+                                      30.verticalSpace,
+                                      GestureDetector(
+                                        onTap: () {
+                                          HelperFuctions.pickImages(fromCamera: true).then((value) {
+                                            if (value.isNotEmpty) {
+                                              authController.addImages(files: value);
+                                            }
+                                          }).catchError((e) => G.Log(e));
+                                          Navigator.pop(context);
+                                        },
+                                        child: Row(
+                                          children: [
+                                            10.horizontalSpace,
+                                            Icon(
+                                              Icons.camera,
+                                              color: Colors.black,
+                                              size: 29,
+                                            ),
+                                            10.horizontalSpace,
+                                            Text(
+                                              "Capture Image",
+                                              style: TextStyle(color: Colors.black, fontSize: 16),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      20.verticalSpace,
+                                      Container(
+                                        height: 1,
+                                        width: 0.9.sw,
+                                        color: Color(0xff707070),
+                                      ),
+                                      20.verticalSpace,
+                                      GestureDetector(
+                                        onTap: () {
+                                          HelperFuctions.pickImages(fromCamera: false).then((value) {
+                                            if (value.isNotEmpty) {
+                                              authController.addImages(files: value);
+                                            }
+                                          }).catchError((e) => G.Log(e));
+                                          Navigator.pop(context);
+                                        },
+                                        child: Row(
+                                          children: [
+                                            10.horizontalSpace,
+                                            Icon(
+                                              Icons.image,
+                                              color: Colors.black,
+                                              size: 29,
+                                            ),
+                                            10.horizontalSpace,
+                                            Text(
+                                              "Pick Image From Gallery",
+                                              style: TextStyle(color: Colors.black, fontSize: 16),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      20.verticalSpace,
+                                    ]),
+                                  ),
+                                );
+                              });
+                          // HelperFuctions.pickImages().then((value) {
+                          //   if (value.isNotEmpty) {
+                          //     authController.addImages(files: value);
+                          //   }
+                          // }).catchError((e) => G.Log(e));
                         },
                         child: DottedBorder(
                             radius: Radius.circular(15.r),

@@ -8,8 +8,7 @@ class EditBusinessInfoView extends ConsumerStatefulWidget {
   const EditBusinessInfoView({super.key});
 
   @override
-  ConsumerState<EditBusinessInfoView> createState() =>
-      _EditBusinessInfoViewState();
+  ConsumerState<EditBusinessInfoView> createState() => _EditBusinessInfoViewState();
 }
 
 class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
@@ -94,11 +93,90 @@ class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
               file: authProvider.profilePicture,
               networkImage: user!.profilePicture,
               onTap: () async {
-                await HelperFuctions.pickImage().then((value) {
-                  if (value != null) {
-                    authController.setProfilePicture(value);
-                  }
-                });
+                showModalBottomSheet(
+                    backgroundColor: Colors.white,
+                    context: context,
+                    builder: (BuildContext context) {
+                      return Container(
+                        height: 180,
+                        width: 1.sw,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: Column(children: [
+                            20.verticalSpace,
+                            Container(
+                              height: 2,
+                              width: 0.2.sw,
+                              color: Colors.grey,
+                            ),
+                            30.verticalSpace,
+                            GestureDetector(
+                              onTap: () async {
+                                await HelperFuctions.pickSingleImage(fromCamera: true).then((value) {
+                                  if (value != null) {
+                                    authController.setProfilePicture(value);
+                                  }
+                                });
+                                Navigator.pop(context);
+                              },
+                              child: Row(
+                                children: [
+                                  10.horizontalSpace,
+                                  Icon(
+                                    Icons.camera,
+                                    color: Colors.black,
+                                    size: 29,
+                                  ),
+                                  10.horizontalSpace,
+                                  Text(
+                                    "Capture Image",
+                                    style: TextStyle(color: Colors.black, fontSize: 16),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            20.verticalSpace,
+                            Container(
+                              height: 1,
+                              width: 0.9.sw,
+                              color: Color(0xff707070),
+                            ),
+                            20.verticalSpace,
+                            GestureDetector(
+                              onTap: () async {
+                                await HelperFuctions.pickSingleImage(fromCamera: false).then((value) {
+                                  if (value != null) {
+                                    authController.setProfilePicture(value);
+                                  }
+                                });
+                                Navigator.pop(context);
+                              },
+                              child: Row(
+                                children: [
+                                  10.horizontalSpace,
+                                  Icon(
+                                    Icons.image,
+                                    color: Colors.black,
+                                    size: 29,
+                                  ),
+                                  10.horizontalSpace,
+                                  Text(
+                                    "Pick Image From Gallery",
+                                    style: TextStyle(color: Colors.black, fontSize: 16),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            20.verticalSpace,
+                          ]),
+                        ),
+                      );
+                    });
+                // await HelperFuctions.pickImage().then((value) {
+                //   if (value != null) {
+                //     authController.setProfilePicture(value);
+                //   }
+                // });
               },
             ),
           ),
@@ -131,8 +209,7 @@ class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
                   return Consumer(
                     // Use Consumer to watch the provider
                     builder: (context, ref, _) {
-                      final BProfileProvider =
-                          ref.watch(businessProfileProvider);
+                      final BProfileProvider = ref.watch(businessProfileProvider);
 
                       return AlertDialog(
                         title: TextField(
@@ -156,25 +233,17 @@ class _EditBusinessInfoViewState extends ConsumerState<EditBusinessInfoView> {
                           height: 300,
                           width: 300,
                           child: ListView.builder(
-                            itemCount:
-                                BProfileProvider.filteredUniversityData.length,
+                            itemCount: BProfileProvider.filteredUniversityData.length,
                             shrinkWrap: true,
                             itemBuilder: (context, index) {
                               return ListTile(
                                 title: Text(
-                                  BProfileProvider.filteredUniversityData[index]
-                                      ['name'],
-                                  style:
-                                      const TextStyle(color: Color(0XFF172671)),
+                                  BProfileProvider.filteredUniversityData[index]['name'],
+                                  style: const TextStyle(color: Color(0XFF172671)),
                                 ),
                                 onTap: () {
-                                  authController.selectUniversityName(
-                                      authProvider
-                                          .filteredUniversityData[index]);
-                                  Navigator.pop(
-                                      context,
-                                      authProvider
-                                          .filteredUniversityData[index]);
+                                  authController.selectUniversityName(authProvider.filteredUniversityData[index]);
+                                  Navigator.pop(context, authProvider.filteredUniversityData[index]);
                                 },
                               );
                             },

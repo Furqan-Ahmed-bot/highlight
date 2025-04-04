@@ -24,7 +24,6 @@ class AthleteSearchBusinessProvider extends StateNotifier<AthleteSearchBusinessS
   //     singleAthelete: state.singleAthelete,
   //   );
 
- 
   // }
 
   Future<dynamic> getAllBusinesses() async {
@@ -35,98 +34,85 @@ class AthleteSearchBusinessProvider extends StateNotifier<AthleteSearchBusinessS
         repo.getAllBusinesses(),
         repo.getFavoriteBusinesses(),
         repo.getPremiumBusinesses(),
-        
       ]);
       state = state.copyWith(
         allBusinesses: results[0]['data'],
         favoriteBusinesses: results[1]['data'],
         premiumBusinesses: results[2]['data'],
-         loading: false,
+        loading: false,
       );
 
-         final combinedBusinesses = [
-      ...results[0]['data'],
-      ...results[1]['data'],
-      ...results[2]['data'],
-    ];
+      final combinedBusinesses = [
+        ...results[0]['data'],
+        ...results[1]['data'],
+        ...results[2]['data'],
+      ];
 
-  state = state.copyWith(
-      combinedBusiness: combinedBusinesses
-    );
-        for (var i = 0; i < combinedBusinesses.length; i++) {
+      state = state.copyWith(combinedBusiness: combinedBusinesses);
+      for (var i = 0; i < combinedBusinesses.length; i++) {
         if (combinedBusinesses[i]['FavoriteBusinesses'].isNotEmpty) {
           addToFavorite(combinedBusinesses[i]['FavoriteBusinesses'][0]['id'], 'yess');
         }
       }
 
-     print("combinedBusinesses  ${combinedBusinesses}"); 
-  
+      print("combinedBusinesses  ${combinedBusinesses}");
     } catch (e) {
       state = state.copyWith(loading: false);
       G.Log(e);
     }
   }
 
-   searchFilteredJobs(query) {
-    if(query.isEmpty){
-       state = state.copyWith(combineFilteredBusiness: []);
+  searchFilteredJobs(query) {
+    if (query.isEmpty) {
+      state = state.copyWith(combineFilteredBusiness: []);
+    } else {
+      state =
+          state.copyWith(combineFilteredBusiness: state.combinedBusiness.where((item) => (item['fullName'].toLowerCase()).contains(query)).toList());
+
+      if (state.combineFilteredBusiness.isEmpty) {
+        state = state.copyWith(combineFilteredBusiness: ['*']);
+      }
     }
-    else{ 
-             state = state.copyWith(combineFilteredBusiness: state.combinedBusiness.where((item) => (item['fullName'].toLowerCase()).contains(query)).toList());
-
-             if(state.combineFilteredBusiness.isEmpty){
-                state = state.copyWith(combineFilteredBusiness: ['*']);
-             }
-
-    }
-
   }
 
   Future<dynamic> getSpecificBusinessJobs(id) async {
     try {
       state = state.copyWith(loading: true);
 
-      final results = await 
-        repo.getSpecificBussinesJob(id).then((res) {
-               state = state.copyWith(
-        specificBusinessJobs: res['data'],  
-         loading: false,
-      );
-           
-        });  
+      final results = await repo.getSpecificBussinesJob(id).then((res) {
+        state = state.copyWith(
+          specificBusinessJobs: res['data'],
+          loading: false,
+        );
+      });
     } catch (e) {
       state = state.copyWith(loading: false);
       G.Log(e);
     }
   }
 
-   Future<dynamic> getFavoriteBusiness() async {
+  Future<dynamic> getFavoriteBusiness() async {
     try {
       state = state.copyWith(loading: true);
 
-      final results = await 
-        repo.getFavoriteBusinesses().then((res) {
-               state = state.copyWith(
-        favoriteBusinesses: res['data'],  
-         loading: false,
-      );
-           
-        });  
+      final results = await repo.getFavoriteBusinesses().then((res) {
+        state = state.copyWith(
+          favoriteBusinesses: res['data'],
+          loading: false,
+        );
+      });
     } catch (e) {
       state = state.copyWith(loading: false);
       G.Log(e);
     }
   }
 
-    Future<void> addBussinessToFavorite(context , businessId) async {
+  Future<void> addBussinessToFavorite(context, businessId) async {
     final data = {
       "businessId": businessId,
     };
-    await repo
-        .favoriteBussiness(data)
-        .then((res) {
+    await repo.favoriteBussiness(data).then((res) {
       G.Log(res);
-     
     }).onError((error, stackTrace) {
       G.Log(error);
 
@@ -137,7 +123,7 @@ class AthleteSearchBusinessProvider extends StateNotifier<AthleteSearchBusinessS
     });
   }
 
-    addToFavorite(id, isFavorite) {
+  addToFavorite(id, isFavorite) {
     if (isFavorite == 'yess') {
       List updatedList = List.from(state.addedToFavorite)..add(id);
       state = state.copyWith(addedToFavorite: updatedList);
@@ -151,9 +137,7 @@ class AthleteSearchBusinessProvider extends StateNotifier<AthleteSearchBusinessS
       }
     }
   }
-  
 }
 
-final StateNotifierProvider<AthleteSearchBusinessProvider, AthleteSearchBusinessState>
-    athleteSearchBusinessProvider = StateNotifierProvider(
-        (ref) => AthleteSearchBusinessProvider(repo: AthleteSearchBusinessRepository()));
+final StateNotifierProvider<AthleteSearchBusinessProvider, AthleteSearchBusinessState> athleteSearchBusinessProvider =
+    StateNotifierProvider((ref) => AthleteSearchBusinessProvider(repo: AthleteSearchBusinessRepository()));

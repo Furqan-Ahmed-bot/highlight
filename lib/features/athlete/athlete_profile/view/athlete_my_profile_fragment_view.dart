@@ -32,11 +32,8 @@ class AthleteMyProfileView extends StatelessWidget {
             GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  crossAxisSpacing: 15,
-                  mainAxisSpacing: 15,
-                  mainAxisExtent: 117),
+              gridDelegate:
+                  const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, crossAxisSpacing: 15, mainAxisSpacing: 15, mainAxisExtent: 117),
               itemCount: user.userGallery!.length,
               itemBuilder: (_, i) {
                 return Container(
@@ -63,8 +60,7 @@ class AthleteMyProfileView extends StatelessWidget {
     return Consumer(builder: (context, WidgetRef ref, child) {
       final user = ref.watch(athleteCreateProfileProvider).atheletedata;
 
-      int totalMedalCount =
-          user!.userAthleticAchievements!.fold(0, (previousValue, element) {
+      int totalMedalCount = user!.userAthleticAchievements!.fold(0, (previousValue, element) {
         return previousValue + (element.medalCount as int? ?? 0);
       });
       return Container(
@@ -79,7 +75,10 @@ class AthleteMyProfileView extends StatelessWidget {
                   height: 50,
                   width: 50,
                   child: ClipOval(
-                    child: Image.network(user!.profilePicture.toString()),
+                    child: Image.network(
+                      user!.profilePicture.toString(),
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
                 15.w.horizontalSpace,
@@ -230,8 +229,7 @@ class AthleteMyProfileView extends StatelessWidget {
             24.h.verticalSpace,
             user.athleteInfo!.instagramFollowersCount == null
                 ? socialMediaBar(context, 0)
-                : socialMediaBar(
-                    context, user.athleteInfo!.instagramFollowersCount),
+                : socialMediaBar(context, user.athleteInfo!.instagramFollowersCount),
             24.h.verticalSpace,
             ...aboutDetailColumn(
               context,
@@ -332,8 +330,7 @@ class AthleteMyProfileView extends StatelessWidget {
     );
   }
 
-  List<Widget> aboutDetailColumn(BuildContext context,
-      {required String label, value}) {
+  List<Widget> aboutDetailColumn(BuildContext context, {required String label, value}) {
     return [
       Text(
         '$label:',

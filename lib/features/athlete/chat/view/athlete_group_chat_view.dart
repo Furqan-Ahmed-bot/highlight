@@ -117,6 +117,9 @@ class _AthleteGroupChatViewState extends ConsumerState<AthleteGroupChatView> {
                             onTap: () => Navigator.pushNamed(
                               context,
                               RouteName.athleteGroupMember,
+                              arguments: MyArguments(
+                                data: widget.chatId,
+                              ),
                             ),
                             child: Stack(alignment: Alignment.topRight, children: [Text('View All')]),
                           ),

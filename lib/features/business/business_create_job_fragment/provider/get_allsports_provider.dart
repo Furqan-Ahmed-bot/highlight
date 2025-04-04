@@ -39,9 +39,7 @@ class GetAllSportsProvider extends StateNotifier<SportsState> {
   }
 }
 
-final StateNotifierProvider<GetAllSportsProvider, SportsState>
-    getAllSportsProvider =
-    StateNotifierProvider<GetAllSportsProvider, SportsState>(
-        (ref) => GetAllSportsProvider(
-              repo: BuisnessJobRepository(),
-            ));
+final StateNotifierProvider<GetAllSportsProvider, SportsState> getAllSportsProvider =
+    StateNotifierProvider<GetAllSportsProvider, SportsState>((ref) => GetAllSportsProvider(
+          repo: BuisnessJobRepository(),
+        ));

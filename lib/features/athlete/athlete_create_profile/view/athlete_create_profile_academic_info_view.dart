@@ -283,41 +283,70 @@ class _AthleteCreateProfileAcademicInfoViewState extends ConsumerState<AthleteCr
                 decoration: BoxDecoration(color: context.background, borderRadius: BorderRadius.circular(7.r)),
                 padding: EdgeInsets.symmetric(vertical: 0.032.sh, horizontal: 0.055.sw),
                 margin: EdgeInsets.symmetric(horizontal: 0.055.sw),
-                child: Column(
+                child: Stack(
                   children: [
-                    Text(
-                      AppStrings.addAchievement,
-                      style: context.titleLarge,
+                    Column(
+                      children: [
+                        Text(
+                          AppStrings.addAchievement,
+                          style: context.titleLarge,
+                        ),
+                        0.021.sh.verticalSpace,
+                        AuthTextField(
+                          label: AppStrings.gameChampionship,
+                          hint: 'Enter name',
+                          controller: nameController,
+                        ),
+                        0.016.sh.verticalSpace,
+                        AuthTextField(
+                          label: AppStrings.medals,
+                          hint: 'Enter medals count',
+                          type: TextInputType.number,
+                          controller: medalController,
+                        ),
+                        0.021.sh.verticalSpace,
+                        CustomTextButton(
+                          onTap: () {
+                            if (nameController.text.isEmpty) {
+                              Utils.warningBar(context: context, message: 'Add Game/Championship');
+                            } else if (medalController.text.isEmpty) {
+                              Utils.warningBar(context: context, message: 'Add Medal Count');
+                            } else {
+                              ref
+                                  .read(athleteCreateProfileProvider.notifier)
+                                  .addAchievement(name: nameController.text.trim(), medals: medalController.text.trim());
+                              Navigator.pop(context);
+                            }
+                          },
+                          text: AppStrings.add,
+                        ),
+                      ],
                     ),
-                    0.021.sh.verticalSpace,
-                    AuthTextField(
-                      label: AppStrings.gameChampionship,
-                      hint: 'Enter name',
-                      controller: nameController,
-                    ),
-                    0.016.sh.verticalSpace,
-                    AuthTextField(
-                      label: AppStrings.medals,
-                      hint: 'Enter medals count',
-                      type: TextInputType.number,
-                      controller: medalController,
-                    ),
-                    0.021.sh.verticalSpace,
-                    CustomTextButton(
-                      onTap: () {
-                        if (nameController.text.isEmpty) {
-                          Utils.warningBar(context: context, message: 'Add Game/Championship');
-                        } else if (medalController.text.isEmpty) {
-                          Utils.warningBar(context: context, message: 'Add Medal Count');
-                        } else {
-                          ref
-                              .read(athleteCreateProfileProvider.notifier)
-                              .addAchievement(name: nameController.text.trim(), medals: medalController.text.trim());
-                          Navigator.pop(context);
-                        }
-                      },
-                      text: AppStrings.add,
-                    ),
+                    Positioned(
+                      right: 0,
+                      top: 0,
+                      child: SizedBox.square(
+                        dimension: 22.h,
+                        child: IconButton(
+                          onPressed: () {
+                            Navigator.pop(context);
+                          },
+                          style: IconButton.styleFrom(
+                            padding: EdgeInsets.zero,
+                            backgroundColor: Colors.red,
+                            fixedSize: Size(
+                              22.w,
+                              22.h,
+                            ),
+                          ),
+                          iconSize: 15,
+                          icon: Icon(
+                            Icons.close,
+                            color: context.onPrimary,
+                          ),
+                        ),
+                      ),
+                    )
                   ],
                 ),
               ),

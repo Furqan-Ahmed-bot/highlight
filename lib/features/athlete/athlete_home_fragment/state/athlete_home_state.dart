@@ -12,11 +12,10 @@ class AthleteHomeState {
   List<dynamic> filteredJobs;
   List<dynamic> AllfilteredJobs;
   List<dynamic> savedJobsForUi;
-    Map taxData;
+  List<dynamic> filterJobTypes;
+  Map taxData;
 
-  
-
-   AthleteHomeState({
+  AthleteHomeState({
     this.filterSports = const [],
     this.filterJobType = '',
     this.filterDuration = '',
@@ -29,40 +28,39 @@ class AthleteHomeState {
     this.filteredJobs = const [],
     this.AllfilteredJobs = const [],
     this.savedJobsForUi = const [],
+    this.filterJobTypes = const [],
     this.taxData = const {},
   });
 
-  AthleteHomeState copyWith({
-    List<String>? filterSports,
-    String? filterJobType,
-    String? filterDuration,
-    String? filterDurationValue,
-    String? filterCompensation,
-    bool? loading,
-    List<dynamic>? allJobs,
-    Map? singleJob,
-    List<dynamic>? savedJobs,
-    List<dynamic>? filteredJobs,
-    List<dynamic>? AllfilteredJobs,
-    List<dynamic>? savedJobsForUi,
-    Map? taxData
-    
-  }) {
+  AthleteHomeState copyWith(
+      {List<String>? filterSports,
+      String? filterJobType,
+      String? filterDuration,
+      String? filterDurationValue,
+      String? filterCompensation,
+      bool? loading,
+      List<dynamic>? allJobs,
+      Map? singleJob,
+      List<dynamic>? savedJobs,
+      List<dynamic>? filteredJobs,
+      List<dynamic>? AllfilteredJobs,
+      List<dynamic>? savedJobsForUi,
+      List<dynamic>? filterJobTypes,
+      Map? taxData}) {
     return AthleteHomeState(
-      filterSports: filterSports ?? this.filterSports,
-      filterJobType: filterJobType ?? this.filterJobType,
-      filterDuration: filterDuration ?? this.filterDuration,
-      filterDurationValue: filterDurationValue ?? this.filterDurationValue,
-      filterCompensation: filterCompensation ?? this.filterCompensation,
-      loading: loading ?? this.loading,
-      allJobs: allJobs ?? this.allJobs,
-      singleJob: singleJob ?? this.singleJob,
-      savedJobs: savedJobs ?? this.savedJobs,
-      filteredJobs:  filteredJobs ?? this.filteredJobs,
-      AllfilteredJobs:  AllfilteredJobs ?? this.AllfilteredJobs,
-      savedJobsForUi: savedJobsForUi ?? this.savedJobsForUi,
-      taxData: taxData?? this.taxData
-
-    );
+        filterSports: filterSports ?? this.filterSports,
+        filterJobType: filterJobType ?? this.filterJobType,
+        filterDuration: filterDuration ?? this.filterDuration,
+        filterDurationValue: filterDurationValue ?? this.filterDurationValue,
+        filterCompensation: filterCompensation ?? this.filterCompensation,
+        loading: loading ?? this.loading,
+        allJobs: allJobs ?? this.allJobs,
+        singleJob: singleJob ?? this.singleJob,
+        savedJobs: savedJobs ?? this.savedJobs,
+        filteredJobs: filteredJobs ?? this.filteredJobs,
+        AllfilteredJobs: AllfilteredJobs ?? this.AllfilteredJobs,
+        savedJobsForUi: savedJobsForUi ?? this.savedJobsForUi,
+        filterJobTypes: filterJobTypes ?? this.filterJobTypes,
+        taxData: taxData ?? this.taxData);
   }
 }

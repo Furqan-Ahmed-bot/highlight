@@ -240,7 +240,7 @@ class _AthleteProfileViewState extends ConsumerState<AthleteProfileView> {
                               Navigator.pop(context);
                               Navigator.pushNamed(
                                 context,
-                                RouteName.businessBuyPremiumView,
+                                RouteName.businessMySubscription,
                               );
                             },
                           ),
